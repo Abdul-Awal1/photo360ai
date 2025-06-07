@@ -11,13 +11,20 @@ import { useParams, useRouter } from "next/navigation";
 
 // export default UserDashboard;
 
+// import { useSearchParams } from 'next/navigation';
+
+
 const UserDashboard: React.FC = () => {
+
+// const searchParams = useSearchParams();
+
   const router = useRouter();
   const params = useParams<{ id: string }>();
+  // const code = searchParams.get('code');
   useEffect(() => {
     const exchangeCodeForToken = async () => {
-      console.log("dfhsfigr", params);
-      const { code } = router.query;
+      // console.log("dfhsfigr", params);
+      const { code } = router?.query;
 
       if (code) {
         const res = await axios.get(
@@ -31,7 +38,7 @@ const UserDashboard: React.FC = () => {
     };
 
     exchangeCodeForToken();
-  }, [router.query]);
+  }, [router?.query]);
 
   return <p>Authorizing with Facebook...</p>;
 };

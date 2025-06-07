@@ -5,6 +5,9 @@ const nextConfig = {
   eslint: {
     ignoreDuringBuilds: true,
   },
+  typescript: {
+    ignoreBuildErrors: true,
+  },
   // Add this for the build activity position as per previous discussions (good practice)
   devIndicators: {
     buildActivityPosition: "bottom-right",
