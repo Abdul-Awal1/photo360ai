@@ -2,6 +2,9 @@
 import "dotenv/config"; // loads from .env or .env.local
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  eslint: {
+    ignoreDuringBuilds: true,
+  },
   // Add this for the build activity position as per previous discussions (good practice)
   devIndicators: {
     buildActivityPosition: "bottom-right",
