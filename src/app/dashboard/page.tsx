@@ -76,7 +76,7 @@ const Dashboard: React.FC = () => {
 
     // Get list of pages
     const res = await fetch(
-      "https://da6d-182-163-114-225.ngrok-free.app/api/fb/pages",
+      "https://reply-mate-personal-backend.onrender.com/api/fb/pages",
       {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -117,7 +117,7 @@ const Dashboard: React.FC = () => {
     //   console.error("Error fetching pages:", error);
     //   alert("Something went wrong while connecting to the server.");
     // }
-    fetch("https://da6d-182-163-114-225.ngrok-free.app/api/fb/login", {
+    fetch("https://reply-mate-personal-backend.onrender.com/api/fb/login", {
       method: "POST",
       //credentials: "include", // correct placement
       headers: {

@@ -57,7 +57,7 @@ const PagesManagement: React.FC<PagesManagementProps> = ({
             </tr>
           </thead>
           <tbody>
-            {pages.map((page) => (
+            {pages?.map((page) => (
               <tr
                 key={page.id}
                 className="border-b border-gray-200 last:border-b-0 hover:bg-gray-50"
