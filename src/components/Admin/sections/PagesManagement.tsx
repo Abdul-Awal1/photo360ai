@@ -20,6 +20,24 @@ const PagesManagement: React.FC<PagesManagementProps> = ({
   pages,
   setPages,
 }) => {
+  const handleClickConnectPage = async (page) => {
+        const res = await fetch(
+      "https://reply-mate-personal-backend.onrender.com/api/fb/subscribe",
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: {pageId:page?.pageId}
+      }
+    );
+
+    const data = await res.json();
+    if (data.success) {
+      console.log("page connected====", data);
+ 
+    } else {
+      alert("Failed to fetch pages.");
+    }
+  }
   return (
     <Card>
       <h2 className="text-2xl font-bold text-gray-800 mb-6">
@@ -136,17 +154,12 @@ const PagesManagement: React.FC<PagesManagementProps> = ({
                     Edit AI
                   </button>
                   <button
-                    // onClick={() => {
-                    //   if (
-                    //     window.confirm(
-                    //       `Are you sure you want to disconnect ${page.name}?`
-                    //     )
-                    //   )
-                    //     setPages(pages.filter((p) => p.id !== page.id));
-                    // }}
+                    onClick={() => 
+                     
+                      handleClickConnectPage(page)}
                     className="text-red-600 hover:text-red-900"
                   >
-                    Disconnect
+                    Connect
                   </button>
                 </td>
               </tr>
