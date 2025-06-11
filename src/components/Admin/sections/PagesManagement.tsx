@@ -21,12 +21,15 @@ const PagesManagement: React.FC<PagesManagementProps> = ({
   setPages,
 }) => {
   const handleClickConnectPage = async (page) => {
+    console.log("page-------------------------------------",page)
         const res = await fetch(
       "https://reply-mate-personal-backend.onrender.com/api/fb/subscribe",
       {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({pageId:page?.pageId})
+         body: JSON.stringify({
+      pageId: page?.pageId,
+    }),
       }
     );
 
