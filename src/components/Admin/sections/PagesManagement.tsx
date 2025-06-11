@@ -26,7 +26,7 @@ const PagesManagement: React.FC<PagesManagementProps> = ({
       {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: {pageId:page?.pageId}
+        body: JSON.stringify({pageId:page?.pageId})
       }
     );
 
