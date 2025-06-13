@@ -9,6 +9,7 @@ interface Page {
   aiEnabled: boolean;
   negativeDetection: boolean;
   lastSync: string;
+  isConnected:boolean
 }
 
 interface PagesManagementProps {
@@ -63,15 +64,15 @@ const PagesManagement: React.FC<PagesManagementProps> = ({
               <th className="py-3 px-4 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
                 Status
               </th>
-              <th className="py-3 px-4 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
+              {/* <th className="py-3 px-4 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
                 AI Auto-Replies
-              </th>
-              <th className="py-3 px-4 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
+              </th> */}
+              {/* <th className="py-3 px-4 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
                 Negative Detection
-              </th>
-              <th className="py-3 px-4 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
+              </th> */}
+              {/* <th className="py-3 px-4 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
                 Last Sync
-              </th>
+              </th> */}
               <th className="py-3 px-4 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
                 Actions
               </th>
@@ -87,15 +88,15 @@ const PagesManagement: React.FC<PagesManagementProps> = ({
                 <td className="py-3 px-4 text-sm text-gray-800">
                   <span
                     className={`px-2 py-1 rounded-full text-xs font-semibold ${
-                      page.status === "Active"
+                      page.isConnected
                         ? "bg-green-100 text-green-800"
                         : "bg-red-100 text-red-800"
                     }`}
                   >
-                    {page.status}
+                    {page.isConnected}
                   </span>
                 </td>
-                <td className="py-3 px-4">
+                {/* <td className="py-3 px-4">
                   <label className="relative inline-flex items-center cursor-pointer">
                     <input
                       type="checkbox"
@@ -113,8 +114,8 @@ const PagesManagement: React.FC<PagesManagementProps> = ({
                     />
                     <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border after:border-gray-300 after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
                   </label>
-                </td>
-                <td className="py-3 px-4">
+                </td> */}
+                {/* <td className="py-3 px-4">
                   <label className="relative inline-flex items-center cursor-pointer">
                     <input
                       type="checkbox"
@@ -135,34 +136,35 @@ const PagesManagement: React.FC<PagesManagementProps> = ({
                     />
                     <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border after:border-gray-300 after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
                   </label>
-                </td>
-                <td className="py-3 px-4 text-sm text-gray-800">
+                </td> */}
+                {/* <td className="py-3 px-4 text-sm text-gray-800">
                   {page.lastSync}
-                </td>
+                </td> */}
                 <td className="py-3 px-4 text-sm">
-                  <button
+                  {/* <button
                     onClick={() =>
                       alert(`Viewing activity log for ${page.name}`)
                     }
                     className="text-indigo-600 hover:text-indigo-900 mr-3"
                   >
                     Logs
-                  </button>
-                  <button
+                  </button> */}
+                  {/* <button
                     onClick={() =>
                       alert(`Editing AI settings for ${page.name}`)
                     }
                     className="text-indigo-600 hover:text-indigo-900 mr-3"
                   >
                     Edit AI
-                  </button>
+                  </button> */}
                   <button
                     onClick={() => 
                      
                       handleClickConnectPage(page)}
-                    className="text-red-600 hover:text-red-900"
+                    className="text-green-800 hover:text-green-900"
+                    disabled={page.isConnected}
                   >
-                    Connect
+                   {page.isConnected?"Connected":"Connect"} 
                   </button>
                 </td>
               </tr>
