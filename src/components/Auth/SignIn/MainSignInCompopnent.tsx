@@ -28,13 +28,13 @@ const MainSignInComponent: React.FC = () => {
     const scope = [
       "pages_manage_metadata",
       "pages_read_engagement",
-      "pages_manage_engagement",
       "pages_read_user_content",
       "pages_manage_posts",
       "pages_messaging",
       "public_profile",
       "pages_show_list",
       "email",
+      "pages_manage_engagement",
     ].join(",");
     // window.open(
     //   `https://www.facebook.com/v18.0/dialog/oauth?client_id=${clientId}&redirect_uri=${redirectUri}&scope=${scope}`,
