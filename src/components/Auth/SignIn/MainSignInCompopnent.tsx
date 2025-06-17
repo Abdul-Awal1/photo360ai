@@ -32,10 +32,8 @@ const MainSignInComponent: React.FC = () => {
       "pages_read_user_content",
       "pages_manage_posts",
       "pages_messaging",
-
       "public_profile",
       "pages_show_list",
-
       "email",
     ].join(",");
     // window.open(
