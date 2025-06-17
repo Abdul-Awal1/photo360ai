@@ -28,11 +28,14 @@ const MainSignInComponent: React.FC = () => {
     const scope = [
       "pages_manage_metadata",
       "pages_read_engagement",
+      "pages_manage_engagement",
+      "pages_read_user_content",
       "pages_manage_posts",
       "pages_messaging",
-      "pages_read_user_content",
+
       "public_profile",
       "pages_show_list",
+
       "email",
     ].join(",");
     // window.open(
@@ -46,7 +49,9 @@ const MainSignInComponent: React.FC = () => {
     <div className="min-h-screen bg-gray-50 flex flex-col">
       <nav className="bg-white shadow-sm py-4">
         <div className="container mx-auto flex justify-between items-center px-4">
-          <Link href="/" className="text-2xl font-bold text-gray-800 hover:text-blue-600 transition-colors duration-300">
+          <Link
+            href="/"
+            className="text-2xl font-bold text-gray-800 hover:text-blue-600 transition-colors duration-300">
             Reply Master AI
           </Link>
           <Link href="/" className="text-sm text-blue-600 hover:underline">
@@ -84,21 +89,24 @@ const MainSignInComponent: React.FC = () => {
                 </h1>
                 <p className="text-gray-600">Let&apos;s get you signed in.</p>
               </div>
-              
-              <h2 className="text-2xl font-semibold text-gray-700 mb-8 text-center">Sign in to Reply Master AI</h2>
-              
+
+              <h2 className="text-2xl font-semibold text-gray-700 mb-8 text-center">
+                Sign in to Reply Master AI
+              </h2>
+
               <button
                 onClick={handleFacebookLogin}
-                className="w-full flex items-center justify-center bg-[#1877F2] text-white py-3 px-4 rounded-lg shadow-md hover:bg-[#166FE5] transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#1877F2] "
-              >
+                className="w-full flex items-center justify-center bg-[#1877F2] text-white py-3 px-4 rounded-lg shadow-md hover:bg-[#166FE5] transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#1877F2] ">
                 <FaFacebook size={20} className="mr-3 " />
                 Sign in With Facebook
               </button>
 
               {/* --- START OF CODE MODIFIED FOR SIGNUP PAGE LINK --- */}
               <p className="text-center text-sm text-gray-600 mt-8">
-                New to Reply Master AI?{' '}
-                <Link href="/auth/signup" className="font-medium text-blue-600 hover:underline">
+                New to Reply Master AI?{" "}
+                <Link
+                  href="/auth/signup"
+                  className="font-medium text-blue-600 hover:underline">
                   Sign up
                 </Link>
               </p>
