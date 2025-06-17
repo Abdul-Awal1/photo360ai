@@ -22,7 +22,7 @@ const MainSignInComponent: React.FC = () => {
     //const clientId = process.env.FB_APP_ID;
     const clientId = 1446178920087640;
     // const clientId = process.env.FB_APP_ID;
-    console.log("clientId1", clientId);
+    console.log("clientId12", clientId);
 
     const redirectUri = staticPath.dashboard;
     const scope = [
