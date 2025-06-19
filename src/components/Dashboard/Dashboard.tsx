@@ -81,7 +81,7 @@ const DashboardMain: React.FC = () => {
 
     // Get list of pages
     const res = await fetch(
-      "https://reply-mate-personal-backend.onrender.com/api/fb/login",
+      `${process.env.NEXT_PUBLIC_BACKEND_SERVER}/api/fb/login`,
       {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -100,9 +100,9 @@ const DashboardMain: React.FC = () => {
       alert("Failed to fetch pages.");
     }
   };
- useEffect(() => {
-    console.log("Calling Env ",process.env.NEXT_PUBLIC_BACKEND_SERVER)
-  },[]);
+  useEffect(() => {
+    console.log("Calling Env ", process.env.NEXT_PUBLIC_BACKEND_SERVER);
+  }, []);
   const handleFBLoginWithToken = async () => {
     const fb_user_email = localStorage.getItem("fb_user_email");
     // try {
@@ -125,7 +125,8 @@ const DashboardMain: React.FC = () => {
     //   console.error("Error fetching pages:", error);
     //   alert("Something went wrong while connecting to the server.");
     // }
-    fetch("https://reply-mate-personal-backend.onrender.com/api/fb/pages", {
+
+    fetch(`${process.env.NEXT_PUBLIC_BACKEND_SERVER}/api/fb/pages`, {
       method: "POST",
       //credentials: "include", // correct placement
       headers: {
@@ -156,15 +157,15 @@ const DashboardMain: React.FC = () => {
         return <PagesManagement setPages={setPages} pages={pages} />;
       case "commentManagement":
         return <CommentManagement />;
-      case 'negativeCommentDetection':
+      case "negativeCommentDetection":
         return <NegativeCommentDetection />;
-      case 'inboxAutomation':
-        return <InboxAutomation/>;
-      case 'aiSettings':
+      case "inboxAutomation":
+        return <InboxAutomation />;
+      case "aiSettings":
         return <AISettings />;
-      case 'activityLogs':
+      case "activityLogs":
         return <ActivityLogs />;
-      case 'analyticsComingSoon':
+      case "analyticsComingSoon":
         return <AnalyticsComingSoon />;
 
       default:
