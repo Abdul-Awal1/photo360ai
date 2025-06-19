@@ -6,7 +6,7 @@ export default {
   forgotResetPassword: "/auth/forgotPassword/resetPassword",
   userSetup: "/users/setup",
   createEvent: "/dashboard/event",
-  dashboard: "https://reply-mate-personal-frontend.vercel.app/dashboard",
-  test: "https://reply-mate-personal-frontend.vercel.app/test",
+  dashboard: "https://32c3-182-163-114-225.ngrok-free.app/dashboard",
+  test: "https://32c3-182-163-114-225.ngrok-free.app/test",
   forgotEmailVerification: "/auth/forgotPassword/emailVerification",
 };

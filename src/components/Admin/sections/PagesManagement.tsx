@@ -1,6 +1,7 @@
 // src/components/admin/sections/PagesManagement.tsx
+import PostListComponent from "@/components/Dashboard/PageComponents/PostListComponent";
 import Card from "@/components/SuperAdmin/ui/Card";
-import React from "react";
+import React, { useState } from "react";
 
 interface Page {
   id: string;
@@ -9,39 +10,66 @@ interface Page {
   aiEnabled: boolean;
   negativeDetection: boolean;
   lastSync: string;
-  isConnected:boolean
+  isConnected: boolean;
 }
 
-interface PagesManagementProps {
-  pages?: Page[];
-  setPages?: React.Dispatch<React.SetStateAction<Page[]>>;
-}
+// interface PagesManagementProps {
+//   pages?: Page[];
+//   setPages?: React.Dispatch<React.SetStateAction<Page[]>>;
+// }
 
-const PagesManagement: React.FC<PagesManagementProps> = ({
-  pages,
-  setPages,
-}) => {
+// const PagesManagement: React.FC<PagesManagementProps> = ({
+//   pages,
+//   setPages,
+// }) => {
+
+const PagesManagement: React.FC = () => {
+  const [selectedPage, setSelectedPage] = useState(null);
+  // Mock data for demonstration purposes
+  const [pages, setPages] = useState([
+    { id: 'page1', name: 'My Brand - Official', status: 'Active', aiEnabled: true, negativeDetection: true, lastSync: 'Just now' },
+    { id: 'page2', name: 'Product Showcase', status: 'Active', aiEnabled: false, negativeDetection: true, lastSync: '1 hour ago' },
+  ]);
+
+  const [posts, setPosts] = useState([
+    { id: 'post1', pageId: 'page1', content: 'Exciting news! Our new summer collection just dropped. Check it out! ☀️ This collection features vibrant colors and lightweight fabrics perfect for the season. Available online and in stores now!', likes: 120, comments: 45, aiEnabled: true },
+    { id: 'post2', pageId: 'page1', content: 'Thank you for being amazing customers. We are offering a 20% discount this weekend. #customerlove Use code SUMMER20 at checkout.', likes: 350, comments: 88, aiEnabled: true },
+    { id: 'post3', pageId: 'page2', content: 'Our product is designed for durability and style. Learn more on our website. It comes with a 5-year warranty.', likes: 50, comments: 12, aiEnabled: false },
+    { id: 'post4', pageId: 'page1', content: 'A behind-the-scenes look at how our products are made. We believe in quality and ethical sourcing. #craftsmanship', likes: 215, comments: 63, aiEnabled: false },
+    
+  ]);
+    const [comments, setComments] = useState([
+    { id: 'c1', postId: 'post1', author: 'Jane Doe', text: 'Love this!', timestamp: '2025-06-16T10:10:00Z' },
+    { id: 'c2', postId: 'post1', author: 'John Smith', text: 'When will the blue one be back in stock?', timestamp: '2025-06-16T10:12:00Z', aiSuggestedReply: 'The blue variant should be back in stock next week! We\'ll keep you updated.' },
+    { id: 'c3', postId: 'post2', author: 'Peter Jones', text: 'Great deal!', timestamp: '2025-06-16T09:00:00Z' },
+    { id: 'c4', postId: 'post1', text: 'This product is terrible and a rip-off!', author: 'Negative Nancy', timestamp: '2025-06-16T04:00:00Z', isFlagged: true },
+    { id: 'c5', postId: 'post2', author: 'Happy Customer', text: 'Just used my discount code, thanks!', timestamp: '2025-06-16T08:00:00Z'},
+  ]);
+
   const handleClickConnectPage = async (page) => {
-    console.log("page-------------------------------------",page)
-        const res = await fetch(
+    console.log("page-------------------------------------", page);
+    const res = await fetch(
       "https://reply-mate-personal-backend.onrender.com/api/fb/subscribe",
       {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-         body: JSON.stringify({
-      pageId: page?.pageId,
-    }),
+        body: JSON.stringify({
+          pageId: page?.pageId,
+        }),
       }
     );
 
     const data = await res.json();
     if (data.success) {
       console.log("page connected====", data);
- 
     } else {
       alert("Failed to fetch pages.");
     }
-  }
+  };
+   if (selectedPage) {
+      return <PostListComponent page={selectedPage} onBack={() => setSelectedPage(null)} posts={posts} setPosts={setPosts} comments={comments} />;
+    }
+
   return (
     <Card>
       <h2 className="text-2xl font-bold text-gray-800 mb-6">
@@ -84,7 +112,9 @@ const PagesManagement: React.FC<PagesManagementProps> = ({
                 key={page.id}
                 className="border-b border-gray-200 last:border-b-0 hover:bg-gray-50"
               >
-                <td className="py-3 px-4 text-sm text-gray-800">{page.name}</td>
+                <td className="py-3 px-4 text-sm text-gray-800"> <button onClick={() => setSelectedPage(page)} className="text-indigo-600 hover:underline font-semibold text-left">
+               {page.name} 
+                    </button></td>
                 <td className="py-3 px-4 text-sm text-gray-800">
                   <span
                     className={`px-2 py-1 rounded-full text-xs font-semibold ${
@@ -158,17 +188,17 @@ const PagesManagement: React.FC<PagesManagementProps> = ({
                     Edit AI
                   </button> */}
                   <button
-                    onClick={() => 
-                     
-                      handleClickConnectPage(page)}
+                    onClick={() => handleClickConnectPage(page)}
                     className="text-green-800 hover:text-green-900"
                     disabled={page.isConnected}
                   >
-                   {page.isConnected?"Connected":"Connect"} 
+                    {page.isConnected ? "Connected" : "Connect"}
                   </button>
                 </td>
               </tr>
             ))}
+          
+         
           </tbody>
         </table>
       </div>

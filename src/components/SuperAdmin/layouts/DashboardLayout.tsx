@@ -12,6 +12,11 @@ interface DashboardLayoutProps {
 // Icons (Moved here for simplicity in this full example)
 const Icons = {
   Overview: (props: React.SVGProps<SVGSVGElement>) => <svg {...props} fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 6h16M4 12h16M4 18h7"></path></svg>,
+    Packages: (props: React.SVGProps<SVGSVGElement>) => (
+    <svg {...props} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+    </svg>
+  ),
   UserManagement: (props: React.SVGProps<SVGSVGElement>) => <svg {...props} fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>,
   TenantManagement: (props: React.SVGProps<SVGSVGElement>) => <svg {...props} fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M5 6h14M5 11h14M5 16h14"></path></svg>,
   SystemMonitoring: (props: React.SVGProps<SVGSVGElement>) => <svg {...props} fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg>, // <-- REMOVE THE EXTRA '}' HERE
@@ -24,6 +29,7 @@ const Icons = {
 const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children, activeSection, setActiveSection }) => {
   const navItems = [
     { name: 'Overview', section: 'overview', icon: <Icons.Overview className="w-5 h-5 mr-3" /> },
+       { name: 'Packages', section: 'packages', icon: <Icons.Packages className="w-5 h-5 mr-3" /> },
     { name: 'User Management', section: 'users', icon: <Icons.UserManagement className="w-5 h-5 mr-3" /> },
     { name: 'Tenant Management', section: 'tenants', icon: <Icons.TenantManagement className="w-5 h-5 mr-3" /> },
     { name: 'System Monitoring', section: 'monitoring', icon: <Icons.SystemMonitoring className="w-5 h-5 mr-3" /> },
@@ -32,7 +38,11 @@ const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children, activeSecti
     { name: 'Security Center', section: 'security', icon: <Icons.SecurityCenter className="w-5 h-5 mr-3" /> },
     { name: 'Announcements', section: 'announcements', icon: <Icons.Announcements className="w-5 h-5 mr-3" /> },
   ];
+  // Handle Logout
+  const handleLogout = () => {
+     window.location.href = '/';
 
+  };
   return (
     <div className="min-h-screen bg-slate-100 font-sans text-gray-900 flex">
       {/* Sidebar */}
@@ -54,9 +64,18 @@ const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children, activeSecti
             </button>
           ))}
         </nav>
-        <div className="mt-auto pt-4 border-t border-slate-700 text-sm text-slate-400">
-          <p>&copy; 2025 Superadmin Platform</p>
-        </div>
+        <div className="mt-auto space-y-4">
+             <button
+                onClick={handleLogout}
+                className="w-full font-semibold text-left py-3 px-4 rounded-lg flex items-center justify-center transition-all duration-300 ease-in-out bg-gradient-to-r from-sky-500 to-indigo-600 text-white hover:shadow-lg hover:shadow-indigo-500/50 hover:scale-105"
+              >
+                <svg className="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path></svg>
+                Logout
+              </button>
+            <div className="pt-4 border-t border-slate-700 text-sm text-slate-400">
+              <p>&copy; 2025 Superadmin Platform</p>
+            </div>
+          </div>
       </div>
 
       {/* Main Content Area - where the children will be rendered */}

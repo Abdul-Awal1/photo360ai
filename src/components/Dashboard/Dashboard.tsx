@@ -7,7 +7,12 @@ import DashboardOverview from "@/components/Admin/sections/DashboardOverview";
 import AdminDashboardLayout from "@/components/Admin/layouts/AdminDashboardLayout";
 import PagesManagement from "@/components/Admin/sections/PagesManagement";
 import CommentManagement from "@/components/Admin/sections/CommentManagement";
-const Dashboard: React.FC = () => {
+import NegativeCommentDetection from "../Admin/sections/NegativeCommentDetection";
+import InboxAutomation from "../Admin/sections/InboxAutomation";
+import AISettings from "../Admin/sections/AISettings";
+import ActivityLogs from "../Admin/sections/ActivityLogs";
+import AnalyticsComingSoon from "../Admin/sections/AnalyticsComingSoon";
+const DashboardMain: React.FC = () => {
   const searchParams = useSearchParams();
   const router = useRouter();
   const [token, settoken] = useState("");
@@ -83,6 +88,7 @@ const Dashboard: React.FC = () => {
         body: JSON.stringify({ code }),
       }
     );
+    // console.log("Calling Env ",process.env.NEXT_PUBLIC_BACKEND_SERVER)
 
     const data = await res.json();
     if (data.success) {
@@ -94,7 +100,9 @@ const Dashboard: React.FC = () => {
       alert("Failed to fetch pages.");
     }
   };
-
+ useEffect(() => {
+    console.log("Calling Env ",process.env.NEXT_PUBLIC_BACKEND_SERVER)
+  },[]);
   const handleFBLoginWithToken = async () => {
     const fb_user_email = localStorage.getItem("fb_user_email");
     // try {
@@ -148,19 +156,19 @@ const Dashboard: React.FC = () => {
         return <PagesManagement setPages={setPages} pages={pages} />;
       case "commentManagement":
         return <CommentManagement />;
-      // case 'negativeCommentDetection':
-      //   return <NegativeCommentDetection />;
-      // case 'inboxAutomation':
-      //   return <InboxAutomation/>;
-      // case 'aiSettings':
-      //   return <AISettings />;
-      // case 'activityLogs':
-      //   return <ActivityLogs />;
-      // case 'analyticsComingSoon':
-      //   return <AnalyticsComingSoon />;
+      case 'negativeCommentDetection':
+        return <NegativeCommentDetection />;
+      case 'inboxAutomation':
+        return <InboxAutomation/>;
+      case 'aiSettings':
+        return <AISettings />;
+      case 'activityLogs':
+        return <ActivityLogs />;
+      case 'analyticsComingSoon':
+        return <AnalyticsComingSoon />;
 
       default:
-        return <PagesManagement />; // Fallback
+        return <DashboardOverview />; // Fallback
     }
   };
   return (
@@ -175,4 +183,4 @@ const Dashboard: React.FC = () => {
   );
 };
 
-export default Dashboard;
+export default DashboardMain;

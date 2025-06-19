@@ -76,7 +76,7 @@ const AdminDashboardLayout: React.FC<AdminDashboardLayoutProps> = ({
           />
         </svg>
       ),
-      disabled: true,
+      // disabled: true,
     },
     {
       name: 'Inbox Automation (Coming Soon)',
@@ -91,7 +91,7 @@ const AdminDashboardLayout: React.FC<AdminDashboardLayoutProps> = ({
           />
         </svg>
       ),
-      disabled: true,
+      // disabled: true,
     },
     {
       name: 'AI Settings (Coming Soon)',
@@ -112,7 +112,7 @@ const AdminDashboardLayout: React.FC<AdminDashboardLayoutProps> = ({
           />
         </svg>
       ),
-      disabled: true,
+      // disabled: true,
     },
     {
       name: 'Activity Logs (Coming Soon)',
@@ -127,7 +127,7 @@ const AdminDashboardLayout: React.FC<AdminDashboardLayoutProps> = ({
           />
         </svg>
       ),
-      disabled: true,
+      // disabled: true,
     },
     {
       name: 'Analytics (Coming Soon)',
@@ -148,10 +148,14 @@ const AdminDashboardLayout: React.FC<AdminDashboardLayoutProps> = ({
           />
         </svg>
       ),
-      disabled: true,
+      // disabled: true,
     },
   ];
+ // Handle Logout
+  const handleLogout = () => {
+     window.location.href = '/';
 
+  };
   return (
     <>
       <Head>
@@ -187,9 +191,18 @@ const AdminDashboardLayout: React.FC<AdminDashboardLayoutProps> = ({
               ))}
             </ul>
           </nav>
+           <div className="mt-auto space-y-4">
+             <button
+                onClick={handleLogout}
+                className="w-full font-semibold text-left py-3 px-4 rounded-lg flex items-center justify-center transition-all duration-300 ease-in-out bg-gradient-to-r from-sky-500 to-indigo-600 text-white hover:shadow-lg hover:shadow-indigo-500/50 hover:scale-105"
+              >
+                <svg className="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path></svg>
+                Logout
+              </button>
           <div className="mt-auto p-4 border-t border-gray-700 text-sm text-gray-400">
             <p>&copy; {new Date().getFullYear()} Admin Dashboard</p>
             <p>Version 1.0</p>
+          </div>
           </div>
         </div>
         <main className="flex-1 p-8 overflow-y-auto">{children}</main>

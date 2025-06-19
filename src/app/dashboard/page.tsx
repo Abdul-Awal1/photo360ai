@@ -1,7 +1,10 @@
-import React, { Suspense } from 'react';
+"use client";
+import React, { Suspense } from "react";
 
 // Lazy load your Client Component
-const Dashboard = React.lazy(() => import('../../components/Dashboard/Dashboard'));
+const Dashboard = React.lazy(
+  () => import("../../components/Dashboard/Dashboard")
+);
 
 export default function DashboardPage() {
   return (

@@ -1,7 +1,0 @@
-Action	                        ||      Permissions Needed
-Facebook Login	                ||      public_profile, email
-Get User Pages	                ||      pages_show_list
-Read Page Posts/Comments	    ||      pages_read_engagement, pages_read_user_content
-Post as Page	                ||      pages_manage_posts
-Comment as Page	                ||      pages_manage_engagement
-Send/Receive Messages	        ||      pages_messaging, pages_messaging_subscriptions

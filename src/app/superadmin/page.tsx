@@ -6,6 +6,7 @@ import AuditLogsSection from "@/components/SuperAdmin/sections/ AuditLogsSection
 import AnnouncementsSection from "@/components/SuperAdmin/sections/AnnouncementsSection";
 import GlobalSettings from "@/components/SuperAdmin/sections/GlobalSettings";
 import OverviewDashboard from "@/components/SuperAdmin/sections/OverviewDashboard";
+import Packages from "@/components/SuperAdmin/sections/Packages";
 import SecurityCenter from "@/components/SuperAdmin/sections/SecurityCenter";
 import SystemMonitoring from "@/components/SuperAdmin/sections/SystemMonitoring";
 import TenantManagement from "@/components/SuperAdmin/sections/TenantManagement";
@@ -25,6 +26,8 @@ const SuperAdmin: React.FC = () => {
     switch (activeSection) {
       case 'overview':
         return <OverviewDashboard />;
+        case 'packages':
+        return <Packages />;
       case 'users':
         return <UserManagement />;
       case 'tenants':
