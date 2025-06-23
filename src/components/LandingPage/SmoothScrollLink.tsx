@@ -1,7 +1,7 @@
 // File: src/app/components/LandingPage/SmoothScrollLink.tsx
-'use client'; 
+"use client";
 
-import React from 'react';
+import React from "react";
 
 interface SmoothScrollLinkProps {
   href: string;
@@ -9,13 +9,17 @@ interface SmoothScrollLinkProps {
   className?: string;
 }
 
-const SmoothScrollLink: React.FC<SmoothScrollLinkProps> = ({ href, children, className }) => {
+const SmoothScrollLink: React.FC<SmoothScrollLinkProps> = ({
+  href,
+  children,
+  className,
+}) => {
   const handleClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
     e.preventDefault();
     const targetId = href.substring(1);
     const targetElement = document.getElementById(targetId);
     if (targetElement) {
-      targetElement.scrollIntoView({ behavior: 'smooth' });
+      targetElement.scrollIntoView({ behavior: "smooth" });
     }
   };
 
