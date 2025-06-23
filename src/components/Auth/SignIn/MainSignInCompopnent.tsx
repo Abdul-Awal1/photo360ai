@@ -25,6 +25,7 @@ const MainSignInComponent: React.FC = () => {
     console.log("clientId", process.env.NEXT_PUBLIC_FB_APP_ID);
 
     const redirectUri = `${process.env.NEXT_PUBLIC_FB_REDIRECT_URL}/dashboard`;
+
     const scope = [
       "pages_manage_metadata",
       "pages_read_engagement",
