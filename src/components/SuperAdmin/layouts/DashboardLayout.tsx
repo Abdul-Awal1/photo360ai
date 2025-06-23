@@ -13,6 +13,7 @@ import {
   RiLogoutCircleRLine,
   RiMenuLine,
   RiCloseLine,
+  RiBankCardLine,
 } from "react-icons/ri";
 
 interface DashboardLayoutProps {
@@ -33,6 +34,11 @@ const DashboardLayout: React.FC<DashboardLayoutProps> = ({
       name: "Overview",
       section: "overview",
       icon: <RiDashboardLine className="w-5 h-5 mr-3" />,
+    },
+    {
+      name: "Packages",
+      section: "packages",
+      icon: <RiBankCardLine	 className="w-5 h-5 mr-3" />,
     },
     {
       name: "User Management",
