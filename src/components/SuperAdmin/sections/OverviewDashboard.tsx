@@ -18,15 +18,15 @@ const OverviewDashboard: React.FC<OverviewDashboardProps> = ({ users, tenants, s
       <h2 className="text-2xl font-bold text-gray-800 mb-6">Superadmin Overview</h2>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
         <div className="bg-sky-500 text-white p-5 rounded-lg shadow-lg flex flex-col items-center justify-center">
-          {/* <p className="text-4xl font-extrabold">{users.length}</p> */}
+          <p className="text-4xl font-extrabold">10</p>
           <p className="text-sm">Total Users</p>
         </div>
         <div className="bg-teal-500 text-white p-5 rounded-lg shadow-lg flex flex-col items-center justify-center">
-          {/* <p className="text-4xl font-extrabold">{tenants.length}</p> */}
+          <p className="text-4xl font-extrabold">20</p>
           <p className="text-sm">Active Tenants</p>
         </div>
         <div className="bg-amber-500 text-white p-5 rounded-lg shadow-lg flex flex-col items-center justify-center">
-          {/* <p className="text-4xl font-extrabold">{systemMetrics.activeServices.length}</p> */}
+          <p className="text-4xl font-extrabold">30</p>
           <p className="text-sm">Running Services</p>
         </div>
         <div className="bg-rose-500 text-white p-5 rounded-lg shadow-lg flex flex-col items-center justify-center">
