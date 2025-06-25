@@ -12,7 +12,85 @@ import CommentListComponent from "./CommentListComponent";
   isConnected: boolean;
 }
  
- const PostListComponent = ({ page, onBack, posts, setPosts, comments }) => {
+ const PostListComponent = ({ page, onBack }) => {
+    const [posts, setPosts] = useState([
+    {
+      id: "post1",
+      pageId: "page1",
+      content:
+        "Exciting news! Our new summer collection just dropped. Check it out! ☀️ This collection features vibrant colors and lightweight fabrics perfect for the season. Available online and in stores now!",
+      likes: 120,
+      comments: 45,
+      aiEnabled: true,
+    },
+    {
+      id: "post2",
+      pageId: "page1",
+      content:
+        "Thank you for being amazing customers. We are offering a 20% discount this weekend. #customerlove Use code SUMMER20 at checkout.",
+      likes: 350,
+      comments: 88,
+      aiEnabled: true,
+    },
+    {
+      id: "post3",
+      pageId: "page2",
+      content:
+        "Our product is designed for durability and style. Learn more on our website. It comes with a 5-year warranty.",
+      likes: 50,
+      comments: 12,
+      aiEnabled: false,
+    },
+    {
+      id: "post4",
+      pageId: "page1",
+      content:
+        "A behind-the-scenes look at how our products are made. We believe in quality and ethical sourcing. #craftsmanship",
+      likes: 215,
+      comments: 63,
+      aiEnabled: false,
+    },
+  ]);
+  const [comments, setComments] = useState([
+    {
+      id: "c1",
+      postId: "post1",
+      author: "Jane Doe",
+      text: "Love this!",
+      timestamp: "2025-06-16T10:10:00Z",
+    },
+    {
+      id: "c2",
+      postId: "post1",
+      author: "John Smith",
+      text: "When will the blue one be back in stock?",
+      timestamp: "2025-06-16T10:12:00Z",
+      aiSuggestedReply:
+        "The blue variant should be back in stock next week! We'll keep you updated.",
+    },
+    {
+      id: "c3",
+      postId: "post2",
+      author: "Peter Jones",
+      text: "Great deal!",
+      timestamp: "2025-06-16T09:00:00Z",
+    },
+    {
+      id: "c4",
+      postId: "post1",
+      text: "This product is terrible and a rip-off!",
+      author: "Negative Nancy",
+      timestamp: "2025-06-16T04:00:00Z",
+      isFlagged: true,
+    },
+    {
+      id: "c5",
+      postId: "post2",
+      author: "Happy Customer",
+      text: "Just used my discount code, thanks!",
+      timestamp: "2025-06-16T08:00:00Z",
+    },
+  ]);
     const [viewingPost, setViewingPost] = useState(null);
     const [selectedPostForComments, setSelectedPostForComments] = useState(null);
     const [currentPage, setCurrentPage] = useState(1);
