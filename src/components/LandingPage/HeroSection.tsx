@@ -1,18 +1,22 @@
 // File: src/app/components/LandingPage/HeroSection.tsx
-import React from 'react';
-import SmoothScrollLink from './SmoothScrollLink'; 
-import Link from 'next/link'; 
+import React from "react";
+import SmoothScrollLink from "./SmoothScrollLink";
+import Link from "next/link";
+import { MessageSquare, ThumbsUp, Wand2 } from "lucide-react";
 
 const HeroSection: React.FC = () => {
   return (
-    <section id="hero" className="gradient-bg-hero text-white py-20 md:py-32 text-center rounded-b-3xl shadow-xl relative overflow-hidden">
+    <section
+      id="hero"
+      className="gradient-bg-hero text-white py-20 md:py-32 text-center rounded-b-3xl shadow-xl relative overflow-hidden"
+    >
       <div className="container mx-auto px-4 relative z-10">
         <h1 className="text-4xl md:text-6xl font-extrabold leading-tight mb-6">
           Your AI-Powered Facebook Page Manager is Here.
         </h1>
         <p className="text-xl md:text-2xl mb-10 max-w-4xl mx-auto opacity-90">
-          <strong>Reply Master AI</strong> instantly replies to comments, inbox messages, detects negativity,
-          and notifies admins – all in real time.
+          <strong>Reply Master AI</strong> instantly replies to comments, inbox
+          messages, detects negativity, and notifies admins – all in real time.
         </p>
         <div className="flex flex-col sm:flex-row justify-center space-y-4 sm:space-y-0 sm:space-x-4">
           {/* --- START OF CODE MODIFIED FOR SIGNUP PAGE LINK --- */}
@@ -24,28 +28,179 @@ const HeroSection: React.FC = () => {
             Watch Demo
           </SmoothScrollLink>
         </div>
-        <p className="mt-4 text-sm opacity-80">No credit card required. Cancel anytime.</p>
+        <p className="mt-4 text-sm opacity-80">
+          No credit card required. Cancel anytime.
+        </p>
 
-        <div className="relative w-full max-w-4xl mx-auto mt-16 md:mt-24 h-64 md:h-80 bg-white  rounded-xl shadow-2xl flex items-center justify-center p-4">
-          <div className="absolute top-4 left-4 right-4 h-4 bg-gray-700 rounded-t-lg opacity-70"></div>
-          <div className="absolute inset-0 flex items-center justify-center">
-            <div className="w-1/2 h-full flex flex-col justify-around p-4">
-              <div className="bg-blue-500 text-white p-3 rounded-lg rounded-bl-none self-start chat-bubble-animated" style={{ animationDelay: '0s' }}>
-                Hi, how can I help?
-              </div>
-              <div className="bg-gray-200 text-gray-800 p-3 rounded-lg rounded-br-none self-end chat-bubble-animated" style={{ animationDelay: '1s' }}>
-                Is your store open today?
-              </div>
-              <div className="bg-blue-500 text-white p-3 rounded-lg rounded-bl-none self-start chat-bubble-animated" style={{ animationDelay: '2s' }}>
-                Yes, we&apos;re open until 6 PM!
+        {/* <div className="relative w-full max-w-4xl mx-auto mt-16 md:mt-24 h-64 md:h-80 bg-white  rounded-xl shadow-2xl flex items-center justify-center p-4">
+          <div className="absolute top-4 left-4 right-4 h-4 bg-gray-700 rounded-t-lg opacity-70"></div> */}
+        <div className="mt-12 text-left max-w-3xl mx-auto bg-white rounded-xl p-8 shadow-lg text-gray-800 space-y-6 float-up-down">
+          {/* Olivia's Comment */}
+       
+          <div className="animate-fade-up" style={{ animationDelay: "0s" }}>
+            <div className="flex items-start space-x-3">
+              <img
+                src="https://placehold.co/40x40/facc15/4d7c0f?text=OM"
+                className="w-10 h-10 rounded-full"
+                alt="Olivia"
+              />
+              <div className="flex-1">
+                <div className="bg-gray-100 p-3 rounded-xl">
+                  <p className="font-semibold text-sm">Olivia Martinez</p>
+                  <p className="text-sm mt-1">
+                    This is exactly the kind of modern UI I was looking for! ...
+                  </p>
+                </div>
+                <div className="flex items-center gap-4 text-xs text-gray-500 font-semibold mt-1 px-3">
+                  <button className="hover:text-blue-600 flex items-center gap-1">
+                    <ThumbsUp size={14} /> Like
+                  </button>
+                  <button className="hover:text-blue-600 flex items-center gap-1">
+                    <MessageSquare size={14} /> Reply
+                  </button>
+                  <span>3h</span>
+                </div>
+
+                {/* David's Reply */}
+                <div
+                  className="mt-3 pl-6 border-l-2 border-gray-200 animate-fade-up"
+                  style={{ animationDelay: "0.5s" }}
+                >
+                  <div className="flex items-start space-x-3">
+                    <img
+                      src="https://placehold.co/40x40/6366f1/ffffff?text=AI"
+                      className="w-9 h-9 rounded-full ring-2 ring-blue-500 p-0.5"
+                      alt="AI"
+                    />
+                    <div className="flex-1">
+                      <div className="bg-blue-50 border border-blue-200 p-3 rounded-xl">
+                         <p className="font-semibold text-sm text-blue-800 flex items-center">
+                          Reply Master AI <Wand2 size={14} className="ml-2" />
+                        </p>
+                        <p className="text-sm mt-1">
+                          I agree! The recursive approach is very clean...
+                        </p>
+                      </div>
+                      <div className="flex items-center gap-4 text-xs text-gray-500 font-semibold mt-1 px-3">
+                        <button className="hover:text-blue-600 flex items-center gap-1">
+                          <ThumbsUp size={14} /> Like
+                        </button>
+                        <button className="hover:text-blue-600 flex items-center gap-1">
+                          <MessageSquare size={14} /> Reply
+                        </button>
+                        <span>2h</span>
+                      </div>
+
+                      {/* Sophia's Reply */}
+                      <div
+                        className="mt-3 pl-6 border-l-2 border-gray-200 animate-fade-up"
+                        style={{ animationDelay: "1s" }}
+                      >
+                        <div className="flex items-start space-x-3">
+                          <img
+                            src="https://placehold.co/40x40/f9a8d4/831843?text=SR"
+                            className="w-9 h-9 rounded-full"
+                            alt="Sophia"
+                          />
+                          <div className="flex-1">
+                            <div className="bg-gray-100 p-3 rounded-xl">
+                              <p className="font-semibold text-sm">
+                                Sophia Rodriguez
+                              </p>
+                              <p className="text-sm mt-1">
+                                Absolutely. The vertical lines really help...
+                              </p>
+                            </div>
+                            <div className="flex items-center gap-4 text-xs text-gray-500 font-semibold mt-1 px-3">
+                              <button className="hover:text-blue-600 flex items-center gap-1">
+                                <ThumbsUp size={14} /> Like
+                              </button>
+                              <button className="hover:text-blue-600 flex items-center gap-1">
+                                <MessageSquare size={14} /> Reply
+                              </button>
+                              <span>1h</span>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                      {/* End Sophia */}
+                    </div>
+                  </div>
+                </div>
+                {/* End David */}
               </div>
             </div>
           </div>
-          <div className="absolute -bottom-16 -right-16 w-32 h-32 md:w-48 md:h-48 bg-[#1d4ed8] rounded-full flex items-center justify-center text-white text-5xl font-bold ai-illustration-float opacity-80">
-            🤖
+
+          {/* Ben's Comment */}
+          <div className="animate-fade-up" style={{ animationDelay: "1.5s" }}>
+            <div className="flex items-start space-x-3">
+              <img
+                src="https://placehold.co/40x40/99f6e4/0f766e?text=BC"
+                className="w-10 h-10 rounded-full"
+                alt="Ben"
+              />
+              <div className="flex-1">
+                <div className="bg-gray-100 p-3 rounded-xl">
+                  <p className="font-semibold text-sm">Ben Carter</p>
+                  <p className="text-sm mt-1">
+                    Can this be integrated with Firebase?
+                  </p>
+                </div>
+                <div className="flex items-center gap-4 text-xs text-gray-500 font-semibold mt-1 px-3">
+                  <button className="hover:text-blue-600 flex items-center gap-1">
+                    <ThumbsUp size={14} /> Like
+                  </button>
+                  <button className="hover:text-blue-600 flex items-center gap-1">
+                    <MessageSquare size={14} /> Reply
+                  </button>
+                  <span>1d</span>
+                </div>
+
+                {/* AI Reply */}
+                <div
+                  className="mt-3 pl-6 border-l-2 border-gray-200 animate-fade-up"
+                  style={{ animationDelay: "2s" }}
+                >
+                  <div className="flex items-start space-x-3">
+                    <img
+                      src="https://placehold.co/40x40/6366f1/ffffff?text=AI"
+                      className="w-9 h-9 rounded-full ring-2 ring-blue-500 p-0.5"
+                      alt="AI"
+                    />
+                    <div className="flex-1">
+                      <div className="bg-blue-50 border border-blue-200 p-3 rounded-xl">
+                        <p className="font-semibold text-sm text-blue-800 flex items-center">
+                          Reply Master AI <Wand2 size={14} className="ml-2" />
+                        </p>
+                        <p className="text-sm mt-1 text-blue-900">
+                          Absolutely! You can integrate this with any backend
+                          service.
+                        </p>
+                      </div>
+                      <div className="flex items-center gap-4 text-xs text-gray-500 font-semibold mt-1 px-3">
+                        <button className="hover:text-blue-600 flex items-center gap-1">
+                          <ThumbsUp size={14} /> Like
+                        </button>
+                        <button className="hover:text-blue-600 flex items-center gap-1">
+                          <MessageSquare size={14} /> Reply
+                        </button>
+                        <span>22h</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                {/* End AI */}
+              </div>
+            </div>
           </div>
         </div>
+
+        <div className="absolute -bottom-16 -right-16 w-32 h-32 md:w-48 md:h-48 bg-[#1d4ed8] rounded-full flex items-center justify-center text-white text-5xl font-bold ai-illustration-float opacity-80">
+          🤖
+        </div>
       </div>
+      {/* </div> */}
     </section>
   );
 };

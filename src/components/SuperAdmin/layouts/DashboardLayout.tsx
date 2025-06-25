@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import { FiLogOut } from "react-icons/fi";
 import {
   RiDashboardLine,
   RiUserSettingsLine,
@@ -13,6 +14,7 @@ import {
   RiLogoutCircleRLine,
   RiMenuLine,
   RiCloseLine,
+  RiBankCardLine,
 } from "react-icons/ri";
 
 interface DashboardLayoutProps {
@@ -33,6 +35,11 @@ const DashboardLayout: React.FC<DashboardLayoutProps> = ({
       name: "Overview",
       section: "overview",
       icon: <RiDashboardLine className="w-5 h-5 mr-3" />,
+    },
+    {
+      name: "Packages",
+      section: "packages",
+      icon: <RiBankCardLine	 className="w-5 h-5 mr-3" />,
     },
     {
       name: "User Management",
@@ -131,7 +138,7 @@ const DashboardLayout: React.FC<DashboardLayoutProps> = ({
             onClick={handleLogout}
             className="w-full py-3 px-4 font-semibold rounded-lg flex items-center justify-center transition bg-gradient-to-r from-sky-500 to-indigo-600 text-white hover:shadow-lg hover:scale-105"
           >
-            <RiLogoutCircleRLine className="w-5 h-5 mr-2" />
+            <FiLogOut className="w-5 h-5 mr-2" />
             Logout
           </button>
           <div className="pt-4 border-t border-slate-700 text-sm text-slate-400">
