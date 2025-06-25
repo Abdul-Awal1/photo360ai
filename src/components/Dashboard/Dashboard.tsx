@@ -12,11 +12,33 @@ import InboxAutomation from "../Admin/sections/InboxAutomation";
 import AISettings from "../Admin/sections/AISettings";
 import ActivityLogs from "../Admin/sections/ActivityLogs";
 import AnalyticsComingSoon from "../Admin/sections/AnalyticsComingSoon";
+const demoPagesList =[
+    {
+      id: "page1",
+      name: "My Brand - Official",
+      status: "Active",
+      aiEnabled: true,
+      negativeDetection: true,
+      lastSync: "Just now",
+      isConnected:true,
+    },
+    {
+      id: "page2",
+      name: "Product Showcase",
+      status: "Active",
+      aiEnabled: false,
+      negativeDetection: true,
+      lastSync: "1 hour ago",
+      isConnected:false,
+
+    },
+  ]
 const DashboardMain: React.FC = () => {
   const searchParams = useSearchParams();
   const router = useRouter();
   const [token, settoken] = useState("");
   const [activeSection, setActiveSection] = useState("pagesManagement"); // Default to 'overview'
+  const [isPageSubscribed, setIsPageSubscribed] = useState(false); // Default to 'overview'
   const [pages, setPages] = useState<any[]>([]);
   useEffect(() => {
     const tokentest = localStorage.getItem("fb_user_token");
@@ -24,6 +46,13 @@ const DashboardMain: React.FC = () => {
       settoken(tokentest);
     }
   }, []);
+   useEffect(() => {
+    
+    if (isPageSubscribed) {
+      handleFBLoginWithToken()
+      setIsPageSubscribed(false)
+    }
+  }, [isPageSubscribed]);
   // useEffect(() => {
   //   const exchangeCodeForToken = async () => {
   //     const code = searchParams.get("code");
@@ -64,11 +93,11 @@ const DashboardMain: React.FC = () => {
   // }, [searchParams, router]);
 
   useEffect(() => {
-    console.log("router", router);
+    // console.log("router", router);
     const fb_user_code = localStorage.getItem("fb_user_code");
-    console.log("first time--++", fb_user_code);
+    // console.log("first time--++", fb_user_code);
     if (!fb_user_code) {
-      console.log("first time--", fb_user_code);
+      // console.log("first time--", fb_user_code);
       handleFBLogin();
     } else {
       handleFBLoginWithToken();
@@ -92,7 +121,7 @@ const DashboardMain: React.FC = () => {
 
     const data = await res.json();
     if (data.success) {
-      console.log("pages---", data?.userData?.email);
+      // console.log("pages---", data?.userData?.email);
       localStorage.setItem("fb_user_code", code);
       localStorage.setItem("fb_user_email", data?.userData?.email);
       setPages(data.pages); // Store pages to let user choose
@@ -154,7 +183,7 @@ const DashboardMain: React.FC = () => {
       case "dashboardOverview":
         return <DashboardOverview />;
       case "pagesManagement":
-        return <PagesManagement setPages={setPages} pages={pages} />;
+        return <PagesManagement setIsPageSubscribed={setIsPageSubscribed} pages={pages} />;
       case "commentManagement":
         return <CommentManagement />;
       case "negativeCommentDetection":
