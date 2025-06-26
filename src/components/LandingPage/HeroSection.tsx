@@ -5,25 +5,24 @@ import Link from "next/link";
 import { MessageSquare, ThumbsUp, Wand2 } from "lucide-react";
 
 const HeroSection: React.FC = () => {
-  return (
+   return (
     <section
       id="hero"
-      className="gradient-bg-hero text-white py-20 md:py-32 text-center rounded-b-3xl shadow-xl relative overflow-hidden"
+      className="gradient-bg-hero text-white py-16 md:py-24 text-center rounded-b-3xl shadow-xl relative overflow-hidden"
     >
+    
       <div className="container mx-auto px-4 relative z-10">
-        <h1 className="text-4xl md:text-6xl font-extrabold leading-tight mb-6">
+        <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold leading-tight mb-6">
           Your AI-Powered Facebook Page Manager is Here.
         </h1>
-        <p className="text-xl md:text-2xl mb-10 max-w-4xl mx-auto opacity-90">
-          <strong>Reply Master AI</strong> instantly replies to comments, inbox
+        <p className="text-base sm:text-lg md:text-xl mb-10 max-w-4xl mx-auto opacity-90">
+          <strong>Reply Mate AI</strong> instantly replies to comments, inbox
           messages, detects negativity, and notifies admins – all in real time.
         </p>
         <div className="flex flex-col sm:flex-row justify-center space-y-4 sm:space-y-0 sm:space-x-4">
-          {/* --- START OF CODE MODIFIED FOR SIGNUP PAGE LINK --- */}
-          <Link href="/auth/signup" className="btn-primary">
+          <a href="/auth/signup" className="btn-primary">
             Start Free Trial
-          </Link>
-          {/* --- END OF CODE MODIFIED FOR SIGNUP PAGE LINK --- */}
+          </a>
           <SmoothScrollLink href="#demo" className="btn-secondary">
             Watch Demo
           </SmoothScrollLink>
@@ -32,23 +31,22 @@ const HeroSection: React.FC = () => {
           No credit card required. Cancel anytime.
         </p>
 
-        {/* <div className="relative w-full max-w-4xl mx-auto mt-16 md:mt-24 h-64 md:h-80 bg-white  rounded-xl shadow-2xl flex items-center justify-center p-4">
-          <div className="absolute top-4 left-4 right-4 h-4 bg-gray-700 rounded-t-lg opacity-70"></div> */}
-        <div className="mt-12 text-left max-w-3xl mx-auto bg-white rounded-xl p-8 shadow-lg text-gray-800 space-y-6 float-up-down">
+        {/* The responsive comment box */}
+        <div className="mt-12 text-left max-w-3xl mx-auto bg-white rounded-xl p-2 sm:p-4 md:p-6 shadow-lg text-gray-800 space-y-4 sm:space-y-6 float-up-down">
           {/* Olivia's Comment */}
-       
           <div className="animate-fade-up" style={{ animationDelay: "0s" }}>
-            <div className="flex items-start space-x-3">
+            <div className="flex items-start space-x-2 sm:space-x-3">
               <img
                 src="https://placehold.co/40x40/facc15/4d7c0f?text=OM"
-                className="w-10 h-10 rounded-full"
+                className="w-8 h-8 sm:w-10 sm:h-10 rounded-full flex-shrink-0"
                 alt="Olivia"
+                onError={(e) => e.target.src='https://placehold.co/40x40/e0e0e0/ffffff?text=Err'}
               />
-              <div className="flex-1">
+              <div className="flex-1 min-w-0">
                 <div className="bg-gray-100 p-3 rounded-xl">
                   <p className="font-semibold text-sm">Olivia Martinez</p>
                   <p className="text-sm mt-1">
-                    This is exactly the kind of modern UI I was looking for! ...
+                    This is exactly the kind of modern UI I was looking for! The nested replies are so clean.
                   </p>
                 </div>
                 <div className="flex items-center gap-4 text-xs text-gray-500 font-semibold mt-1 px-3">
@@ -61,24 +59,25 @@ const HeroSection: React.FC = () => {
                   <span>3h</span>
                 </div>
 
-                {/* David's Reply */}
+                {/* AI's Reply */}
                 <div
-                  className="mt-3 pl-6 border-l-2 border-gray-200 animate-fade-up"
+                  className="mt-3 pl-2 sm:pl-3 border-l-2 border-gray-200 animate-fade-up"
                   style={{ animationDelay: "0.5s" }}
                 >
-                  <div className="flex items-start space-x-3">
+                  <div className="flex items-start space-x-2 sm:space-x-3">
                     <img
                       src="https://placehold.co/40x40/6366f1/ffffff?text=AI"
-                      className="w-9 h-9 rounded-full ring-2 ring-blue-500 p-0.5"
+                      className="w-7 h-7 sm:w-9 sm:h-9 rounded-full ring-2 ring-blue-500 p-0.5 flex-shrink-0"
                       alt="AI"
+                      onError={(e) => e.target.src='https://placehold.co/40x40/e0e0e0/ffffff?text=Err'}
                     />
-                    <div className="flex-1">
+                    <div className="flex-1 min-w-0">
                       <div className="bg-blue-50 border border-blue-200 p-3 rounded-xl">
                          <p className="font-semibold text-sm text-blue-800 flex items-center">
-                          Reply Master AI <Wand2 size={14} className="ml-2" />
+                          Reply Mate AI <Wand2 size={14} className="ml-2" />
                         </p>
                         <p className="text-sm mt-1">
-                          I agree! The recursive approach is very clean...
+                          We're glad you like it! The goal was to make conversations easy to follow.
                         </p>
                       </div>
                       <div className="flex items-center gap-4 text-xs text-gray-500 font-semibold mt-1 px-3">
@@ -93,22 +92,23 @@ const HeroSection: React.FC = () => {
 
                       {/* Sophia's Reply */}
                       <div
-                        className="mt-3 pl-6 border-l-2 border-gray-200 animate-fade-up"
+                        className="mt-3 pl-2 sm:pl-3 border-l-2 border-gray-200 animate-fade-up"
                         style={{ animationDelay: "1s" }}
                       >
-                        <div className="flex items-start space-x-3">
+                        <div className="flex items-start space-x-2 sm:space-x-3">
                           <img
                             src="https://placehold.co/40x40/f9a8d4/831843?text=SR"
-                            className="w-9 h-9 rounded-full"
+                            className="w-7 h-7 sm:w-9 sm:h-9 rounded-full flex-shrink-0"
                             alt="Sophia"
+                            onError={(e) => e.target.src='https://placehold.co/40x40/e0e0e0/ffffff?text=Err'}
                           />
-                          <div className="flex-1">
+                          <div className="flex-1 min-w-0">
                             <div className="bg-gray-100 p-3 rounded-xl">
                               <p className="font-semibold text-sm">
                                 Sophia Rodriguez
                               </p>
                               <p className="text-sm mt-1">
-                                Absolutely. The vertical lines really help...
+                                Absolutely. The vertical lines really help track the conversation flow. Great job!
                               </p>
                             </div>
                             <div className="flex items-center gap-4 text-xs text-gray-500 font-semibold mt-1 px-3">
@@ -123,28 +123,27 @@ const HeroSection: React.FC = () => {
                           </div>
                         </div>
                       </div>
-                      {/* End Sophia */}
                     </div>
                   </div>
                 </div>
-                {/* End David */}
               </div>
             </div>
           </div>
 
           {/* Ben's Comment */}
           <div className="animate-fade-up" style={{ animationDelay: "1.5s" }}>
-            <div className="flex items-start space-x-3">
+            <div className="flex items-start space-x-2 sm:space-x-3">
               <img
                 src="https://placehold.co/40x40/99f6e4/0f766e?text=BC"
-                className="w-10 h-10 rounded-full"
+                className="w-8 h-8 sm:w-10 sm:h-10 rounded-full flex-shrink-0"
                 alt="Ben"
+                onError={(e) => e.target.src='https://placehold.co/40x40/e0e0e0/ffffff?text=Err'}
               />
-              <div className="flex-1">
+              <div className="flex-1 min-w-0">
                 <div className="bg-gray-100 p-3 rounded-xl">
                   <p className="font-semibold text-sm">Ben Carter</p>
                   <p className="text-sm mt-1">
-                    Can this be integrated with Firebase?
+                    Can this be integrated with Shopify to pull product info for replies?
                   </p>
                 </div>
                 <div className="flex items-center gap-4 text-xs text-gray-500 font-semibold mt-1 px-3">
@@ -159,23 +158,23 @@ const HeroSection: React.FC = () => {
 
                 {/* AI Reply */}
                 <div
-                  className="mt-3 pl-6 border-l-2 border-gray-200 animate-fade-up"
+                  className="mt-3 pl-2 sm:pl-3 border-l-2 border-gray-200 animate-fade-up"
                   style={{ animationDelay: "2s" }}
                 >
-                  <div className="flex items-start space-x-3">
+                  <div className="flex items-start space-x-2 sm:space-x-3">
                     <img
                       src="https://placehold.co/40x40/6366f1/ffffff?text=AI"
-                      className="w-9 h-9 rounded-full ring-2 ring-blue-500 p-0.5"
+                      className="w-7 h-7 sm:w-9 sm:h-9 rounded-full ring-2 ring-blue-500 p-0.5 flex-shrink-0"
                       alt="AI"
+                      onError={(e) => e.target.src='https://placehold.co/40x40/e0e0e0/ffffff?text=Err'}
                     />
-                    <div className="flex-1">
+                    <div className="flex-1 min-w-0">
                       <div className="bg-blue-50 border border-blue-200 p-3 rounded-xl">
                         <p className="font-semibold text-sm text-blue-800 flex items-center">
-                          Reply Master AI <Wand2 size={14} className="ml-2" />
+                          Reply Mate AI <Wand2 size={14} className="ml-2" />
                         </p>
                         <p className="text-sm mt-1 text-blue-900">
-                          Absolutely! You can integrate this with any backend
-                          service.
+                          Yes! Our Pro and Enterprise plans include Shopify integration to provide context-aware, product-specific answers.
                         </p>
                       </div>
                       <div className="flex items-center gap-4 text-xs text-gray-500 font-semibold mt-1 px-3">
@@ -190,17 +189,15 @@ const HeroSection: React.FC = () => {
                     </div>
                   </div>
                 </div>
-                {/* End AI */}
               </div>
             </div>
           </div>
         </div>
 
-        <div className="absolute -bottom-16 -right-16 w-32 h-32 md:w-48 md:h-48 bg-[#1d4ed8] rounded-full flex items-center justify-center text-white text-5xl font-bold ai-illustration-float opacity-80">
+        <div className="absolute -bottom-16 -right-10 w-32 h-32 md:w-48 md:h-48 bg-[#1d4ed8] rounded-full flex items-center justify-center text-white text-5xl font-bold ai-illustration-float opacity-80">
           🤖
         </div>
       </div>
-      {/* </div> */}
     </section>
   );
 };
