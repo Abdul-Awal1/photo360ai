@@ -1,7 +1,7 @@
 // src/components/admin/sections/PagesManagement.tsx
 import PostListComponent from "@/components/Dashboard/PageComponents/PostListComponent";
 import Card from "@/components/SuperAdmin/ui/Card";
-import React, { useState, Dispatch, SetStateAction  } from "react";
+import React, { useState, Dispatch, SetStateAction } from "react";
 
 interface Page {
   id: string;
@@ -15,20 +15,19 @@ interface Page {
 
 interface PagesManagementProps {
   pages?: Page[];
-  setIsPageSubscribed: Dispatch<SetStateAction<boolean>>
+  setIsPageSubscribed: Dispatch<SetStateAction<boolean>>;
 }
 
 const PagesManagement: React.FC<PagesManagementProps> = ({
   pages,
   setIsPageSubscribed,
 }) => {
-
   const [selectedPage, setSelectedPage] = useState(null);
 
   const handleClickConnectPage = async (page) => {
     // console.log("page-------------------------------------", page);
     const res = await fetch(
-      "https://reply-mate-personal-backend.onrender.com/api/fb/subscribe",
+      process.env.NEXT_PUBLIC_BACKEND_SERVER + "/api/fb/subscribe",
       {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -41,7 +40,7 @@ const PagesManagement: React.FC<PagesManagementProps> = ({
     const data = await res.json();
     if (data.success) {
       // console.log("page connected====", data);
-      setIsPageSubscribed(true)
+      setIsPageSubscribed(true);
     } else {
       alert("Failed to fetch pages.");
     }
@@ -62,8 +61,7 @@ const PagesManagement: React.FC<PagesManagementProps> = ({
       </h2>
       <button
         onClick={() => alert("Simulating Facebook authorization flow...")} // Using alert for simulation as per instructions, but would be a modal in real app
-        className="mb-6 bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-4 rounded-lg shadow-md transition duration-200 ease-in-out"
-      >
+        className="mb-6 bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-4 rounded-lg shadow-md transition duration-200 ease-in-out">
         Connect New Facebook Page
       </button>
 
@@ -95,14 +93,12 @@ const PagesManagement: React.FC<PagesManagementProps> = ({
             {pages?.map((page) => (
               <tr
                 key={page.id}
-                className="border-b border-gray-200 last:border-b-0 hover:bg-gray-50"
-              >
+                className="border-b border-gray-200 last:border-b-0 hover:bg-gray-50">
                 <td className="py-3 px-4 text-sm text-gray-800">
                   {page.isConnected ? (
                     <button
                       onClick={() => setSelectedPage(page)}
-                      className="text-indigo-600 hover:underline font-semibold text-left"
-                    >
+                      className="text-indigo-600 hover:underline font-semibold text-left">
                       {page.name}
                     </button>
                   ) : (
@@ -122,9 +118,8 @@ const PagesManagement: React.FC<PagesManagementProps> = ({
                       page.isConnected
                         ? "bg-green-100 text-green-800"
                         : "bg-red-100 text-red-800"
-                    }`}
-                  >
-                  {page.isConnected ? "Activate" : "Not Activate"}
+                    }`}>
+                    {page.isConnected ? "Activate" : "Not Activate"}
                   </span>
                 </td>
                 {/* <td className="py-3 px-4">
@@ -191,8 +186,7 @@ const PagesManagement: React.FC<PagesManagementProps> = ({
                   <button
                     onClick={() => handleClickConnectPage(page)}
                     className="text-green-800 hover:text-green-900"
-                    disabled={page.isConnected}
-                  >
+                    disabled={page.isConnected}>
                     {page.isConnected ? "Connected" : "Connect"}
                   </button>
                 </td>
