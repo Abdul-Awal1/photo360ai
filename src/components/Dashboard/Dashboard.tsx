@@ -12,27 +12,26 @@ import InboxAutomation from "../Admin/sections/InboxAutomation";
 import AISettings from "../Admin/sections/AISettings";
 import ActivityLogs from "../Admin/sections/ActivityLogs";
 import AnalyticsComingSoon from "../Admin/sections/AnalyticsComingSoon";
-const demoPagesList =[
-    {
-      id: "page1",
-      name: "My Brand - Official",
-      status: "Active",
-      aiEnabled: true,
-      negativeDetection: true,
-      lastSync: "Just now",
-      isConnected:true,
-    },
-    {
-      id: "page2",
-      name: "Product Showcase",
-      status: "Active",
-      aiEnabled: false,
-      negativeDetection: true,
-      lastSync: "1 hour ago",
-      isConnected:false,
-
-    },
-  ]
+const demoPagesList = [
+  {
+    id: "page1",
+    name: "My Brand - Official",
+    status: "Active",
+    aiEnabled: true,
+    negativeDetection: true,
+    lastSync: "Just now",
+    isConnected: true,
+  },
+  {
+    id: "page2",
+    name: "Product Showcase",
+    status: "Active",
+    aiEnabled: false,
+    negativeDetection: true,
+    lastSync: "1 hour ago",
+    isConnected: false,
+  },
+];
 const DashboardMain: React.FC = () => {
   const searchParams = useSearchParams();
   const router = useRouter();
@@ -46,11 +45,10 @@ const DashboardMain: React.FC = () => {
       settoken(tokentest);
     }
   }, []);
-   useEffect(() => {
-    
+  useEffect(() => {
     if (isPageSubscribed) {
-      handleFBLoginWithToken()
-      setIsPageSubscribed(false)
+      handleFBLoginWithToken();
+      setIsPageSubscribed(false);
     }
   }, [isPageSubscribed]);
   // useEffect(() => {
@@ -183,7 +181,12 @@ const DashboardMain: React.FC = () => {
       case "dashboardOverview":
         return <DashboardOverview />;
       case "pagesManagement":
-        return <PagesManagement setIsPageSubscribed={setIsPageSubscribed} pages={demoPagesList} />;
+        return (
+          <PagesManagement
+            setIsPageSubscribed={setIsPageSubscribed}
+            pages={pages}
+          />
+        );
       case "commentManagement":
         return <CommentManagement />;
       case "negativeCommentDetection":
@@ -206,8 +209,7 @@ const DashboardMain: React.FC = () => {
     // And render the current section content as children
     <AdminDashboardLayout
       activeSection={activeSection}
-      setActiveSection={setActiveSection}
-    >
+      setActiveSection={setActiveSection}>
       {renderContent()}
     </AdminDashboardLayout>
   );
