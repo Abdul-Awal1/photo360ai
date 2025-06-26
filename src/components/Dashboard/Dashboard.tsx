@@ -183,7 +183,7 @@ const DashboardMain: React.FC = () => {
       case "dashboardOverview":
         return <DashboardOverview />;
       case "pagesManagement":
-        return <PagesManagement setIsPageSubscribed={setIsPageSubscribed} pages={pages} />;
+        return <PagesManagement setIsPageSubscribed={setIsPageSubscribed} pages={demoPagesList} />;
       case "commentManagement":
         return <CommentManagement />;
       case "negativeCommentDetection":

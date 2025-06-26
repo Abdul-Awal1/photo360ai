@@ -1,5 +1,5 @@
  "use client";
- import React, { useState } from "react";
+ import React, { useEffect, useState } from "react";
 import PostViewModal from "./PostViewModal";
 import CommentListComponent from "./CommentListComponent";
  interface Page {
@@ -116,7 +116,60 @@ import CommentListComponent from "./CommentListComponent";
     if (selectedPostForComments) {
       return <CommentListComponent post={selectedPostForComments} onBack={() => setSelectedPostForComments(null)} comments={comments} />;
     }
-  
+    const handleFBLoginWithToken = async () => {
+    const fb_user_email = localStorage.getItem("fb_user_email");
+    // try {
+    //   const res = await axios.get(
+    //     "https://da6d-182-163-114-225.ngrok-free.app/api/fb/login",
+    //     {
+    //       withCredentials: true, // enables sending cookies with cross-origin requests
+    //     }
+    //   );
+
+    //   const data = res.data;
+    //   if (data.success) {
+    //     console.log("pages with token---", data);
+    //     // localStorage.setItem("fb_user_code", code);
+    //     // setPages(data.pages); // Store pages to let user choose
+    //   } else {
+    //     alert("Failed to fetch pages with token.");
+    //   }
+    // } catch (error) {
+    //   console.error("Error fetching pages:", error);
+    //   alert("Something went wrong while connecting to the server.");
+    // }
+
+    fetch(`${process.env.NEXT_PUBLIC_BACKEND_SERVER}/api/fb/pages`, {
+      method: "POST",
+      //credentials: "include", // correct placement
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ email: fb_user_email }), // body must be a JSON string
+    })
+      .then((response) => {
+        if (!response.ok) {
+          throw new Error(`HTTP error! status: ${response.status}`);
+        }
+        return response.json();
+      })
+      .then((data) => {
+        console.log("reload", data);
+        //setPages(data.pages); // Store pages to let user choose
+      })
+      .catch((error) => {
+        console.error("Error:", error);
+      });
+  };
+
+    useEffect(() => {
+      const fb_user_email = localStorage.getItem("fb_user_email");
+
+  if (fb_user_email) {
+    handleFBLoginWithToken(); 
+  }
+    }, []);
+
     return (
       <div className="p-6 bg-white rounded-lg shadow-md">
         <button onClick={onBack} className="flex items-center text-indigo-600 hover:text-indigo-800 font-semibold mb-6 group">
