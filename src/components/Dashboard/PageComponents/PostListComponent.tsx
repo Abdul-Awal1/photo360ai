@@ -2,17 +2,13 @@
  import React, { useEffect, useState } from "react";
 import PostViewModal from "./PostViewModal";
 import CommentListComponent from "./CommentListComponent";
- interface Page {
-  id: string;
-  name: string;
-  status: string;
-  aiEnabled: boolean;
-  negativeDetection: boolean;
-  lastSync: string;
-  isConnected: boolean;
+ interface PageData {
+   page: {};
+   onBack: () => void;
+
 }
  
- const PostListComponent = ({ page, onBack }) => {
+ const PostListComponent : React.FC<PageData> = ({page, onBack}) => {
     const [posts, setPosts] = useState([
     {
       id: "post1",
@@ -139,7 +135,7 @@ import CommentListComponent from "./CommentListComponent";
     //   alert("Something went wrong while connecting to the server.");
     // }
 
-    fetch(`${process.env.NEXT_PUBLIC_BACKEND_SERVER}/api/fb/pages`, {
+    fetch(`${process.env.NEXT_PUBLIC_BACKEND_SERVER}/api/fb/posts`, {
       method: "POST",
       //credentials: "include", // correct placement
       headers: {
@@ -168,6 +164,8 @@ import CommentListComponent from "./CommentListComponent";
   if (fb_user_email) {
     handleFBLoginWithToken(); 
   }
+  console.log("page Data", page);
+  
     }, []);
 
     return (
