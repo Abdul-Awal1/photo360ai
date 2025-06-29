@@ -29,6 +29,7 @@ const MainSignInComponent: React.FC = () => {
     const scope = [
       "pages_manage_metadata",
       "pages_read_engagement",
+      "pages_manage_engagement",
       "pages_manage_posts",
       "pages_messaging",
       "pages_read_user_content",
