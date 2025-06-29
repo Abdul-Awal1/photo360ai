@@ -94,14 +94,14 @@ const DashboardMain: React.FC = () => {
     // console.log("router", router);
     const fb_user_code = localStorage.getItem("fb_user_code");
     // console.log("first time--++", fb_user_code);
-    // if (!fb_user_code) {
-    //   console.log("first time--", fb_user_code);
-    //   handleFBLogin();
-    // } else {
-    //    console.log("2nd time--", fb_user_code);
-    //   handleFBLoginWithToken();
-    // }
-    handleFBLoginWithToken();
+    if (!fb_user_code) {
+      console.log("first time--", fb_user_code);
+      handleFBLogin();
+    } else {
+      console.log("2nd time--", fb_user_code);
+      handleFBLoginWithToken();
+    }
+    // handleFBLoginWithToken();
   }, [searchParams, router]);
 
   const handleFBLogin = async () => {
@@ -133,8 +133,8 @@ const DashboardMain: React.FC = () => {
     console.log("Calling Env ", process.env.NEXT_PUBLIC_BACKEND_SERVER);
   }, []);
   const handleFBLoginWithToken = async () => {
-    // const fb_user_email = localStorage.getItem("fb_user_email");
-    const fb_user_email = "akashnilhossain@gmail.com"
+    const fb_user_email = localStorage.getItem("fb_user_email");
+    // const fb_user_email = "akashnilhossain@gmail.com"
 
     // try {
     //   const res = await axios.get(
