@@ -25,6 +25,7 @@ const PagesManagement: React.FC<PagesManagementProps> = ({
   const [selectedPage, setSelectedPage] = useState(null);
 
   const handleClickConnectPage = async (page) => {
+    const fb_user_email = localStorage.getItem("fb_user_email");
     // console.log("page-------------------------------------", page);
     const res = await fetch(
       process.env.NEXT_PUBLIC_BACKEND_SERVER + "/api/fb/subscribe",
@@ -33,6 +34,7 @@ const PagesManagement: React.FC<PagesManagementProps> = ({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           pageId: page?.pageId,
+          email: fb_user_email,
         }),
       }
     );
