@@ -9,11 +9,11 @@ import {
 } from "react-icons/fa";
 import { Mail, MapPin, Phone, Send } from "lucide-react";
 import SmoothScrollLink from "./SmoothScrollLink";
-
+import { SiX } from "react-icons/si";
 // Dummy data for social links and payment methods
 const socialLinks = [
   { href: "https://facebook.com", icon: <FaFacebookF size={16} /> },
-  { href: "https://twitter.com", icon: <FaTwitter size={16} /> },
+  { href: "https://twitter.com", icon: <SiX size={16} /> },
   { href: "https://linkedin.com", icon: <FaLinkedinIn size={16} /> },
 ];
 
