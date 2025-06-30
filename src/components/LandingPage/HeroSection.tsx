@@ -16,7 +16,7 @@ const HeroSection: React.FC = () => {
           Your AI-Powered Facebook Page Manager is Here.
         </h1>
         <p className="text-base sm:text-lg md:text-xl mb-10 max-w-4xl mx-auto opacity-90">
-          <strong>Reply Mate AI</strong> instantly replies to comments, inbox
+          <strong>Reply Master AI</strong> instantly replies to comments, inbox
           messages, detects negativity, and notifies admins – all in real time.
         </p>
         <div className="flex flex-col sm:flex-row justify-center space-y-4 sm:space-y-0 sm:space-x-4">
@@ -74,7 +74,7 @@ const HeroSection: React.FC = () => {
                     <div className="flex-1 min-w-0">
                       <div className="bg-blue-50 border border-blue-200 p-3 rounded-xl">
                          <p className="font-semibold text-sm text-blue-800 flex items-center">
-                          Reply Mate AI <Wand2 size={14} className="ml-2" />
+                          Reply Master AI <Wand2 size={14} className="ml-2" />
                         </p>
                         <p className="text-sm mt-1">
                           We're glad you like it! The goal was to make conversations easy to follow.
@@ -171,7 +171,7 @@ const HeroSection: React.FC = () => {
                     <div className="flex-1 min-w-0">
                       <div className="bg-blue-50 border border-blue-200 p-3 rounded-xl">
                         <p className="font-semibold text-sm text-blue-800 flex items-center">
-                          Reply Mate AI <Wand2 size={14} className="ml-2" />
+                          Reply Master AI <Wand2 size={14} className="ml-2" />
                         </p>
                         <p className="text-sm mt-1 text-blue-900">
                           Yes! Our Pro and Enterprise plans include Shopify integration to provide context-aware, product-specific answers.
