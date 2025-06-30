@@ -36,7 +36,7 @@ const Navbar: React.FC = () => {
           <li>
             <SmoothScrollLink
               href="#how-it-works"
-              className="text-gray-600 hover:text-blue-600 text-2xl md:text-sm lg:text-xl xl:text-2xl transition duration-300"
+              className="text-gray-600 hover:text-blue-600 text-2xl md:text-sm lg:text-xl xl:text-xl transition duration-300"
             >
               How It Works
             </SmoothScrollLink>
@@ -44,7 +44,7 @@ const Navbar: React.FC = () => {
           <li>
             <SmoothScrollLink
               href="#features"
-              className="text-gray-600 hover:text-blue-600 text-2xl md:text-sm lg:text-xl xl:text-2xl transition duration-300"
+              className="text-gray-600 hover:text-blue-600 text-2xl md:text-sm lg:text-xl xl:text-xl transition duration-300"
             >
               Features
             </SmoothScrollLink>
@@ -52,39 +52,39 @@ const Navbar: React.FC = () => {
           <li>
             <SmoothScrollLink
               href="#testimonials"
-              className="text-gray-600 hover:text-blue-600 text-2xl md:text-sm lg:text-xl xl:text-2xl transition duration-300"
+              className="text-gray-600 hover:text-blue-600 text-2xl md:text-sm lg:text-xl xl:text-xl transition duration-300"
             >
-              Testimonials
+              Success Stories
             </SmoothScrollLink>
           </li>
           <li>
             <SmoothScrollLink
               href="#pricing"
-              className="text-gray-600 hover:text-blue-600 text-2xl md:text-sm lg:text-xl xl:text-2xl transition duration-300"
+              className="text-gray-600 hover:text-blue-600 text-2xl md:text-sm lg:text-xl xl:text-xl transition duration-300"
             >
               Pricing
             </SmoothScrollLink>
           </li>
-          <li>
+          {/* <li>
             <SmoothScrollLink
               href="#integrations"
               className="text-gray-600 hover:text-blue-600 text-2xl md:text-sm lg:text-xl xl:text-2xl transition duration-300"
             >
               Integrations
             </SmoothScrollLink>
-          </li>
-          <li>
+          </li> */}
+          {/* <li>
             <Link
               href="/dashboard"
-              className="flex items-center gap-1 text-gray-600 hover:text-blue-600 text-2xl md:text-sm lg:text-xl xl:text-2xl transition duration-300"
+              className="flex items-center gap-1 text-gray-600 hover:text-blue-600 text-2xl md:text-sm lg:text-xl xl:text-xl transition duration-300"
             >
               Admin
             </Link>
-          </li>
+          </li> */}
           <li>
             <Link
               href="/auth/signin"
-              className="flex items-center gap-1 text-blue-600 hover:text-blue-700 text-2xl md:text-sm lg:text-xl xl:text-2xl transition duration-300"
+              className="flex items-center gap-1 text-blue-600 hover:text-blue-700 text-2xl md:text-sm lg:text-xl xl:text-xl transition duration-300"
             >
               Login
             </Link>
@@ -143,7 +143,7 @@ const Navbar: React.FC = () => {
                   href="#testimonials"
                   onClick={handleLinkClick}
                 >
-                  Testimonials
+                  Success Stories
                 </SmoothScrollLink>
               </li>
               <li className="flex items-center gap-3 text-lg text-gray-800 hover:text-blue-600 transition">
@@ -152,21 +152,21 @@ const Navbar: React.FC = () => {
                   Pricing
                 </SmoothScrollLink>
               </li>
-              <li className="flex items-center gap-3 text-lg text-gray-800 hover:text-blue-600 transition">
-                {/* <FaPuzzlePiece className="text-pink-500" /> */}
+              {/* <li className="flex items-center gap-3 text-lg text-gray-800 hover:text-blue-600 transition">
+                <FaPuzzlePiece className="text-pink-500" />
                 <SmoothScrollLink
                   href="#integrations"
                   onClick={handleLinkClick}
                 >
                   Integrations
                 </SmoothScrollLink>
-              </li>
-              <li className="flex items-center gap-3 text-lg text-gray-800 hover:text-blue-600 transition">
-                {/* <FaUserShield className="text-red-500" /> */}
+              </li> */}
+              {/* <li className="flex items-center gap-3 text-lg text-gray-800 hover:text-blue-600 transition">
+                <FaUserShield className="text-red-500" />
                 <Link href="/dashboard" onClick={handleLinkClick}>
                   Admin
                 </Link>
-              </li>
+              </li> */}
               <li className="w-full mt-4">
                 <Link
                   href="/auth/signin"
