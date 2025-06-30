@@ -13,14 +13,13 @@ const HeroSection: React.FC = () => {
     
       <div className="container mx-auto px-4 relative z-10">
         <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold leading-tight mb-6">
-          Your AI-Powered Facebook Page Manager is Here.
+          Meet Your AI-Powered Facebook Page Manager.
         </h1>
         <p className="text-base sm:text-lg md:text-xl mb-10 max-w-4xl mx-auto opacity-90">
-          <strong>Reply Master AI</strong> instantly replies to comments, inbox
-          messages, detects negativity, and notifies admins – all in real time.
+          <strong>Reply Master AI</strong> automatically replies to comments and messages, detects negative sentiment, and alerts admins — all in real time.
         </p>
         <div className="flex flex-col sm:flex-row justify-center space-y-4 sm:space-y-0 sm:space-x-4">
-          <a href="/auth/signup" className="btn-primary">
+          <a href="/auth/signin" className="btn-primary">
             Start Free Trial
           </a>
           <SmoothScrollLink href="#demo" className="btn-secondary">
