@@ -105,14 +105,19 @@ const AdminDashboardLayout: React.FC<AdminDashboardLayoutProps> = ({
             isMobileMenuOpen ? "translate-x-0" : "-translate-x-full"
           } overflow-y-auto`}
         >
-          <div className="flex items-center justify-between mb-8">
-            <div className="flex items-center">
-              <span className="text-3xl font-bold text-indigo-400">Admin</span>
-              <span className="text-2xl font-semibold ml-2">Dashboard</span>
+          <div className="flex items-center justify-center mb-4">
+            <div className="flex flex-col justify-center items-center">
+              <span className="text-3xl font-bold text-indigo-400">
+                Abdul Awal
+              </span>
+              <span className="text-sm font-semibold">
+                awalabdul.aiub@gmail.com
+              </span>
             </div>
+
             {isMobileMenuOpen && (
               <button
-                className="md:hidden text-gray-300 hover:text-white"
+                className="absolute top-2 right-2 text-gray-300 hover:text-white"
                 onClick={() => setIsMobileMenuOpen(false)}
               >
                 <FiX className="w-6 h-6" />
@@ -167,8 +172,10 @@ const AdminDashboardLayout: React.FC<AdminDashboardLayoutProps> = ({
           {/* Mobile Header */}
           <div className="md:hidden p-3 sm:p-4 bg-white shadow flex items-center justify-between">
             <div className="flex items-center">
-              <span className="text-xl font-bold text-indigo-600">Admin</span>
-              <span className="text-lg font-semibold ml-2">Dashboard</span>
+              <span className="text-xl font-bold text-indigo-600">
+                Abdul Awal
+              </span>
+              {/* <span className="text-lg font-semibold ml-2"></span> */}
             </div>
             <button
               className="text-gray-600 hover:text-indigo-600"
