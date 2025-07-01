@@ -33,12 +33,17 @@ const Footer: React.FC = () => {
   const handleChangePrivacyPolicy = () => {
     window.open("/privacy", "_blank");
   };
-
+  const handleChangeBlog = () => {
+    window.open("/blog", "_blank");
+  };
+  const handleChangeContact = () => {
+    window.open("/contact", "_blank");
+  };
   return (
     <footer className="bg-gray-900 text-gray-400">
-      <div className="container mx-auto px-0 pt-16 pb-8 ">
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-8 ">
         {/* Top section with links */}
-        <div className="flex flex-wrap justify-evenly gap-y-8 mb-8">
+        <div className="grid grid-cols-1 gap-8 text-left sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-5 mb-8">
           {/* Column 1: Company Info */}
           <div>
             <h3 className="text-2xl font-bold text-white mb-4">
@@ -85,7 +90,13 @@ const Footer: React.FC = () => {
             <h4 className="font-semibold text-white mb-4">Quick Links</h4>
             <ul className="space-y-2">
               <li>
-                <a href="/blog" className="hover:text-white transition-colors">
+                <a
+                  onClick={(e) => {
+                    e.preventDefault();
+                    handleChangeBlog();
+                  }}
+                  className="hover:text-white transition-colors cursor-pointer"
+                >
                   Blog
                 </a>
               </li>
@@ -108,7 +119,7 @@ const Footer: React.FC = () => {
                     e.preventDefault();
                     handleChangeTerms();
                   }}
-                  className="hover:text-white transition-colors"
+                  className="hover:text-white transition-colors cursor-pointer"
                 >
                   Terms of Service
                 </a>
@@ -119,7 +130,7 @@ const Footer: React.FC = () => {
                     e.preventDefault();
                     handleChangePrivacyPolicy();
                   }}
-                  className="hover:text-white transition-colors"
+                  className="hover:text-white transition-colors cursor-pointer"
                 >
                   Privacy Policy
                 </a>
@@ -145,7 +156,13 @@ const Footer: React.FC = () => {
                 </SmoothScrollLink>
               </li>
               <li>
-                <a href="#" className="hover:text-white transition-colors">
+                <a
+                  onClick={(e) => {
+                    e.preventDefault();
+                    handleChangeContact();
+                  }}
+                  className="hover:text-white transition-colors cursor-pointer"
+                >
                   Contact Us
                 </a>
               </li>
