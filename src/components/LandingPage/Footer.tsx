@@ -39,6 +39,9 @@ const Footer: React.FC = () => {
   const handleChangeContact = () => {
     window.open("/contact", "_blank");
   };
+  const handleChangeAboutUs = () => {
+    window.open("/about", "_blank");
+  };
   return (
     <footer className="bg-gray-900 text-gray-400">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-8 ">
@@ -89,6 +92,17 @@ const Footer: React.FC = () => {
           <div>
             <h4 className="font-semibold text-white mb-4">Quick Links</h4>
             <ul className="space-y-2">
+              <li>
+                <a
+                  onClick={(e) => {
+                    e.preventDefault();
+                    handleChangeAboutUs();
+                  }}
+                  className="hover:text-white transition-colors cursor-pointer"
+                >
+                  About Us
+                </a>
+              </li>
               <li>
                 <a
                   onClick={(e) => {

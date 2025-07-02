@@ -5,18 +5,19 @@ import Link from "next/link";
 import { MessageSquare, ThumbsUp, Wand2 } from "lucide-react";
 
 const HeroSection: React.FC = () => {
-   return (
+  return (
     <section
       id="hero"
       className="gradient-bg-hero text-white py-16 md:py-24 text-center rounded-b-3xl shadow-xl relative overflow-hidden"
     >
-    
       <div className="container mx-auto px-4 relative z-10">
         <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold leading-tight mb-6">
           Meet Your AI-Powered Facebook Page Manager.
         </h1>
         <p className="text-base sm:text-lg md:text-xl mb-10 max-w-4xl mx-auto opacity-90">
-          <strong>Reply Master AI</strong> automatically replies to comments and messages, detects negative sentiment, and alerts admins — all in real time.
+          <strong>Reply Master AI</strong> automatically replies to comments and
+          messages, detects negative sentiment, and alerts admins — all in real
+          time.
         </p>
         <div className="flex flex-col sm:flex-row justify-center space-y-4 sm:space-y-0 sm:space-x-4">
           <a href="/auth/signin" className="btn-primary">
@@ -39,13 +40,17 @@ const HeroSection: React.FC = () => {
                 src="https://placehold.co/40x40/facc15/4d7c0f?text=OM"
                 className="w-8 h-8 sm:w-10 sm:h-10 rounded-full flex-shrink-0"
                 alt="Olivia"
-                onError={(e) => e.target.src='https://placehold.co/40x40/e0e0e0/ffffff?text=Err'}
+                onError={(e) =>
+                  (e.target.src =
+                    "https://placehold.co/40x40/e0e0e0/ffffff?text=Err")
+                }
               />
               <div className="flex-1 min-w-0">
                 <div className="bg-gray-100 p-3 rounded-xl">
                   <p className="font-semibold text-sm">Olivia Martinez</p>
                   <p className="text-sm mt-1">
-                    This is exactly the kind of modern UI I was looking for! The nested replies are so clean.
+                    This is exactly the kind of modern UI I was looking for! The
+                    nested replies are so clean.
                   </p>
                 </div>
                 <div className="flex items-center gap-4 text-xs text-gray-500 font-semibold mt-1 px-3">
@@ -68,15 +73,19 @@ const HeroSection: React.FC = () => {
                       src="https://placehold.co/40x40/6366f1/ffffff?text=AI"
                       className="w-7 h-7 sm:w-9 sm:h-9 rounded-full ring-2 ring-blue-500 p-0.5 flex-shrink-0"
                       alt="AI"
-                      onError={(e) => e.target.src='https://placehold.co/40x40/e0e0e0/ffffff?text=Err'}
+                      onError={(e) =>
+                        (e.target.src =
+                          "https://placehold.co/40x40/e0e0e0/ffffff?text=Err")
+                      }
                     />
                     <div className="flex-1 min-w-0">
                       <div className="bg-blue-50 border border-blue-200 p-3 rounded-xl">
-                         <p className="font-semibold text-sm text-blue-800 flex items-center">
+                        <p className="font-semibold text-sm text-blue-800 flex items-center">
                           Reply Master AI <Wand2 size={14} className="ml-2" />
                         </p>
                         <p className="text-sm mt-1">
-                          We're glad you like it! The goal was to make conversations easy to follow.
+                          We're glad you like it! The goal was to make
+                          conversations easy to follow.
                         </p>
                       </div>
                       <div className="flex items-center gap-4 text-xs text-gray-500 font-semibold mt-1 px-3">
@@ -99,7 +108,10 @@ const HeroSection: React.FC = () => {
                             src="https://placehold.co/40x40/f9a8d4/831843?text=SR"
                             className="w-7 h-7 sm:w-9 sm:h-9 rounded-full flex-shrink-0"
                             alt="Sophia"
-                            onError={(e) => e.target.src='https://placehold.co/40x40/e0e0e0/ffffff?text=Err'}
+                            onError={(e) =>
+                              (e.target.src =
+                                "https://placehold.co/40x40/e0e0e0/ffffff?text=Err")
+                            }
                           />
                           <div className="flex-1 min-w-0">
                             <div className="bg-gray-100 p-3 rounded-xl">
@@ -107,7 +119,8 @@ const HeroSection: React.FC = () => {
                                 Sophia Rodriguez
                               </p>
                               <p className="text-sm mt-1">
-                                Absolutely. The vertical lines really help track the conversation flow. Great job!
+                                Absolutely. The vertical lines really help track
+                                the conversation flow. Great job!
                               </p>
                             </div>
                             <div className="flex items-center gap-4 text-xs text-gray-500 font-semibold mt-1 px-3">
@@ -136,13 +149,17 @@ const HeroSection: React.FC = () => {
                 src="https://placehold.co/40x40/99f6e4/0f766e?text=BC"
                 className="w-8 h-8 sm:w-10 sm:h-10 rounded-full flex-shrink-0"
                 alt="Ben"
-                onError={(e) => e.target.src='https://placehold.co/40x40/e0e0e0/ffffff?text=Err'}
+                onError={(e) =>
+                  (e.target.src =
+                    "https://placehold.co/40x40/e0e0e0/ffffff?text=Err")
+                }
               />
               <div className="flex-1 min-w-0">
                 <div className="bg-gray-100 p-3 rounded-xl">
                   <p className="font-semibold text-sm">Ben Carter</p>
                   <p className="text-sm mt-1">
-                    Can this be integrated with Shopify to pull product info for replies?
+                    Can this be integrated with Shopify to pull product info for
+                    replies?
                   </p>
                 </div>
                 <div className="flex items-center gap-4 text-xs text-gray-500 font-semibold mt-1 px-3">
@@ -165,7 +182,10 @@ const HeroSection: React.FC = () => {
                       src="https://placehold.co/40x40/6366f1/ffffff?text=AI"
                       className="w-7 h-7 sm:w-9 sm:h-9 rounded-full ring-2 ring-blue-500 p-0.5 flex-shrink-0"
                       alt="AI"
-                      onError={(e) => e.target.src='https://placehold.co/40x40/e0e0e0/ffffff?text=Err'}
+                      onError={(e) =>
+                        (e.target.src =
+                          "https://placehold.co/40x40/e0e0e0/ffffff?text=Err")
+                      }
                     />
                     <div className="flex-1 min-w-0">
                       <div className="bg-blue-50 border border-blue-200 p-3 rounded-xl">
@@ -173,7 +193,9 @@ const HeroSection: React.FC = () => {
                           Reply Master AI <Wand2 size={14} className="ml-2" />
                         </p>
                         <p className="text-sm mt-1 text-blue-900">
-                          Yes! Our Pro and Enterprise plans include Shopify integration to provide context-aware, product-specific answers.
+                          Yes! Our Pro and Enterprise plans include Shopify
+                          integration to provide context-aware, product-specific
+                          answers.
                         </p>
                       </div>
                       <div className="flex items-center gap-4 text-xs text-gray-500 font-semibold mt-1 px-3">
@@ -191,10 +213,9 @@ const HeroSection: React.FC = () => {
               </div>
             </div>
           </div>
-        </div>
-
-        <div className="absolute -bottom-16 -right-10 w-32 h-32 md:w-48 md:h-48 bg-[#1d4ed8] rounded-full flex items-center justify-center text-white text-5xl font-bold ai-illustration-float opacity-80">
-          🤖
+          <div className="absolute -bottom-16 -right-10 md:-bottom-[100px] md:-right-[130px] lg:-bottom-[100px] lg:-right-[130px] w-32 h-32 md:w-48 md:h-48 bg-[#1d4ed8] rounded-full flex items-center justify-center text-white text-5xl font-bold ai-illustration-float opacity-80">
+            🤖
+          </div>
         </div>
       </div>
     </section>

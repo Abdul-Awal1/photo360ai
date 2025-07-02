@@ -106,11 +106,11 @@ const AdminDashboardLayout: React.FC<AdminDashboardLayoutProps> = ({
           } overflow-y-auto`}
         >
           <div className="flex items-center justify-center mb-4">
-            <div className="flex flex-col justify-center items-center">
+            <div className="flex flex-col justify-center items-center border-b border-gray-700 pb-2">
               <span className="text-3xl font-bold text-indigo-400">
                 Abdul Awal
               </span>
-              <span className="text-sm font-semibold">
+              <span className="text-sm font-semibold ">
                 awalabdul.aiub@gmail.com
               </span>
             </div>

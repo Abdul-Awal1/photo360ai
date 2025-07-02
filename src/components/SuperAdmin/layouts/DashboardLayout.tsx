@@ -39,7 +39,7 @@ const DashboardLayout: React.FC<DashboardLayoutProps> = ({
     {
       name: "Packages",
       section: "packages",
-      icon: <RiBankCardLine	 className="w-5 h-5 mr-3" />,
+      icon: <RiBankCardLine className="w-5 h-5 mr-3" />,
     },
     {
       name: "User Management",
@@ -99,13 +99,18 @@ const DashboardLayout: React.FC<DashboardLayoutProps> = ({
           isMobileMenuOpen ? "translate-x-0" : "-translate-x-full"
         } md:relative md:translate-x-0 md:z-0`}
       >
-        <div className="flex items-center justify-between mb-10">
+        <div className="flex items-center justify-between mb-2">
           <div className="flex items-center">
             <RiUserSettingsLine className="w-8 h-8 text-sky-400 mr-3" />
-            <span className="text-2xl font-bold">Superadmin</span>
+            <div className="flex flex-col ">
+              <span className="text-2xl font-bold">Abdul Awal</span>
+              <span className="text-sm font-semibold border-b border-gray-700 pb-2">
+                awalabdul.aiub@gmail.com
+              </span>
+            </div>
           </div>
           <button
-            className="md:hidden"
+            className="absolute top-2 right-2 md:hidden"
             onClick={() => setIsMobileMenuOpen(false)}
           >
             <RiCloseLine className="w-6 h-6 text-white" />
@@ -151,7 +156,7 @@ const DashboardLayout: React.FC<DashboardLayoutProps> = ({
       <main className="flex-1 p-6 md:p-8 overflow-y-auto">
         {/* Mobile Topbar */}
         <div className="md:hidden flex items-center justify-between mb-4">
-          <span className="text-lg font-bold">Superadmin Dashboard</span>
+          <span className="text-2xl font-bold">Abdul Awal</span>
           <button
             onClick={() => setIsMobileMenuOpen(true)}
             className="text-gray-600 hover:text-sky-600"
