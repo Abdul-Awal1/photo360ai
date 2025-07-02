@@ -82,7 +82,7 @@ const Footer: React.FC = () => {
                   href="mailto:info@replymate.ai"
                   className="hover:text-white transition-colors"
                 >
-                  info@replymate.ai
+                  info@replymaster.ai
                 </a>
               </li>
             </ul>
