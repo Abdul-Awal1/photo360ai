@@ -126,6 +126,7 @@ const DashboardMain: React.FC = () => {
       localStorage.setItem("fb_user_code", code);
       localStorage.setItem("fb_user_email", data?.userData?.email);
       setPages(data.pages); // Store pages to let user choose
+      setIsLoading(false);
     } else {
       alert("Failed to fetch pages.");
     }
