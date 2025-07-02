@@ -1,5 +1,5 @@
 "use client";
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { HiOutlineMenu } from "react-icons/hi";
 import { FaSignInAlt, FaUserShield, FaThList } from "react-icons/fa";
 import SmoothScrollLink from "./SmoothScrollLink";
@@ -12,20 +12,46 @@ import {
   FaPuzzlePiece,
 } from "react-icons/fa";
 import { AiOutlineClose } from "react-icons/ai";
+
 const Navbar: React.FC = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   const handleLinkClick = () => {
     setIsMobileMenuOpen(false);
   };
+  const [activeLink, setActiveLink] = useState("");
+
+  useEffect(() => {
+    const sections = document.querySelectorAll("[id]");
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setActiveLink(entry.target.id);
+          }
+        });
+      },
+      {
+        rootMargin: "0px 0px -60% 0px", // triggers earlier
+        threshold: 0.3, // adjust as needed
+      }
+    );
+
+    sections.forEach((section) => observer.observe(section));
+
+    return () => {
+      sections.forEach((section) => observer.unobserve(section));
+    };
+  }, [setActiveLink]);
 
   return (
-    <nav className="bg-white shadow-md py-4 z-50 sticky top-0">
+    <nav className="gradient-bg-hero shadow-md py-4 z-50 sticky top-0">
       <div className="container mx-auto flex justify-between items-center px-4">
         {/* Logo / Brand */}
         <SmoothScrollLink
           href="#hero"
-          className="flex items-center gap-2 text-2xl md:text-sm lg:text-xl xl:text-2xl font-bold text-gray-800 hover:text-blue-600 transition-colors duration-300"
+          className="flex items-center gap-2 text-2xl md:text-sm lg:text-xl xl:text-2xl font-bold text-white hover:text-blue-600 transition-colors duration-300"
         >
           {/* <img src="/images/rm.png" alt="Logo" className="w-100 h-20" /> */}
           Reply Master AI
@@ -33,58 +59,29 @@ const Navbar: React.FC = () => {
 
         {/* Desktop Menu */}
         <ul className="hidden md:flex items-center space-x-6">
-          <li>
-            <SmoothScrollLink
-              href="#how-it-works"
-              className="text-gray-600 hover:text-blue-600 text-2xl md:text-sm lg:text-xl xl:text-xl transition duration-300"
-            >
-              How It Works
-            </SmoothScrollLink>
-          </li>
-          <li>
-            <SmoothScrollLink
-              href="#features"
-              className="text-gray-600 hover:text-blue-600 text-2xl md:text-sm lg:text-xl xl:text-xl transition duration-300"
-            >
-              Features
-            </SmoothScrollLink>
-          </li>
-          <li>
-            <SmoothScrollLink
-              href="#testimonials"
-              className="text-gray-600 hover:text-blue-600 text-2xl md:text-sm lg:text-xl xl:text-xl transition duration-300"
-            >
-              Success Stories
-            </SmoothScrollLink>
-          </li>
-          <li>
-            <SmoothScrollLink
-              href="#pricing"
-              className="text-gray-600 hover:text-blue-600 text-2xl md:text-sm lg:text-xl xl:text-xl transition duration-300"
-            >
-              Pricing
-            </SmoothScrollLink>
-          </li>
-          {/* <li>
-            <SmoothScrollLink
-              href="#integrations"
-              className="text-gray-600 hover:text-blue-600 text-2xl md:text-sm lg:text-xl xl:text-2xl transition duration-300"
-            >
-              Integrations
-            </SmoothScrollLink>
-          </li> */}
-          {/* <li>
-            <Link
-              href="/dashboard"
-              className="flex items-center gap-1 text-gray-600 hover:text-blue-600 text-2xl md:text-sm lg:text-xl xl:text-xl transition duration-300"
-            >
-              Admin
-            </Link>
-          </li> */}
+          {[
+            { id: "how-it-works", label: "How It Works" },
+            { id: "features", label: "Features" },
+            { id: "testimonials", label: "Success Stories" },
+            { id: "pricing", label: "Pricing" },
+          ].map(({ id, label }) => (
+            <li key={id}>
+              <SmoothScrollLink
+                href={`#${id}`}
+                className={`text-2xl md:text-sm lg:text-xl xl:text-xl transition duration-300 ${
+                  activeLink === id
+                    ? "underline font-bold text-white"
+                    : "text-white "
+                } hover:underline hover:font-bold hover:text-white`}
+              >
+                {label}
+              </SmoothScrollLink>
+            </li>
+          ))}
           <li>
             <Link
               href="/auth/signin"
-              className="flex items-center gap-1 text-blue-600 hover:text-blue-700 text-2xl md:text-sm lg:text-xl xl:text-xl transition duration-300"
+              className="flex items-center gap-1 text-2xl md:text-sm lg:text-xl xl:text-lg font-semibold px-4 py-1 rounded-lg bg-white text-blue-600 hover:shadow-2xl transform hover:scale-105 transition duration-300"
             >
               Login
             </Link>

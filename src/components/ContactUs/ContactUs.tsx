@@ -46,7 +46,7 @@ const ContactUs = () => {
         <div className="container mx-auto px-4">
           <div className="grid grid-cols-1 lg:grid-cols-5 gap-12">
             {/* Contact Form */}
-            <div className="lg:col-span-3 bg-white p-8 rounded-2xl shadow-2xl border border-gray-200 transition hover:shadow-2xl">
+            <div className="w-full max-w-2xl mx-auto lg:col-span-3 bg-white p-16 rounded-2xl shadow-2xl border border-gray-200 transition hover:shadow-2xl">
               <h2 className="text-3xl font-bold text-gray-900 mb-8 text-center">
                 Send Us a Message
               </h2>
@@ -106,7 +106,7 @@ const ContactUs = () => {
             </div>
 
             {/* Contact Info */}
-            <div className="lg:col-span-2 space-y-8">
+            <div className="w-full max-w-2xl mx-auto lg:col-span-2 space-y-8">
               <div className="flex items-center gap-4 p-6 bg-gray-50 border border-gray-200 rounded-xl hover:shadow-md transition">
                 <Phone className="w-8 h-8 text-blue-500" />
                 <div>
