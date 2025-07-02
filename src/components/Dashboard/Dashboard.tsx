@@ -39,6 +39,7 @@ const DashboardMain: React.FC = () => {
   const [activeSection, setActiveSection] = useState("pagesManagement"); // Default to 'overview'
   const [isPageSubscribed, setIsPageSubscribed] = useState(false); // Default to 'overview'
   const [pages, setPages] = useState<any[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
   useEffect(() => {
     const tokentest = localStorage.getItem("fb_user_token");
     if (tokentest) {
@@ -101,7 +102,7 @@ const DashboardMain: React.FC = () => {
       console.log("2nd time--", fb_user_code);
       handleFBLoginWithToken();
     }
-    // handleFBLoginWithToken();
+    //handleFBLoginWithToken();
   }, [searchParams, router]);
 
   const handleFBLogin = async () => {
@@ -133,8 +134,9 @@ const DashboardMain: React.FC = () => {
     console.log("Calling Env ", process.env.NEXT_PUBLIC_BACKEND_SERVER);
   }, []);
   const handleFBLoginWithToken = async () => {
+    setIsLoading(true);
     const fb_user_email = localStorage.getItem("fb_user_email");
-    // const fb_user_email = "akashnilhossain@gmail.com"
+    // const fb_user_email = "biswasalisha44@gmail.com";
 
     // try {
     //   const res = await axios.get(
@@ -174,6 +176,7 @@ const DashboardMain: React.FC = () => {
       .then((data) => {
         console.log("reload", data);
         setPages(data.pages); // Store pages to let user choose
+        setIsLoading(false);
       })
       .catch((error) => {
         console.error("Error:", error);
@@ -189,6 +192,7 @@ const DashboardMain: React.FC = () => {
           <PagesManagement
             setIsPageSubscribed={setIsPageSubscribed}
             pages={pages}
+            isLoading={isLoading}
           />
         );
       case "commentManagement":
@@ -213,7 +217,8 @@ const DashboardMain: React.FC = () => {
     // And render the current section content as children
     <AdminDashboardLayout
       activeSection={activeSection}
-      setActiveSection={setActiveSection}>
+      setActiveSection={setActiveSection}
+    >
       {renderContent()}
     </AdminDashboardLayout>
   );
