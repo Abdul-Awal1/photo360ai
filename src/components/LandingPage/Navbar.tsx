@@ -33,8 +33,8 @@ const Navbar: React.FC = () => {
         });
       },
       {
-        rootMargin: "0px 0px -60% 0px", // triggers earlier
-        threshold: 0.3, // adjust as needed
+        rootMargin: "-30px 0px -60% 0px",
+        threshold: 0.2,
       }
     );
 
