@@ -166,6 +166,7 @@ const PostListComponent: React.FC<PageData> = ({ page, onBack }) => {
 
       if (!response.ok) {
         throw new Error(`HTTP error! status: ${response.status}`);
+        setIsLoading(false);
       }
 
       const data = await response.json();
@@ -173,6 +174,7 @@ const PostListComponent: React.FC<PageData> = ({ page, onBack }) => {
       setPosts(data?.data); // Uncomment if needed
       setIsLoading(false);
     } catch (error) {
+      setIsLoading(false);
       console.error("Error fetching post lists by pageId:", error);
     }
   };
@@ -186,6 +188,7 @@ const PostListComponent: React.FC<PageData> = ({ page, onBack }) => {
       }
       console.log("page Data", page);
     }
+    //getPostListsByPageId(page);
   }, [page]);
 
   return (

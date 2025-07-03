@@ -82,6 +82,7 @@ const CommentListComponent: React.FC<postData> = ({ post, onBack }) => {
       }
       console.log("post Data", post);
     }
+    // getCommentsListsByPostId(post);
   }, [post]);
 
   const getCommentsListsByPostId = async (post) => {
@@ -106,6 +107,7 @@ const CommentListComponent: React.FC<postData> = ({ post, onBack }) => {
       });
 
       if (!response.ok) {
+        setIsLoading(false);
         throw new Error(`HTTP error! status: ${response.status}`);
       }
 
@@ -114,6 +116,7 @@ const CommentListComponent: React.FC<postData> = ({ post, onBack }) => {
       setComments(data?.data); // Uncomment if needed
       setIsLoading(false);
     } catch (error) {
+      setIsLoading(false);
       console.error("Error fetching post lists by pageId:", error);
     }
   };
