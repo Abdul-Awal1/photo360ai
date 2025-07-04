@@ -59,11 +59,11 @@ const Footer: React.FC = () => {
                   className="mr-3 mt-1 flex-shrink-0 text-gray-500"
                 />
                 <span>
-                  Floor - 7A, House 3/1, Block F,
-                  <br />
+                  DEMO DEMO DEMO
+                  {/* <br />
                   Lalmatia, Mohammadpur,
                   <br />
-                  Dhaka 1207
+                  Dhaka 1207 */}
                 </span>
               </li>
               <li className="flex items-start">
@@ -71,7 +71,7 @@ const Footer: React.FC = () => {
                   size={18}
                   className="mr-3 mt-1 flex-shrink-0 text-gray-500"
                 />
-                <span>+88 09609003306</span>
+                <span>00000000000</span>
               </li>
               <li className="flex items-start">
                 <Mail
