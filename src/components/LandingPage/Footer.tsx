@@ -97,7 +97,8 @@ const Footer: React.FC = () => {
                     e.preventDefault();
                     handleChangeAboutUs();
                   }}
-                  className="hover:text-white transition-colors cursor-pointer">
+                  className="hover:text-white transition-colors cursor-pointer"
+                >
                   About Us
                 </a>
               </li>
@@ -107,7 +108,8 @@ const Footer: React.FC = () => {
                     e.preventDefault();
                     handleChangeBlog();
                   }}
-                  className="hover:text-white transition-colors cursor-pointer">
+                  className="hover:text-white transition-colors cursor-pointer"
+                >
                   Blog
                 </a>
               </li>
@@ -130,7 +132,8 @@ const Footer: React.FC = () => {
                     e.preventDefault();
                     handleChangeTerms();
                   }}
-                  className="hover:text-white transition-colors cursor-pointer">
+                  className="hover:text-white transition-colors cursor-pointer"
+                >
                   Terms of Service
                 </a>
               </li>
@@ -140,7 +143,8 @@ const Footer: React.FC = () => {
                     e.preventDefault();
                     handleChangePrivacyPolicy();
                   }}
-                  className="hover:text-white transition-colors cursor-pointer">
+                  className="hover:text-white transition-colors cursor-pointer"
+                >
                   Privacy Policy
                 </a>
               </li>
@@ -159,7 +163,8 @@ const Footer: React.FC = () => {
               <li>
                 <SmoothScrollLink
                   href="#faqs"
-                  className="hover:text-white transition-colors">
+                  className="hover:text-white transition-colors"
+                >
                   FAQ
                 </SmoothScrollLink>
               </li>
@@ -169,7 +174,8 @@ const Footer: React.FC = () => {
                     e.preventDefault();
                     handleChangeContact();
                   }}
-                  className="hover:text-white transition-colors cursor-pointer">
+                  className="hover:text-white transition-colors cursor-pointer"
+                >
                   Contact Us
                 </a>
               </li>
@@ -186,7 +192,8 @@ const Footer: React.FC = () => {
                   href={link.href}
                   className="bg-gray-700 hover:bg-blue-600 text-white p-2 rounded-full transition-colors"
                   target="_blank"
-                  rel="noopener noreferrer">
+                  rel="noopener noreferrer"
+                >
                   {link.icon}
                 </a>
               ))}

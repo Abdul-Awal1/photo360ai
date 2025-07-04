@@ -12,26 +12,6 @@ import InboxAutomation from "../Admin/sections/InboxAutomation";
 import AISettings from "../Admin/sections/AISettings";
 import ActivityLogs from "../Admin/sections/ActivityLogs";
 import AnalyticsComingSoon from "../Admin/sections/AnalyticsComingSoon";
-const demoPagesList = [
-  {
-    id: "page1",
-    name: "My Brand - Official",
-    status: "Active",
-    aiEnabled: true,
-    negativeDetection: true,
-    lastSync: "Just now",
-    isConnected: true,
-  },
-  {
-    id: "page2",
-    name: "Product Showcase",
-    status: "Active",
-    aiEnabled: false,
-    negativeDetection: true,
-    lastSync: "1 hour ago",
-    isConnected: false,
-  },
-];
 const DashboardMain: React.FC = () => {
   const searchParams = useSearchParams();
   const router = useRouter();
@@ -40,6 +20,8 @@ const DashboardMain: React.FC = () => {
   const [isPageSubscribed, setIsPageSubscribed] = useState(false); // Default to 'overview'
   const [pages, setPages] = useState<any[]>([]);
   const [isLoading, setIsLoading] = useState(true);
+  const [userName, setUserName] = useState("");
+  const [userEmail, setUserEmail] = useState("");
   useEffect(() => {
     const tokentest = localStorage.getItem("fb_user_token");
     if (tokentest) {
@@ -94,7 +76,7 @@ const DashboardMain: React.FC = () => {
   useEffect(() => {
     // console.log("router", router);
     const fb_user_code = localStorage.getItem("fb_user_code");
-    // console.log("first time--++", fb_user_code);
+    console.log("first time--++", fb_user_code);
     if (!fb_user_code) {
       console.log("first time--", fb_user_code);
       handleFBLogin();
@@ -102,10 +84,11 @@ const DashboardMain: React.FC = () => {
       console.log("2nd time--", fb_user_code);
       handleFBLoginWithToken();
     }
-    //handleFBLoginWithToken();
+    // handleFBLoginWithToken();
   }, [searchParams, router]);
 
   const handleFBLogin = async () => {
+    setIsLoading(true);
     const code = searchParams.get("code");
     if (!code) return;
 
@@ -125,10 +108,14 @@ const DashboardMain: React.FC = () => {
       // console.log("pages---", data?.userData?.email);
       localStorage.setItem("fb_user_code", code);
       localStorage.setItem("fb_user_email", data?.userData?.email);
+      localStorage.setItem("fb_user_name", data?.userData?.name);
+      setUserName(data?.userData?.name);
+      setUserEmail(data?.userData?.email);
       setPages(data.pages); // Store pages to let user choose
       setIsLoading(false);
     } else {
       alert("Failed to fetch pages.");
+      setIsLoading(false);
     }
   };
   useEffect(() => {
@@ -171,6 +158,7 @@ const DashboardMain: React.FC = () => {
       .then((response) => {
         if (!response.ok) {
           throw new Error(`HTTP error! status: ${response.status}`);
+          setIsLoading(false);
         }
         return response.json();
       })
@@ -181,6 +169,7 @@ const DashboardMain: React.FC = () => {
       })
       .catch((error) => {
         console.error("Error:", error);
+        setIsLoading(false);
       });
   };
 
@@ -219,6 +208,10 @@ const DashboardMain: React.FC = () => {
     <AdminDashboardLayout
       activeSection={activeSection}
       setActiveSection={setActiveSection}
+      userName={userName}
+      userEmail={userEmail}
+      setUserName={setUserName}
+      setUserEmail={setUserEmail}
     >
       {renderContent()}
     </AdminDashboardLayout>
