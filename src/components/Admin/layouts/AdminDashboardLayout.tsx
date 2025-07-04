@@ -1,7 +1,7 @@
 // --- /components/AdminDashboardLayout.tsx ---
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Head from "next/head";
 import {
   FiHome,
@@ -27,12 +27,20 @@ interface AdminDashboardLayoutProps {
   activeSection: string;
   setActiveSection: (section: string) => void;
   children: React.ReactNode;
+  userName: string;
+  userEmail: string;
+  setUserName: (section: string) => void;
+  setUserEmail: (section: string) => void;
 }
 
 const AdminDashboardLayout: React.FC<AdminDashboardLayoutProps> = ({
   activeSection,
   setActiveSection,
   children,
+  userName,
+  userEmail,
+  setUserName,
+  setUserEmail,
 }) => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
@@ -82,6 +90,16 @@ const AdminDashboardLayout: React.FC<AdminDashboardLayoutProps> = ({
   const handleLogout = () => {
     window.location.href = "/";
   };
+  useEffect(() => {
+    const fb_user_email = localStorage.getItem("fb_user_email") || "";
+    const fb_user_name = localStorage.getItem("fb_user_name") || "";
+    if (!userName) {
+      setUserName(fb_user_name);
+    }
+    if (!userEmail) {
+      setUserEmail(fb_user_email);
+    }
+  }, []);
 
   return (
     <>
@@ -108,11 +126,9 @@ const AdminDashboardLayout: React.FC<AdminDashboardLayoutProps> = ({
           <div className="flex items-center justify-center mb-4">
             <div className="flex flex-col justify-center items-center border-b border-gray-700 pb-2">
               <span className="text-3xl font-bold text-indigo-400">
-                Abdul Awal
+                {userName}
               </span>
-              <span className="text-sm font-semibold ">
-                awalabdul.aiub@gmail.com
-              </span>
+              <span className="text-sm font-semibold ">{userEmail}</span>
             </div>
 
             {isMobileMenuOpen && (
@@ -173,9 +189,9 @@ const AdminDashboardLayout: React.FC<AdminDashboardLayoutProps> = ({
           <div className="md:hidden p-3 sm:p-4 bg-white shadow flex items-center justify-between">
             <div className="flex items-center">
               <span className="text-xl font-bold text-indigo-600">
-                Abdul Awal
+                {userName}
               </span>
-              {/* <span className="text-lg font-semibold ml-2"></span> */}
+              <span className="text-lg font-semibold ml-2">{userEmail}</span>
             </div>
             <button
               className="text-gray-600 hover:text-indigo-600"
