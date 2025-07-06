@@ -54,7 +54,7 @@ const AboutUs = () => {
       imageUrl: "https://placehold.co/400x400/D4E6F1/000000?text=Awal",
     },
     {
-      name: "Sayem Biswash",
+      name: "Sayem Biswas",
       role: "AI Engineer",
       imageUrl: "https://placehold.co/400x400/A9CCE3/000000?text=Sayem",
     },
