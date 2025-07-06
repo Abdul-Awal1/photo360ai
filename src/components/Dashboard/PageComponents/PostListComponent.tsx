@@ -99,6 +99,8 @@ const PostListComponent: React.FC<PageData> = ({ page, onBack }) => {
   const fb_user_email =
     typeof window !== "undefined" ? localStorage.getItem("fb_user_email") : "";
 
+  //const fb_user_email = "biswasalisha44@gmail.com";
+
   // Filter posts for the current page
   const pagePosts = Array.isArray(posts)
     ? posts.filter((p) => p.pageId === page?.pageId)
@@ -165,8 +167,8 @@ const PostListComponent: React.FC<PageData> = ({ page, onBack }) => {
       });
 
       if (!response.ok) {
-        throw new Error(`HTTP error! status: ${response.status}`);
         setIsLoading(false);
+        throw new Error(`HTTP error! status: ${response.status}`);
       }
 
       const data = await response.json();

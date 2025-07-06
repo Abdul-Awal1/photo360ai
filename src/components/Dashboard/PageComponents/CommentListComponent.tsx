@@ -10,11 +10,85 @@ const CommentListComponent: React.FC<postData> = ({ post, onBack }) => {
   const [activeTab, setActiveTab] = useState("positive"); // 'positive' or 'negative'
   const [currentPage, setCurrentPage] = useState(1);
   const [commentsPerPage] = useState(5);
-  const [aiReplyLoading, setAiReplyLoading] = useState(null); // Tracks the comment ID being replied to
+  const [aiReplyLoading, setAiReplyLoading] = useState(); // Tracks the comment ID being replied to
 
   // Filter comments based on post and tab
   const [comments, setComments] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
+  // State to manage the reply text
+  const [replyText, setReplyText] = useState("");
+  const [activeReplyIndex, setActiveReplyIndex] = useState(null); //
+  // Handler functions:
+  const handleAiReply = (commentId, commentContent, index) => {
+    setActiveReplyIndex(index); // Open reply box for this specific comment
+    setAiReplyLoading(commentId); // Start loading for this comment
+    setReplyText(""); // Clear any existing reply text
+
+    // Your AI reply generation logic here
+    // For example:
+    // generateAiReply(commentContent)
+    //   .then(response => {
+    //     setReplyText(response); // Set the generated reply
+    //     setAiReplyLoading(null); // Stop loading
+    //   })
+    //   .catch(error => {
+    //     console.error('Error generating AI reply:', error);
+    //     setAiReplyLoading(null); // Stop loading on error
+    //   });
+  };
+
+  const handleSendReply = (commentId, index) => {
+    if (!replyText.trim()) return;
+
+    // Your logic to send the reply
+    // For example:
+    // sendReply(commentId, replyText)
+    //   .then(() => {
+    //     setReplyText(''); // Clear the reply text
+    //     setActiveReplyIndex(null); // Close the reply box
+    //     // Refresh comments or update state as needed
+    //   })
+    //   .catch(error => {
+    //     console.error('Error sending reply:', error);
+    //   });
+  };
+
+  const handleCancelReply = () => {
+    setActiveReplyIndex(null); // Close the reply box
+    setReplyText(""); // Clear the reply text
+    setAiReplyLoading(null); // Stop any loading
+  };
+
+  const handleDeleteComment = async (commentId, index) => {
+    // setIsLoading(true);
+    // Get list of pages
+    const res = await fetch(
+      `${process.env.NEXT_PUBLIC_BACKEND_SERVER}/api/fb/delete-comment`,
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ commentId: commentId }),
+      }
+    );
+    // console.log("Calling Env ",process.env.NEXT_PUBLIC_BACKEND_SERVER)
+
+    const data = await res.json();
+    if (data.success) {
+      alert(data.message);
+      //  setIsLoading(false);
+      getCommentsListsByPostId(post);
+    } else {
+      alert(data.message);
+      //setIsLoading(false);
+    }
+  };
+  // // Handler for sending the reply
+  // const handleSendReply = () => {
+  //   // In a real app, you would send the replyText here
+  //   console.log("Sending reply:", replyText);
+  //   // Optionally clear the input after sending
+  //   setReplyText("");
+  // };
   // const positiveComments = comments.filter(
   //   (c) =>
   //     c.postId === post.postId &&
@@ -88,6 +162,7 @@ const CommentListComponent: React.FC<postData> = ({ post, onBack }) => {
   const getCommentsListsByPostId = async (post) => {
     setIsLoading(true);
     const fb_user_email = localStorage.getItem("fb_user_email");
+    // const fb_user_email = "biswasalisha44@gmail.com";
 
     // Build URL with query parameters
     const url = new URL(
@@ -121,35 +196,35 @@ const CommentListComponent: React.FC<postData> = ({ post, onBack }) => {
     }
   };
 
-  const handleAiReply = async (commentId, commentText) => {
-    setAiReplyLoading(commentId);
-    const prompt = `Generate a friendly and helpful reply to this comment: "${commentText}"`;
-    const replyText = await generateAIReply(prompt);
+  // const handleAiReply = async (commentId, commentText) => {
+  //   setAiReplyLoading(commentId);
+  //   const prompt = `Generate a friendly and helpful reply to this comment: "${commentText}"`;
+  //   const replyText = await generateAIReply(prompt);
 
-    setComments((prevComments) => {
-      return prevComments.map((comment) => {
-        if (comment.commentId === commentId) {
-          const newReply = {
-            id: `r${Date.now()}`,
-            author: "AI Assistant",
-            text: replyText,
-            timestamp: new Date().toISOString(),
-          };
-          const updatedReplies = comment.replies
-            ? [...comment.replies, newReply]
-            : [newReply];
-          return { ...comment, replies: updatedReplies };
-        }
-        return comment;
-      });
-    });
+  //   setComments((prevComments) => {
+  //     return prevComments.map((comment) => {
+  //       if (comment.commentId === commentId) {
+  //         const newReply = {
+  //           id: `r${Date.now()}`,
+  //           author: "AI Assistant",
+  //           text: replyText,
+  //           timestamp: new Date().toISOString(),
+  //         };
+  //         const updatedReplies = comment.replies
+  //           ? [...comment.replies, newReply]
+  //           : [newReply];
+  //         return { ...comment, replies: updatedReplies };
+  //       }
+  //       return comment;
+  //     });
+  //   });
 
-    setAiReplyLoading(null);
-  };
+  //   setAiReplyLoading(null);
+  // };
 
-  const renderComment = (comment) => (
+  const renderComment = (comment, index) => (
     <div
-      key={comment.id}
+      key={comment.commentId}
       className={`p-4 rounded-lg shadow-sm border ${
         comment.sentiment === "Negative"
           ? "border-red-300 bg-red-50"
@@ -158,26 +233,46 @@ const CommentListComponent: React.FC<postData> = ({ post, onBack }) => {
     >
       <div className="flex justify-between items-start">
         <div>
-          <p className="font-semibold text-gray-800">{comment.author}</p>
+          <p className="font-semibold text-gray-800">{comment.commentorName}</p>
           <p className="text-sm text-gray-600 mt-1">{comment.content}</p>
         </div>
         <span className="text-xs text-gray-500 flex-shrink-0 ml-4">
           {new Date(comment.createdAt).toLocaleString()}
         </span>
       </div>
-      {comment.suggest && (
-        <div className="mt-3 p-3 bg-indigo-50 border border-indigo-200 rounded-lg">
-          <p className="text-xs font-semibold text-indigo-700 mb-1">
-            AI Suggested Reply:
-          </p>
-          <p className="text-sm text-indigo-800">{comment.content}</p>
-          <div className="mt-2 flex space-x-2">
-            <button className="text-xs bg-indigo-600 text-white py-1 px-2 rounded hover:bg-indigo-700 transition duration-200">
-              Reply
-            </button>
-            <button className="text-xs bg-gray-200 text-gray-700 py-1 px-2 rounded hover:bg-gray-300 transition duration-200">
-              Edit & Reply
-            </button>
+      {/* This is the new reply input block */}
+      {activeReplyIndex === index && comment.sentiment === "Negative" && (
+        <div className="mt-4 p-3 bg-indigo-50 border border-indigo-200 rounded-lg">
+          <label
+            htmlFor={`reply-${comment.commentId}`}
+            className="text-sm font-semibold text-indigo-800"
+          >
+            Reply to {comment.commentorName}
+          </label>
+          <textarea
+            id={`reply-${comment.id}`}
+            className="mt-2 w-full p-2 border border-gray-300 rounded-md shadow-sm focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition duration-150"
+            rows="3"
+            placeholder="Write your reply..."
+            value={replyText}
+            onChange={(e) => setReplyText(e.target.value)}
+          ></textarea>
+          <div className="mt-2 flex justify-end">
+            <div className="mt-2 flex justify-end space-x-2">
+              <button
+                onClick={() => handleCancelReply()}
+                className="bg-gray-500 text-white font-semibold py-2 px-4 rounded-md hover:bg-gray-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-500 transition duration-200 ease-in-out"
+              >
+                Cancel
+              </button>
+              <button
+                onClick={() => handleSendReply(comment.commentId, index)}
+                className="bg-indigo-600 text-white font-semibold py-2 px-4 rounded-md hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition duration-200 ease-in-out"
+                disabled={!replyText.trim()}
+              >
+                Send Reply
+              </button>
+            </div>
           </div>
         </div>
       )}
@@ -185,11 +280,14 @@ const CommentListComponent: React.FC<postData> = ({ post, onBack }) => {
         {comment.sentiment === "Negative" ? (
           <>
             <button
-              // onClick={() => handleAiReply(comment.commentId, comment.content)}
+              onClick={() =>
+                handleAiReply(comment.commentId, comment.content, index)
+              }
+              // onClick={() => setAiReplyLoading(!aiReplyLoading)}
               className="text-indigo-600 hover:underline flex items-center"
               disabled={aiReplyLoading === comment.commentId}
             >
-              {aiReplyLoading === comment.commentId ? (
+              {/* {aiReplyLoading === comment.commentId ? (
                 <>
                   <svg
                     className="animate-spin -ml-1 mr-3 h-5 w-5 text-indigo-500"
@@ -215,11 +313,17 @@ const CommentListComponent: React.FC<postData> = ({ post, onBack }) => {
                 </>
               ) : (
                 "Reply with AI"
-              )}
+              )} */}
+              "Reply with AI"
             </button>
             {/* <button className="text-gray-600 hover:underline">Hide</button> */}
 
-            <button className="text-red-600 hover:underline">Delete</button>
+            <button
+              className="text-red-600 hover:underline cursor-pointer"
+              onClick={() => handleDeleteComment(comment.commentId, index)}
+            >
+              Delete
+            </button>
           </>
         ) : (
           <></>
@@ -232,9 +336,9 @@ const CommentListComponent: React.FC<postData> = ({ post, onBack }) => {
             <div key={reply.id} className="bg-gray-50 p-3 rounded-md">
               <div className="flex justify-between items-start">
                 <div>
-                  {/* <p className="font-semibold text-gray-700 text-sm">
-                    {reply.author}
-                  </p> */}
+                  <p className="font-semibold text-gray-700 text-sm">
+                    {reply.commentorName}
+                  </p>
                   <p className="text-sm text-gray-600 mt-1">{reply.content}</p>
                 </div>
                 <span className="text-xs text-gray-400 flex-shrink-0 ml-4">
