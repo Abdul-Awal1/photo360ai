@@ -115,7 +115,7 @@ const ContactUs = () => {
                     href="tel:+1234567890"
                     className="text-blue-600 hover:text-blue-800"
                   >
-                    +88 09609003306
+                    +88 000000000
                   </a>
                 </div>
               </div>
@@ -136,11 +136,11 @@ const ContactUs = () => {
                 <div>
                   <h3 className="text-xl font-bold">Our Office</h3>
                   <span>
-                    Floor - 7A, House 3/1, Block F,
+                    Demo Demo Demo Demo,
                     <br />
-                    Lalmatia, Mohammadpur,
+                    Demo, Demo,
                     <br />
-                    Dhaka 1207
+                    Demo Demo
                   </span>
                 </div>
               </div>
