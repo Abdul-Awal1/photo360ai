@@ -84,7 +84,7 @@ const DashboardMain: React.FC = () => {
       console.log("2nd time--", fb_user_code);
       handleFBLoginWithToken();
     }
-    // handleFBLoginWithToken();
+    //  handleFBLoginWithToken();
   }, [searchParams, router]);
 
   const handleFBLogin = async () => {
