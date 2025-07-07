@@ -40,17 +40,17 @@ const AboutUs = () => {
   const teamMembers = [
     {
       name: "Md. Nayeem Sagor",
-      role: "Senior Developer",
+      role: "AI Engineer",
       imageUrl: "https://placehold.co/400x400/D4E6F1/000000?text=Sagor",
     },
     {
       name: "Marziah Khanam",
-      role: "Senior Developer",
+      role: "AI Engineer",
       imageUrl: "https://placehold.co/400x400/D4E6F1/000000?text=Marzia",
     },
     {
       name: "Md Abdul Awal",
-      role: "Junior Developer",
+      role: "AI Engineer",
       imageUrl: "https://placehold.co/400x400/D4E6F1/000000?text=Awal",
     },
     {
@@ -58,27 +58,50 @@ const AboutUs = () => {
       role: "AI Engineer",
       imageUrl: "https://placehold.co/400x400/A9CCE3/000000?text=Sayem",
     },
+    {
+      name: "Ninad Hossain",
+      role: "Project Manager",
+      description:
+        "Keeps timelines tight, teams aligned, and product moving forward.",
+      imageUrl: "https://placehold.co/400x400/BAD7F2/000000?text=Ninad",
+    },
+    {
+      name: "Rajeeb Ahmad",
+      role: "UI/UX Designer",
+      description: "Crafts intuitive interfaces and seamless user experiences.",
+      imageUrl: "https://placehold.co/400x400/D6EAF8/000000?text=Rajeed",
+    },
+    {
+      name: "Liakat Hossain",
+      role: "Co-Founder & CEO",
+      description: "Dreamed it. Built the team, and driving execution.",
+      imageUrl: "https://placehold.co/400x400/85C1E9/000000?text=Liakat",
+    },
   ];
 
   const coreValues = [
     {
-      title: "Innovation",
-      description: "We constantly push boundaries of AI.",
+      title: "Relentless Innovation",
+      description:
+        "We don’t just follow trends — we push the edge of what AI can do for communication.",
       icon: "💡",
     },
     {
-      title: "Customer-Centricity",
-      description: "Our customers' success is our success.",
+      title: "User Obsession",
+      description:
+        "We listen closely, iterate fast, and build with creators and businesses at the center. ",
       icon: "🎯",
     },
     {
-      title: "Integrity",
-      description: "We operate with transparency and honesty.",
+      title: "Radical Transparency",
+      description:
+        "We believe in being open — with our users, our data practices, and our team.",
       icon: "🤝",
     },
     {
-      title: "Efficiency",
-      description: "We build tools that save time and empower users.",
+      title: "Speed with Purpose",
+      description:
+        "We value speed, but never at the cost of quality or clarity. Efficiency is our superpower.",
       icon: "⚡️",
     },
   ];
@@ -92,8 +115,7 @@ const AboutUs = () => {
             About Reply Master AI
           </h1>
           <p className="text-xl md:text-2xl max-w-3xl mx-auto opacity-90">
-            Pioneering the future of automated, intelligent, and efficient
-            social media engagement.
+            Automating conversations. Amplifying connection. At scale.
           </p>
         </div>
       </section>
@@ -110,14 +132,15 @@ const AboutUs = () => {
         <div className="container mx-auto px-4 max-w-4xl text-center">
           <h2 className="text-4xl font-bold mb-6">Who We Are</h2>
           <p className="text-gray-600 mb-6">
-            Reply Master AI was born from a simple observation: businesses,
-            creators, and influencers were spending countless hours manually
-            managing their Facebook pages.
+            Reply Master AI helps businesses, creators, and brands manage their
+            Facebook pages with smart, real-time automation.
           </p>
           <p className="text-gray-600">
-            Founded in 2025, our team of dedicated AI experts, engineers, and
-            strategists came together to create a platform that replies with
-            intelligence and a human touch.
+            Born from the simple insight that too much time was being spent
+            replying manually, we set out to build a solution that’s fast,
+            context-aware, and human-like. Founded in 2025, we’re a team of AI
+            engineers, designers, and growth strategists rethinking how social
+            media engagement should work — one intelligent reply at a time.
           </p>
         </div>
       </section>
@@ -134,20 +157,21 @@ const AboutUs = () => {
         <div className="container mx-auto px-4 grid md:grid-cols-2 gap-12 items-start">
           <div className="text-center md:text-left">
             <h3 className="text-3xl font-bold text-blue-600 mb-4">
-              Our Mission
+              Our Purpose
             </h3>
             <p className="text-lg text-gray-700">
-              To provide powerful, intuitive, and affordable AI tools that
-              revolutionize social media management and engagement.
+              We’re building AI that simplifies human connection. Reply Master
+              AI helps businesses engage faster, smarter, and more meaningfully
+              — turning every message into an opportunity.
             </p>
           </div>
           <div className="text-center md:text-left">
             <h3 className="text-3xl font-bold text-indigo-600 mb-4">
-              Our Vision
+              Our Ambition
             </h3>
             <p className="text-lg text-gray-700">
-              To be the leading platform for AI-driven customer interaction
-              where every online conversation is meaningful.
+              To be the go-to platform for AI-driven customer engagement — where
+              brands scale conversations without losing the human touch.
             </p>
           </div>
         </div>
@@ -163,9 +187,10 @@ const AboutUs = () => {
         }}
       >
         <div className="container mx-auto px-4 text-center">
-          <h2 className="text-4xl font-bold mb-6">Our Core Values</h2>
+          <h2 className="text-4xl font-bold mb-6">How We Work</h2>
           <p className="text-gray-600 mb-12">
-            The principles that guide our work and culture.
+            These are the principles that shape our culture, our roadmap, and
+            every product we ship:
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
             {coreValues.map((value, i) => (
@@ -193,12 +218,17 @@ const AboutUs = () => {
         }}
       >
         <div className="container mx-auto px-4 text-center">
-          <h2 className="text-4xl font-bold mb-6">Meet the Team</h2>
+          <h2 className="text-4xl font-bold mb-6">
+            The People Behind the Platform
+          </h2>
           <p className="text-gray-600 mb-12">
-            The minds behind Reply Master AI.
+            A small team of builders, tinkerers, and AI thinkers — making social
+            media smarter.
           </p>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
-            {teamMembers.map((member, i) => (
+
+          {/* Row 1: 4 people */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 mb-10">
+            {teamMembers.slice(0, 4).map((member, i) => (
               <div
                 key={member.name}
                 className="transform transition duration-500 hover:scale-105"
@@ -210,7 +240,60 @@ const AboutUs = () => {
                   className="w-32 h-32 mx-auto rounded-full shadow-md mb-4 object-cover border-4 border-blue-100"
                 />
                 <h4 className="text-xl font-semibold">{member.name}</h4>
-                <p className="text-blue-600">{member.role}</p>
+                <p className="text-blue-600 font-medium">{member.role}</p>
+                {member.description && (
+                  <p className="text-gray-500 text-sm mt-2 px-2">
+                    {member.description}
+                  </p>
+                )}
+              </div>
+            ))}
+          </div>
+
+          {/* Row 2: 2 people */}
+          <div className="flex flex-wrap justify-center gap-10 mb-10">
+            {teamMembers.slice(4, 6).map((member, i) => (
+              <div
+                key={member.name}
+                className="transform transition duration-500 hover:scale-105"
+                style={{ transitionDelay: `${(i + 4) * 100}ms` }}
+              >
+                <img
+                  src={member.imageUrl}
+                  alt={member.name}
+                  className="w-32 h-32 mx-auto rounded-full shadow-md mb-4 object-cover border-4 border-blue-100"
+                />
+                <h4 className="text-xl font-semibold">{member.name}</h4>
+                <p className="text-blue-600 font-medium">{member.role}</p>
+                {member.description && (
+                  <p className="text-gray-500 text-sm mt-2 px-2">
+                    {member.description}
+                  </p>
+                )}
+              </div>
+            ))}
+          </div>
+
+          {/* Row 3: 1 person */}
+          <div className="flex justify-center">
+            {teamMembers.slice(6, 7).map((member, i) => (
+              <div
+                key={member.name}
+                className="transform transition duration-500 hover:scale-105"
+                style={{ transitionDelay: `${(i + 6) * 100}ms` }}
+              >
+                <img
+                  src={member.imageUrl}
+                  alt={member.name}
+                  className="w-32 h-32 mx-auto rounded-full shadow-md mb-4 object-cover border-4 border-blue-100"
+                />
+                <h4 className="text-xl font-semibold">{member.name}</h4>
+                <p className="text-blue-600 font-medium">{member.role}</p>
+                {member.description && (
+                  <p className="text-gray-500 text-sm mt-2 px-2">
+                    {member.description}
+                  </p>
+                )}
               </div>
             ))}
           </div>
