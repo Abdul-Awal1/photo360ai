@@ -37,13 +37,13 @@ const FeaturesSection: React.FC = () => {
     },
     {
       icon: <BarChart2 size={48} className="text-yellow-600 mb-4" />,
-      title: "Engagement Logs & Summary Reports",
+      title: "Engagement Logs and Summary Reports",
       description:
         "Track AI activity, comment volume, and sentiment trends with comprehensive reports.",
     },
     {
       icon: <Users size={48} className="text-teal-600 mb-4" />,
-      title: "Multi-Page + Multi-Admin Support",
+      title: "Multi-Page and Multi-Admin Support",
       description:
         "Manage multiple Facebook pages and collaborate with your team seamlessly.",
     },

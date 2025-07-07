@@ -83,7 +83,7 @@ const DashboardLayout: React.FC<DashboardLayoutProps> = ({
   };
 
   return (
-    <div className="min-h-screen bg-slate-100 text-gray-900 flex">
+    <div className="h-screen bg-slate-100 font-sans text-gray-900 flex overflow-hidden">
       {/* Overlay */}
       {isMobileMenuOpen && (
         <div
@@ -95,9 +95,9 @@ const DashboardLayout: React.FC<DashboardLayoutProps> = ({
       {/* Sidebar */}
       <div
         className={`fixed inset-y-0 left-0 z-50 w-72 bg-slate-900 text-slate-200 p-5 flex flex-col transform transition-transform duration-300 ease-in-out
-        ${
-          isMobileMenuOpen ? "translate-x-0" : "-translate-x-full"
-        } md:relative md:translate-x-0 md:z-0`}
+       flex-shrink-0  shadow-2xl rounded-r-xl overflow-y-auto${
+         isMobileMenuOpen ? "translate-x-0" : "-translate-x-full"
+       } md:relative md:translate-x-0 md:z-0`}
       >
         <div className="flex items-center justify-between mb-2">
           <div className="flex items-center">
@@ -147,7 +147,7 @@ const DashboardLayout: React.FC<DashboardLayoutProps> = ({
             Logout
           </button>
           <div className="pt-4 border-t border-slate-700 text-sm text-slate-400">
-            <p>&copy; 2025 Superadmin Platform</p>
+            <p>&copy; 2025 Superadmin </p>
           </div>
         </div>
       </div>

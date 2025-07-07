@@ -187,9 +187,9 @@ export default function TermsAndConditionsPage() {
             {/* Acceptance of Terms Section */}
             <Section title="2. Acceptance of Terms" id="acceptance">
               <p>
-                By creating an account, or by accessing or using any part of our
+                By creating an account or by accessing or using any part of our
                 Services, you explicitly represent that you have read,
-                understood, and unconditionally agree to be legally bound by
+                understood and unconditionally agree to be legally bound by
                 these Terms and Conditions, including any future modifications
                 which {companyName} may make in its sole discretion. Your
                 continued use of the Services after any such changes shall
@@ -197,15 +197,15 @@ export default function TermsAndConditionsPage() {
               </p>
               <p>
                 You affirm that you are either more than 18 years of age, or an
-                emancipated minor, or possess legal parental or guardian
-                consent, and are fully able and competent to enter into the
-                terms, conditions, obligations, affirmations, representations,
-                and warranties set forth in these Terms, and to abide by and
-                comply with these Terms. If you are using the Services on behalf
-                of an entity, organization, or company, you represent and
-                warrant that you have the authority to bind that organization to
-                these Terms and you agree to be bound by these Terms on behalf
-                of that organization.
+                emancipated minor or possess legal parental or guardian consent,
+                and are fully able and competent to enter into the terms,
+                conditions, obligations, affirmations, representations, and
+                warranties set forth in these Terms, and to abide by and comply
+                with these Terms. If you are using the Services on behalf of an
+                entity, organization or company, you represent and warrant that
+                you have the authority to bind that organization to these Terms
+                and you agree to be bound by these Terms on behalf of that
+                organization.
               </p>
             </Section>
 
@@ -217,12 +217,12 @@ export default function TermsAndConditionsPage() {
                 "automated comment moderation, AI-driven response generation,
                 content scheduling, and performance analytics for social media
                 platforms"] (the "Services"). We reserve the unequivocal right
-                to modify, suspend, or discontinue any aspect or feature of the
+                to modify, suspend or discontinue any aspect or feature of the
                 Services at any time, with or without prior notice, for any
                 reason or no reason. This includes adding new features, removing
-                existing ones, or changing access levels. You agree that{" "}
+                existing ones or changing access levels. You agree that{" "}
                 {companyName} shall not be liable to you or to any third party
-                for any modification, suspension, or discontinuance of the
+                for any modification, suspension or discontinuance of the
                 Services or any part thereof.
               </p>
               <ul className="list-none space-y-3.5 mt-5 group">
@@ -231,12 +231,12 @@ export default function TermsAndConditionsPage() {
                 <ListItem>
                   <strong>AI-Powered Moderation:</strong> Automated analysis and
                   filtering of comments based on user-defined criteria,
-                  sentiment analysis, and keyword detection.
+                  sentiment analysis and keyword detection.
                 </ListItem>
                 <ListItem>
                   <strong>Intelligent Response Generation:</strong> Generation
                   of contextually relevant replies using advanced AI models,
-                  customizable by tone, style, and predefined templates.
+                  customizable by tone, style and predefined templates.
                 </ListItem>
                 <ListItem>
                   <strong>Content Scheduling & Analytics:</strong> Tools for
@@ -262,13 +262,13 @@ export default function TermsAndConditionsPage() {
               </p>
               <ul className="list-none space-y-3.5 mt-5 group">
                 <ListItem>
-                  Provide true, accurate, current, and complete information
-                  about yourself as prompted by the Service's registration form
-                  (the "Registration Data").
+                  Provide true, accurate, current and complete information about
+                  yourself as prompted by the Service's registration form (the
+                  "Registration Data").
                 </ListItem>
                 <ListItem>
                   Maintain and promptly update the Registration Data to keep it
-                  true, accurate, current, and complete. Failure to do so may
+                  true, accurate, current and complete. Failure to do so may
                   result in suspension or termination of your Account.
                 </ListItem>
                 <ListItem>
@@ -304,50 +304,50 @@ export default function TermsAndConditionsPage() {
             >
               <p>
                 You agree to use the Services only for lawful purposes and in a
-                manner that does not infringe the rights of, restrict, or
-                inhibit anyone else's use and enjoyment of the Services.
-                Prohibited behavior includes, but is not limited to:
+                manner that does not infringe the rights of, restrict or inhibit
+                anyone else's use and enjoyment of the Services. Prohibited
+                behavior includes, but is not limited to:
               </p>
               <ul className="list-none space-y-3.5 mt-5 group">
                 <ListItem>
                   Using the Service for any illegal or unauthorized purpose,
-                  including violating any local, state, national, or
+                  including violating any local, state, national or
                   international law or regulation (including, without
                   limitation, laws regarding the export of data or software to
                   and from the US or other countries).
                 </ListItem>
                 <ListItem>
-                  Uploading, posting, emailing, transmitting, or otherwise
-                  making available any content that is unlawful, harmful,
-                  threatening, abusive, harassing, tortious, defamatory, vulgar,
-                  obscene, libelous, invasive of another's privacy, hateful, or
-                  racially, ethnically, or otherwise objectionable, or that
-                  promotes discrimination, bigotry, racism, hatred, harassment
-                  or harm against any individual or group.
+                  Uploading, posting, emailing, transmitting or otherwise making
+                  available any content that is unlawful, harmful, threatening,
+                  abusive, harassing, tortious, defamatory, vulgar, obscene,
+                  libelous, invasive of another's privacy, hateful, or racially,
+                  ethnically or otherwise objectionable or that promotes
+                  discrimination, bigotry, racism, hatred, harassment or harm
+                  against any individual or group.
                 </ListItem>
                 <ListItem>
-                  Impersonating any person or entity, or falsely stating or
+                  Impersonating any person or entity or falsely stating or
                   otherwise misrepresenting your affiliation with a person or
                   entity, including {companyName}.
                 </ListItem>
                 <ListItem>
                   Transmitting any material that contains software viruses,
-                  worms, Trojan horses, time bombs, cancelbots, or any other
-                  computer code, files, or programs designed to interrupt,
-                  destroy, or limit the functionality of any computer software
-                  or hardware or telecommunications equipment.
+                  worms, Trojan horses, time bombs, cancelbots or any other
+                  computer code, files or programs designed to interrupt,
+                  destroy or limit the functionality of any computer software or
+                  hardware or telecommunications equipment.
                 </ListItem>
                 <ListItem>
                   Interfering with or disrupting the Services or servers or
-                  networks connected to the Services, or disobeying any
-                  requirements, procedures, policies, or regulations of networks
+                  networks connected to the Services or disobeying any
+                  requirements, procedures, policies or regulations of networks
                   connected to the Services. This includes attempting to probe,
-                  scan, or test the vulnerability of any {companyName} system or
+                  scan or test the vulnerability of any {companyName} system or
                   network or breach any security or authentication measures.
                 </ListItem>
                 <ListItem>
                   Attempting to gain unauthorized access to any portion of the
-                  Services, other accounts, computer systems, or networks
+                  Services, other accounts, computer systems or networks
                   connected to the Services, through hacking, password mining,
                   or any other means.
                 </ListItem>
@@ -396,10 +396,10 @@ export default function TermsAndConditionsPage() {
                 prices; any derivative use of our Service or its contents; any
                 downloading, copying, or other use of account information for
                 the benefit of any third party; or any use of data mining,
-                robots, or similar data gathering and extraction tools. All
+                robots or similar data gathering and extraction tools. All
                 rights not expressly granted to you in these Terms are reserved
                 and retained by {companyName} or its licensors, suppliers,
-                publishers, rightsholders, or other content providers.
+                publishers, rightsholders or other content providers.
               </p>
               <p className="mt-4">
                 You retain all ownership rights to the content you submit, post,
@@ -446,9 +446,9 @@ export default function TermsAndConditionsPage() {
                 YOUR USE OF THE SERVICE IS AT YOUR SOLE RISK. TO THE MAXIMUM
                 EXTENT PERMITTED BY APPLICABLE LAW, THE SERVICE IS PROVIDED
                 WITHOUT WARRANTIES OF ANY KIND, WHETHER EXPRESS, IMPLIED,
-                STATUTORY, OR OTHERWISE, INCLUDING, BUT NOT LIMITED TO, IMPLIED
+                STATUTORY OR OTHERWISE, INCLUDING, BUT NOT LIMITED TO, IMPLIED
                 WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE,
-                TITLE, QUIET ENJOYMENT, ACCURACY, OR NON-INFRINGEMENT.
+                TITLE, QUIET ENJOYMENT, ACCURACY OR NON-INFRINGEMENT.
               </p>
               <p className="mt-4">
                 WITHOUT LIMITING THE FOREGOING, {companyName}, ITS SUBSIDIARIES,
@@ -456,7 +456,7 @@ export default function TermsAndConditionsPage() {
                 CONTENT IS ACCURATE, RELIABLE, COMPLETE, OR CORRECT; THAT THE
                 SERVICE WILL MEET YOUR REQUIREMENTS OR EXPECTATIONS; THAT THE
                 SERVICE WILL BE AVAILABLE AT ANY PARTICULAR TIME OR LOCATION,
-                UNINTERRUPTED, SECURE, OR ERROR-FREE; THAT ANY DEFECTS OR ERRORS
+                UNINTERRUPTED, SECURE OR ERROR-FREE; THAT ANY DEFECTS OR ERRORS
                 WILL BE CORRECTED; OR THAT THE SERVICE IS FREE OF VIRUSES OR
                 OTHER HARMFUL COMPONENTS. ANY CONTENT DOWNLOADED OR OTHERWISE
                 OBTAINED THROUGH THE USE OF THE SERVICE IS DOWNLOADED AT YOUR
@@ -465,7 +465,7 @@ export default function TermsAndConditionsPage() {
                 RESULTS FROM SUCH DOWNLOAD OR YOUR USE OF THE SERVICE.
               </p>
               <p className="mt-4">
-                {companyName} DOES NOT WARRANT, ENDORSE, GUARANTEE, OR ASSUME
+                {companyName} DOES NOT WARRANT, ENDORSE, GUARANTEE OR ASSUME
                 RESPONSIBILITY FOR ANY PRODUCT OR SERVICE ADVERTISED OR OFFERED
                 BY A THIRD PARTY THROUGH THE SERVICE OR ANY HYPERLINKED WEBSITE
                 OR SERVICE, AND {companyName} WILL NOT BE A PARTY TO OR IN ANY
@@ -482,16 +482,16 @@ export default function TermsAndConditionsPage() {
               <p className="font-semibold text-lg">
                 TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, IN NO EVENT
                 SHALL {companyName}, ITS AFFILIATES, AGENTS, DIRECTORS,
-                EMPLOYEES, SUPPLIERS, OR LICENSORS BE LIABLE FOR ANY INDIRECT,
-                PUNITIVE, INCIDENTAL, SPECIAL, CONSEQUENTIAL, OR EXEMPLARY
+                EMPLOYEES, SUPPLIERS OR LICENSORS BE LIABLE FOR ANY INDIRECT,
+                PUNITIVE, INCIDENTAL, SPECIAL, CONSEQUENTIAL OR EXEMPLARY
                 DAMAGES, INCLUDING WITHOUT LIMITATION DAMAGES FOR LOSS OF
                 PROFITS, GOODWILL, USE, DATA, OR OTHER INTANGIBLE LOSSES,
-                ARISING OUT OF OR RELATING TO THE USE OF, OR INABILITY TO USE,
+                ARISING OUT OF OR RELATING TO THE USE OF OR INABILITY TO USE
                 THIS SERVICE.
               </p>
               <p className="mt-4">
                 Under no circumstances will {companyName} be responsible for any
-                damage, loss, or injury resulting from hacking, tampering, or
+                damage, loss or injury resulting from hacking, tampering or
                 other unauthorized access or use of the Service or your account
                 or the information contained therein.
               </p>
@@ -502,7 +502,7 @@ export default function TermsAndConditionsPage() {
                 </ListItem>
                 <ListItem>
                   Any conduct or content of any third party on the Service,
-                  including without limitation, any defamatory, offensive, or
+                  including without limitation, any defamatory, offensive or
                   illegal conduct of other users or third parties.
                 </ListItem>
                 <ListItem>
@@ -510,9 +510,9 @@ export default function TermsAndConditionsPage() {
                   on such content.
                 </ListItem>
                 <ListItem>
-                  Unauthorized access, use, or alteration of your transmissions
+                  Unauthorized access, use or alteration of your transmissions
                   or content, whether based on warranty, contract, tort
-                  (including negligence), or any other legal theory, whether or
+                  (including negligence) or any other legal theory, whether or
                   not we have been advised of the possibility of such damage,
                   and even if a remedy set forth herein is found to have failed
                   of its essential purpose.
@@ -528,7 +528,7 @@ export default function TermsAndConditionsPage() {
               <p className="mt-4">
                 This limitation of liability section applies whether the alleged
                 liability is based on contract, tort, negligence, strict
-                liability, or any other basis, even if {companyName} has been
+                liability or any other basis, even if {companyName} has been
                 advised of the possibility of such damage.
               </p>
             </Section>
@@ -549,7 +549,7 @@ export default function TermsAndConditionsPage() {
                 your violation of any third-party right, including without
                 limitation any right of privacy, publicity rights or
                 Intellectual Property Rights; or (e) your violation of any
-                applicable law, rule, or regulation; or (f) any other party’s
+                applicable law, rule or regulation; or (f) any other party’s
                 access and use of the Service with your unique username,
                 password or other appropriate security code.
               </p>
@@ -643,8 +643,8 @@ export default function TermsAndConditionsPage() {
             {/* Contact Information Section */}
             <Section title="13. Contact Information" id="contact">
               <p>
-                If you have any questions, concerns, or comments about these
-                Terms and Conditions, or if you need to contact us for any other
+                If you have any questions, concerns or comments about these
+                Terms and Conditions or if you need to contact us for any other
                 reason, including to report any violations of these Terms,
                 please reach out through one of the following methods:
               </p>
