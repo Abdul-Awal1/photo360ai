@@ -3,7 +3,9 @@ import React, { useEffect, useState } from "react";
 import axios from "axios";
 // src/components/admin/sections/DashboardOverview.tsx
 import Card from "@/components/SuperAdmin/ui/Card";
-
+import { IoDocumentsOutline } from "react-icons/io5";
+import { FaRegCommentDots, FaTimesCircle } from "react-icons/fa";
+import { FaWandMagicSparkles } from "react-icons/fa6";
 interface DashboardOverviewProps {
   pages?: any[]; // Define proper interfaces for pages, flaggedComments, recentActivities
   flaggedComments?: any[];
@@ -52,54 +54,65 @@ const DashboardOverview: React.FC<DashboardOverviewProps> = ({
 
   return (
     <Card>
-      <h2 className="text-2xl font-bold text-gray-800 mb-6">
-        Dashboard Overview
-      </h2>
+      <div className="p-6">
+        <h2 className="text-2xl font-bold text-gray-800 mb-6">
+          Dashboard Overview
+        </h2>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
-        <div className="bg-blue-500 text-white p-5 rounded-lg shadow-lg flex flex-col items-center justify-center">
-          <p className="text-4xl font-extrabold">{data?.totalConnectedPages}</p>
-          <p className="text-sm">Total Connected Pages</p>
-        </div>
-        <div className="bg-green-500 text-white p-5 rounded-lg shadow-lg flex flex-col items-center justify-center">
-          <p className="text-4xl font-extrabold">{data?.totalReplies}</p>
-          <p className="text-sm">AI Replies (Last 7d)</p>
-        </div>
-        <div className="bg-purple-500 text-white p-5 rounded-lg shadow-lg flex flex-col items-center justify-center">
-          <p className="text-4xl font-extrabold">{data?.totalComments}</p>
-          <p className="text-sm">Comments Processed (Last 7d)</p>
-        </div>
-        <div className="bg-red-500 text-white p-5 rounded-lg shadow-lg flex flex-col items-center justify-center">
-          <p className="text-4xl font-extrabold">
-            {data?.totalNegativeComments}
-          </p>
-          <p className="text-sm">Negative Comments Flagged</p>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          {/* Total Connected Pages */}
+          <div className="bg-white p-6 rounded-lg shadow-md border-l-4 border-blue-500 flex flex-col justify-between">
+            <div className="flex justify-between items-start">
+              <h3 className="text-base font-semibold text-gray-600 truncate">
+                Total Connected Pages
+              </h3>
+              <IoDocumentsOutline className="w-8 h-8 text-blue-500 flex-shrink-0" />
+            </div>
+            <p className="text-4xl font-bold text-gray-800 mt-4 break-words max-w-full">
+              {data?.totalConnectedPages ?? 0}
+            </p>
+          </div>
+
+          {/* Comments Processed */}
+          <div className="bg-white p-6 rounded-lg shadow-md border-l-4 border-purple-500 flex flex-col justify-between">
+            <div className="flex justify-between items-start">
+              <h3 className="text-base font-semibold text-gray-600 truncate">
+                Comments Processed (7d)
+              </h3>
+              <FaRegCommentDots className="w-8 h-8 text-purple-500 flex-shrink-0" />
+            </div>
+            <p className="text-4xl font-bold text-gray-800 mt-4 break-words max-w-full">
+              {data?.totalComments ?? 0}
+            </p>
+          </div>
+
+          {/* AI Replies */}
+          <div className="bg-white p-6 rounded-lg shadow-md border-l-4 border-green-500 flex flex-col justify-between">
+            <div className="flex justify-between items-start">
+              <h3 className="text-base font-semibold text-gray-600 truncate">
+                AI Replies (7d)
+              </h3>
+              <FaWandMagicSparkles className="w-8 h-8 text-green-500 flex-shrink-0" />
+            </div>
+            <p className="text-4xl font-bold text-gray-800 mt-4 break-words max-w-full">
+              {data?.totalReplies ?? 0}
+            </p>
+          </div>
+
+          {/* Negative Comments Flagged */}
+          <div className="bg-white p-6 rounded-lg shadow-md border-l-4 border-red-500 flex flex-col justify-between">
+            <div className="flex justify-between items-start">
+              <h3 className="text-base font-semibold text-gray-600 truncate">
+                Negative Comments Flagged
+              </h3>
+              <FaTimesCircle className="w-8 h-8 text-red-500 flex-shrink-0" />
+            </div>
+            <p className="text-4xl font-bold text-gray-800 mt-4 break-words max-w-full">
+              {data?.totalNegativeComments ?? 0}
+            </p>
+          </div>
         </div>
       </div>
-
-      {/* <h3 className="text-xl font-semibold text-gray-700 mb-4">
-        Recent Activity
-      </h3>
-      <div className="bg-gray-50 p-4 rounded-lg h-64 overflow-y-auto border border-gray-200">
-        <div className="mb-3 pb-3 border-b border-gray-200 last:border-b-0">
-          <p className="text-sm font-medium text-gray-800"></p>
-          <p className="text-xs text-gray-500"></p>
-        </div>
-
-        <p className="text-gray-500 text-center py-10">No recent activity.</p>
-      </div> */}
-
-      {/* <h3 className="text-xl font-semibold text-gray-700 mt-8 mb-4">Pages Overview</h3>
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-     
-        <button
-          
-          className="bg-gray-100 border-2 border-dashed border-gray-300 text-gray-600 p-5 rounded-lg shadow-inner flex flex-col items-center justify-center hover:border-indigo-400 hover:text-indigo-600 transition duration-200 ease-in-out"
-        >
-          <svg className="w-10 h-10 mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 9v3m0 0v3m0-3h3m-3 0H9m12 0a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-          <span className="font-semibold">Connect New Page</span>
-        </button>
-      </div> */}
     </Card>
   );
 };

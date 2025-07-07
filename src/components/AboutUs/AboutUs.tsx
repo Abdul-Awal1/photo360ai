@@ -41,17 +41,17 @@ const AboutUs = () => {
     {
       name: "Md. Nayeem Sagor",
       role: "AI Engineer",
-      imageUrl: "https://placehold.co/400x400/D4E6F1/000000?text=Sagor",
+      imageUrl: "https://placehold.co/400x400/A9CCE3/000000?text=Sagor",
     },
     {
       name: "Marziah Khanam",
       role: "AI Engineer",
-      imageUrl: "https://placehold.co/400x400/D4E6F1/000000?text=Marzia",
+      imageUrl: "https://placehold.co/400x400/A9CCE3/000000?text=Marzia",
     },
     {
       name: "Md Abdul Awal",
       role: "AI Engineer",
-      imageUrl: "https://placehold.co/400x400/D4E6F1/000000?text=Awal",
+      imageUrl: "https://placehold.co/400x400/A9CCE3/000000?text=Awal",
     },
     {
       name: "Sayem Biswas",
@@ -63,19 +63,19 @@ const AboutUs = () => {
       role: "Project Manager",
       description:
         "Keeps timelines tight, teams aligned, and product moving forward.",
-      imageUrl: "https://placehold.co/400x400/BAD7F2/000000?text=Ninad",
+      imageUrl: "https://placehold.co/400x400/A9CCE3/000000?text=Ninad",
     },
     {
       name: "Rajeeb Ahmad",
       role: "UI/UX Designer",
       description: "Crafts intuitive interfaces and seamless user experiences.",
-      imageUrl: "https://placehold.co/400x400/D6EAF8/000000?text=Rajeeb",
+      imageUrl: "https://placehold.co/400x400/A9CCE3/000000?text=Rajeeb",
     },
     {
       name: "Liakat Hossain",
       role: "Co-Founder & CEO",
       description: "Dreamed it. Built the team, and driving execution.",
-      imageUrl: "https://placehold.co/400x400/85C1E9/000000?text=Liakat",
+      imageUrl: "https://placehold.co/400x400/A9CCE3/000000?text=Liakat",
     },
   ];
 
