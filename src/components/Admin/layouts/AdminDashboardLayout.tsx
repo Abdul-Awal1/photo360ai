@@ -1,6 +1,3 @@
-// --- /components/AdminDashboardLayout.tsx ---
-"use client";
-
 import React, { useEffect, useState } from "react";
 import Head from "next/head";
 import {
@@ -46,7 +43,7 @@ const AdminDashboardLayout: React.FC<AdminDashboardLayoutProps> = ({
 
   const navItems: NavItem[] = [
     {
-      name: "Dashboard Home",
+      name: "Dashboard",
       section: "dashboardOverview",
       icon: <FiHome className="w-5 h-5 mr-3" />,
     },
@@ -55,36 +52,36 @@ const AdminDashboardLayout: React.FC<AdminDashboardLayoutProps> = ({
       section: "pagesManagement",
       icon: <FiFileText className="w-5 h-5 mr-3" />,
     },
-    {
-      name: "Comment Management",
-      section: "commentManagement",
-      icon: <FiMessageSquare className="w-5 h-5 mr-3" />,
-    },
-    {
-      name: "Negative Comment Detection (Coming Soon)",
-      section: "negativeCommentDetection",
-      icon: <FiAlertTriangle className="w-5 h-5 mr-3" />,
-    },
-    {
-      name: "Inbox Automation (Coming Soon)",
-      section: "inboxAutomation",
-      icon: <FiMessageSquare className="w-5 h-5 mr-3" />,
-    },
-    {
-      name: "AI Settings (Coming Soon)",
-      section: "aiSettings",
-      icon: <FiSettings className="w-5 h-5 mr-3" />,
-    },
-    {
-      name: "Activity Logs (Coming Soon)",
-      section: "activityLogs",
-      icon: <FiActivity className="w-5 h-5 mr-3" />,
-    },
-    {
-      name: "Analytics (Coming Soon)",
-      section: "analyticsComingSoon",
-      icon: <FiPieChart className="w-5 h-5 mr-3" />,
-    },
+    // {
+    //   name: "Comment Management",
+    //   section: "commentManagement",
+    //   icon: <FiMessageSquare className="w-5 h-5 mr-3" />,
+    // },
+    // {
+    //   name: "Negative Comment Detection (Coming Soon)",
+    //   section: "negativeCommentDetection",
+    //   icon: <FiAlertTriangle className="w-5 h-5 mr-3" />,
+    // },
+    // {
+    //   name: "Inbox Automation (Coming Soon)",
+    //   section: "inboxAutomation",
+    //   icon: <FiMessageSquare className="w-5 h-5 mr-3" />,
+    // },
+    // {
+    //   name: "AI Settings (Coming Soon)",
+    //   section: "aiSettings",
+    //   icon: <FiSettings className="w-5 h-5 mr-3" />,
+    // },
+    // {
+    //   name: "Activity Logs (Coming Soon)",
+    //   section: "activityLogs",
+    //   icon: <FiActivity className="w-5 h-5 mr-3" />,
+    // },
+    // {
+    //   name: "Analytics (Coming Soon)",
+    //   section: "analyticsComingSoon",
+    //   icon: <FiPieChart className="w-5 h-5 mr-3" />,
+    // },
   ];
 
   const handleLogout = () => {
@@ -116,7 +113,8 @@ const AdminDashboardLayout: React.FC<AdminDashboardLayoutProps> = ({
         />
       )}
 
-      <div className="min-h-screen bg-gray-100 text-gray-900 flex">
+      {/* This is the main layout container where the changes were applied */}
+      <div className="h-screen bg-gray-100 text-gray-900 flex overflow-hidden">
         {/* Sidebar */}
         <div
           className={`fixed top-0 left-0 z-30 w-[278px] sm:w-72 h-full bg-gray-900 text-white flex flex-col p-4 shadow-lg transform transition-transform duration-300 ease-in-out md:relative md:translate-x-0 ${
@@ -125,10 +123,12 @@ const AdminDashboardLayout: React.FC<AdminDashboardLayoutProps> = ({
         >
           <div className="flex items-center justify-center mb-4">
             <div className="flex flex-col justify-center items-center border-b border-gray-700 pb-2">
-              <span className="text-3xl font-bold text-indigo-400">
+              <span className="text-2xl font-bold text-indigo-400 truncate max-w-60 text-center">
                 {userName}
               </span>
-              <span className="text-sm font-semibold ">{userEmail}</span>
+              <span className="text-sm font-semibold truncate max-w-[240px] text-center">
+                {userEmail}
+              </span>
             </div>
 
             {isMobileMenuOpen && (
@@ -178,7 +178,7 @@ const AdminDashboardLayout: React.FC<AdminDashboardLayoutProps> = ({
           </button>
 
           <div className="mt-6 text-sm text-gray-400 border-t border-gray-700 pt-4">
-            <p>&copy; {new Date().getFullYear()} Admin Dashboard</p>
+            <p>&copy; {new Date().getFullYear()} Dashboard</p>
             <p>Version 1.0</p>
           </div>
         </div>

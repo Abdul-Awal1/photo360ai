@@ -78,7 +78,7 @@ const AboutUs = () => {
     },
     {
       title: "Efficiency",
-      description: "We build tools that save time & empower.",
+      description: "We build tools that save time and empower users.",
       icon: "⚡️",
     },
   ];
@@ -111,8 +111,8 @@ const AboutUs = () => {
           <h2 className="text-4xl font-bold mb-6">Who We Are</h2>
           <p className="text-gray-600 mb-6">
             Reply Master AI was born from a simple observation: businesses,
-            creators, and influencers were spending countless hours managing
-            their Facebook pages...
+            creators, and influencers were spending countless hours manually
+            managing their Facebook pages.
           </p>
           <p className="text-gray-600">
             Founded in 2025, our team of dedicated AI experts, engineers, and

@@ -13,15 +13,15 @@ const HowItWorksSection: React.FC = () => {
     },
     {
       number: 2,
-      title: "AI Listens & Learns",
+      title: "AI Listens and Learns",
       description:
-        "Our AI starts monitoring all comments and direct messages in real-time.",
+        "Our AI starts monitoring all comments and direct messages in real time.",
       bgColor: "bg-green-100",
       textColor: "text-green-600",
     },
     {
       number: 3,
-      title: "Auto-Reply & Alert System",
+      title: "Auto-Reply and Alert System",
       description:
         "AI replies instantly, detects negative sentiment, and notifies you.",
       bgColor: "bg-red-100",
@@ -29,7 +29,7 @@ const HowItWorksSection: React.FC = () => {
     },
     {
       number: 4,
-      title: "View Analytics & Grow",
+      title: "View Analytics and Grow",
       description:
         "Access your dashboard for insights and focus on business growth.",
       bgColor: "bg-purple-100",
