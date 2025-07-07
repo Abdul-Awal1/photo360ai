@@ -69,7 +69,7 @@ const AboutUs = () => {
       name: "Rajeeb Ahmad",
       role: "UI/UX Designer",
       description: "Crafts intuitive interfaces and seamless user experiences.",
-      imageUrl: "https://placehold.co/400x400/D6EAF8/000000?text=Rajeed",
+      imageUrl: "https://placehold.co/400x400/D6EAF8/000000?text=Rajeeb",
     },
     {
       name: "Liakat Hossain",
