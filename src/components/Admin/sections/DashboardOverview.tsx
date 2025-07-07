@@ -1,7 +1,8 @@
+"use client";
+import React, { useEffect, useState } from "react";
+import axios from "axios";
 // src/components/admin/sections/DashboardOverview.tsx
 import Card from "@/components/SuperAdmin/ui/Card";
-
-import React from "react";
 
 interface DashboardOverviewProps {
   pages?: any[]; // Define proper interfaces for pages, flaggedComments, recentActivities
@@ -16,6 +17,39 @@ const DashboardOverview: React.FC<DashboardOverviewProps> = ({
   recentActivities,
   setActiveSection,
 }) => {
+  const [data, setData] = useState({});
+  useEffect(() => {
+    const fb_user_email = localStorage.getItem("fb_user_email") || "";
+
+    if (fb_user_email) {
+      getDashboardData(fb_user_email);
+    }
+  }, []);
+  const getDashboardData = async (email: String) => {
+    fetch(
+      `${process.env.NEXT_PUBLIC_BACKEND_SERVER}/api/v1/users/get-dashboard-info`,
+      {
+        method: "POST",
+        //credentials: "include", // correct placement
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ email: email }), // body must be a JSON string
+      }
+    )
+      .then((response) => {
+        console.log("reload", response);
+        return response.json();
+      })
+      .then((data) => {
+        console.log("reload", data.data);
+        setData(data.data);
+      })
+      .catch((error) => {
+        console.error("Error:", error);
+      });
+  };
+
   return (
     <Card>
       <h2 className="text-2xl font-bold text-gray-800 mb-6">
@@ -24,24 +58,26 @@ const DashboardOverview: React.FC<DashboardOverviewProps> = ({
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
         <div className="bg-blue-500 text-white p-5 rounded-lg shadow-lg flex flex-col items-center justify-center">
-          <p className="text-4xl font-extrabold"></p>
+          <p className="text-4xl font-extrabold">{data?.totalConnectedPages}</p>
           <p className="text-sm">Total Connected Pages</p>
         </div>
         <div className="bg-green-500 text-white p-5 rounded-lg shadow-lg flex flex-col items-center justify-center">
-          <p className="text-4xl font-extrabold">1,245</p>
+          <p className="text-4xl font-extrabold">{data?.totalReplies}</p>
           <p className="text-sm">AI Replies (Last 7d)</p>
         </div>
         <div className="bg-purple-500 text-white p-5 rounded-lg shadow-lg flex flex-col items-center justify-center">
-          <p className="text-4xl font-extrabold">3,421</p>
+          <p className="text-4xl font-extrabold">{data?.totalComments}</p>
           <p className="text-sm">Comments Processed (Last 7d)</p>
         </div>
         <div className="bg-red-500 text-white p-5 rounded-lg shadow-lg flex flex-col items-center justify-center">
-          <p className="text-4xl font-extrabold"></p>
+          <p className="text-4xl font-extrabold">
+            {data?.totalNegativeComments}
+          </p>
           <p className="text-sm">Negative Comments Flagged</p>
         </div>
       </div>
 
-      <h3 className="text-xl font-semibold text-gray-700 mb-4">
+      {/* <h3 className="text-xl font-semibold text-gray-700 mb-4">
         Recent Activity
       </h3>
       <div className="bg-gray-50 p-4 rounded-lg h-64 overflow-y-auto border border-gray-200">
@@ -51,7 +87,7 @@ const DashboardOverview: React.FC<DashboardOverviewProps> = ({
         </div>
 
         <p className="text-gray-500 text-center py-10">No recent activity.</p>
-      </div>
+      </div> */}
 
       {/* <h3 className="text-xl font-semibold text-gray-700 mt-8 mb-4">Pages Overview</h3>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
