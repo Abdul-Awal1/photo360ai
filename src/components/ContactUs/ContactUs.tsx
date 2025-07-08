@@ -124,7 +124,7 @@ const ContactUs = () => {
                 <div>
                   <h3 className="text-xl font-bold">Email Us</h3>
                   <a
-                    href="mailto:support@replymasterai.com"
+                    href="mailto:info@replymaster.ai"
                     className="text-blue-600 hover:text-blue-800"
                   >
                     info@replymaster.ai
