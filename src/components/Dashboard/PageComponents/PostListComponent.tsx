@@ -96,6 +96,7 @@ const PostListComponent: React.FC<PageData> = ({ page, onBack }) => {
 
   //const pagePosts = posts.filter((p) => p.pageId === page.pageId);
   // Ensure fb_user_email is retrieved once
+
   const fb_user_email =
     typeof window !== "undefined" ? localStorage.getItem("fb_user_email") : "";
 

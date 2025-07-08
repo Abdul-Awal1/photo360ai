@@ -3,6 +3,9 @@ import SkeletonTable from "@/components/Dashboard/Loader/SkeletonTable";
 import PostListComponent from "@/components/Dashboard/PageComponents/PostListComponent";
 import Card from "@/components/SuperAdmin/ui/Card";
 import React, { useEffect, useState, Dispatch, SetStateAction } from "react";
+import { toast } from "react-toastify";
+import { ToastContainer } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
 
 interface Page {
   id: string;
@@ -27,30 +30,39 @@ const PagesManagement: React.FC<PagesManagementProps> = ({
 }) => {
   const [selectedPage, setSelectedPage] = useState(null);
   const [pageIsConnect, setPageIsConnect] = useState(false);
+  const [connectingPageId, setConnectingPageId] = useState(null);
 
   const handleClickConnectPage = async (page) => {
     setPageIsConnect(true);
+    setConnectingPageId(page?.pageId);
     const fb_user_email = localStorage.getItem("fb_user_email");
     // console.log("page-------------------------------------", page);
-    const res = await fetch(
-      process.env.NEXT_PUBLIC_BACKEND_SERVER + "/api/fb/subscribe",
-      {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          pageId: page?.pageId,
-          email: fb_user_email,
-        }),
-      }
-    );
+    try {
+      const res = await fetch(
+        process.env.NEXT_PUBLIC_BACKEND_SERVER + "/api/fb/subscribe",
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            pageId: page?.pageId,
+            email: fb_user_email,
+          }),
+        }
+      );
 
-    const data = await res.json();
-    if (data.success) {
-      // console.log("page connected====", data);
-      setIsPageSubscribed(true);
-      setPageIsConnect(false);
-    } else {
-      alert("Failed to fetch pages.");
+      const data = await res.json();
+      if (data.success) {
+        // console.log("page connected====", data);
+        toast.success(`${page.name} connected successfully!`);
+        setIsPageSubscribed(true);
+        setPageIsConnect(false);
+      } else {
+        toast.error(data.message || `Failed to connect ${page.name}`);
+      }
+    } catch (error) {
+      toast.error(`An error occurred while connecting ${page.name}`);
+    } finally {
+      setConnectingPageId(null);
     }
   };
   if (selectedPage) {
@@ -212,17 +224,15 @@ const PagesManagement: React.FC<PagesManagementProps> = ({
                           <button
                             onClick={() => handleClickConnectPage(page)}
                             className="text-green-800 hover:text-green-900 flex "
-                            disabled={page.isConnected}
+                            disabled={
+                              page.isConnected ||
+                              connectingPageId === page.pageId
+                            }
                           >
-                            {page.isConnected
-                              ? "Connected"
-                              : pageIsConnect
-                              ? "Connecting... "
-                              : "Connect"}{" "}
-                            {pageIsConnect ? (
+                            {connectingPageId === page.pageId ? (
                               <>
                                 <svg
-                                  className="animate-spin ml-1 mr-3 h-5 w-5 text-green-800"
+                                  className="animate-spin -ml-1 mr-2 h-5 w-5 text-green-800"
                                   xmlns="http://www.w3.org/2000/svg"
                                   fill="none"
                                   viewBox="0 0 24 24"
@@ -245,6 +255,11 @@ const PagesManagement: React.FC<PagesManagementProps> = ({
                             ) : (
                               <></>
                             )}
+                            {page.isConnected
+                              ? "Connected"
+                              : connectingPageId === page.pageId
+                              ? "Connecting... "
+                              : "Connect"}{" "}
                           </button>
                         </td>
                       </tr>
@@ -261,6 +276,15 @@ const PagesManagement: React.FC<PagesManagementProps> = ({
             )}
           </>
         )}
+        <ToastContainer
+          position="top-right"
+          autoClose={3000}
+          hideProgressBar={false}
+          newestOnTop={true}
+          closeOnClick
+          pauseOnHover
+          draggable
+        />
       </div>
     </Card>
   );

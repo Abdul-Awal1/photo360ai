@@ -1,6 +1,9 @@
 "use client";
 import React, { useEffect, useState } from "react";
 import SkeletonComment from "../Loader/SkeletonComment";
+import { toast } from "react-toastify";
+import { ToastContainer } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
 interface postData {
   post: {};
   onBack: () => void;
@@ -11,6 +14,7 @@ const CommentListComponent: React.FC<postData> = ({ post, onBack }) => {
   const [currentPage, setCurrentPage] = useState(1);
   const [commentsPerPage] = useState(5);
   const [aiReplyLoading, setAiReplyLoading] = useState(); // Tracks the comment ID being replied to
+  const [aiReplySendLoading, setAiReplySendLoading] = useState(); // Tracks the comment ID being replied to
 
   // Filter comments based on post and tab
   const [comments, setComments] = useState([]);
@@ -18,8 +22,12 @@ const CommentListComponent: React.FC<postData> = ({ post, onBack }) => {
   // State to manage the reply text
   const [replyText, setReplyText] = useState("");
   const [activeReplyIndex, setActiveReplyIndex] = useState(null); //
+  // New states for delete functionality
+  const [deleteLoading, setDeleteLoading] = useState(null); // Track which comment is being deleted
+  const [showDeleteConfirm, setShowDeleteConfirm] = useState(null); // Track which comment to confirm delete
+
   // Handler functions:
-  const handleAiReply = (commentId, commentContent, index) => {
+  const handleAiReply = (commentId, index) => {
     setActiveReplyIndex(index); // Open reply box for this specific comment
     setAiReplyLoading(commentId); // Start loading for this comment
     setReplyText(""); // Clear any existing reply text
@@ -37,8 +45,9 @@ const CommentListComponent: React.FC<postData> = ({ post, onBack }) => {
     //   });
   };
 
-  const handleSendReply = (commentId, index) => {
+  const handleSendReply = async (commentId, text) => {
     if (!replyText.trim()) return;
+    setAiReplySendLoading(commentId);
 
     // Your logic to send the reply
     // For example:
@@ -51,6 +60,41 @@ const CommentListComponent: React.FC<postData> = ({ post, onBack }) => {
     //   .catch(error => {
     //     console.error('Error sending reply:', error);
     //   });
+
+    // setIsLoading(true);
+    // Get list of pages
+    try {
+      const res = await fetch(
+        `${process.env.NEXT_PUBLIC_BACKEND_SERVER}/api/fb/reply-comment`,
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ commentId: commentId, message: text }),
+        }
+      );
+      // console.log("Calling Env ",process.env.NEXT_PUBLIC_BACKEND_SERVER)
+
+      const data = await res.json();
+      console.log("Calling data 1", data);
+      if (data.status === 200) {
+        toast.success(data.message || "Reply to the Comment successfully!");
+        setIsLoading(true);
+        setTimeout(async () => {
+          await getCommentsListsByPostId(post);
+        }, 3000);
+      } else {
+        toast.success(data.message || "Failed to reply comment");
+
+        //setIsLoading(false);
+      }
+    } catch (error) {
+      toast.success("An error occurred while replying the comment");
+    } finally {
+      setAiReplySendLoading(null);
+      setActiveReplyIndex(null); // Close the reply box
+      setReplyText(""); // Clear the reply text
+      setAiReplyLoading(null); // Stop any loading
+    }
   };
 
   const handleCancelReply = () => {
@@ -59,29 +103,57 @@ const CommentListComponent: React.FC<postData> = ({ post, onBack }) => {
     setAiReplyLoading(null); // Stop any loading
   };
 
-  const handleDeleteComment = async (commentId, index) => {
-    // setIsLoading(true);
-    // Get list of pages
-    const res = await fetch(
-      `${process.env.NEXT_PUBLIC_BACKEND_SERVER}/api/fb/delete-comment`,
-      {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ commentId: commentId }),
-      }
-    );
-    // console.log("Calling Env ",process.env.NEXT_PUBLIC_BACKEND_SERVER)
+  const handleDeleteComment = async (commentId) => {
+    setDeleteLoading(commentId); // Start loading for this specific comment
 
-    const data = await res.json();
-    if (data.success) {
-      alert(data.message);
-      //  setIsLoading(false);
-      getCommentsListsByPostId(post);
-    } else {
-      alert(data.message);
-      //setIsLoading(false);
+    try {
+      const res = await fetch(
+        `${process.env.NEXT_PUBLIC_BACKEND_SERVER}/api/fb/delete-comment`,
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ commentId: commentId }),
+        }
+      );
+
+      const data = await res.json();
+
+      if (data.status === 200) {
+        // Remove the comment from local state immediately for better UX
+        setComments((prevComments) =>
+          prevComments.filter((comment) => comment.commentId !== commentId)
+        );
+        // Show success message
+        //  alert(data.message || "Comment deleted successfully!");
+        toast.success(data.message || "Comment deleted successfully!");
+        // Wait 5 seconds before refreshing from server
+        setIsLoading(true);
+        setTimeout(async () => {
+          await getCommentsListsByPostId(post);
+        }, 1000);
+      } else {
+        toast.error(data.message || "Failed to delete comment");
+        //  alert(data.message || "Failed to delete comment");
+      }
+    } catch (error) {
+      console.error("Error deleting comment:", error);
+      toast.error("An error occurred while deleting the comment");
+    } finally {
+      setDeleteLoading(null); // Stop loading
+      setShowDeleteConfirm(null); // Close confirmation dialog
     }
   };
+
+  // Function to show delete confirmation
+  const confirmDelete = (commentId) => {
+    setShowDeleteConfirm(commentId);
+  };
+
+  // Function to cancel delete
+  const cancelDelete = () => {
+    setShowDeleteConfirm(null);
+  };
+
   // // Handler for sending the reply
   // const handleSendReply = () => {
   //   // In a real app, you would send the replyText here
@@ -147,6 +219,8 @@ const CommentListComponent: React.FC<postData> = ({ post, onBack }) => {
     setCurrentPage(1);
   }, [activeTab]);
 
+  useEffect(() => {}, [positiveComments, negativeComments, comments]);
+
   useEffect(() => {
     const fb_user_email = localStorage.getItem("fb_user_email");
 
@@ -156,13 +230,13 @@ const CommentListComponent: React.FC<postData> = ({ post, onBack }) => {
       }
       console.log("post Data", post);
     }
-    // getCommentsListsByPostId(post);
+    //getCommentsListsByPostId(post);
   }, [post]);
 
   const getCommentsListsByPostId = async (post) => {
     setIsLoading(true);
     const fb_user_email = localStorage.getItem("fb_user_email");
-    // const fb_user_email = "biswasalisha44@gmail.com";
+    //  const fb_user_email = "biswasalisha44@gmail.com";
 
     // Build URL with query parameters
     const url = new URL(
@@ -195,6 +269,62 @@ const CommentListComponent: React.FC<postData> = ({ post, onBack }) => {
       console.error("Error fetching post lists by pageId:", error);
     }
   };
+
+  // Delete Confirmation Modal Component
+  const DeleteConfirmationModal = ({ commentId, commentorName }) => (
+    <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+      <div className="bg-white rounded-lg p-6 max-w-md w-full mx-4">
+        <h3 className="text-lg font-semibold text-gray-900 mb-4">
+          Delete Comment
+        </h3>
+        <p className="text-gray-600 mb-6">
+          Are you sure you want to delete {commentorName}'s comment? This action
+          cannot be undone.
+        </p>
+        <div className="flex justify-end space-x-3">
+          <button
+            onClick={cancelDelete}
+            className="px-4 py-2 text-sm font-medium text-gray-700 bg-gray-200 rounded-md hover:bg-gray-300 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-500"
+          >
+            Cancel
+          </button>
+          <button
+            onClick={() => handleDeleteComment(commentId)}
+            disabled={deleteLoading === commentId}
+            className="px-4 py-2 text-sm font-medium text-white bg-red-600 rounded-md hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500 disabled:opacity-50 disabled:cursor-not-allowed flex items-center"
+          >
+            {deleteLoading === commentId ? (
+              <>
+                <svg
+                  className="animate-spin -ml-1 mr-2 h-4 w-4 text-white"
+                  xmlns="http://www.w3.org/2000/svg"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                >
+                  <circle
+                    className="opacity-25"
+                    cx="12"
+                    cy="12"
+                    r="10"
+                    stroke="currentColor"
+                    strokeWidth="4"
+                  />
+                  <path
+                    className="opacity-75"
+                    fill="currentColor"
+                    d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
+                  />
+                </svg>
+                Deleting...
+              </>
+            ) : (
+              "Yes, Delete"
+            )}
+          </button>
+        </div>
+      </div>
+    </div>
+  );
 
   // const handleAiReply = async (commentId, commentText) => {
   //   setAiReplyLoading(commentId);
@@ -266,11 +396,39 @@ const CommentListComponent: React.FC<postData> = ({ post, onBack }) => {
                 Cancel
               </button>
               <button
-                onClick={() => handleSendReply(comment.commentId, index)}
-                className="bg-indigo-600 text-white font-semibold py-2 px-4 rounded-md hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition duration-200 ease-in-out"
-                disabled={!replyText.trim()}
+                onClick={() => handleSendReply(comment.commentId, replyText)}
+                className="bg-indigo-600 text-white font-semibold py-2 px-4 rounded-md hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition duration-200 ease-in-out flex justify-center items-center"
+                disabled={
+                  !replyText.trim() || aiReplySendLoading === comment.commentId
+                }
               >
-                Send Reply
+                {aiReplySendLoading === comment.commentId ? (
+                  <>
+                    <svg
+                      className="animate-spin -ml-1 mr-1 h-4 w-4 text-white"
+                      xmlns="http://www.w3.org/2000/svg"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                    >
+                      <circle
+                        className="opacity-25"
+                        cx="12"
+                        cy="12"
+                        r="10"
+                        stroke="currentColor"
+                        strokeWidth="4"
+                      />
+                      <path
+                        className="opacity-75"
+                        fill="currentColor"
+                        d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
+                      />
+                    </svg>
+                    Sending Reply...
+                  </>
+                ) : (
+                  "Send Reply"
+                )}
               </button>
             </div>
           </div>
@@ -280,9 +438,7 @@ const CommentListComponent: React.FC<postData> = ({ post, onBack }) => {
         {comment.sentiment === "Negative" ? (
           <>
             <button
-              onClick={() =>
-                handleAiReply(comment.commentId, comment.content, index)
-              }
+              onClick={() => handleAiReply(comment.commentId, index)}
               // onClick={() => setAiReplyLoading(!aiReplyLoading)}
               className="text-indigo-600 hover:underline flex items-center"
               disabled={aiReplyLoading === comment.commentId}
@@ -319,10 +475,37 @@ const CommentListComponent: React.FC<postData> = ({ post, onBack }) => {
             {/* <button className="text-gray-600 hover:underline">Hide</button> */}
 
             <button
-              className="text-red-600 hover:underline cursor-pointer"
-              onClick={() => handleDeleteComment(comment.commentId, index)}
+              className="text-red-600 hover:underline cursor-pointer flex items-center"
+              onClick={() => confirmDelete(comment.commentId)}
+              disabled={deleteLoading === comment.commentId}
             >
-              Delete
+              {deleteLoading === comment.commentId ? (
+                <>
+                  <svg
+                    className="animate-spin -ml-1 mr-1 h-4 w-4 text-red-600"
+                    xmlns="http://www.w3.org/2000/svg"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                  >
+                    <circle
+                      className="opacity-25"
+                      cx="12"
+                      cy="12"
+                      r="10"
+                      stroke="currentColor"
+                      strokeWidth="4"
+                    />
+                    <path
+                      className="opacity-75"
+                      fill="currentColor"
+                      d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
+                    />
+                  </svg>
+                  Deleting...
+                </>
+              ) : (
+                "Delete"
+              )}
             </button>
           </>
         ) : (
@@ -467,6 +650,25 @@ const CommentListComponent: React.FC<postData> = ({ post, onBack }) => {
           )}
         </>
       )}
+      {/* Delete Confirmation Modal */}
+      {showDeleteConfirm && (
+        <DeleteConfirmationModal
+          commentId={showDeleteConfirm}
+          commentorName={
+            comments.find((c) => c.commentId === showDeleteConfirm)
+              ?.commentorName || "User"
+          }
+        />
+      )}
+      <ToastContainer
+        position="top-right"
+        autoClose={3000}
+        hideProgressBar={false}
+        newestOnTop={true}
+        closeOnClick
+        pauseOnHover
+        draggable
+      />
     </div>
   );
 };
