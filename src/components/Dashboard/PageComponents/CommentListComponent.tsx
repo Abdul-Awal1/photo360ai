@@ -81,7 +81,7 @@ const CommentListComponent: React.FC<postData> = ({ post, onBack }) => {
         setIsLoading(true);
         setTimeout(async () => {
           await getCommentsListsByPostId(post);
-        }, 3000);
+        }, 5000);
       } else {
         toast.success(data.message || "Failed to reply comment");
 
