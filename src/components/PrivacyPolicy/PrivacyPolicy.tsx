@@ -44,8 +44,8 @@ const SubSection = ({ title, children }) => (
 );
 
 export default function PrivacyPolicyPage() {
-  const companyName = "Reply Master AI";
-  const effectiveDate = "June 2, 2025"; // Assuming same effective date or update as needed
+  const companyName = "Reply Master Al";
+  const effectiveDate = "July 8, 2025";
 
   const navItems = [
     { id: "info-collect", title: "1. Information We Collect" },
@@ -105,28 +105,28 @@ export default function PrivacyPolicyPage() {
               : "opacity-0 -translate-x-10"
           }`}
         >
-          <h3 className="text-2xl font-semibold mb-6 text-sky-700 dark:text-sky-300 border-b pb-10 border-sky-200 dark:border-gray-700">
-            Privacy Policy Sections
+          <h3 className="text-2xl font-semibold mb-6 text-sky-700 dark:text-sky-300 border-b pb-6 border-sky-200 dark:border-gray-700">
+            Privacy Policy
           </h3>
-          <ul className="space-y-2.5">
+          <ul className="space-y-2.5 max-w-[250px]">
             {navItems.map((item) => (
               <li key={item.id}>
                 <a
                   href={`#${item.id}`}
                   className={`group flex items-center px-4 py-2.5 rounded-lg transition-all duration-250 ease-in-out text-sm font-medium
-                    ${
-                      activeSection === item.id
-                        ? "bg-gradient-to-r from-sky-500 to-indigo-600 dark:from-sky-600 dark:to-indigo-700 text-white shadow-lg scale-105 ring-2 ring-offset-2 ring-offset-white dark:ring-offset-gray-800 ring-sky-400 dark:ring-sky-500"
-                        : "text-gray-600 dark:text-gray-400 hover:bg-sky-100 dark:hover:bg-gray-700/80 hover:text-sky-700 dark:hover:text-sky-200 hover:pl-5"
-                    }`}
+${
+  activeSection === item.id
+    ? "bg-gradient-to-r from-sky-500 to-indigo-600 dark:from-sky-600 dark:to-indigo-700 text-white shadow-lg scale-105 ring-2 ring-offset-2 ring-offset-white dark:ring-offset-gray-800 ring-sky-400 dark:ring-sky-500"
+    : "text-gray-600 dark:text-gray-400 hover:bg-sky-100 dark:hover:bg-gray-700/80 hover:text-sky-700 dark:hover:text-sky-200 hover:pl-5"
+}`}
                 >
                   <ChevronRightIcon
-                    className={`w-5 h-5 mr-2.5 transition-transform duration-250 ease-in-out 
-                    ${
-                      activeSection === item.id
-                        ? "rotate-90 text-white"
-                        : "text-sky-400 dark:text-sky-500 group-hover:text-sky-600 dark:group-hover:text-sky-300"
-                    }`}
+                    className={`w-5 h-5 mr-2.5 transition-transform duration-250 ease-in-out
+${
+  activeSection === item.id
+    ? "rotate-90 text-white "
+    : "text-sky-400 dark:text-sky-500 group-hover:text-sky-600 dark:group-hover:text-sky-300 "
+}`}
                   />
                   {item.title}
                 </a>
@@ -135,7 +135,7 @@ export default function PrivacyPolicyPage() {
           </ul>
         </nav>
 
-        <div className="container mx-auto max-w-8xl lg:pl-80">
+        <div className="container mx-auto max-w-8xl lg:pl-80 ">
           <header className="mb-16 text-center py-12 bg-gradient-to-tr gradient-bg-hero dark:from-emerald-700 dark:via-teal-800 dark:to-cyan-900 rounded-2xl shadow-2xl text-white relative overflow-hidden">
             <div className="absolute inset-0 bg-black/25 backdrop-blur-sm opacity-80"></div>
             <div
@@ -173,15 +173,18 @@ export default function PrivacyPolicyPage() {
                 {companyName} ("we," "us," or "our") meticulously collects,
                 diligently uses, judiciously discloses, and robustly protects
                 your personal data when you engage with our AI-powered Facebook
-                Page Manager SaaS platform ("Service"). Our aim is to be fully
+                Page Manager SaaS platform ("Service").Our aim is to be fully
                 transparent about our data practices, empowering you with the
-                knowledge to make informed decisions about your privacy.
+                knowledge to make informed decisions about your privacy.We
+                collect Facebook Page content (comments, posts, messages) only
+                to enable Page owners to manage and respond via our app.We don't
+                share or sell this data.
               </p>
               <p>
                 By accessing, subscribing to, or otherwise utilizing our
                 Service, you explicitly acknowledge and agree to the collection
                 and use of your information in strict accordance with the
-                principles and practices outlined in this policy. We urge you to
+                principles and practices outlined in this policy.We urge you to
                 read this document carefully to understand our unwavering
                 commitment to your privacy and how we handle your valuable
                 information.
@@ -193,7 +196,7 @@ export default function PrivacyPolicyPage() {
                 To effectively provide, maintain, and continuously improve our
                 Service, we collect various types of information. This
                 collection is performed with a clear, legitimate purpose, always
-                with your privacy and data security as our utmost priority. We
+                with your privacy and data security as our utmost priority.We
                 only collect information that is directly relevant and necessary
                 for the functionalities of {companyName}.
               </p>
@@ -207,62 +210,26 @@ export default function PrivacyPolicyPage() {
                 </p>
                 <ul className="list-none space-y-3 mt-3 group">
                   <ListItem>
-                    <strong>Account Information:</strong> When you register for
-                    a {companyName} account, we require and collect essential
-                    identifying details such as your full legal name, a valid
-                    and active email address, and a secure password that you
-                    create. This information is fundamental for establishing and
-                    managing your unique user account, authenticating your
+                    <strong>Account Information:</strong> When you sign in for a{" "}
+                    {companyName} account, we require and collect essential
+                    identifying details, a valid and active email address via
+                    facebook.This information is fundamental for establishing
+                    and managing your unique user account, authenticating your
                     access to the Service, and facilitating secure and direct
                     communication between you and {companyName} regarding your
                     service.
                   </ListItem>
                   <ListItem>
-                    <strong>Billing Information:</strong> If you choose to
-                    subscribe to a paid plan, we facilitate the secure
-                    collection of necessary billing details to process your
-                    payments. This typically includes information such as your
-                    credit card number, its expiration date, the card
-                    verification value (CVV), your billing address, and other
-                    payment-related data. It is of paramount importance to
-                    emphasize that we do not directly store your full credit
-                    card details on our servers. All payment processing is
-                    exclusively and securely handled by reputable, PCI DSS
-                    (Payment Card Industry Data Security Standard) compliant
-                    third-party payment processors. These processors are
-                    specialized in handling sensitive financial information,
-                    ensuring your data is protected according to the highest
-                    industry standards.
-                  </ListItem>
-                  <ListItem>
                     <strong>Communication Data:</strong> When you initiate
                     contact with our dedicated support team, send us inquiries,
                     provide valuable feedback, report issues, or engage in any
-                    form of direct communication with us (e.g., via email,
-                    in-app chat, or support tickets), we collect the content of
-                    these communications. This includes the text of your emails,
-                    chat transcripts, voice recordings (if applicable and with
-                    your consent), and any other information or attachments you
-                    choose to share. This data is vital for us to understand
-                    your needs, provide accurate assistance, resolve your
-                    queries efficiently, and continuously improve our customer
-                    service and product offerings.
-                  </ListItem>
-                  <ListItem>
-                    <strong>Knowledge Base Content:</strong> A pivotal and
-                    unique feature of our Service allows you to upload, input,
-                    and manage proprietary information within a dedicated
-                    Knowledge Base Editor. This content, which may include
-                    frequently asked questions (FAQs) specific to your business,
-                    detailed product descriptions, comprehensive service
-                    outlines, internal company policies, customer service
-                    scripts, or other relevant business data, is exclusively
-                    used to train your specific AI instance within {companyName}
-                    . The purpose is to enable your AI to provide accurate,
-                    consistent, and highly tailored responses on your behalf.
-                    This data is considered "Your Content" and its handling,
-                    licensing, and ownership are further elaborated upon in
-                    Section 5 of our comprehensive Terms and Conditions.
+                    form of direct communication with us (via email), we collect
+                    the content of these communications.This includes the text
+                    of your emails and any other information or attachments you
+                    choose to share.This data is vital for us to understand your
+                    needs, provide accurate assistance, resolve your queries
+                    efficiently, and continuously improve our customer service
+                    and product offerings.
                   </ListItem>
                 </ul>
               </SubSection>
@@ -271,7 +238,7 @@ export default function PrivacyPolicyPage() {
                   When you securely connect your Facebook Page to {companyName},
                   you explicitly authorize us, through Facebook's official and
                   secure Application Programming Interface (API), to access and
-                  process specific data related to your Facebook Page. This
+                  process specific data related to your Facebook Page.This
                   access is strictly governed by the permissions you grant
                   during the connection process and is solely for the purpose of
                   enabling and delivering our Service's core functionalities.
@@ -282,44 +249,33 @@ export default function PrivacyPolicyPage() {
                     identifying information about your Facebook Page, including
                     its unique Facebook Page ID, the official Page Name, and
                     publicly available profile information associated with that
-                    page (e.g., profile picture, category). This data allows us
+                    page (e.g., profile picture, category).This data allows us
                     to correctly identify, link, and manage the appropriate
-                    Facebook Page(s) within our system, ensuring that our AI
+                    Facebook Page(s) within our system, ensuring that our Al
                     operates on your intended social media assets.
                   </ListItem>
                   <ListItem>
                     <strong>Post Comments:</strong> We access the content of
-                    comments made on your Facebook Page posts. This includes the
+                    comments made on your Facebook Page posts.This includes the
                     actual text of the comment, the timestamp of its creation,
                     and, where available and permitted by Facebook's API and the
                     commenter's privacy settings, the public profile information
                     of the commenter (such as their displayed name and Facebook
-                    Page-Scoped User ID - PSID). This granular data is
-                    absolutely essential for our AI to accurately understand the
-                    context of the comment, generate appropriate automated
-                    replies, and perform real-time sentiment analysis to detect
-                    negative feedback.
-                  </ListItem>
-                  <ListItem>
-                    <strong>Inbox Messages:</strong> We access the content of
-                    direct messages sent to your Facebook Page inbox. Similar to
-                    comments, this includes the full message text, any
-                    attachments (though we may not store these directly, only
-                    process their presence), and the sender's PSID. This enables
-                    our AI to comprehend private inquiries and respond to them
-                    directly, providing immediate customer support.
+                    Page-Scoped User ID PSID).This granular data is absolutely
+                    essential for our Al to accurately understand the context of
+                    the comment, generate appropriate automated replies, and
+                    perform real-time sentiment analysis to detect negative
+                    feedback.
                   </ListItem>
                   <ListItem>
                     <strong>Interaction Metadata:</strong> Beyond the content
                     itself, we collect various metadata related to these
-                    interactions. This includes precise timestamps (indicating
-                    when a comment or message was posted or updated), engagement
-                    metrics (such as the number of likes, reactions, and shares
-                    on comments), and other contextual data relevant to the
-                    interaction on your page (e.g., post ID, conversation ID).
-                    This metadata helps us to understand the broader context and
-                    timing of interactions, leading to more accurate AI
-                    responses, robust analytics, and effective moderation.
+                    interactions.This includes precise timestamps (indicating
+                    when a comment or message was posted or updated), and other
+                    contextual data relevant to the interaction on your page
+                    (post ID).This metadata helps us to understand the broader
+                    context and timing of interactions, leading to more accurate
+                    Al responses, robust analytics, and effective moderation.
                   </ListItem>
                 </ul>
               </SubSection>
@@ -327,50 +283,39 @@ export default function PrivacyPolicyPage() {
                 <p>
                   As you access, navigate, and interact with our Service,
                   certain technical and usage-related information is
-                  automatically collected. This data is crucial for us to
+                  automatically collected.This data is crucial for us to
                   understand how the Service is being utilized, diagnose
                   technical issues, optimize performance, and continuously
-                  improve the user experience. This collection occurs through
+                  improve the user experience.This collection occurs through
                   standard web technologies like cookies and server logs.
                 </p>
                 <ul className="list-none space-y-3 mt-3 group">
                   <ListItem>
                     <strong>Log Data:</strong> Our servers automatically record
                     standard information that your browser sends whenever you
-                    visit our Service. This "Log Data" may include your Internet
-                    Protocol (IP) address (which can indicate your general
-                    location), browser type and version, operating system, the
-                    referring URL (the website you came from before ours), the
-                    specific pages of our Service that you visit, the precise
-                    time and date of your visit, the amount of time spent on
-                    those pages, and other diagnostic data related to your
-                    connection and interaction. This data helps us analyze
+                    visit our Service.This "Log Data" may include your Internet
+                    Protocol (IP) address, browser type and version, operating
+                    system, the referring URL (the website you came from before
+                    ours), the specific pages of our Service that you visit, the
+                    precise time and date of your visit, the amount of time
+                    spent on those pages, and other diagnostic data related to
+                    your connection and interaction. This data helps us analyze
                     traffic patterns and troubleshoot problems.
                   </ListItem>
                   <ListItem>
                     <strong>Service Interaction Data:</strong> We collect
                     specific, anonymized, or pseudonymized data related to how
                     you interact with the features and functionalities within{" "}
-                    {companyName}. This includes information about which
-                    features you access (e.g., "Knowledge Base Editor opened,"
-                    "AI Configuration updated"), the settings you configure
-                    (e.g., changes to response tone), the frequency and volume
-                    of AI responses generated, the outcomes of sentiment
-                    analysis (e.g., number of positive/negative comments
-                    detected over time), and how often notifications are
-                    triggered. This data is instrumental for monitoring the
-                    overall performance of our AI, identifying popular features,
-                    and understanding areas for optimization.
-                  </ListItem>
-                  <ListItem>
-                    <strong>Device Information:</strong> We may collect certain
-                    information about the device you use to access our Service.
-                    This can include the device type (e.g., desktop computer,
-                    mobile phone, tablet), unique device identifiers, operating
-                    system version, and mobile network information. This helps
-                    us optimize the Service's display and functionality across a
-                    wide range of devices, ensuring a consistent and
-                    high-quality user experience regardless of the platform.
+                    {companyName}.This includes information about which features
+                    you access (e.g., "Knowledge Base Editor opened," "Al
+                    Configuration updated"), the settings you configure (e.g.,
+                    changes to response tone), the frequency and volume of Al
+                    responses generated, the outcomes of sentiment analysis
+                    (e.g., number of positive/negative comments detected over
+                    time), and how often notifications are triggered.This data
+                    is instrumental for monitoring the overall performance of
+                    our Al, identifying popular features, and understanding
+                    areas for optimization.
                   </ListItem>
                 </ul>
               </SubSection>
@@ -379,7 +324,7 @@ export default function PrivacyPolicyPage() {
             <Section title="2. How We Use Your Information" id="how-use-info">
               <p>
                 The information we collect, as detailed above, is utilized for
-                specific, legitimate, and transparent purposes. All uses are
+                specific, legitimate, and transparent purposes.All uses are
                 directly aimed at delivering, enhancing, securing, and improving
                 the {companyName} Service for your benefit.
               </p>
@@ -400,18 +345,11 @@ export default function PrivacyPolicyPage() {
                   </ListItem>
                   <ListItem>
                     <strong>Account Management and Support:</strong> Your
-                    account information (name, email, password) is used to
-                    securely manage your subscription, authenticate your access
-                    to the dashboard, and provide you with responsive and
-                    personalized customer support when you encounter issues,
-                    have questions, or require assistance with the Service.
-                  </ListItem>
-                  <ListItem>
-                    <strong>Subscription and Payments:</strong> Billing
-                    information is securely processed by our third-party
-                    partners to manage your chosen subscription plan, process
-                    recurring payments accurately, and ensure uninterrupted
-                    access to all paid features of {companyName}.
+                    account information (name, email) is used to securely manage
+                    your subscription, authenticate your access to the
+                    dashboard, and provide you with responsive and personalized
+                    customer support when you encounter issues, have questions,
+                    or require assistance with the Service.
                   </ListItem>
                 </ul>
               </SubSection>
@@ -425,25 +363,25 @@ export default function PrivacyPolicyPage() {
                   <ListItem>
                     <strong>Usage Pattern Analysis:</strong> By analyzing
                     aggregated and anonymized usage data, we gain invaluable
-                    insights into how users interact with the Service. This
-                    helps us identify popular features, understand user
-                    workflows, and pinpoint areas that may require improvement,
-                    optimization, or simplification.
+                    insights into how users interact with the Service.This helps
+                    us identify popular features, understand user workflows, and
+                    pinpoint areas that may require improvement, optimization,
+                    or simplification.
                   </ListItem>
                   <ListItem>
                     <strong>AI Enhancement:</strong> We analyze aggregated and
                     anonymized interaction logs and sentiment data to refine our
-                    AI algorithms and models. This iterative process enhances
-                    the accuracy, relevance, and naturalness of AI-generated
+                    Al algorithms and models.This iterative process enhances the
+                    accuracy, relevance, and naturalness of Al-generated
                     responses, and improves the effectiveness of our sentiment
                     detection capabilities over time. Your data, in an
-                    anonymized form, contributes to making the AI smarter for
+                    anonymized form, contributes to making the Al smarter for
                     all users.
                   </ListItem>
                   <ListItem>
                     <strong>Feature Development:</strong> Insights derived from
                     comprehensive data analysis directly guide our research and
-                    development efforts. This ensures that new features and
+                    development efforts.This ensures that new features and
                     functionalities we develop align with actual user needs,
                     market demands, and emerging trends in social media
                     management.
@@ -451,9 +389,9 @@ export default function PrivacyPolicyPage() {
                   <ListItem>
                     <strong>Personalization:</strong> We may use your usage
                     data, configured settings, and preferences to personalize
-                    your experience within the {companyName} dashboard. This can
+                    your experience within the {companyName} dashboard.This can
                     involve tailoring displayed information, recommending
-                    specific AI configurations, or suggesting features that are
+                    specific Al configurations, or suggesting features that are
                     most relevant to your usage patterns, thereby optimizing
                     your interaction with the Service.
                   </ListItem>
@@ -466,15 +404,6 @@ export default function PrivacyPolicyPage() {
                 </p>
                 <ul className="list-none space-y-3 mt-3 group">
                   <ListItem>
-                    <strong>Service-Related Notifications:</strong> We send
-                    essential and timely notifications directly related to the
-                    Service's operation. This includes critical alerts for
-                    detected negative feedback, important system updates,
-                    changes to your subscription status, billing reminders, and
-                    security advisories. These communications are vital for the
-                    proper functioning of the Service and your account.
-                  </ListItem>
-                  <ListItem>
                     <strong>Inquiry and Support Responses:</strong> We use your
                     communication data to respond directly to your inquiries,
                     provide technical support, offer guidance on using the
@@ -484,10 +413,10 @@ export default function PrivacyPolicyPage() {
                   <ListItem>
                     <strong>Marketing and Promotional Communications:</strong>{" "}
                     With your explicit consent, where required by applicable
-                    laws (e.g., GDPR), we may send you marketing and promotional
-                    communications. These may include information about new
+                    laws, we may send you marketing and promotional
+                    communications.These may include information about new
                     features, special offers, product updates, or other services
-                    we believe may be of significant interest to you. You always
+                    we believe may be of significant interest to you.You always
                     retain the full right to opt-out of receiving these
                     marketing communications at any time through your account
                     settings or by following the unsubscribe link in the emails.
@@ -503,17 +432,17 @@ export default function PrivacyPolicyPage() {
                   <ListItem>
                     <strong>Trend Monitoring:</strong> We continuously monitor
                     and analyze overall trends, usage patterns, and activities
-                    across our entire user base. This allows us to understand
-                    the broader performance and adoption of our Service,
-                    identify market shifts, and inform our strategic decisions.
+                    across our entire user base.This allows us to understand the
+                    broader performance and adoption of our Service, identify
+                    market shifts, and inform our strategic decisions.
                   </ListItem>
                   <ListItem>
                     <strong>Research and Development:</strong> We conduct
                     extensive internal research and development based on
-                    aggregated and anonymized data. This research is aimed at
-                    continuously improving our AI models, developing innovative
+                    aggregated and anonymized data.This research is aimed at
+                    continuously improving our Al models, developing innovative
                     features, enhancing the efficiency of our algorithms, and
-                    ultimately improving our overall service offerings. This
+                    ultimately improving our overall service offerings.This
                     process does not involve identifying individual users.
                   </ListItem>
                 </ul>
@@ -539,7 +468,7 @@ export default function PrivacyPolicyPage() {
                     obligations (e.g., responding to lawful requests from law
                     enforcement or government agencies), enforce our Terms and
                     Conditions, and investigate potential violations of our
-                    policies or any misuse of the Service. This ensures a safe
+                    policies or any misuse of the Service.This ensures a safe
                     and compliant environment for all users.
                   </ListItem>
                 </ul>
@@ -556,84 +485,58 @@ export default function PrivacyPolicyPage() {
                 However, we may share your information with carefully selected
                 third parties under specific and limited circumstances, always
                 ensuring that appropriate contractual and technical safeguards
-                are in place to protect your data. We do not sell your personal
+                are in place to protect your data.We do not sell your personal
                 data to third parties.
               </p>
               <SubSection title="3.1. With Service Providers">
                 <p>
                   We engage trusted third-party companies and individuals to
                   perform various essential functions that facilitate our
-                  Service. These "Service Providers" assist us in providing
+                  Service.These "Service Providers" assist us in providing
                   services on our behalf, executing specific Service-related
-                  tasks, or helping us analyze how our Service is used. These
+                  tasks, or helping us analyze how our Service is used.These
                   providers are contractually bound to protect your data and use
-                  it only for the purposes for which they were engaged. These
+                  it only for the purposes for which they were engaged.These
                   include:
                 </p>
                 <ul className="list-none space-y-3 mt-3 group">
                   <ListItem>
                     <strong>Cloud Hosting Providers:</strong> We utilize
                     leading, globally recognized cloud hosting providers (e.g.,
-                    Google Cloud/Firebase) for secure data storage, robust
+                    Google Cloud) for secure data storage, robust
                     infrastructure, and reliable backend services that power{" "}
-                    {companyName}. Your data stored on these platforms is
-                    subject to their stringent security measures, industry
-                    certifications (e.g., ISO 27001, SOC 2), and compliance
-                    frameworks.
+                    {companyName}.Your data stored on these platforms is subject
+                    to their stringent security measures, industry
+                    certifications (e.g., ISO 27001), and compliance frameworks.
                   </ListItem>
                   <ListItem>
                     <strong>AI Model Providers:</strong> {companyName} relies on
                     advanced Artificial Intelligence models from third-party
-                    providers, such as OpenAI (for their GPT-4 API), to process
-                    text, understand context, and generate AI responses.{" "}
+                    providers, such as OpenAl (for their GPT-4 API), to process
+                    text, understand context, and generate Al responses.
                     <strong>Important Note on OpenAI:</strong> We configure our
-                    API calls to adhere strictly to OpenAI's default privacy
+                    API calls to adhere strictly to OpenAl's default privacy
                     settings for API usage. This means that, generally, data
-                    sent to OpenAI via their API for processing your specific
-                    requests (e.g., generating a reply to a particular comment
-                    or message) is not used by OpenAI to train their models,
-                    unless you explicitly opt-in to such usage through a
-                    separate, direct agreement with OpenAI or through a clearly
-                    defined and consented-to feature within our Service. We
-                    prioritize your privacy in our integration with these
-                    providers and strive to ensure your data is used solely for
-                    the purpose of fulfilling your requests within {companyName}
-                    .
-                  </ListItem>
-                  <ListItem>
-                    <strong>Payment Processors:</strong> For handling
-                    subscription payments, we integrate with secure, PCI
-                    DSS-compliant third-party payment processors. Your billing
-                    details are processed directly by these specialized
-                    entities, and as stated previously, we do not store your
-                    full credit card information on our servers.
-                  </ListItem>
-                  <ListItem>
-                    <strong>Notification Services:</strong> We utilize
-                    third-party services to facilitate the reliable sending of
-                    essential communications, such as email notifications for
-                    negative feedback alerts, critical system updates, or other
-                    important service-related messages.
+                    sent to OpenAl via their API for processing your specific
+                    requests (e.g., generating a reply to a particular comment)
+                    is not used by OpenAl to train their models, unless you
+                    explicitly opt-in to such usage through a separate, direct
+                    agreement with OpenAl or through a clearly defined and
+                    consented-to feature within our Service.We prioritize your
+                    privacy in our integration with these providers and strive
+                    to ensure your data is used solely for the purpose of
+                    fulfilling your requests within {companyName}.
                   </ListItem>
                   <ListItem>
                     <strong>Analytics Providers:</strong> We may use reputable
                     analytics services (e.g., Google Analytics) to monitor and
                     analyze Service usage trends, user behavior, and performance
-                    metrics. These providers typically process aggregated or
+                    metrics.These providers typically process aggregated or
                     anonymized data that does not directly identify you.
                   </ListItem>
                 </ul>
               </SubSection>
-              <SubSection title="3.2. With Your Consent">
-                <p>
-                  We will only share your personal information with third
-                  parties when we have obtained your explicit and informed
-                  consent to do so, or when you have directly instructed us to
-                  share it. This principle ensures that you retain direct
-                  control and autonomy over the sharing of your personal data.
-                </p>
-              </SubSection>
-              <SubSection title="3.3. For Legal Reasons">
+              <SubSection title="3.2. For Legal Reasons">
                 <p>
                   We may disclose your information if we believe, in good faith,
                   that such action is genuinely necessary to:
@@ -658,30 +561,17 @@ export default function PrivacyPolicyPage() {
                   </ListItem>
                 </ul>
               </SubSection>
-              <SubSection title="3.4. Business Transfers">
+              <SubSection title="3.3. Business Transfers">
                 <p>
                   In the event that {companyName} is involved in a merger,
                   acquisition, asset sale, financing, reorganization,
                   dissolution, or any other transaction involving the transfer
                   of all or a portion of our business, your personal data may be
-                  transferred as part of that transaction. In such a scenario,
-                  we will provide you with prior notice via email or a prominent
+                  transferred as part of that transaction.In such a scenario, we
+                  will provide you with prior notice via email or a prominent
                   announcement on our Service of any such change in ownership or
                   control of your personal data, and outline any choices you may
                   have regarding your information.
-                </p>
-              </SubSection>
-              <SubSection title="3.5. Aggregated or De-identified Data">
-                <p>
-                  We may share aggregated or de-identified information with
-                  third parties, such as researchers, business partners, or
-                  advertisers. This data is processed in a way that it cannot
-                  reasonably be used to identify you personally. It lacks direct
-                  identifiers and has been stripped of sensitive information
-                  through robust anonymization techniques. This type of data is
-                  used for statistical analysis, market research, industry
-                  benchmarking, and improving our services without compromising
-                  individual privacy.
                 </p>
               </SubSection>
             </Section>
@@ -689,11 +579,11 @@ export default function PrivacyPolicyPage() {
             <Section title="4. Data Security" id="data-security">
               <p>
                 The security of your personal data is a paramount concern for
-                us, and we take extensive measures to protect it. We implement
+                us, and we take extensive measures to protect it.We implement
                 and maintain reasonable and appropriate technical and
                 organizational measures designed to protect your personal data
                 from unauthorized access, use, alteration, disclosure, or
-                destruction. These robust security measures are continuously
+                destruction.These robust security measures are continuously
                 reviewed and updated to adapt to evolving threats and best
                 practices. Key measures include:
               </p>
@@ -701,8 +591,8 @@ export default function PrivacyPolicyPage() {
                 <ListItem>
                   <strong>Secure Servers and Encryption:</strong> We utilize
                   highly secure servers and employ industry-standard encryption
-                  protocols (e.g., SSL/TLS) for all data in transit, ensuring
-                  that communication between your browser and our Service, and
+                  protocols (e.g., SSL) for all data in transit, ensuring that
+                  communication between your browser and our Service, and
                   between our internal systems, is protected from interception.
                   Where applicable and feasible, data is also encrypted at rest
                   within our cloud infrastructure, adding an additional layer of
@@ -712,19 +602,16 @@ export default function PrivacyPolicyPage() {
                   <strong>Access Controls and Authentication:</strong> We
                   implement strict access controls and robust authentication
                   mechanisms. Access to your personal data is limited only to
-                  authorized employees, contractors, and agents who have a
-                  legitimate business need to access it (e.g., for technical
-                  support or system maintenance). Multi-factor authentication
-                  (MFA) and strong, regularly updated password policies are
-                  enforced for all internal access.
+                  authorized employees, who have a legitimate business need to
+                  access it (e.g., for technical support or system maintenance).
                 </ListItem>
                 <ListItem>
                   <strong>Regular Security Audits and Updates:</strong> Our
                   systems and applications undergo regular security audits,
                   vulnerability assessments, and penetration testing by
-                  independent security experts. This proactive approach helps us
+                  independent security experts.This proactive approach helps us
                   identify and address potential weaknesses before they can be
-                  exploited. We continuously monitor for security threats and
+                  exploited.We continuously monitor for security threats and
                   promptly apply software and infrastructure updates to protect
                   against emerging vulnerabilities.
                 </ListItem>
@@ -732,21 +619,20 @@ export default function PrivacyPolicyPage() {
                   <strong>Leveraging Third-Party Security:</strong> We
                   strategically leverage the advanced security infrastructure,
                   features, and certifications provided by our trusted
-                  third-party service providers (e.g., Firebase's comprehensive
-                  security features, Google Cloud's robust data protection
-                  mechanisms). These providers adhere to global security
-                  standards and undergo independent audits.
+                  third-party service providers (e.g., Google Cloud's robust
+                  data protection mechanisms).These providers adhere to global
+                  security standards and undergo independent audits.
                 </ListItem>
               </ul>
               <p className="mt-4">
                 However, it is critically important to acknowledge that no
                 method of transmission over the Internet or method of electronic
-                storage is 100% secure. While we strive to use commercially
+                storage is 100% secure.While we strive to use commercially
                 acceptable means and best practices to protect your personal
                 data, we cannot guarantee its absolute security. You also play a
                 crucial role in protecting your data by maintaining the
-                confidentiality of your login credentials, using strong and
-                unique passwords, and being vigilant against phishing attempts.
+                confidentiality of your data, and being vigilant against
+                phishing attempts.
               </p>
             </Section>
 
@@ -755,18 +641,12 @@ export default function PrivacyPolicyPage() {
                 We adhere to a strict data retention policy. We retain your
                 personal data only for as long as is necessary to fulfill the
                 specific purposes for which it was collected, as meticulously
-                outlined in this Privacy Policy. This includes retaining data
-                to:
+                outlined in this Privacy Policy.This includes retaining data to:
               </p>
               <ul className="list-none space-y-3 mt-3 group">
                 <ListItem>
                   Provide the Service: Maintain your account and deliver all
                   subscribed functionalities.
-                </ListItem>
-                <ListItem>
-                  Comply with Legal Obligations: Meet our legal, accounting,
-                  tax, and audit requirements (e.g., financial transaction
-                  records may be retained for legally mandated periods).
                 </ListItem>
                 <ListItem>
                   Resolve Disputes: Address any potential disputes or enforce
@@ -782,7 +662,7 @@ export default function PrivacyPolicyPage() {
               <p className="mt-4">
                 The specific retention periods for different types of data
                 depend on the context of its collection and the applicable legal
-                requirements. For example:
+                requirements.For example:
               </p>
               <ul className="list-none space-y-3 mt-3 group">
                 <ListItem>
@@ -790,14 +670,10 @@ export default function PrivacyPolicyPage() {
                   account remains active.
                 </ListItem>
                 <ListItem>
-                  Billing information is retained for periods required by
-                  financial and tax laws.
-                </ListItem>
-                <ListItem>
-                  Interaction data (comments, messages) and knowledge base
-                  content are retained for the duration of your active
-                  subscription to support service functionality (e.g., AI
-                  responses, analytics, moderation queue).
+                  Interaction data (comments) and knowledge base content are
+                  retained for the duration of your active subscription to
+                  support service functionality (e.g., Al responses, analytics,
+                  moderation queue).
                 </ListItem>
               </ul>
               <p className="mt-4">
@@ -817,23 +693,21 @@ export default function PrivacyPolicyPage() {
                 protection laws (such as the General Data Protection Regulation
                 (GDPR) in the European Union and the California Consumer Privacy
                 Act (CCPA) in California), you may have specific and enforceable
-                rights regarding your personal data. These rights are designed
-                to give you greater control and transparency over how your
+                rights regarding your personal data.These rights are designed to
+                give you greater control and transparency over how your
                 information is handled:
               </p>
               <ul className="list-none space-y-3 mt-3 group">
                 <ListItem>
                   <strong>Right to Access:</strong> You have the right to
-                  request copies of the personal data we hold about you. This
+                  request copies of the personal data we hold about you.This
                   allows you to verify the accuracy of your data and understand
-                  the legality of our processing. We will provide this
-                  information in a structured, commonly used, and
-                  machine-readable format.
+                  the legality of our processing.
                 </ListItem>
                 <ListItem>
                   <strong>Right to Rectification:</strong> You have the right to
                   request that we correct any information you believe is
-                  inaccurate or incomplete. If you identify any errors or
+                  inaccurate or incomplete.If you identify any errors or
                   omissions in your personal data, we will take reasonable steps
                   to ensure your data is accurate and up-to-date without undue
                   delay.
@@ -867,16 +741,16 @@ export default function PrivacyPolicyPage() {
                   to request that we transfer the data that we have collected to
                   another organization, or directly to you, in a structured,
                   commonly used, and machine-readable format, under certain
-                  technical conditions. This allows you to easily move your data
+                  technical conditions.This allows you to easily move your data
                   between services.
                 </ListItem>
               </ul>
               <p className="mt-4">
                 To exercise any of these rights, please contact us using the
                 contact information provided in Section 10 of this Privacy
-                Policy. We are fully committed to responding to all legitimate
+                Policy.We are fully committed to responding to all legitimate
                 requests within a reasonable timeframe, typically within 30
-                days, as required by applicable regulations. Please note that we
+                days, as required by applicable regulations.Please note that we
                 may need to verify your identity before fulfilling your request
                 to ensure the security of your data.
               </p>
@@ -886,16 +760,16 @@ export default function PrivacyPolicyPage() {
               <p>
                 Our Service may, from time to time, contain links to other
                 websites or online services that are not operated or controlled
-                by us. For example, links to Facebook's own policies, OpenAI's
+                by us.For example, links to Facebook's own policies, OpenAI's
                 documentation, or external resources related to social media
-                management. If you click on a third-party link, you will be
-                directed away from our Service to that third party's site. We
+                management.If you click on a third party link, you will be
+                directed away from our Service to that third party's site.We
                 strongly advise you to review the Privacy Policy and Terms of
                 Service of every external site you visit, as their data
                 collection, usage, and disclosure practices may differ
-                significantly from ours. We have absolutely no control over, and
+                significantly from ours.We have absolutely no control over, and
                 assume no responsibility for, the content, privacy policies, or
-                practices of any third-party sites or services. Our inclusion of
+                practices of any third-party sites or services.Our inclusion of
                 such links does not imply endorsement of the content or the
                 privacy practices of those sites.
               </p>
@@ -906,12 +780,12 @@ export default function PrivacyPolicyPage() {
                 Our Service is strictly not intended for use by individuals
                 under the age of 18. We do not knowingly or intentionally
                 collect personally identifiable information from anyone under
-                the age of 18. Our Service is designed for businesses and adult
+                the age of 18.Our Service is designed for businesses and adult
                 users who manage Facebook Pages. If you are a parent or legal
                 guardian and you become aware that your child has provided us
                 with personal data without your verifiable consent, please
                 contact us immediately using the information provided in Section
-                10. If we become aware that we have collected personal data from
+                10.If we become aware that we have collected personal data from
                 children without verification of parental consent, we will take
                 prompt and necessary steps to remove that information from our
                 servers and records.
@@ -927,17 +801,16 @@ export default function PrivacyPolicyPage() {
                 modify this Privacy Policy from time to time to reflect changes
                 in our practices, legal requirements, or service offerings. This
                 is a dynamic document that evolves with our Service and legal
-                landscape. We will notify you of any material changes by posting
+                landscape.We will notify you of any material changes by posting
                 the new Privacy Policy on this dedicated page and prominently
-                updating the "Effective Date" at the top of the policy. For
+                updating the "Effective Date" at the top of the policy.For
                 significant changes that may directly impact your rights or how
                 your data is handled, we may also provide more prominent notice
-                (e.g., through email notifications to your registered account
-                address or in-Service announcements). We strongly encourage you
-                to review this Privacy Policy periodically for any updates or
-                changes. Your continued access or use of the Service after any
+                (in-Service announcements).We strongly encourage you to review
+                this Privacy Policy periodically for any updates or changes.
+                Your continued access or use of the Service after any
                 modifications constitutes your explicit acceptance of the
-                revised Privacy Policy. If you do not agree to the new terms of
+                revised Privacy Policy.If you do not agree to the new terms of
                 the Privacy Policy, you must immediately cease using the
                 Service.
               </p>
@@ -956,24 +829,24 @@ export default function PrivacyPolicyPage() {
                 <ListItem>
                   <strong>Email:</strong>{" "}
                   <a
-                    href="mailto:privacy@replymasterai.com"
+                    href="mailto:replymasterai@newgen-bd.com"
                     className="text-sky-600 hover:text-sky-700 dark:text-sky-400 dark:hover:text-sky-300 underline inline-flex items-center group-hover:text-sky-700"
                   >
                     {" "}
-                    privacy@replymasterai.com{" "}
+                    replymasterai@newgen-bd.com{" "}
                     <ExternalLinkIcon className="w-4 h-4 ml-1.5 transition-transform duration-200 group-hover:scale-110" />
                   </a>
                 </ListItem>
                 <ListItem>
                   <strong>Website:</strong>{" "}
                   <a
-                    href="https://www.replymaster.ai"
+                    href="https://replymaster.ai/"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="text-sky-600 hover:text-sky-700 dark:text-sky-400 dark:hover:text-sky-300 underline inline-flex items-center group-hover:text-sky-700"
                   >
                     {" "}
-                    www.replymaster.ai{" "}
+                    https://replymaster.ai/{" "}
                     <ExternalLinkIcon className="w-4 h-4 ml-1.5 transition-transform duration-200 group-hover:scale-110" />
                   </a>
                 </ListItem>

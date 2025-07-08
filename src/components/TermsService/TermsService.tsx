@@ -143,7 +143,14 @@ export default function TermsAndConditionsPage() {
           {/* Header Section */}
           <header className="mb-16 text-center py-12 bg-gradient-to-tr gradient-bg-hero dark:from-sky-700 dark:via-indigo-800 dark:to-purple-900 rounded-2xl shadow-2xl text-white relative overflow-hidden">
             <div className="absolute inset-0 bg-black/25 backdrop-blur-sm opacity-80"></div>
-            <div className="absolute inset-0 pattern-dots opacity-10"></div>{" "}
+            <div
+              className="absolute inset-0 pattern-dots opacity-10"
+              style={{
+                backgroundImage:
+                  "radial-gradient(currentColor 1px, transparent 1px)",
+                backgroundSize: "10px 10px",
+              }}
+            ></div>{" "}
             {/* Subtle pattern */}
             <div className="relative z-10 p-6">
               <ShieldCheckIcon className="w-20 h-20 mx-auto mb-6 text-white/90 animate-pulse" />
