@@ -829,7 +829,7 @@ ${
                 <ListItem>
                   <strong>Email:</strong>{" "}
                   <a
-                    href="mailto:replymasterai@newgen-bd.com"
+                    href="mailto:info@replymaster.ai"
                     className="text-sky-600 hover:text-sky-700 dark:text-sky-400 dark:hover:text-sky-300 underline inline-flex items-center group-hover:text-sky-700"
                   >
                     {" "}
