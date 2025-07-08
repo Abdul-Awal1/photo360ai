@@ -670,11 +670,10 @@ export default function TermsAndConditionsPage() {
                 <ListItem>
                   <strong>Website Contact Form:</strong>{" "}
                   <a
-                    href="[Link to your contact page, e.g., /contact]"
+                    href="https://replymaster.ai/"
                     className="text-sky-600 hover:text-sky-700 dark:text-sky-400 dark:hover:text-sky-300 underline inline-flex items-center group-hover:text-sky-700"
                   >
-                    {" "}
-                    https://replymaster.ai{" "}
+                    https://replymaster.ai/{" "}
                     <ExternalLinkIcon className="w-4 h-4 ml-1.5 transition-transform duration-200 group-hover:scale-110" />
                   </a>
                 </ListItem>
