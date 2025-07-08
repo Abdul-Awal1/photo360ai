@@ -84,7 +84,7 @@ const DashboardMain: React.FC = () => {
       console.log("2nd time--", fb_user_code);
       handleFBLoginWithToken();
     }
-    //  handleFBLoginWithToken();
+    // handleFBLoginWithToken();
   }, [searchParams, router]);
 
   const handleFBLogin = async () => {
@@ -124,7 +124,7 @@ const DashboardMain: React.FC = () => {
   const handleFBLoginWithToken = async () => {
     setIsLoading(true);
     const fb_user_email = localStorage.getItem("fb_user_email");
-    // const fb_user_email = "biswasalisha44@gmail.com";
+    //const fb_user_email = "biswasalisha44@gmail.com";
 
     // try {
     //   const res = await axios.get(
