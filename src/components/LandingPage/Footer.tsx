@@ -53,17 +53,16 @@ const Footer: React.FC = () => {
               Reply Master AI
             </h3>
             <ul className="space-y-3">
-              <li className="flex items-start">
+              <li className="flex items-center">
                 <MapPin
                   size={18}
                   className="mr-3 mt-1 flex-shrink-0 text-gray-500"
                 />
                 <span>
-                  DEMO DEMO DEMO
-                  {/* <br />
+                  <br />
                   Lalmatia, Mohammadpur,
                   <br />
-                  Dhaka 1207 */}
+                  Dhaka 1207
                 </span>
               </li>
               <li className="flex items-start">
@@ -71,8 +70,9 @@ const Footer: React.FC = () => {
                   size={18}
                   className="mr-3 mt-1 flex-shrink-0 text-gray-500"
                 />
-                <span>00000000000</span>
+                <span>+8801707081370</span>
               </li>
+
               <li className="flex items-start">
                 <Mail
                   size={18}
@@ -80,8 +80,9 @@ const Footer: React.FC = () => {
                 />
                 <a
                   href="mailto:info@replymaster.ai"
-                  className="hover:text-white transition-colors">
-                  info@replymaster.ai
+                  className="hover:text-white transition-colors"
+                >
+                  replymasterai@newgen-bd.com
                 </a>
               </li>
             </ul>

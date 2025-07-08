@@ -115,7 +115,7 @@ const ContactUs = () => {
                     href="tel:+1234567890"
                     className="text-blue-600 hover:text-blue-800"
                   >
-                    +88 000000000
+                    +8801707081370
                   </a>
                 </div>
               </div>
@@ -127,7 +127,7 @@ const ContactUs = () => {
                     href="mailto:support@replymasterai.com"
                     className="text-blue-600 hover:text-blue-800"
                   >
-                    support@replymasterai.com
+                    replymasterai@newgen-bd.com
                   </a>
                 </div>
               </div>
@@ -136,11 +136,9 @@ const ContactUs = () => {
                 <div>
                   <h3 className="text-xl font-bold">Our Office</h3>
                   <span>
-                    Demo Demo Demo Demo,
+                    Lalmatia, Mohammadpur,
                     <br />
-                    Demo, Demo,
-                    <br />
-                    Demo Demo
+                    Dhaka 1207
                   </span>
                 </div>
               </div>
