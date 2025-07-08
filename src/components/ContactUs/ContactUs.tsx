@@ -127,7 +127,7 @@ const ContactUs = () => {
                     href="mailto:support@replymasterai.com"
                     className="text-blue-600 hover:text-blue-800"
                   >
-                    replymasterai@newgen-bd.com
+                    info@replymaster.ai
                   </a>
                 </div>
               </div>
