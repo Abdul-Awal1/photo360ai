@@ -15,9 +15,8 @@ const HeroSection: React.FC = () => {
           Meet Your AI-Powered Facebook Page Manager.
         </h1>
         <p className="text-base sm:text-lg md:text-xl mb-10 max-w-4xl mx-auto opacity-90">
-          <strong>Reply Master AI</strong> automatically replies to comments and
-          messages, detects negative sentiment, and alerts admins — all in real
-          time.
+          <strong>Reply Master AI</strong> automatically replies to comments,
+          detects negative sentiment, and alerts admins — all in real time.
         </p>
         <div className="flex flex-col sm:flex-row justify-center space-y-4 sm:space-y-0 sm:space-x-4">
           <a href="/auth/signin" className="btn-primary">
@@ -54,12 +53,12 @@ const HeroSection: React.FC = () => {
                   </p>
                 </div>
                 <div className="flex items-center gap-4 text-xs text-gray-500 font-semibold mt-1 px-3">
-                  <button className="hover:text-blue-600 flex items-center gap-1">
+                  <span className=" flex items-center gap-1">
                     <ThumbsUp size={14} /> Like
-                  </button>
-                  <button className="hover:text-blue-600 flex items-center gap-1">
+                  </span>
+                  <span className="flex items-center gap-1">
                     <MessageSquare size={14} /> Reply
-                  </button>
+                  </span>
                   <span>3h</span>
                 </div>
 
@@ -89,12 +88,12 @@ const HeroSection: React.FC = () => {
                         </p>
                       </div>
                       <div className="flex items-center gap-4 text-xs text-gray-500 font-semibold mt-1 px-3">
-                        <button className="hover:text-blue-600 flex items-center gap-1">
+                        <span className="flex items-center gap-1">
                           <ThumbsUp size={14} /> Like
-                        </button>
-                        <button className="hover:text-blue-600 flex items-center gap-1">
+                        </span>
+                        <span className="flex items-center gap-1">
                           <MessageSquare size={14} /> Reply
-                        </button>
+                        </span>
                         <span>2h</span>
                       </div>
 
@@ -124,12 +123,12 @@ const HeroSection: React.FC = () => {
                               </p>
                             </div>
                             <div className="flex items-center gap-4 text-xs text-gray-500 font-semibold mt-1 px-3">
-                              <button className="hover:text-blue-600 flex items-center gap-1">
+                              <span className=" flex items-center gap-1">
                                 <ThumbsUp size={14} /> Like
-                              </button>
-                              <button className="hover:text-blue-600 flex items-center gap-1">
+                              </span>
+                              <span className="flex items-center gap-1">
                                 <MessageSquare size={14} /> Reply
-                              </button>
+                              </span>
                               <span>1h</span>
                             </div>
                           </div>
@@ -163,12 +162,12 @@ const HeroSection: React.FC = () => {
                   </p>
                 </div>
                 <div className="flex items-center gap-4 text-xs text-gray-500 font-semibold mt-1 px-3">
-                  <button className="hover:text-blue-600 flex items-center gap-1">
+                  <span className="flex items-center gap-1">
                     <ThumbsUp size={14} /> Like
-                  </button>
-                  <button className="hover:text-blue-600 flex items-center gap-1">
+                  </span>
+                  <span className="flex items-center gap-1">
                     <MessageSquare size={14} /> Reply
-                  </button>
+                  </span>
                   <span>1d</span>
                 </div>
 
@@ -199,12 +198,12 @@ const HeroSection: React.FC = () => {
                         </p>
                       </div>
                       <div className="flex items-center gap-4 text-xs text-gray-500 font-semibold mt-1 px-3">
-                        <button className="hover:text-blue-600 flex items-center gap-1">
+                        <span className=" flex items-center gap-1">
                           <ThumbsUp size={14} /> Like
-                        </button>
-                        <button className="hover:text-blue-600 flex items-center gap-1">
+                        </span>
+                        <span className="flex items-center gap-1">
                           <MessageSquare size={14} /> Reply
-                        </button>
+                        </span>
                         <span>22h</span>
                       </div>
                     </div>
