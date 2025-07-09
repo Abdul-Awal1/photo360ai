@@ -111,12 +111,7 @@ const ContactUs = () => {
                 <Phone className="w-8 h-8 text-blue-500" />
                 <div>
                   <h3 className="text-xl font-bold">Call Us</h3>
-                  <a
-                    href="tel:+1234567890"
-                    className="text-blue-600 hover:text-blue-800"
-                  >
-                    +8801707081370
-                  </a>
+                  <a className="text-blue-600 ">+8801707081370</a>
                 </div>
               </div>
               <div className="flex items-center gap-4 p-6 bg-gray-50 border border-gray-200 rounded-xl hover:shadow-md transition">
@@ -124,8 +119,8 @@ const ContactUs = () => {
                 <div>
                   <h3 className="text-xl font-bold">Email Us</h3>
                   <a
-                    href="mailto:info@replymaster.ai"
-                    className="text-blue-600 hover:text-blue-800"
+                    // href="mailto:info@replymaster.ai"
+                    className="text-blue-600"
                   >
                     info@replymaster.ai
                   </a>
