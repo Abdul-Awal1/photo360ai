@@ -85,7 +85,8 @@ const AdminDashboardLayout: React.FC<AdminDashboardLayoutProps> = ({
   ];
 
   const handleLogout = () => {
-    window.location.href = "/";
+    localStorage.clear();
+    window.location.replace("/");
   };
   useEffect(() => {
     const fb_user_email = localStorage.getItem("fb_user_email") || "";
