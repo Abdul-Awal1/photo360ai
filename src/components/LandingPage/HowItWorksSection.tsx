@@ -14,8 +14,7 @@ const HowItWorksSection: React.FC = () => {
     {
       number: 2,
       title: "AI Listens and Learns",
-      description:
-        "Our AI starts monitoring all comments and direct messages in real time.",
+      description: "Our AI starts monitoring all comments in real time.",
       bgColor: "bg-green-100",
       textColor: "text-green-600",
     },
