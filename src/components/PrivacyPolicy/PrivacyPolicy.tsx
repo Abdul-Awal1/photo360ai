@@ -864,7 +864,7 @@ ${
                 href="/terms"
                 className="hover:text-sky-700 dark:hover:text-sky-300 transition-colors duration-200 ease-in-out px-2 py-1 rounded-md hover:bg-sky-100 dark:hover:bg-gray-700"
               >
-                Terms and Conditions
+                Terms of Service
               </a>
               <span className="mx-1.5 text-gray-400 dark:text-gray-600">|</span>
               <a

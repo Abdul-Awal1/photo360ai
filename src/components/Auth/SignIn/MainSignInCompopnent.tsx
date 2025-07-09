@@ -71,7 +71,7 @@ const MainSignInComponent: React.FC = () => {
         <main className="flex-grow flex items-center justify-center p-4">
           <div className="w-full max-w-4xl">
             <div className="bg-white shadow-2xl rounded-xl md:grid md:grid-cols-2 overflow-hidden">
-              <div className="hidden md:flex flex-col items-center justify-center p-12 bg-gradient-to-br from-blue-500 to-indigo-600 text-white">
+              <div className="hidden md:flex flex-col items-center justify-center p-12 gradient-bg-hero text-white">
                 <MessageCircle
                   size={100}
                   className="mb-6 opacity-75"
