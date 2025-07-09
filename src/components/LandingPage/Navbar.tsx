@@ -51,7 +51,7 @@ const Navbar: React.FC = () => {
         {/* Logo / Brand */}
         <SmoothScrollLink
           href="#hero"
-          className="flex items-center gap-2 text-2xl md:text-sm lg:text-xl xl:text-2xl font-bold text-white hover:text-blue-600 transition-colors duration-300"
+          className="flex items-center gap-2 text-2xl md:text-sm lg:text-xl xl:text-2xl font-bold text-white transform hover:scale-105 transition duration-300"
         >
           {/* <img src="/images/rm.png" alt="Logo" className="w-100 h-20" /> */}
           Reply Master AI
