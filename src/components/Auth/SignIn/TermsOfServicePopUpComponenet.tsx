@@ -39,20 +39,27 @@ const ListItem: React.FC<{ children: React.ReactNode }> = ({ children }) => (
 
 const TermsOfServicePopUpComponenet: React.FC = () => {
   const companyName = "Reply Master AI";
-  const effectiveDate = "June 2, 2025"; // Use today's date if not specific
+  const effectiveDate = "July 8, 2025";
 
   return (
     <>
       {/* Header Section (adapted for within modal) */}
-      <header className="mb-6 text-center py-5 bg-gradient-to-tr from-blue-500 to-indigo-600 rounded-lg shadow-sm text-white relative overflow-hidden">
-        <div className="absolute inset-0 bg-black/15 backdrop-blur-sm opacity-80"></div>
+      <header className="mb-6 text-center py-5 bg-gradient-to-tr gradient-bg-hero rounded-lg shadow-sm text-white relative overflow-hidden">
+        <div
+          className="absolute inset-0 pattern-dots opacity-10"
+          style={{
+            backgroundImage:
+              "radial-gradient(currentColor 1px, transparent 1px)",
+            backgroundSize: "10px 10px",
+          }}
+        ></div>
         <div className="relative z-10 p-2">
           <ShieldCheckIcon className="w-12 h-12 mx-auto mb-3 text-white/90" />
           <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight mb-1 drop-shadow-md">
-            Terms of Service
+            Terms and Conditions
           </h1>
           <p className="text-white/90 text-sm sm:text-base">
-            Last Updated: {effectiveDate}
+            Effective Date: {effectiveDate}
           </p>
           <p className="mt-2 text-xs text-white/80 max-w-md mx-auto">
             Welcome to {companyName}. Your use of our services is governed by
@@ -63,488 +70,475 @@ const TermsOfServicePopUpComponenet: React.FC = () => {
 
       {/* Main Content Area */}
       <main className="space-y-8">
-        {" "}
-        {/* Adjusted spacing */}
         {/* Introduction Section */}
-        <Section title="1. Introduction" id="introduction">
+        <Section title="Introduction" id="introduction">
           <p>
-            Welcome to {companyName}! These Terms and Conditions ("Terms",
-            "Terms and Conditions") govern your use of our website,
-            applications, and services (collectively, the "Services") provided
-            by {companyName} ("us", "we", or "our"). By accessing or using our
-            Services, you acknowledge that you have read, understood, and agree
-            to be bound by these Terms. If you disagree with any part of the
-            terms, then you may not access the Service.
-          </p>
-          <p>
-            Our Services are designed to provide AI-powered Facebook Page
-            management tools, automated content generation, and insightful
-            analytics. These Terms apply to all visitors, users, and others who
-            wish to access or use the Service. Additional terms or
-            service-specific guidelines may apply and will be considered part of
-            these Terms. We encourage you to review them carefully.
+            Welcome to {companyName}! These Terms and Conditions ("Terms")
+            govern your access to and use of the {companyName} SaaS platform
+            ("Service"), an AI-powered Facebook Page Manager that automates
+            replies to comments and inbox messages, detects negative feedback,
+            and notifies administrators in real-time. By accessing or using our
+            Service, you agree to be bound by these Terms. If you do not agree
+            to these Terms, you may not use our Service. It is crucial that you
+            read these Terms carefully as they constitute a legally binding
+            agreement between you and {companyName}.
           </p>
         </Section>
+
         {/* Acceptance of Terms Section */}
-        <Section title="2. Acceptance of Terms" id="acceptance">
+        <Section title="1. Acceptance of Terms" id="acceptance">
           <p>
-            By creating an account or by accessing or using any part of our
-            Services, you explicitly represent that you have read, understood
-            and unconditionally agree to be legally bound by these Terms and
-            Conditions, including any future modifications which {companyName}{" "}
-            may make in its sole discretion. Your continued use of the Services
-            after any such changes shall constitute your consent to such
-            changes.
+            <strong>1.1. Agreement:</strong> By creating an account, accessing,
+            Browse, or otherwise using any part of the
+            {companyName} Service, you explicitly confirm that you have
+            thoroughly read, fully understood, and unequivocally agree to be
+            bound by these Terms, including any and all future modifications,
+            updates, or amendments that may be made from time to time. This
+            agreement represents a legally binding contract that outlines your
+            rights and obligations when interacting with our Service. Your
+            continued use of the Service after any changes to these Terms are
+            posted or communicated signifies your complete and unconditional
+            acceptance of the new Terms.
           </p>
           <p>
-            You affirm that you are either more than 18 years of age, or an
-            emancipated minor or possess legal parental or guardian consent, and
-            are fully able and competent to enter into the terms, conditions,
-            obligations, affirmations, representations, and warranties set forth
-            in these Terms, and to abide by and comply with these Terms. If you
-            are using the Services on behalf of an entity, organization or
-            company, you represent and warrant that you have the authority to
-            bind that organization to these Terms and you agree to be bound by
-            these Terms on behalf of that organization.
+            <strong>1.2. Eligibility:</strong> To be eligible to use the
+            Service, you must be at least 18 years old and possess the full
+            legal capacity to enter into a binding agreement. By using the
+            Service, you represent and warrant that you meet this age
+            requirement and have the legal authority to do so. If you are
+            accessing or using the Service on behalf of a company, corporation,
+            organization, government agency, or any other legal entity, you
+            further represent and warrant that you have the full legal authority
+            to bind that entity to these Terms. In such instances, the terms
+            "you" and "your" as used throughout this document will refer to that
+            entity, and you acknowledge that you are personally bound by these
+            Terms even if acting on behalf of a third party.
           </p>
         </Section>
+
         {/* Description of Services Section */}
-        <Section title="3. Description of Services" id="services">
+        <Section title="2. Description of Service" id="services">
           <p>
-            {companyName} provides a suite of services including, but not
-            limited to, automated comment moderation, AI-driven response
-            generation, content scheduling, and performance analytics for social
-            media platforms (the "Services"). We reserve the unequivocal right
-            to modify, suspend or discontinue any aspect or feature of the
-            Services at any time, with or without prior notice, for any reason
-            or no reason. This includes adding new features, removing existing
-            ones or changing access levels. You agree that {companyName} shall
-            not be liable to you or to any third party for any modification,
-            suspension or discontinuance of the Services or any part thereof.
+            {companyName} is a sophisticated and innovative
+            Software-as-a-Service (SaaS) platform meticulously engineered to
+            streamline, automate, and significantly enhance the management of
+            Facebook Pages for businesses, brands, public figures, and
+            individuals. Our Service strategically leverages cutting-edge
+            artificial intelligence technologies to automate key aspects of
+            social media interaction, thereby optimizing engagement and
+            operational efficiency. Key functionalities provided by{" "}
+            {companyName} include:
           </p>
           <ul className="list-none space-y-3 mt-4 group">
             <ListItem>
-              <strong>AI-Powered Moderation:</strong> Automated analysis and
-              filtering of comments based on user-defined criteria, sentiment
-              analysis and keyword detection.
+              <strong>2.1 Automated Replies:</strong> Our proprietary AI-powered
+              engine is designed to intelligently generate and post relevant,
+              context-aware, and human-like responses directly to comments on
+              your designated Facebook Page posts. Concurrently, it efficiently
+              handles incoming direct messages within your Facebook Page inbox,
+              providing instant, accurate, and appropriate replies to a wide
+              range of user inquiries.
             </ListItem>
             <ListItem>
-              <strong>Intelligent Response Generation:</strong> Generation of
-              contextually relevant replies using advanced AI models,
-              customizable by tone, style and predefined templates.
+              <strong>2.2 Negative Feedback Detection:</strong> The Service
+              incorporates advanced real-time sentiment analysis technology.
+              This system continuously monitors all incoming comments and
+              messages on your connected Facebook Pages for negative tones,
+              critical language, expressions of dissatisfaction, or potentially
+              damaging content.
             </ListItem>
             <ListItem>
-              <strong>Content Scheduling & Analytics:</strong> Tools for
-              planning and scheduling posts, along with a comprehensive
-              dashboard providing insights into page engagement and AI
-              performance metrics.
+              <strong>2.3 Real-time Notifications:</strong> Upon the immediate
+              detection of negative feedback, the Service sends instant,
+              real-time alerts to designated page administrators.
             </ListItem>
             <ListItem>
-              <strong>Integration Capabilities:</strong> Seamless integration
-              with popular CRM and marketing automation platforms.
+              <strong>2.4 Knowledge Base Integration:</strong> Users are
+              empowered with the ability to upload, input, and "train" the AI
+              with a custom, proprietary knowledge base. This deep integration
+              enables the AI to provide highly accurate, consistent, and
+              on-brand answers to a broad spectrum of user queries.
+            </ListItem>
+            <ListItem>
+              <strong>2.5 Analytics Dashboard:</strong> The Service provides a
+              comprehensive and intuitive analytics dashboard, offering an
+              insightful overview of your AI's performance, key engagement
+              metrics, and other relevant operational data.
+            </ListItem>
+            <ListItem>
+              <strong>2.6 Page Management Interface:</strong> {companyName}{" "}
+              includes a user-friendly and intuitive interface that facilitates
+              the secure connection, efficient management, and straightforward
+              disconnection of multiple Facebook Pages.
+            </ListItem>
+            <ListItem>
+              <strong>2.7 AI Configuration:</strong> The platform offers robust
+              and granular customization options for tailoring the AI's behavior
+              to precisely match your brand's unique voice and operational
+              needs.
+            </ListItem>
+            <ListItem>
+              <strong>
+                2.8 AI Response Handling for Diverse Content Types:
+              </strong>{" "}
+              {companyName} is designed to adapt to a wide array of content and
+              page types. Your responsibility for content generated on your
+              behalf and compliance with platform policies remains paramount.
+              <ul className="list-none space-y-2 mt-2 pl-4">
+                <ListItem>
+                  <strong>2.8.1 Handling Political Comments:</strong> For
+                  political pages, the AI responds based on your provided
+                  knowledge base and configurations. {companyName} does not
+                  endorse any political stance. You are solely responsible for
+                  ensuring AI-generated responses comply with all applicable
+                  laws and Facebook's standards.
+                </ListItem>
+                <ListItem>
+                  <strong>2.8.2 Handling Critical Page Comments:</strong> The
+                  "Negative Feedback Detection" can be configured to respond in
+                  a pre-defined manner, such as acknowledging feedback or
+                  escalating for human review.
+                </ListItem>
+                <ListItem>
+                  <strong>
+                    2.8.3 Handling Adult Page or Content Comments:
+                  </strong>{" "}
+                  {companyName} adheres to Facebook's policies prohibiting
+                  certain adult content. The AI is not designed to generate or
+                  promote inappropriate adult content. You are solely
+                  responsible for compliance with all policies and laws. Using
+                  the service for violative content may lead to account
+                  termination.
+                </ListItem>
+              </ul>
             </ListItem>
           </ul>
         </Section>
+
         {/* User Accounts Section */}
-        <Section title="4. User Accounts" id="user-accounts">
+        <Section title="3. User Accounts and Access" id="user-accounts">
           <p>
-            To access and utilize certain premium features of our Services, you
-            may be required to register for and maintain an active personal user
-            account ("Account"). When creating an Account, you covenant to:
+            <strong>3.1. Account Creation:</strong> To use the Service, you are
+            required to sign in and log in via Facebook. You agree to provide
+            accurate, current, and complete information and to maintain it.
+            Failure to do so may result in suspension or termination of your
+            account.
+          </p>
+          <p>
+            <strong>3.2. Account Security:</strong> You are solely responsible
+            for maintaining the confidentiality of your account credentials and
+            for all activities that occur under your account. You must notify{" "}
+            {companyName} immediately of any unauthorized use or security
+            breach. {companyName} is not liable for any loss or damage from your
+            failure to comply.
+          </p>
+          <p>
+            <strong>3.3. Access Tokens:</strong> Connecting your Facebook Page
+            requires granting specific permissions and providing Facebook Page
+            Access Tokens. These tokens allow the service to interact with your
+            page. You are responsible for the security of these tokens and must
+            revoke any compromised tokens through your Facebook settings.
+          </p>
+        </Section>
+
+        {/* Subscription, Fees, and Payment Section */}
+        <Section title="4. Subscription, Fees, and Payment" id="subscription">
+          <p>
+            <strong>Free Trial:</strong> Should you choose to opt for a free
+            trial, you will be granted temporary, limited access to a subset of
+            the Service's features for a specified duration. At the conclusion
+            of the trial period, your access may be terminated or converted to a
+            paid subscription if you have chosen to subscribe and provided
+            payment information.
+          </p>
+        </Section>
+
+        {/* Your Content and Data Section */}
+        <Section title="5. Your Content and Data" id="content-data">
+          <p>
+            <strong>5.1. Your Content:</strong> You retain all ownership rights
+            to the content and data you provide through the Service, including
+            Facebook comments, messages, and knowledge base information ("Your
+            Content").
+          </p>
+          <p>
+            <strong>5.2. License to Reply Master AI:</strong> You grant{" "}
+            {companyName} a worldwide, non-exclusive, royalty-free,
+            transferable, and sublicensable license to use, reproduce, and
+            display Your Content solely to operate and improve the Service. This
+            license terminates when your account is terminated, except for
+            anonymized or aggregated data.
+          </p>
+          <p>
+            <strong>5.3. AI Training:</strong> {companyName} does not use Your
+            Content to train our underlying AI models unless explicitly agreed
+            upon. Data sent to third-party AI providers like OpenAI is subject
+            to their data usage policies. We configure API calls to adhere to
+            their default privacy settings.
+          </p>
+          <p>
+            <strong>5.4. Data Accuracy:</strong> You are solely responsible for
+            the accuracy, quality, and legality of all Your Content.{" "}
+            {companyName} is not responsible for any errors or damages arising
+            from inaccurate data provided by you.
+          </p>
+        </Section>
+
+        {/* Acceptable Use Policy Section */}
+        <Section title="6. Acceptable Use Policy" id="acceptable-use">
+          <p>
+            Your use of the Service must adhere to this Acceptable Use Policy.
+            Violation may result in immediate suspension or termination of your
+            account without refund. You agree not to use the Service to:
           </p>
           <ul className="list-none space-y-3 mt-4 group">
             <ListItem>
-              Provide true, accurate, current and complete information about
-              yourself as prompted by the Service's registration form (the
-              "Registration Data").
+              Violate any applicable local, state, national, or international
+              laws or regulations.
             </ListItem>
             <ListItem>
-              Maintain and promptly update the Registration Data to keep it
-              true, accurate, current and complete. Failure to do so may result
-              in suspension or termination of your Account.
+              Engage in harmful, fraudulent, deceptive, threatening, abusive, or
+              otherwise objectionable conduct.
             </ListItem>
             <ListItem>
-              Assume full responsibility for maintaining the confidentiality of
-              your Account password and for restricting access to your computer
-              and/or Account. You are encouraged to use strong, unique
-              passwords.
+              Transmit any unsolicited or unauthorized advertising, junk mail,
+              or spam.
             </ListItem>
             <ListItem>
-              Accept full responsibility for all activities that occur under
-              your Account or password, whether or not authorized by you. This
-              includes any content posted or actions taken through your Account.
+              Impersonate any person or entity or misrepresent your affiliation.
             </ListItem>
             <ListItem>
-              Notify {companyName} immediately at [Your Security/Support Email]
-              of any unauthorized use of your Account or password or any other
-              breach of security.
-            </ListItem>
-          </ul>
-          <p className="mt-4">
-            {companyName} reserves the right to refuse registration of, or
-            cancel, an Account in its sole discretion. We will not be liable for
-            any loss or damage arising from your failure to comply with this
-            section.
-          </p>
-        </Section>
-        {/* User Conduct and Responsibilities Section */}
-        <Section title="5. User Conduct and Responsibilities" id="user-conduct">
-          <p>
-            You agree to use the Services only for lawful purposes and in a
-            manner that does not infringe the rights of, restrict or inhibit
-            anyone else's use and enjoyment of the Services. Prohibited behavior
-            includes, but is not limited to:
-          </p>
-          <ul className="list-none space-y-3 mt-4 group">
-            <ListItem>
-              Using the Service for any illegal or unauthorized purpose,
-              including violating any local, state, national or international
-              law or regulation (including, without limitation, laws regarding
-              the export of data or software to and from the US or other
-              countries).
+              Interfere with the integrity or performance of the Service or
+              attempt to discover its source code.
             </ListItem>
             <ListItem>
-              Uploading, posting, emailing, transmitting or otherwise making
-              available any content that is unlawful, harmful, threatening,
-              abusive, harassing, tortious, defamatory, vulgar, obscene,
-              libelous, invasive of another's privacy, hateful, or racially,
-              ethnically or otherwise objectionable or that promotes
-              discrimination, bigotry, racism, hatred, harassment or harm
-              against any individual or group.
+              Attempt to gain unauthorized access to the Service or its related
+              systems.
             </ListItem>
             <ListItem>
-              Impersonating any person or entity or falsely stating or otherwise
-              misrepresenting your affiliation with a person or entity,
-              including {companyName}.
+              Violate any of Facebook's Platform Policies, Terms of Service, or
+              Community Standards. You are solely responsible for ensuring your
+              use of the Service complies with all Facebook policies.
             </ListItem>
             <ListItem>
-              Transmitting any material that contains software viruses, worms,
-              Trojan horses, time bombs, cancelbots or any other computer code,
-              files or programs designed to interrupt, destroy or limit the
-              functionality of any computer software or hardware or
-              telecommunications equipment.
-            </ListItem>
-            <ListItem>
-              Interfering with or disrupting the Services or servers or networks
-              connected to the Services or disobeying any requirements,
-              procedures, policies or regulations of networks connected to the
-              Services. This includes attempting to probe, scan or test the
-              vulnerability of any {companyName} system or network or breach any
-              security or authentication measures.
-            </ListItem>
-            <ListItem>
-              Attempting to gain unauthorized access to any portion of the
-              Services, other accounts, computer systems or networks connected
-              to the Services, through hacking, password mining, or any other
-              means.
-            </ListItem>
-            <ListItem>
-              Using any automated system, including without limitation "robots,"
-              "spiders," "offline readers," or similar data gathering or
-              extraction methods to access the Service in a manner that sends
-              more request messages to the {companyName} servers than a human
-              can reasonably produce in the same period by using a conventional
-              on-line web browser (except as expressly permitted by{" "}
-              {companyName} via a robots.txt file or other mechanism).
-            </ListItem>
-            <ListItem>
-              Collecting or harvesting any personally identifiable information,
-              including account names, from the Service.
+              Generate or promote hateful, discriminatory, violent, or illegal
+              content.
             </ListItem>
           </ul>
         </Section>
+
         {/* Intellectual Property Rights Section */}
+        <Section title="7. Intellectual Property" id="intellectual-property">
+          <p>
+            <strong>7.1. Reply Master AI IP:</strong> All intellectual property
+            rights related to the Service are exclusively owned by {companyName}{" "}
+            or its licensors. You are granted a limited, non-exclusive,
+            non-transferable, revocable license to use the Service for your
+            internal business purposes as permitted by these Terms.
+          </p>
+          <p>
+            <strong>7.2. Feedback:</strong> If you provide feedback or
+            suggestions, you grant {companyName} a perpetual, irrevocable,
+            worldwide, royalty-free license to use and exploit such feedback for
+            any purpose without compensation to you.
+          </p>
+        </Section>
+
+        {/* Third-Party Services Section */}
         <Section
-          title="6. Intellectual Property Rights"
-          id="intellectual-property"
+          title="8. Third-Party Services (Facebook, OpenAI, Firebase)"
+          id="third-party"
         >
           <p>
-            The Service and its original content (excluding Content provided by
-            users), features, and functionality are and will remain the
-            exclusive property of {companyName} and its licensors. The Service
-            is protected by copyright, trademark, patent, trade secret, and
-            other intellectual property laws of both [Your Country, e.g., the
-            United States] and foreign countries. Our trademarks, logos, and
-            trade dress may not be used in connection with any product or
-            service without the prior written consent of {companyName}.
+            <strong>8.1. Facebook:</strong> The service integrates with
+            Facebook's API. Your use of Facebook is governed by its own terms
+            and policies. You are responsible for complying with all Facebook
+            policies, and {companyName} disclaims responsibility for any actions
+            taken by Facebook against your account.
           </p>
-          <p className="mt-4">
-            Subject to your compliance with these Terms, {companyName} grants
-            you a limited, non-exclusive, non-transferable, non-sublicensable,
-            revocable license to access and use the Services for your personal
-            or internal business purposes as intended through the provided
-            functionality of the Services and as permitted under these Terms.
-            This license does not include any resale or commercial use of our
-            Service or its contents; any collection and use of any product
-            listings, descriptions, or prices; any derivative use of our Service
-            or its contents; any downloading, copying, or other use of account
-            information for the benefit of any third party; or any use of data
-            mining, robots or similar data gathering and extraction tools. All
-            rights not expressly granted to you in these Terms are reserved and
-            retained by {companyName} or its licensors, suppliers, publishers,
-            rightsholders or other content providers.
-          </p>
-          <p className="mt-4">
-            You retain all ownership rights to the content you submit, post, or
-            display on or through the Services ("User Content"). By submitting
-            User Content, you grant {companyName} a worldwide, non-exclusive,
-            royalty-free, sublicensable, and transferable license to use,
-            reproduce, distribute, prepare derivative works of, display, and
-            perform the User Content in connection with the Service and{" "}
-            {companyName}'s (and its successors' and affiliates') business,
-            including for promoting and redistributing part or all of the
-            Service.
-          </p>
-        </Section>
-        {/* Termination Section */}
-        <Section title="7. Termination" id="termination">
           <p>
-            We may terminate or suspend your Account and bar access to the
-            Service immediately, without prior notice or liability, under our
-            sole discretion, for any reason whatsoever and without limitation,
-            including but not limited to a breach of the Terms. Such termination
-            may result in the forfeiture and destruction of all information
-            associated with your Account.
+            <strong>8.2. OpenAI:</strong> The service uses OpenAI's GPT-4 API
+            for AI functionalities. Your use of these features is subject to
+            OpenAI's policies. {companyName} is not responsible for the accuracy
+            or appropriateness of AI-generated content. Data sent to OpenAI is
+            governed by their policies.
           </p>
-          <p className="mt-4">
-            If you wish to terminate your Account, you may do so by following
-            the instructions on the Service, or you may contact us at [Your
-            Support Email, e.g., support@replymasterai.com] to request account
-            deletion. All provisions of the Terms which by their nature should
-            survive termination shall survive termination, including, without
-            limitation, ownership provisions, warranty disclaimers, indemnity,
-            and limitations of liability. Upon termination, your right to use
-            the Service will immediately cease. We may also, in our sole
-            discretion, and at any time discontinue providing the Service, or
-            any part thereof, with or without notice.
+          <p>
+            <strong>8.3. Firebase:</strong> The service uses Google Firebase for
+            backend services like authentication and database storage. Your data
+            stored in Firebase is subject to Google Cloud's terms and policies.
+          </p>
+          <p>
+            <strong>8.4. Disclaimer:</strong> {companyName} is an independent
+            product and is not affiliated with, endorsed by, or sponsored by
+            Facebook, OpenAI, or Google Firebase. We disclaim responsibility for
+            any service interruptions or policy changes made by these
+            third-party services.
           </p>
         </Section>
+
         {/* Disclaimers of Warranties Section */}
-        <Section title="8. Disclaimers of Warranties" id="disclaimers">
+        <Section
+          title="9. Disclaimers and Limitation of Liability"
+          id="disclaimers"
+        >
           <p className="font-semibold text-red-600 dark:text-red-400 text-base">
-            THE SERVICE IS PROVIDED ON AN "AS IS" AND "AS AVAILABLE" BASIS. YOUR
-            USE OF THE SERVICE IS AT YOUR SOLE RISK. TO THE MAXIMUM EXTENT
-            PERMITTED BY APPLICABLE LAW, THE SERVICE IS PROVIDED WITHOUT
-            WARRANTIES OF ANY KIND, WHETHER EXPRESS, IMPLIED, STATUTORY OR
-            OTHERWISE, INCLUDING, BUT NOT LIMITED TO, IMPLIED WARRANTIES OF
-            MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, TITLE, QUIET
-            ENJOYMENT, ACCURACY OR NON-INFRINGEMENT.
+            9.1. "AS IS" BASIS: THE SERVICE IS PROVIDED ON AN "AS IS" AND "AS
+            AVAILABLE" BASIS, without any warranties of any kind, whether
+            express, implied, or statutory. To the fullest extent permissible,{" "}
+            {companyName} disclaims all warranties, including implied warranties
+            of merchantability, fitness for a particular purpose, and
+            non-infringement.
           </p>
-          <p className="mt-4">
-            WITHOUT LIMITING THE FOREGOING, {companyName}, ITS SUBSIDIARIES, ITS
-            AFFILIATES, AND ITS LICENSORS DO NOT WARRANT THAT THE CONTENT IS
-            ACCURATE, RELIABLE, COMPLETE, OR CORRECT; THAT THE SERVICE WILL MEET
-            YOUR REQUIREMENTS OR EXPECTATIONS; THAT THE SERVICE WILL BE
-            AVAILABLE AT ANY PARTICULAR TIME OR LOCATION, UNINTERRUPTED, SECURE
-            OR ERROR-FREE; THAT ANY DEFECTS OR ERRORS WILL BE CORRECTED; OR THAT
-            THE SERVICE IS FREE OF VIRUSES OR OTHER HARMFUL COMPONENTS. ANY
-            CONTENT DOWNLOADED OR OTHERWISE OBTAINED THROUGH THE USE OF THE
-            SERVICE IS DOWNLOADED AT YOUR OWN RISK AND YOU WILL BE SOLELY
-            RESPONSIBLE FOR ANY DAMAGE TO YOUR COMPUTER SYSTEM OR MOBILE DEVICE
-            OR LOSS OF DATA THAT RESULTS FROM SUCH DOWNLOAD OR YOUR USE OF THE
-            SERVICE.
-          </p>
-          <p className="mt-4">
-            {companyName} DOES NOT WARRANT, ENDORSE, GUARANTEE OR ASSUME
-            RESPONSIBILITY FOR ANY PRODUCT OR SERVICE ADVERTISED OR OFFERED BY A
-            THIRD PARTY THROUGH THE SERVICE OR ANY HYPERLINKED WEBSITE OR
-            SERVICE, AND {companyName} WILL NOT BE A PARTY TO OR IN ANY WAY
-            MONITOR ANY TRANSACTION BETWEEN YOU AND THIRD-PARTY PROVIDERS OF
-            PRODUCTS OR SERVICES.
-          </p>
-        </Section>
-        {/* Limitation of Liability Section */}
-        <Section title="9. Limitation of Liability" id="limitation-liability">
-          <p className="font-semibold text-base">
-            TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, IN NO EVENT SHALL{" "}
-            {companyName}, ITS AFFILIATES, AGENTS, DIRECTORS, EMPLOYEES,
-            SUPPLIERS OR LICENSORS BE LIABLE FOR ANY INDIRECT, PUNITIVE,
-            INCIDENTAL, SPECIAL, CONSEQUENTIAL OR EXEMPLARY DAMAGES, INCLUDING
-            WITHOUT LIMITATION DAMAGES FOR LOSS OF PROFITS, GOODWILL, USE, DATA,
-            OR OTHER INTANGIBLE LOSSES, ARISING OUT OF OR RELATING TO THE USE OF
-            OR INABILITY TO USE THIS SERVICE.
-          </p>
-          <p className="mt-4">
-            Under no circumstances will {companyName} be responsible for any
-            damage, loss or injury resulting from hacking, tampering or other
-            unauthorized access or use of the Service or your account or the
-            information contained therein.
-          </p>
-          <ul className="list-none space-y-3 mt-4 group">
-            <ListItem>
-              Your access to or use of or inability to access or use the
-              Service.
-            </ListItem>
-            <ListItem>
-              Any conduct or content of any third party on the Service,
-              including without limitation, any defamatory, offensive or illegal
-              conduct of other users or third parties.
-            </ListItem>
-            <ListItem>
-              Any content obtained from the Service, including any reliance on
-              such content.
-            </ListItem>
-            <ListItem>
-              Unauthorized access, use or alteration of your transmissions or
-              content, whether based on warranty, contract, tort (including
-              negligence) or any other legal theory, whether or not we have been
-              advised of the possibility of such damage, and even if a remedy
-              set forth herein is found to have failed of its essential purpose.
-            </ListItem>
-          </ul>
           <p className="mt-4 font-semibold text-base">
-            IN NO EVENT SHALL {companyName}'S AGGREGATE LIABILITY FOR ALL CLAIMS
-            RELATING TO THE SERVICE EXCEED THE GREATER OF ONE HUNDRED U.S.
-            DOLLARS (U.S. $100.00) OR THE AMOUNTS PAID BY YOU TO {companyName}{" "}
-            FOR THE PAST THREE (3) MONTHS FOR THE SERVICES IN QUESTION, IF ANY.
-          </p>
-          <p className="mt-4">
-            This limitation of liability section applies whether the alleged
-            liability is based on contract, tort, negligence, strict liability
-            or any other basis, even if {companyName} has been advised of the
-            possibility of such damage.
+            9.2. LIMITATION OF LIABILITY: TO THE MAXIMUM EXTENT PERMITTED BY
+            APPLICABLE LAW, IN NO EVENT SHALL
+            {companyName}, its affiliates, directors, employees, or licensors be
+            liable for any indirect, incidental, special, consequential, or
+            exemplary damages, including damages for loss of profits, goodwill,
+            or data, resulting from: (a) your access to or use of or inability
+            to access or use the Service; (b) any conduct or content of any
+            third party on the Service; (c) any content obtained from the
+            Service; (d) unauthorized access, use, or alteration of your
+            transmissions or content; or (e) any other matter relating to the
+            Service. This limitation applies whether the alleged liability is
+            based on warranty, contract, tort, or any other legal theory.
           </p>
         </Section>
+
         {/* Indemnification Section */}
         <Section title="10. Indemnification" id="indemnification">
           <p>
-            You agree to defend, indemnify, and hold harmless {companyName} and
-            its licensee and licensors, and their respective employees,
-            contractors, agents, officers, and directors, from and against any
-            and all claims, damages, obligations, losses, liabilities, costs or
-            debt, and expenses (including but not limited to reasonable
-            attorney's fees), resulting from or arising out of: (a) your use and
-            access of the Service, by you or any person using your account and
-            password; (b) your violation of any term of these Terms; (c) your
-            User Content, including {companyName}'s use of your User Content in
-            accordance with these Terms; (d) your violation of any third-party
-            right, including without limitation any right of privacy, publicity
-            rights or Intellectual Property Rights; or (e) your violation of any
-            applicable law, rule or regulation; or (f) any other party’s access
-            and use of the Service with your unique username, password or other
-            appropriate security code.
+            You agree to indemnify, defend, and hold harmless {companyName}, its
+            affiliates, officers, directors, and employees from and against any
+            and all claims, liabilities, damages, and costs (including
+            reasonable attorneys' fees) arising from or related to: (a) your
+            access to or use of the Service; (b) your violation of these Terms;
+            (c) your violation of any third-party rights, including intellectual
+            property or privacy rights; (d) your breach of any applicable laws
+            or regulations; or (e) any content you make available through the
+            Service. This obligation will survive the termination of your
+            account.
           </p>
         </Section>
+
+        {/* Termination Section */}
+        <Section title="11. Termination" id="termination">
+          <p>
+            <strong>11.1. By You:</strong> You may terminate your account at any
+            time by contacting support. Termination will be effective at the end
+            of your current billing cycle, and no refunds will be provided for
+            unused subscription periods.
+          </p>
+          <p>
+            <strong>11.2. By Reply Master AI:</strong> We reserve the right to
+            suspend or terminate your access to the Service at our sole
+            discretion, without prior notice, for any reason, including a breach
+            of these Terms or violation of Facebook's policies. We may also
+            terminate your account if we discontinue the Service.
+          </p>
+          <p>
+            <strong>11.3. Effect of Termination:</strong> Upon termination, your
+            right to use the Service will cease immediately. Provisions that by
+            their nature should survive termination shall survive, including
+            ownership provisions, warranty disclaimers, indemnity, and
+            limitations of liability. Your data may be deleted after
+            termination.
+          </p>
+        </Section>
+
         {/* Governing Law and Dispute Resolution Section */}
         <Section
-          title="11. Governing Law and Dispute Resolution"
+          title="12. Governing Law and Dispute Resolution"
           id="governing-law"
         >
           <p>
-            These Terms shall be governed and construed in accordance with the
-            laws of [Your Jurisdiction, e.g., "the State of Delaware, United
-            States"], without regard to its conflict of law provisions.
+            These Terms shall be governed by the laws of your Jurisdiction,
+            without regard to its conflict of law principles. Any legal action
+            shall be brought exclusively in the courts located in your City, and
+            you consent to the jurisdiction of such courts.
           </p>
           <p className="mt-4">
-            Our failure to enforce any right or provision of these Terms will
-            not be considered a waiver of those rights. If any provision of
-            these Terms is held to be invalid or unenforceable by a court of
-            competent jurisdiction, the remaining provisions of these Terms will
-            remain in full force and effect. These Terms, together with our
-            Privacy Policy and any other legal notices published by{" "}
-            {companyName} on the Service, constitute the entire agreement
-            between us regarding our Service and supersede and replace any prior
-            agreements, oral or written, we might have had between us regarding
-            the Service.
-          </p>
-          <p className="mt-4">
-            <strong>Dispute Resolution by Binding Arbitration:</strong> PLEASE
-            READ THIS SECTION CAREFULLY AS IT AFFECTS YOUR RIGHTS. Most user
-            concerns can be resolved quickly and to the user's satisfaction by
-            emailing our support team at [Your Support Email]. In the unlikely
-            event that our support team is unable to resolve a complaint you may
-            have (or if {companyName} has not been able to resolve a dispute it
-            has with you after attempting to do so informally), we each agree to
-            resolve those disputes through binding arbitration or small claims
-            court instead of in courts of general jurisdiction. Arbitration is
-            more informal than a lawsuit in court. Arbitration uses a neutral
-            arbitrator instead of a judge or jury, allows for more limited
-            discovery than in court, and is subject to very limited review by
-            courts. Any arbitration under these Terms will take place on an
-            individual basis; class arbitrations and class actions are not
-            permitted.
-          </p>
-          <p className="mt-3">
-            The arbitration will be administered by the American Arbitration
-            Association ("AAA") under its Commercial Arbitration Rules and,
-            where applicable, the Supplementary Procedures for Consumer Related
-            Disputes, then in effect (collectively, the "AAA Rules"), as
-            modified by this Agreement. The AAA Rules are available at{" "}
-            <a
-              href="https://www.adr.org"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center text-blue-600 hover:underline"
-            >
-              www.adr.org <ExternalLinkIcon className="w-4 h-4 ml-1" />
-            </a>
-            . The arbitration shall be conducted in [Your City, Your
-            Jurisdiction], unless you and {companyName} agree otherwise.
+            <strong>12.1. Class Action Waiver:</strong> You agree that any
+            disputes will be resolved on an individual basis. You may not bring
+            a claim as a plaintiff or a class member in a class, consolidated,
+            or representative action. Class arbitrations and class actions are
+            not permitted.
           </p>
         </Section>
+
         {/* Changes to Terms Section */}
-        <Section title="12. Changes to Terms" id="changes">
+        <Section title="13. Changes to Terms" id="changes">
           <p>
-            We reserve the right, at our sole discretion, to modify or replace
-            these Terms at any time. If a revision is material (as determined in
-            our sole discretion, which we will make in good faith and using
-            common sense), we will make reasonable efforts to provide at least
-            thirty (30) days' notice prior to any new terms taking effect. What
-            constitutes a material change will be determined at our sole
-            discretion. This notice may be provided by posting the revised Terms
-            on the Service, by sending an email to the address associated with
-            your Account, or through other means we deem appropriate.
+            {companyName} reserves the right, at its sole discretion, to modify
+            or replace these Terms at any time. We will provide reasonable
+            notice of material changes by posting the updated Terms on our
+            website, through in-Service notifications, or via email. The
+            "Effective Date" at the top will indicate the latest changes.
           </p>
           <p className="mt-4">
-            By continuing to access or use our Service after any revisions
-            become effective, you agree to be bound by the revised terms. If you
-            do not agree to the new terms, in whole or in part, you are no
-            longer authorized to use the website and the Service and should
-            discontinue use immediately. It is your responsibility to check this
-            page periodically for changes.
+            Your continued access or use of the Service after the effective date
+            of any changes constitutes your binding acceptance of the revised
+            Terms. If you do not agree to the new Terms, you must stop using the
+            Service.
           </p>
         </Section>
-        {/* Contact Information Section */}
-        <Section title="13. Contact Information" id="contact">
+
+        {/* General Provisions Section */}
+        <Section title="14. General Provisions" id="general">
           <p>
-            If you have any questions, concerns or comments about these Terms
-            and Conditions or if you need to contact us for any other reason,
-            including to report any violations of these Terms, please reach out
-            through one of the following methods:
+            <strong>14.1. Force Majeure:</strong> {companyName} shall not be
+            liable for any failure or delay in performance resulting from causes
+            beyond our reasonable control, such as acts of God, war, terrorism,
+            or network infrastructure failures.
+          </p>
+          <p>
+            <strong>14.2. Severability:</strong> If any provision of these Terms
+            is held to be invalid or unenforceable, the remaining provisions
+            will remain in full force and effect.
+          </p>
+          <p>
+            <strong>14.3. Entire Agreement:</strong> These Terms constitute the
+            entire agreement between you and {companyName} regarding the Service
+            and supersede all prior agreements.
+          </p>
+          <p>
+            <strong>14.4. Non-Waiver:</strong> The failure of {companyName} to
+            assert any right or provision under these Terms shall not constitute
+            a waiver of such right or provision.
+          </p>
+        </Section>
+
+        {/* Contact Information Section */}
+        <Section title="15. Contact Information" id="contact">
+          <p>
+            If you have any questions, concerns, or require clarification
+            regarding these Terms and Conditions, please contact us at:
           </p>
           <ul className="list-none space-y-3 mt-4 group">
             <ListItem>
               <strong>Email:</strong>{" "}
               <a
-                href="mailto:[Your Legal Email, e.g., legal@replymasterai.com]"
+                href="mailto:info@replymaster.ai"
                 className="text-blue-600 hover:underline inline-flex items-center"
               >
-                {" "}
-                [Your Legal Email, e.g., legal@replymasterai.com]{" "}
+                info@replymaster.ai{" "}
                 <ExternalLinkIcon className="w-4 h-4 ml-1.5" />
               </a>
             </ListItem>
             <ListItem>
-              <strong>Website Contact Form:</strong>{" "}
+              <strong>Website:</strong>{" "}
               <a
-                href="[Link to your contact page, e.g., /contact]"
+                href="https://replymaster.ai/"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="text-blue-600 hover:underline inline-flex items-center"
               >
-                {" "}
-                [Link to your contact page, e.g., www.replymaster.ai/contact]{" "}
+                https://replymaster.ai/{" "}
                 <ExternalLinkIcon className="w-4 h-4 ml-1.5" />
               </a>
-            </ListItem>
-            <ListItem>
-              <strong>Mailing Address:</strong> [Your Company's Full Mailing
-              Address, including Street, City, State/Province, Postal Code,
-              Country]
             </ListItem>
           </ul>
-          <p className="mt-4">
-            We endeavor to respond to all inquiries in a timely and professional
-            manner.
-          </p>
         </Section>
       </main>
     </>
