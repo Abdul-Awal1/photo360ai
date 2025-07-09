@@ -30,12 +30,18 @@ const PagesManagement: React.FC<PagesManagementProps> = ({
 }) => {
   const [selectedPage, setSelectedPage] = useState(null);
   const [pageIsConnect, setPageIsConnect] = useState(false);
+  const [pageIsDisConnect, setPageIsDisConnect] = useState(false);
   const [connectingPageId, setConnectingPageId] = useState(null);
+  const [disConnectingPageId, setDisConnectingPageId] = useState(null);
+  const [confirmDisConnectingPage, setConfirmDisConnectingPage] =
+    useState(null);
 
   const handleClickConnectPage = async (page) => {
     setPageIsConnect(true);
     setConnectingPageId(page?.pageId);
     const fb_user_email = localStorage.getItem("fb_user_email");
+    //const fb_user_email = "biswasalisha44@gmail.com";
+
     // console.log("page-------------------------------------", page);
     try {
       const res = await fetch(
@@ -63,7 +69,48 @@ const PagesManagement: React.FC<PagesManagementProps> = ({
       toast.error(`An error occurred while connecting ${page.name}`);
     } finally {
       setConnectingPageId(null);
+      setDisConnectingPageId(null);
+      setConfirmDisConnectingPage(null);
     }
+  };
+  const handleClickDisconnectPage = async (pageId, pageName) => {
+    setPageIsDisConnect(true);
+    setConfirmDisConnectingPage(pageId);
+    const fb_user_email = localStorage.getItem("fb_user_email");
+    // const fb_user_email = "biswasalisha44@gmail.com";
+    // console.log("page-------------------------------------", page);
+    try {
+      const res = await fetch(
+        process.env.NEXT_PUBLIC_BACKEND_SERVER + "/api/fb/disconnect-page",
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            pageId: pageId,
+            email: fb_user_email,
+          }),
+        }
+      );
+
+      const data = await res.json();
+      if (data.success) {
+        //  console.log("page disconnected====", data);
+        toast.success(`${pageName} disconnected successfully!`);
+        setIsPageSubscribed(true);
+      } else {
+        toast.error(data.message || `Failed to disconnect ${pageName}`);
+      }
+    } catch (error) {
+      toast.error(`An error occurred while disconnecting ${pageName}`);
+    } finally {
+      setConnectingPageId(null);
+      setDisConnectingPageId(null);
+      setConfirmDisConnectingPage(null);
+    }
+  };
+  // Function to cancel delete
+  const cancelDelete = () => {
+    setDisConnectingPageId(null);
   };
   if (selectedPage) {
     return (
@@ -79,6 +126,60 @@ const PagesManagement: React.FC<PagesManagementProps> = ({
   //     setIsLoading(false);
   //   }
   // }, [pages]);
+
+  // Delete Confirmation Modal Component
+  const DeleteConfirmationModal = ({ pageId, pageName }) => (
+    <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+      <div className="bg-white rounded-lg p-6 max-w-md w-full mx-4">
+        <h3 className="text-lg font-semibold text-gray-900 mb-4">Disconnect</h3>
+        <p className="text-gray-600 mb-6">
+          Are you sure you want to disconnect {pageName.trim()}? This action
+          cannot be undone.
+        </p>
+        <div className="flex justify-end space-x-3">
+          <button
+            onClick={cancelDelete}
+            className="px-4 py-2 text-sm font-medium text-gray-700 bg-gray-200 rounded-md hover:bg-gray-300 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-500"
+          >
+            Cancel
+          </button>
+          <button
+            onClick={() => handleClickDisconnectPage(pageId, pageName)}
+            disabled={confirmDisConnectingPage === pageId}
+            className="px-4 py-2 text-sm font-medium text-white bg-red-600 rounded-md hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500 disabled:opacity-50 disabled:cursor-not-allowed flex items-center"
+          >
+            {confirmDisConnectingPage === pageId ? (
+              <>
+                <svg
+                  className="animate-spin -ml-1 mr-2 h-4 w-4 text-white"
+                  xmlns="http://www.w3.org/2000/svg"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                >
+                  <circle
+                    className="opacity-25"
+                    cx="12"
+                    cy="12"
+                    r="10"
+                    stroke="currentColor"
+                    strokeWidth="4"
+                  />
+                  <path
+                    className="opacity-75"
+                    fill="currentColor"
+                    d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
+                  />
+                </svg>
+                Disconnecting...
+              </>
+            ) : (
+              "Yes, Disconnect"
+            )}
+          </button>
+        </div>
+      </div>
+    </div>
+  );
 
   return (
     <Card>
@@ -222,14 +323,19 @@ const PagesManagement: React.FC<PagesManagementProps> = ({
                     Edit AI
                   </button> */}
                           <button
-                            onClick={() => handleClickConnectPage(page)}
+                            onClick={() =>
+                              page.isConnected
+                                ? setDisConnectingPageId(page.pageId)
+                                : handleClickConnectPage(page)
+                            }
                             className="text-green-800 hover:text-green-900 flex "
                             disabled={
-                              page.isConnected ||
+                              disConnectingPageId === page.pageId ||
                               connectingPageId === page.pageId
                             }
                           >
-                            {connectingPageId === page.pageId ? (
+                            {connectingPageId === page.pageId ||
+                            disConnectingPageId === page.pageId ? (
                               <>
                                 <svg
                                   className="animate-spin -ml-1 mr-2 h-5 w-5 text-green-800"
@@ -255,10 +361,12 @@ const PagesManagement: React.FC<PagesManagementProps> = ({
                             ) : (
                               <></>
                             )}
-                            {page.isConnected
-                              ? "Connected"
+                            {disConnectingPageId === page.pageId
+                              ? "Disconnecting... "
                               : connectingPageId === page.pageId
                               ? "Connecting... "
+                              : page.isConnected
+                              ? "Disconnect"
                               : "Connect"}{" "}
                           </button>
                         </td>
@@ -285,6 +393,16 @@ const PagesManagement: React.FC<PagesManagementProps> = ({
           pauseOnHover
           draggable
         />
+
+        {disConnectingPageId && (
+          <DeleteConfirmationModal
+            pageId={disConnectingPageId}
+            pageName={
+              pages?.find((c) => c?.pageId === disConnectingPageId)?.name ||
+              "page"
+            }
+          />
+        )}
       </div>
     </Card>
   );
