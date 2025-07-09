@@ -59,11 +59,11 @@ const DashboardOverview: React.FC<DashboardOverviewProps> = ({
           Dashboard Overview
         </h2>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-1 lg:grid-cols-2 2xl:grid-cols-4 gap-6">
           {/* Total Connected Pages */}
           <div className="bg-white p-6 rounded-lg shadow-md border-l-4 border-blue-500 flex flex-col justify-between">
-            <div className="flex justify-between items-start">
-              <h3 className="text-base font-semibold text-gray-600 truncate">
+            <div className="flex justify-between items-start gap-5">
+              <h3 className="ttext-base font-semibold text-gray-600 whitespace-normal break-words">
                 Total Connected Pages
               </h3>
               <IoDocumentsOutline className="w-8 h-8 text-blue-500 flex-shrink-0" />
@@ -75,8 +75,8 @@ const DashboardOverview: React.FC<DashboardOverviewProps> = ({
 
           {/* Comments Processed */}
           <div className="bg-white p-6 rounded-lg shadow-md border-l-4 border-purple-500 flex flex-col justify-between">
-            <div className="flex justify-between items-start">
-              <h3 className="text-base font-semibold text-gray-600 truncate">
+            <div className="flex justify-between items-start gap-5">
+              <h3 className="text-base font-semibold text-gray-600 whitespace-normal break-words">
                 Comments Processed (7d)
               </h3>
               <FaRegCommentDots className="w-8 h-8 text-purple-500 flex-shrink-0" />
@@ -88,8 +88,8 @@ const DashboardOverview: React.FC<DashboardOverviewProps> = ({
 
           {/* AI Replies */}
           <div className="bg-white p-6 rounded-lg shadow-md border-l-4 border-green-500 flex flex-col justify-between">
-            <div className="flex justify-between items-start">
-              <h3 className="text-base font-semibold text-gray-600 truncate">
+            <div className="flex justify-between items-start gap-5">
+              <h3 className="text-base font-semibold text-gray-600 whitespace-normal break-words">
                 AI Replies (7d)
               </h3>
               <FaWandMagicSparkles className="w-8 h-8 text-green-500 flex-shrink-0" />
@@ -101,8 +101,8 @@ const DashboardOverview: React.FC<DashboardOverviewProps> = ({
 
           {/* Negative Comments Flagged */}
           <div className="bg-white p-6 rounded-lg shadow-md border-l-4 border-red-500 flex flex-col justify-between">
-            <div className="flex justify-between items-start">
-              <h3 className="text-base font-semibold text-gray-600 truncate">
+            <div className="flex justify-between items-start gap-5">
+              <h3 className="text-base font-semibold text-gray-600 whitespace-normal break-words">
                 Negative Comments Flagged
               </h3>
               <FaTimesCircle className="w-8 h-8 text-red-500 flex-shrink-0" />

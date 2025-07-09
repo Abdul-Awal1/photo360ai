@@ -42,21 +42,25 @@ const AboutUs = () => {
       name: "Md. Nayeem Sagor",
       role: "AI Engineer",
       imageUrl: "https://placehold.co/400x400/A9CCE3/000000?text=Sagor",
+      description: "Bridges front-end, back-end, and AI",
     },
     {
       name: "Marziah Khanam",
       role: "AI Engineer",
-      imageUrl: "https://placehold.co/400x400/A9CCE3/000000?text=Marzia",
+      imageUrl: "https://placehold.co/400x400/A9CCE3/000000?text=Marziah",
+      description: "Bridges front-end, back-end, and AI",
     },
     {
       name: "Md Abdul Awal",
       role: "AI Engineer",
       imageUrl: "https://placehold.co/400x400/A9CCE3/000000?text=Awal",
+      description: "Bridges front-end, back-end, and AI",
     },
     {
       name: "Sayem Biswas",
       role: "AI Engineer",
       imageUrl: "https://placehold.co/400x400/A9CCE3/000000?text=Sayem",
+      description: "Builds smart models with precision.",
     },
     {
       name: "Ninad Hossain",

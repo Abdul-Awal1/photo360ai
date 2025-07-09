@@ -14,7 +14,7 @@ const FAQsSection: React.FC = () => {
         "Reply Master AI is powered by advanced technology and is trained on your specific business knowledge base, ensuring highly relevant and accurate replies. You can also fine-tune its response tone and content.",
     },
     {
-      question: "Can I still manually reply to comments and messages?",
+      question: "Can I still manually reply to comments?",
       answer:
         "Absolutely! Reply Master AI works alongside your team. You have full control and can always step in to reply manually or take over conversations at any time. Our system is designed for seamless human-AI collaboration.",
     },
@@ -26,7 +26,7 @@ const FAQsSection: React.FC = () => {
     {
       question: "What kind of analytics does the dashboard provide?",
       answer:
-        "The dashboard provides insights into total comments and messages processed, AI reply rates, sentiment breakdown (positive, neutral, negative), and a detailed log of interactions. This helps you understand engagement trends and AI performance.",
+        "The dashboard provides insights into total comments processed, AI reply rates, sentiment breakdown (positive, neutral, negative), and a detailed log of interactions. This helps you understand engagement trends and AI performance.",
     },
     {
       question: "Is there a free trial available?",
