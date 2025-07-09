@@ -209,7 +209,6 @@ const Footer: React.FC = () => {
                 placeholder="Your Email"
                 className="w-full rounded-l-md bg-gray-800 px-4 py-2 text-sm text-white border border-transparent   transition duration-200"
               />
-
               <button className="bg-blue-600 hover:bg-blue-700 rounded-r-md px-4 py-2 transition-colors">
                 <Send size={20} className="text-white" />
               </button>

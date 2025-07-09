@@ -178,8 +178,9 @@ const AdminDashboardLayout: React.FC<AdminDashboardLayoutProps> = ({
           </button>
 
           <div className="mt-6 text-sm text-gray-400 border-t border-gray-700 pt-4">
-            <p>&copy; {new Date().getFullYear()} Dashboard</p>
-            <p>Version 1.0</p>
+            <p>&copy; Reply Master AI 1.0</p>
+            {/* <p>Version 1.0</p> */}
+            {/* {new Date().getFullYear()} */}
           </div>
         </div>
 

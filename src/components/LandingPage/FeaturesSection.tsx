@@ -13,9 +13,9 @@ const FeaturesSection: React.FC = () => {
   const features = [
     {
       icon: <MessageSquare size={48} className="text-blue-600 mb-4" />,
-      title: "AI Auto-Reply for Comments & Inbox",
+      title: "AI Auto-Reply for Comments",
       description:
-        "Our advanced AI instantly generates human-like, context-aware replies to every comment and message. Never miss a beat!",
+        "Our advanced AI instantly generates human-like, context-aware replies to every comment. Never miss a beat!",
     },
     {
       icon: <AlertTriangle size={48} className="text-red-600 mb-4" />,
