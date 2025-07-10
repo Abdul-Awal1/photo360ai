@@ -311,7 +311,7 @@ const PostListComponent: React.FC<PageData> = ({ page, onBack }) => {
                             colSpan="5"
                             className="text-center py-8 text-gray-500"
                           >
-                            No posts found for this page.
+                            New posts will appear here.
                           </td>
                         </tr>
                       )}
