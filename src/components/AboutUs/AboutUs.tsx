@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 
 // Intersection Observer Hook
 const useIntersectionObserver = (options) => {
@@ -112,6 +113,22 @@ const AboutUs = () => {
 
   return (
     <div className="min-h-screen bg-gray-50 text-gray-800 font-inter">
+      <nav className="gradient-bg-hero shadow-md py-4 z-50 sticky top-0">
+        <div className="container mx-auto flex justify-between items-center px-4">
+          <Link
+            href="/"
+            className="flex items-center gap-2 text-lg lg:text-xl xl:text-2xl font-bold text-white transform hover:scale-105 transition duration-300"
+          >
+            Reply Master AI
+          </Link>
+          <Link
+            href="/"
+            className="text-sm lg:text-xl xl:text-xl text-white hover:underline"
+          >
+            Back to Home
+          </Link>
+        </div>
+      </nav>
       {/* Hero */}
       <section className="gradient-bg-hero text-white py-24 md:py-32 text-center shadow-xl rounded-b-3xl">
         <div className="container mx-auto px-4 animate-fade-in-up">
