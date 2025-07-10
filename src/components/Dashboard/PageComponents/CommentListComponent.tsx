@@ -83,12 +83,12 @@ const CommentListComponent: React.FC<postData> = ({ post, onBack }) => {
           await getCommentsListsByPostId(post);
         }, 5000);
       } else {
-        toast.success(data.message || "Failed to reply comment");
+        toast.error(data.message || "Failed to reply comment");
 
         //setIsLoading(false);
       }
     } catch (error) {
-      toast.success("An error occurred while replying the comment");
+      toast.error("An error occurred while replying the comment");
     } finally {
       setAiReplySendLoading(null);
       setActiveReplyIndex(null); // Close the reply box

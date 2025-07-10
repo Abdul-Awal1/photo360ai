@@ -2,6 +2,10 @@
 
 import { PlusCircle } from "lucide-react";
 import React, { useState, useEffect, useRef } from "react";
+import { toast } from "react-toastify";
+import { ToastContainer } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
+import SkeletonList from "../Dashboard/Loader/SkeletonList";
 
 const Blog = () => {
   // State for mobile navigation menu
@@ -25,78 +29,80 @@ const Blog = () => {
   const [db, setDb] = useState(null);
   const [userId, setUserId] = useState(null);
   const [isAuthReady, setIsAuthReady] = useState(false);
+  const [initialPosts, setInitialPosts] = useState([]);
+  const [isLoading, setIsLoading] = useState(true);
 
   // Initial hardcoded blog posts
-  const initialPosts = [
-    {
-      id: 1,
-      title: "How AI is Transforming Your Facebook Page Management",
-      excerpt:
-        "Leverage the power of AI to save time and effort in managing your Facebook page. Learn about automated replies, negative comment detection, and more.",
-      imageUrl: "https://placehold.co/600x400/AED6F1/000000?text=AI+Management",
-      author: "Reply Master Team",
-      date: "2025-06-15",
-    },
-    {
-      id: 2,
-      title: "Why Instant Customer Response Matters for Your Business",
-      excerpt:
-        "In today's fast-paced digital world, immediacy is key. Discover how quick responses improve customer satisfaction and retention.",
-      imageUrl:
-        "https://placehold.co/600x400/D4EFDF/000000?text=Customer+Response",
-      author: "John Doe",
-      date: "2025-06-10",
-    },
-    {
-      id: 3,
-      title: "Handling Negative Comments: How AI Can Help",
-      excerpt:
-        "Dealing with negative feedback can be challenging. Learn how our AI helps protect your brand and resolve issues quickly.",
-      imageUrl:
-        "https://placehold.co/600x400/FADBD8/000000?text=Negative+Comments",
-      author: "Jane Smith",
-      date: "2025-06-05",
-    },
-    {
-      id: 4,
-      title: "Boost Your Facebook Engagement: AI's Secret Tips",
-      excerpt:
-        "Looking for more engagement on your Facebook page? Utilize AI-powered strategies that can increase the reach and impact of your posts.",
-      imageUrl:
-        "https://placehold.co/600x400/D6DBDF/000000?text=Engagement+Tips",
-      author: "Reply Master Team",
-      date: "2025-05-30",
-    },
-    {
-      id: 5,
-      title: "Part 2: Optimizing Your Social Media Strategy with AI Tools",
-      excerpt:
-        "A deeper dive into using AI tools to enhance your social media presence. From analytics to content generation.",
-      imageUrl:
-        "https://placehold.co/600x400/C39BD3/000000?text=Social+Media+AI",
-      author: "Ahmed Chowdhury",
-      date: "2025-05-25",
-    },
-    {
-      id: 6,
-      title: "Future of Customer Service: Automated and Personalized",
-      excerpt:
-        "The future of customer service is closer than you think. Explore how AI enables personalized and efficient support.",
-      imageUrl: "https://placehold.co/600x400/A2D9CE/000000?text=Future+CS",
-      author: "Farzana Begum",
-      date: "2025-05-20",
-    },
-  ];
+  // const initialPosts = [
+  //   {
+  //     id: 1,
+  //     title: "How AI is Transforming Your Facebook Page Management",
+  //     excerpt:
+  //       "Leverage the power of AI to save time and effort in managing your Facebook page. Learn about automated replies, negative comment detection, and more.",
+  //     imageUrl: "https://placehold.co/600x400/AED6F1/000000?text=AI+Management",
+  //     author: "Reply Master Team",
+  //     date: "2025-06-15",
+  //   },
+  //   {
+  //     id: 2,
+  //     title: "Why Instant Customer Response Matters for Your Business",
+  //     excerpt:
+  //       "In today's fast-paced digital world, immediacy is key. Discover how quick responses improve customer satisfaction and retention.",
+  //     imageUrl:
+  //       "https://placehold.co/600x400/D4EFDF/000000?text=Customer+Response",
+  //     author: "John Doe",
+  //     date: "2025-06-10",
+  //   },
+  //   {
+  //     id: 3,
+  //     title: "Handling Negative Comments: How AI Can Help",
+  //     excerpt:
+  //       "Dealing with negative feedback can be challenging. Learn how our AI helps protect your brand and resolve issues quickly.",
+  //     imageUrl:
+  //       "https://placehold.co/600x400/FADBD8/000000?text=Negative+Comments",
+  //     author: "Jane Smith",
+  //     date: "2025-06-05",
+  //   },
+  //   {
+  //     id: 4,
+  //     title: "Boost Your Facebook Engagement: AI's Secret Tips",
+  //     excerpt:
+  //       "Looking for more engagement on your Facebook page? Utilize AI-powered strategies that can increase the reach and impact of your posts.",
+  //     imageUrl:
+  //       "https://placehold.co/600x400/D6DBDF/000000?text=Engagement+Tips",
+  //     author: "Reply Master Team",
+  //     date: "2025-05-30",
+  //   },
+  //   {
+  //     id: 5,
+  //     title: "Part 2: Optimizing Your Social Media Strategy with AI Tools",
+  //     excerpt:
+  //       "A deeper dive into using AI tools to enhance your social media presence. From analytics to content generation.",
+  //     imageUrl:
+  //       "https://placehold.co/600x400/C39BD3/000000?text=Social+Media+AI",
+  //     author: "Ahmed Chowdhury",
+  //     date: "2025-05-25",
+  //   },
+  //   {
+  //     id: 6,
+  //     title: "Future of Customer Service: Automated and Personalized",
+  //     excerpt:
+  //       "The future of customer service is closer than you think. Explore how AI enables personalized and efficient support.",
+  //     imageUrl: "https://placehold.co/600x400/A2D9CE/000000?text=Future+CS",
+  //     author: "Farzana Begum",
+  //     date: "2025-05-20",
+  //   },
+  // ];
 
   const [blogPosts, setBlogPosts] = useState(initialPosts); // State to hold current blog posts
 
   // Pagination State and Logic
   const [currentPage, setCurrentPage] = useState(1); // Current page number
   const postsPerPage = 3; // Number of posts to display per page
-  const totalPages = Math.ceil(blogPosts.length / postsPerPage); // Calculate total pages
+  const totalPages = Math.ceil(initialPosts.length / postsPerPage); // Calculate total pages
   const indexOfLastPost = currentPage * postsPerPage;
   const indexOfFirstPost = indexOfLastPost - postsPerPage;
-  const currentPosts = blogPosts.slice(indexOfFirstPost, indexOfLastPost); // Posts for the current page
+  const currentPosts = initialPosts.slice(indexOfFirstPost, indexOfLastPost); // Posts for the current page
 
   // Function to navigate to a specific page
   const goToPage = (page) => {
@@ -115,6 +121,13 @@ const Blog = () => {
     setTimeout(() => {
       setIsModalClosing(false);
       setIsModalOpen(false);
+      // Reset modal form fields and close the modal
+      setModalEmail("");
+      setModalUsername("");
+      setModalTitle("");
+      setModalDescription("");
+      setModalImageSrc(null);
+      setModalError("");
     }, 300); // Matches the CSS transition duration
   };
 
@@ -154,28 +167,135 @@ const Blog = () => {
     if (!modalEmail) {
       setModalError("Email is a required field.");
       return;
+    } else if (!modalUsername) {
+      setModalError("User Name is a required field.");
+      return;
+    } else if (!modalTitle) {
+      setModalError("Blog Title is a required field.");
+      return;
+    } else if (!modalDescription) {
+      setModalError("Description is a required field.");
+      return;
     }
 
-    // Create a new blog post object
-    const newPost = {
-      title: modalTitle || "Untitled Post", // Default title if not provided
-      excerpt: modalDescription || "No description provided.", // Default description
-      imageUrl:
-        modalImageSrc ||
-        `https://placehold.co/600x400/cccccc/000000?text=No+Image`, // Placeholder if no image
-      author: modalUsername || "Anonymous", // Default author
-    };
+    fetch(`${process.env.NEXT_PUBLIC_BACKEND_SERVER}/api/v1/blog/add-blog`, {
+      method: "POST",
+      //credentials: "include", // correct placement
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        email: modalEmail,
+        username: modalUsername,
+        title: modalTitle,
+        description: modalDescription,
+        photo:
+          modalImageSrc ||
+          `https://placehold.co/600x400/cccccc/000000?text=${modalTitle}`,
+      }), // body must be a JSON string
+    })
+      .then(async (response) => {
+        if (!response.ok) {
+          // Parse the error response body
+          const errorData = await response.json();
+          throw { status: response.status, data: errorData };
+        }
+        return response.json();
+      })
+      .then((data) => {
+        console.log("reload test", data);
+        if (data.status === 200) {
+          setIsLoading(true);
+          getBlogPostList();
+          setCurrentPage(1);
+          setModalEmail("");
+          setModalUsername("");
+          setModalTitle("");
+          setModalDescription("");
+          setModalImageSrc(null);
+          setModalError("");
+          handleCloseModal();
 
-    addBlogPost(newPost); // Call the function to add the post to the main blogPosts state
+          toast.success(data.message || "Blog added successfully!");
+        } else {
+          toast.error(data.message || "Failed to add blog");
+        }
+      })
+      .catch((error) => {
+        console.error("Error object caught:", error);
+
+        if (error.data && error.data.error) {
+          // Shows the backend validation error
+          toast.error(error.data.error);
+        } else if (error.data && error.data.message) {
+          toast.error(error.data.message);
+        } else if (error.message) {
+          toast.error(error.message);
+        } else {
+          toast.error("Failed to add blog");
+        }
+      });
+
+    // // Create a new blog post object
+    // const newPost = {
+    //   title: modalTitle || "Untitled Post", // Default title if not provided
+    //   excerpt: modalDescription || "No description provided.", // Default description
+    //   imageUrl:
+    //     modalImageSrc ||
+    //     `https://placehold.co/600x400/cccccc/000000?text=${modalTitle}`, // Placeholder if no image
+    //   author: modalUsername || "Anonymous", // Default author
+    // };
+
+    //addBlogPost(newPost); // Call the function to add the post to the main blogPosts state
 
     // Reset modal form fields and close the modal
-    setModalEmail("");
-    setModalUsername("");
-    setModalTitle("");
-    setModalDescription("");
-    setModalImageSrc(null);
-    setModalError("");
-    handleCloseModal();
+    // setModalEmail("");
+    // setModalUsername("");
+    // setModalTitle("");
+    // setModalDescription("");
+    // setModalImageSrc(null);
+    // setModalError("");
+    // handleCloseModal();
+  };
+
+  useEffect(() => {
+    if (modalError) {
+      const timer = setTimeout(() => setModalError(""), 2000);
+      return () => clearTimeout(timer);
+    }
+  }, [modalError]);
+
+  useEffect(() => {
+    getBlogPostList();
+  }, []);
+
+  const getBlogPostList = async () => {
+    // Build URL with query parameters
+    const url = new URL(
+      `${process.env.NEXT_PUBLIC_BACKEND_SERVER}/api/v1/blog/get-all-blog-public`
+    );
+    try {
+      const response = await fetch(url.toString(), {
+        method: "GET",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        // No body in GET requests
+      });
+
+      if (!response.ok) {
+        setIsLoading(false);
+        throw new Error(`HTTP error! status: ${response.status}`);
+      }
+
+      const data = await response.json();
+      console.log("blog++", data?.data);
+      setInitialPosts(data?.data);
+      setIsLoading(false);
+    } catch (error) {
+      setIsLoading(false);
+      console.error("Error fetching post lists by pageId:", error);
+    }
   };
 
   // Function to add a new blog post to the state (used by the modal)
@@ -270,10 +390,10 @@ const Blog = () => {
                         alt="Cover preview"
                         className="w-full h-auto object-cover mx-auto rounded-md mb-4 max-h-64"
                       />
-                      <p className="text-sm text-gray-600 mb-4">
+                      {/* <p className="text-sm text-gray-600 mb-4">
                         A cropper tool would be implemented here to finalize the
                         image.
-                      </p>
+                      </p> */}
                     </div>
                   ) : (
                     <div className="text-gray-500 flex flex-col items-center justify-center h-full">
@@ -299,7 +419,7 @@ const Blog = () => {
                     type="file"
                     ref={fileInputRef}
                     onChange={handleFileSelectModal}
-                    accept="image/png, image/jpeg"
+                    accept="image/png, image/jpeg, image/jpg"
                     className="hidden"
                   />
                   <button
@@ -322,21 +442,24 @@ const Blog = () => {
                   />
                   <input
                     type="text"
-                    placeholder="Username"
+                    placeholder="Username (required)"
+                    required
                     value={modalUsername}
                     onChange={(e) => setModalUsername(e.target.value)}
                     className="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition"
                   />
                   <input
                     type="text"
-                    placeholder="Blog Title"
+                    placeholder="Blog Title (required)"
+                    required
                     value={modalTitle}
                     onChange={(e) => setModalTitle(e.target.value)}
                     className="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition"
                   />
                   <textarea
-                    placeholder="Blog Description"
+                    placeholder="Blog Description (required)"
                     value={modalDescription}
+                    required
                     onChange={(e) => setModalDescription(e.target.value)}
                     rows="6"
                     className="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition"
@@ -382,16 +505,18 @@ const Blog = () => {
 
             <div className="p-6 md:p-8 overflow-y-auto flex-grow">
               <img
-                src={selectedPost.imageUrl}
+                src={selectedPost.photo}
                 alt={selectedPost.title}
                 className="w-full h-64 object-cover rounded-lg mb-6"
               />
               <div className="flex justify-between items-center text-gray-600 text-sm mb-4">
-                <span>By: {selectedPost.author}</span>
-                <span>Date: {selectedPost.date}</span>
+                <span>By: {selectedPost.username}</span>
+                <span>
+                  Date: {new Date(selectedPost.createdAt).toLocaleString()}
+                </span>
               </div>
               <p className="text-gray-700 leading-relaxed whitespace-pre-wrap">
-                {selectedPost.excerpt}
+                {selectedPost.description}
               </p>
             </div>
 
@@ -433,81 +558,112 @@ const Blog = () => {
               Write a Blog
             </button>
           </div>
-          {/* Grid for displaying blog posts */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {currentPosts.map((post) => (
-              <div
-                key={post.id}
-                className="bg-white rounded-xl shadow-lg overflow-hidden transform hover:-translate-y-2 transition-all duration-300 hover:shadow-2xl"
-              >
-                <img
-                  src={post.imageUrl}
-                  alt={post.title}
-                  className="w-full h-48 object-cover"
-                />
-                <div className="p-6">
-                  <h3 className="text-xl font-semibold text-gray-800 mb-2 h-14 overflow-hidden">
-                    {post.title}
-                  </h3>
-                  <p className="text-gray-600 text-sm mb-4 h-20 overflow-hidden">
-                    {post.excerpt}
-                  </p>
-                  <div className="flex justify-between items-center text-gray-500 text-xs mb-4">
-                    <span>{post.author}</span>
-                    <span>{post.date}</span>
+          {isLoading ? (
+            <>
+              <SkeletonList />
+            </>
+          ) : (
+            <>
+              {currentPosts.length > 0 ? (
+                <>
+                  {" "}
+                  {/* Grid for displaying blog posts */}
+                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    {currentPosts.map((post) => (
+                      <div
+                        key={post.id}
+                        className="bg-white rounded-xl shadow-lg overflow-hidden transform hover:-translate-y-2 transition-all duration-300 hover:shadow-2xl"
+                      >
+                        <img
+                          src={post.photo}
+                          alt={post.title}
+                          className="w-full h-48 object-cover"
+                        />
+                        <div className="p-6">
+                          <h3 className="text-xl font-semibold text-gray-800 mb-2 h-14 overflow-hidden">
+                            {post.title}
+                          </h3>
+                          <p className="text-gray-600 text-sm mb-4 h-20 overflow-hidden">
+                            {post.description}
+                          </p>
+                          <div className="flex justify-between items-center text-gray-500 text-xs mb-4">
+                            <span>{post.username}</span>
+                            <span>
+                              {new Date(post.createdAt).toLocaleString()}
+                            </span>
+                          </div>
+                          <button
+                            onClick={() => handleReadMoreClick(post)}
+                            className="inline-block bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700 transition duration-300"
+                          >
+                            Read More
+                          </button>
+                        </div>
+                      </div>
+                    ))}
                   </div>
-                  <button
-                    onClick={() => handleReadMoreClick(post)}
-                    className="inline-block bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700 transition duration-300"
-                  >
-                    Read More
-                  </button>
-                </div>
-              </div>
-            ))}
-          </div>
-          {/* Pagination Controls */}
-          <div className="flex justify-center mt-16 space-x-2 flex-wrap">
-            <button
-              onClick={() => goToPage(currentPage - 1)}
-              disabled={currentPage === 1}
-              className={`px-4 py-2 rounded-md border text-blue-600 transition-colors ${
-                currentPage === 1
-                  ? "opacity-50 cursor-not-allowed bg-gray-200"
-                  : "hover:bg-blue-100 border-blue-400"
-              }`}
-            >
-              Previous
-            </button>
+                  {/* Pagination Controls */}
+                  <div className="flex justify-center mt-16 space-x-2 flex-wrap">
+                    <button
+                      onClick={() => goToPage(currentPage - 1)}
+                      disabled={currentPage === 1}
+                      className={`px-4 py-2 rounded-md border text-blue-600 transition-colors ${
+                        currentPage === 1
+                          ? "opacity-50 cursor-not-allowed bg-gray-200"
+                          : "hover:bg-blue-100 border-blue-400"
+                      }`}
+                    >
+                      Previous
+                    </button>
 
-            {[...Array(totalPages)].map((_, i) => (
-              <button
-                key={i + 1}
-                onClick={() => goToPage(i + 1)}
-                className={`px-4 py-2 rounded-md border transition-colors ${
-                  currentPage === i + 1
-                    ? "bg-blue-600 text-white border-blue-600"
-                    : "text-blue-600 hover:bg-blue-100 border-blue-400"
-                }`}
-              >
-                {i + 1}
-              </button>
-            ))}
+                    {[...Array(totalPages)].map((_, i) => (
+                      <button
+                        key={i + 1}
+                        onClick={() => goToPage(i + 1)}
+                        className={`px-4 py-2 rounded-md border transition-colors ${
+                          currentPage === i + 1
+                            ? "bg-blue-600 text-white border-blue-600"
+                            : "text-blue-600 hover:bg-blue-100 border-blue-400"
+                        }`}
+                      >
+                        {i + 1}
+                      </button>
+                    ))}
 
-            <button
-              onClick={() => goToPage(currentPage + 1)}
-              disabled={currentPage === totalPages}
-              className={`px-4 py-2 rounded-md border text-blue-600 transition-colors ${
-                currentPage === totalPages
-                  ? "opacity-50 cursor-not-allowed bg-gray-200"
-                  : "hover:bg-blue-100 border-blue-400"
-              }`}
-            >
-              Next
-            </button>
-          </div>
+                    <button
+                      onClick={() => goToPage(currentPage + 1)}
+                      disabled={currentPage === totalPages}
+                      className={`px-4 py-2 rounded-md border text-blue-600 transition-colors ${
+                        currentPage === totalPages
+                          ? "opacity-50 cursor-not-allowed bg-gray-200"
+                          : "hover:bg-blue-100 border-blue-400"
+                      }`}
+                    >
+                      Next
+                    </button>
+                  </div>
+                </>
+              ) : (
+                <>
+                  {" "}
+                  <p className="text-gray-500 text-center py-8">
+                    No blog found.
+                  </p>
+                </>
+              )}
+            </>
+          )}
         </div>
       </section>
+      <ToastContainer
+        position="top-right"
+        autoClose={3000}
+        hideProgressBar={false}
+        newestOnTop={true}
+        closeOnClick
+        pauseOnHover
+        draggable
+      />
     </div>
   );
 };
