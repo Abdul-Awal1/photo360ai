@@ -8,6 +8,7 @@ import {
   ExternalLinkIcon,
 } from "lucide-react"; // Using lucide-react for icons
 import { useEffect, useState } from "react"; // For handling scroll and active nav item
+import Link from "next/link";
 
 // Helper component for each section to maintain consistent styling
 const Section = ({ title, children, id }) => (
@@ -94,9 +95,27 @@ export default function TermsAndConditionsPage() {
 
   return (
     <>
+      <nav className="gradient-bg-hero shadow-md py-4 z-50 sticky top-0">
+        <div className="container mx-auto flex justify-between items-center px-4">
+          <Link
+            href="/"
+            className="flex items-center gap-2 text-lg lg:text-xl xl:text-2xl font-bold text-white transform hover:scale-105 transition duration-300"
+          >
+            Reply Master AI
+          </Link>
+          <Link
+            href="/"
+            className="text-sm lg:text-xl xl:text-xl text-white hover:underline"
+          >
+            Back to Home
+          </Link>
+        </div>
+      </nav>
       {/* Main container */}
+
       <div className="min-h-screen bg-gradient-to-br from-sky-50 via-indigo-50 to-purple-100 dark:from-gray-900 dark:via-sky-900 dark:to-indigo-950 text-gray-800 dark:text-gray-200 font-inter p-4 sm:p-6 md:p-8 selection:bg-sky-300 selection:text-sky-900 dark:selection:bg-sky-700 dark:selection:text-white">
         {/* Floating Navigation for Larger Screens */}
+
         <nav
           className={`hidden lg:block fixed top-1/5 left-8 w-99 p-6 bg-white/70 dark:bg-gray-800/70 backdrop-blur-lg rounded-2xl shadow-2xl z-50 border border-gray-200 dark:border-gray-700/50 transition-all duration-500 ease-out ${
             isNavVisible
@@ -861,10 +880,10 @@ ${
                 <ListItem>
                   <strong>Email:</strong>{" "}
                   <a
-                    href="mailto:info@replymaster.ai"
+                    href="mailto:support@replymaster.ai"
                     className="text-sky-600 hover:text-sky-700 dark:text-sky-400 dark:hover:text-sky-300 underline inline-flex items-center group-hover:text-sky-700"
                   >
-                    info@replymaster.ai
+                    support@replymaster.ai
                     <ExternalLinkIcon className="w-4 h-4 ml-1.5 transition-transform duration-200 group-hover:scale-110" />
                   </a>
                 </ListItem>
