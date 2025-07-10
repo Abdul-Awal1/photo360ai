@@ -6,7 +6,7 @@ import { toast } from "react-toastify";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import SkeletonList from "../Dashboard/Loader/SkeletonList";
-
+import Link from "next/link";
 const Blog = () => {
   // State for mobile navigation menu
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -343,328 +343,349 @@ const Blog = () => {
     };
   }, [isReadMoreModalOpen]);
   return (
-    <div className="min-h-screen flex flex-col bg-gray-50 font-sans">
-      {/* Blog Writer Modal content (conditionally rendered) */}
-      {isModalOpen && (
-        <div
-          className={`fixed inset-0 bg-black bg-opacity-60 flex justify-center items-center z-50 p-4 transition-opacity duration-300 ${
-            isModalOpen ? "opacity-100" : "opacity-0"
-          } ${isModalClosing ? "opacity-0" : ""}`}
-        >
-          <div
-            className={`bg-white rounded-xl shadow-2xl w-full max-w-4xl max-h-full flex flex-col transition-transform duration-300 ${
-              isModalOpen ? "scale-100" : "scale-95"
-            } ${isModalClosing ? "scale-95" : ""}`}
+    <>
+      <nav className="gradient-bg-hero shadow-md py-4 z-50 sticky top-0">
+        <div className="container mx-auto flex justify-between items-center px-4">
+          <Link
+            href="/"
+            className="flex items-center gap-2 text-lg lg:text-xl xl:text-2xl font-bold text-white transform hover:scale-105 transition duration-300"
           >
-            <div className="flex justify-between items-center p-5 border-b bg-gray-50 rounded-t-xl">
-              <h2 className="text-2xl font-bold text-gray-800">
-                Create a New Blog Post
-              </h2>
-              <button
-                onClick={handleCloseModal}
-                className="text-gray-400 hover:text-gray-800 text-3xl transition-colors"
-              >
-                &times;
-              </button>
-            </div>
+            Reply Master AI
+          </Link>
+          <Link
+            href="/"
+            className="text-sm lg:text-xl xl:text-xl text-white hover:underline"
+          >
+            Back to Home
+          </Link>
+        </div>
+      </nav>
 
-            <div className="p-6 md:p-8 overflow-y-auto">
-              {modalError && (
-                <div
-                  className="bg-red-100 border-l-4 border-red-500 text-red-700 px-4 py-3 rounded-md relative mb-6"
-                  role="alert"
+      <div className="min-h-screen flex flex-col bg-gray-50 font-sans">
+        {/* Blog Writer Modal content (conditionally rendered) */}
+        {isModalOpen && (
+          <div
+            className={`fixed inset-0 bg-black bg-opacity-60 flex justify-center items-center z-50 p-4 transition-opacity duration-300 ${
+              isModalOpen ? "opacity-100" : "opacity-0"
+            } ${isModalClosing ? "opacity-0" : ""}`}
+          >
+            <div
+              className={`bg-white rounded-xl shadow-2xl w-full max-w-4xl max-h-full flex flex-col transition-transform duration-300 ${
+                isModalOpen ? "scale-100" : "scale-95"
+              } ${isModalClosing ? "scale-95" : ""}`}
+            >
+              <div className="flex justify-between items-center p-5 border-b bg-gray-50 rounded-t-xl">
+                <h2 className="text-2xl font-bold text-gray-800">
+                  Create a New Blog Post
+                </h2>
+                <button
+                  onClick={handleCloseModal}
+                  className="text-gray-400 hover:text-gray-800 text-3xl transition-colors"
                 >
-                  {modalError}
-                </div>
-              )}
+                  &times;
+                </button>
+              </div>
 
-              <form
-                onSubmit={handleSubmitModal}
-                className="grid grid-cols-1 md:grid-cols-2 gap-8"
-              >
-                <div className="flex flex-col items-center justify-center p-4 border-2 border-dashed rounded-lg text-center bg-gray-50 h-full">
-                  {modalImageSrc ? (
-                    <div className="w-full">
-                      <img
-                        src={modalImageSrc}
-                        alt="Cover preview"
-                        className="w-full h-auto object-cover mx-auto rounded-md mb-4 max-h-64"
-                      />
-                      {/* <p className="text-sm text-gray-600 mb-4">
+              <div className="p-6 md:p-8 overflow-y-auto">
+                {modalError && (
+                  <div
+                    className="bg-red-100 border-l-4 border-red-500 text-red-700 px-4 py-3 rounded-md relative mb-6"
+                    role="alert"
+                  >
+                    {modalError}
+                  </div>
+                )}
+
+                <form
+                  onSubmit={handleSubmitModal}
+                  className="grid grid-cols-1 md:grid-cols-2 gap-8"
+                >
+                  <div className="flex flex-col items-center justify-center p-4 border-2 border-dashed rounded-lg text-center bg-gray-50 h-full">
+                    {modalImageSrc ? (
+                      <div className="w-full">
+                        <img
+                          src={modalImageSrc}
+                          alt="Cover preview"
+                          className="w-full h-auto object-cover mx-auto rounded-md mb-4 max-h-64"
+                        />
+                        {/* <p className="text-sm text-gray-600 mb-4">
                         A cropper tool would be implemented here to finalize the
                         image.
                       </p> */}
-                    </div>
-                  ) : (
-                    <div className="text-gray-500 flex flex-col items-center justify-center h-full">
-                      <svg
-                        className="w-16 h-16 text-gray-400 mb-3"
-                        fill="none"
-                        stroke="currentColor"
-                        viewBox="0 0 24 24"
-                        xmlns="http://www.w3.org/2000/svg"
-                      >
-                        <path
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          strokeWidth="1.5"
-                          d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"
-                        ></path>
-                      </svg>
-                      <p className="font-semibold">Add a cover photo</p>
-                      <p className="text-xs">(JPG/PNG, max 2MB)</p>
-                    </div>
-                  )}
-                  <input
-                    type="file"
-                    ref={fileInputRef}
-                    onChange={handleFileSelectModal}
-                    accept="image/png, image/jpeg, image/jpg"
-                    className="hidden"
-                  />
-                  <button
-                    type="button"
-                    onClick={triggerFileSelectModal}
-                    className="mt-4flex items-center gap-2 bg-gradient-to-r from-blue-500 to-indigo-600 text-white font-semibold py-3 px-6 rounded-lg hover:from-blue-600 hover:to-indigo-700 transition duration-300 shadow-md hover:shadow-lg transform hover:-translate-y-1"
-                  >
-                    {modalImageSrc ? "Change Photo" : "Upload Photo"}
-                  </button>
-                </div>
-
-                <div className="space-y-5">
-                  <input
-                    type="email"
-                    placeholder="Email (required)"
-                    value={modalEmail}
-                    onChange={(e) => setModalEmail(e.target.value)}
-                    required
-                    className="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition"
-                  />
-                  <input
-                    type="text"
-                    placeholder="Username (required)"
-                    required
-                    value={modalUsername}
-                    onChange={(e) => setModalUsername(e.target.value)}
-                    className="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition"
-                  />
-                  <input
-                    type="text"
-                    placeholder="Blog Title (required)"
-                    required
-                    value={modalTitle}
-                    onChange={(e) => setModalTitle(e.target.value)}
-                    className="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition"
-                  />
-                  <textarea
-                    placeholder="Blog Description (required)"
-                    value={modalDescription}
-                    required
-                    onChange={(e) => setModalDescription(e.target.value)}
-                    rows="6"
-                    className="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition"
-                  ></textarea>
-                </div>
-
-                <div className="md:col-span-2 flex justify-end pt-4">
-                  <button
-                    type="submit"
-                    className="flex items-center gap-2 bg-gradient-to-r from-blue-500 to-indigo-600 text-white font-semibold py-3 px-6 rounded-lg hover:from-blue-600 hover:to-indigo-700 transition duration-300 shadow-md hover:shadow-lg transform hover:-translate-y-1"
-                  >
-                    Publish Blog
-                  </button>
-                </div>
-              </form>
-            </div>
-          </div>
-        </div>
-      )}
-
-      {isReadMoreModalOpen && selectedPost && (
-        <div
-          className={`fixed inset-0 bg-black bg-opacity-60 flex justify-center items-center z-50 p-4 transition-opacity duration-300 ${
-            isReadMoreModalOpen ? "opacity-100" : "opacity-0"
-          } ${isReadMoreClosing ? "opacity-0" : ""}`}
-        >
-          <div
-            className={`bg-white rounded-xl shadow-2xl w-full max-w-4xl max-h-[90vh] flex flex-col transition-transform duration-300 ${
-              isReadMoreModalOpen ? "scale-100" : "scale-95"
-            } ${isReadMoreClosing ? "scale-95" : ""}`}
-          >
-            <div className="flex justify-between items-center p-5 border-b bg-gray-50 rounded-t-xl">
-              <h2 className="text-2xl font-bold text-gray-800">
-                {selectedPost.title}
-              </h2>
-              <button
-                onClick={handleCloseReadMoreModal}
-                className="text-gray-400 hover:text-gray-800 text-3xl transition-colors"
-              >
-                &times;
-              </button>
-            </div>
-
-            <div className="p-6 md:p-8 overflow-y-auto flex-grow">
-              <img
-                src={selectedPost.photo}
-                alt={selectedPost.title}
-                className="w-full h-64 object-cover rounded-lg mb-6"
-              />
-              <div className="flex justify-between items-center text-gray-600 text-sm mb-4">
-                <span>By: {selectedPost.username}</span>
-                <span>
-                  Date: {new Date(selectedPost.createdAt).toLocaleString()}
-                </span>
-              </div>
-              <p className="text-gray-700 leading-relaxed whitespace-pre-wrap">
-                {selectedPost.description}
-              </p>
-            </div>
-
-            <div className="p-4 border-t bg-gray-50 rounded-b-xl flex justify-end">
-              <button
-                onClick={handleCloseReadMoreModal}
-                className="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 transition duration-300 shadow-sm"
-              >
-                Close
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
-      {/* Hero Section */}
-      <section className="gradient-bg-hero text-white py-20 md:py-24 text-center rounded-b-3xl shadow-xl">
-        <div className="container mx-auto px-4">
-          <h1 className="text-4xl md:text-5xl font-extrabold mb-4 tracking-tight">
-            Our Blog
-          </h1>
-          <p className="text-xl md:text-2xl opacity-90 max-w-3xl mx-auto">
-            Latest insights, tips, and trends in AI-powered social media
-            management.
-          </p>
-        </div>
-      </section>
-
-      {/* Blog Posts Section */}
-      <section className="py-16 sm:py-20 flex-grow">
-        <div className="container mx-auto px-4">
-          <div className="flex justify-between items-center mb-10">
-            <h2 className="text-3xl font-bold text-gray-800">From the Blog</h2>
-            {/* Button to open the blog writer modal */}
-            <button
-              onClick={openModal}
-              className="flex items-center gap-2 bg-gradient-to-r from-blue-500 to-indigo-600 text-white font-semibold py-3 px-6 rounded-lg hover:from-blue-600 hover:to-indigo-700 transition duration-300 shadow-md hover:shadow-lg transform hover:-translate-y-1"
-            >
-              <PlusCircle className="w-5 h-5" /> {/* Lucide React icon */}
-              Write a Blog
-            </button>
-          </div>
-          {isLoading ? (
-            <>
-              <SkeletonList />
-            </>
-          ) : (
-            <>
-              {currentPosts.length > 0 ? (
-                <>
-                  {" "}
-                  {/* Grid for displaying blog posts */}
-                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                    {currentPosts.map((post) => (
-                      <div
-                        key={post.id}
-                        className="bg-white rounded-xl shadow-lg overflow-hidden transform hover:-translate-y-2 transition-all duration-300 hover:shadow-2xl"
-                      >
-                        <img
-                          src={post.photo}
-                          alt={post.title}
-                          className="w-full h-48 object-cover"
-                        />
-                        <div className="p-6">
-                          <h3 className="text-xl font-semibold text-gray-800 mb-2 h-14 overflow-hidden">
-                            {post.title}
-                          </h3>
-                          <p className="text-gray-600 text-sm mb-4 h-20 overflow-hidden">
-                            {post.description}
-                          </p>
-                          <div className="flex justify-between items-center text-gray-500 text-xs mb-4">
-                            <span>{post.username}</span>
-                            <span>
-                              {new Date(post.createdAt).toLocaleString()}
-                            </span>
-                          </div>
-                          <button
-                            onClick={() => handleReadMoreClick(post)}
-                            className="inline-block bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700 transition duration-300"
-                          >
-                            Read More
-                          </button>
-                        </div>
                       </div>
-                    ))}
-                  </div>
-                  {/* Pagination Controls */}
-                  <div className="flex justify-center mt-16 space-x-2 flex-wrap">
+                    ) : (
+                      <div className="text-gray-500 flex flex-col items-center justify-center h-full">
+                        <svg
+                          className="w-16 h-16 text-gray-400 mb-3"
+                          fill="none"
+                          stroke="currentColor"
+                          viewBox="0 0 24 24"
+                          xmlns="http://www.w3.org/2000/svg"
+                        >
+                          <path
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            strokeWidth="1.5"
+                            d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"
+                          ></path>
+                        </svg>
+                        <p className="font-semibold">Add a cover photo</p>
+                        <p className="text-xs">(JPG/PNG, max 2MB)</p>
+                      </div>
+                    )}
+                    <input
+                      type="file"
+                      ref={fileInputRef}
+                      onChange={handleFileSelectModal}
+                      accept="image/png, image/jpeg, image/jpg"
+                      className="hidden"
+                    />
                     <button
-                      onClick={() => goToPage(currentPage - 1)}
-                      disabled={currentPage === 1}
-                      className={`px-4 py-2 rounded-md border text-blue-600 transition-colors ${
-                        currentPage === 1
-                          ? "opacity-50 cursor-not-allowed bg-gray-200"
-                          : "hover:bg-blue-100 border-blue-400"
-                      }`}
+                      type="button"
+                      onClick={triggerFileSelectModal}
+                      className="mt-4flex items-center gap-2 bg-gradient-to-r from-blue-500 to-indigo-600 text-white font-semibold py-3 px-6 rounded-lg hover:from-blue-600 hover:to-indigo-700 transition duration-300 shadow-md hover:shadow-lg transform hover:-translate-y-1"
                     >
-                      Previous
+                      {modalImageSrc ? "Change Photo" : "Upload Photo"}
                     </button>
+                  </div>
 
-                    {[...Array(totalPages)].map((_, i) => (
+                  <div className="space-y-5">
+                    <input
+                      type="email"
+                      placeholder="Email (required)"
+                      value={modalEmail}
+                      onChange={(e) => setModalEmail(e.target.value)}
+                      required
+                      className="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition"
+                    />
+                    <input
+                      type="text"
+                      placeholder="Username (required)"
+                      required
+                      value={modalUsername}
+                      onChange={(e) => setModalUsername(e.target.value)}
+                      className="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition"
+                    />
+                    <input
+                      type="text"
+                      placeholder="Blog Title (required)"
+                      required
+                      value={modalTitle}
+                      onChange={(e) => setModalTitle(e.target.value)}
+                      className="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition"
+                    />
+                    <textarea
+                      placeholder="Blog Description (required)"
+                      value={modalDescription}
+                      required
+                      onChange={(e) => setModalDescription(e.target.value)}
+                      rows="6"
+                      className="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition"
+                    ></textarea>
+                  </div>
+
+                  <div className="md:col-span-2 flex justify-end pt-4">
+                    <button
+                      type="submit"
+                      className="flex items-center gap-2 bg-gradient-to-r from-blue-500 to-indigo-600 text-white font-semibold py-3 px-6 rounded-lg hover:from-blue-600 hover:to-indigo-700 transition duration-300 shadow-md hover:shadow-lg transform hover:-translate-y-1"
+                    >
+                      Publish Blog
+                    </button>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {isReadMoreModalOpen && selectedPost && (
+          <div
+            className={`fixed inset-0 bg-black bg-opacity-60 flex justify-center items-center z-50 p-4 transition-opacity duration-300 ${
+              isReadMoreModalOpen ? "opacity-100" : "opacity-0"
+            } ${isReadMoreClosing ? "opacity-0" : ""}`}
+          >
+            <div
+              className={`bg-white rounded-xl shadow-2xl w-full max-w-4xl max-h-[90vh] flex flex-col transition-transform duration-300 ${
+                isReadMoreModalOpen ? "scale-100" : "scale-95"
+              } ${isReadMoreClosing ? "scale-95" : ""}`}
+            >
+              <div className="flex justify-between items-center p-5 border-b bg-gray-50 rounded-t-xl">
+                <h2 className="text-2xl font-bold text-gray-800">
+                  {selectedPost.title}
+                </h2>
+                <button
+                  onClick={handleCloseReadMoreModal}
+                  className="text-gray-400 hover:text-gray-800 text-3xl transition-colors"
+                >
+                  &times;
+                </button>
+              </div>
+
+              <div className="p-6 md:p-8 overflow-y-auto flex-grow">
+                <img
+                  src={selectedPost.photo}
+                  alt={selectedPost.title}
+                  className="w-full h-64 object-cover rounded-lg mb-6"
+                />
+                <div className="flex justify-between items-center text-gray-600 text-sm mb-4">
+                  <span>By: {selectedPost.username}</span>
+                  <span>
+                    Date: {new Date(selectedPost.createdAt).toLocaleString()}
+                  </span>
+                </div>
+                <p className="text-gray-700 leading-relaxed whitespace-pre-wrap">
+                  {selectedPost.description}
+                </p>
+              </div>
+
+              <div className="p-4 border-t bg-gray-50 rounded-b-xl flex justify-end">
+                <button
+                  onClick={handleCloseReadMoreModal}
+                  className="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 transition duration-300 shadow-sm"
+                >
+                  Close
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
+        {/* Hero Section */}
+        <section className="gradient-bg-hero text-white py-20 md:py-24 text-center rounded-b-3xl shadow-xl">
+          <div className="container mx-auto px-4">
+            <h1 className="text-4xl md:text-5xl font-extrabold mb-4 tracking-tight">
+              Our Blog
+            </h1>
+            <p className="text-xl md:text-2xl opacity-90 max-w-3xl mx-auto">
+              Latest insights, tips, and trends in AI-powered social media
+              management.
+            </p>
+          </div>
+        </section>
+
+        {/* Blog Posts Section */}
+        <section className="py-16 sm:py-20 flex-grow">
+          <div className="container mx-auto px-4">
+            <div className="flex justify-between items-center mb-10">
+              <h2 className="text-3xl font-bold text-gray-800">
+                From the Blog
+              </h2>
+              {/* Button to open the blog writer modal */}
+              <button
+                onClick={openModal}
+                className="flex items-center gap-2 bg-gradient-to-r from-blue-500 to-indigo-600 text-white font-semibold py-3 px-6 rounded-lg hover:from-blue-600 hover:to-indigo-700 transition duration-300 shadow-md hover:shadow-lg transform hover:-translate-y-1"
+              >
+                <PlusCircle className="w-5 h-5" /> {/* Lucide React icon */}
+                Write a Blog
+              </button>
+            </div>
+            {isLoading ? (
+              <>
+                <SkeletonList />
+              </>
+            ) : (
+              <>
+                {currentPosts.length > 0 ? (
+                  <>
+                    {" "}
+                    {/* Grid for displaying blog posts */}
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                      {currentPosts.map((post) => (
+                        <div
+                          key={post.id}
+                          className="bg-white rounded-xl shadow-lg overflow-hidden transform hover:-translate-y-2 transition-all duration-300 hover:shadow-2xl"
+                        >
+                          <img
+                            src={post.photo}
+                            alt={post.title}
+                            className="w-full h-48 object-cover"
+                          />
+                          <div className="p-6">
+                            <h3 className="text-xl font-semibold text-gray-800 mb-2 h-14 overflow-hidden">
+                              {post.title}
+                            </h3>
+                            <p className="text-gray-600 text-sm mb-4 h-20 overflow-hidden">
+                              {post.description}
+                            </p>
+                            <div className="flex justify-between items-center text-gray-500 text-xs mb-4">
+                              <span>{post.username}</span>
+                              <span>
+                                {new Date(post.createdAt).toLocaleString()}
+                              </span>
+                            </div>
+                            <button
+                              onClick={() => handleReadMoreClick(post)}
+                              className="inline-block bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700 transition duration-300"
+                            >
+                              Read More
+                            </button>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                    {/* Pagination Controls */}
+                    <div className="flex justify-center mt-16 space-x-2 flex-wrap">
                       <button
-                        key={i + 1}
-                        onClick={() => goToPage(i + 1)}
-                        className={`px-4 py-2 rounded-md border transition-colors ${
-                          currentPage === i + 1
-                            ? "bg-blue-600 text-white border-blue-600"
-                            : "text-blue-600 hover:bg-blue-100 border-blue-400"
+                        onClick={() => goToPage(currentPage - 1)}
+                        disabled={currentPage === 1}
+                        className={`px-4 py-2 rounded-md border text-blue-600 transition-colors ${
+                          currentPage === 1
+                            ? "opacity-50 cursor-not-allowed bg-gray-200"
+                            : "hover:bg-blue-100 border-blue-400"
                         }`}
                       >
-                        {i + 1}
+                        Previous
                       </button>
-                    ))}
 
-                    <button
-                      onClick={() => goToPage(currentPage + 1)}
-                      disabled={currentPage === totalPages}
-                      className={`px-4 py-2 rounded-md border text-blue-600 transition-colors ${
-                        currentPage === totalPages
-                          ? "opacity-50 cursor-not-allowed bg-gray-200"
-                          : "hover:bg-blue-100 border-blue-400"
-                      }`}
-                    >
-                      Next
-                    </button>
-                  </div>
-                </>
-              ) : (
-                <>
-                  {" "}
-                  <p className="text-gray-500 text-center py-8">
-                    No blog found.
-                  </p>
-                </>
-              )}
-            </>
-          )}
-        </div>
-      </section>
-      <ToastContainer
-        position="top-right"
-        autoClose={3000}
-        hideProgressBar={false}
-        newestOnTop={true}
-        closeOnClick
-        pauseOnHover
-        draggable
-      />
-    </div>
+                      {[...Array(totalPages)].map((_, i) => (
+                        <button
+                          key={i + 1}
+                          onClick={() => goToPage(i + 1)}
+                          className={`px-4 py-2 rounded-md border transition-colors ${
+                            currentPage === i + 1
+                              ? "bg-blue-600 text-white border-blue-600"
+                              : "text-blue-600 hover:bg-blue-100 border-blue-400"
+                          }`}
+                        >
+                          {i + 1}
+                        </button>
+                      ))}
+
+                      <button
+                        onClick={() => goToPage(currentPage + 1)}
+                        disabled={currentPage === totalPages}
+                        className={`px-4 py-2 rounded-md border text-blue-600 transition-colors ${
+                          currentPage === totalPages
+                            ? "opacity-50 cursor-not-allowed bg-gray-200"
+                            : "hover:bg-blue-100 border-blue-400"
+                        }`}
+                      >
+                        Next
+                      </button>
+                    </div>
+                  </>
+                ) : (
+                  <>
+                    {" "}
+                    <p className="text-gray-500 text-center py-8">
+                      No blog found.
+                    </p>
+                  </>
+                )}
+              </>
+            )}
+          </div>
+        </section>
+        <ToastContainer
+          position="top-right"
+          autoClose={3000}
+          hideProgressBar={false}
+          newestOnTop={true}
+          closeOnClick
+          pauseOnHover
+          draggable
+        />
+      </div>
+    </>
   );
 };
 
