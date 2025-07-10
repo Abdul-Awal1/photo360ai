@@ -8,12 +8,13 @@ import {
   ExternalLinkIcon,
 } from "lucide-react"; // Using LockIcon for privacy
 import { useEffect, useState } from "react";
+import Link from "next/link";
 
 // Helper component for each section (reused from terms page, minor adjustments if needed)
 const Section = ({ title, children, id }) => (
   <section
     id={id}
-    className="mb-12 p-6 sm:p-8 bg-white dark:bg-gray-800/90 rounded-xl shadow-xl transition-all duration-300 ease-in-out hover:shadow-2xl transform hover:-translate-y-1.5 border-l-4 border-transparent hover:border-sky-500 dark:hover:border-sky-400 group"
+    className=" mb-12 p-6 sm:p-8 bg-white dark:bg-gray-800/90 rounded-xl shadow-xl transition-all duration-300 ease-in-out hover:shadow-2xl transform hover:-translate-y-1.5 border-l-4 border-transparent hover:border-sky-500 dark:hover:border-sky-400 group"
   >
     <h2 className="flex items-center text-2xl sm:text-3xl font-bold text-sky-700 dark:text-sky-300 mb-6 pb-4 border-b-2 border-sky-200 dark:border-gray-700">
       <FileTextIcon className="w-8 h-8 mr-4 text-sky-500 dark:text-sky-400 flex-shrink-0 transition-transform duration-300 group-hover:scale-110" />
@@ -97,6 +98,22 @@ export default function PrivacyPolicyPage() {
 
   return (
     <>
+      <nav className="gradient-bg-hero shadow-md py-4 z-50 sticky top-0">
+        <div className="container mx-auto flex justify-between items-center px-4">
+          <Link
+            href="/"
+            className="flex items-center gap-2 text-lg lg:text-xl xl:text-2xl font-bold text-white transform hover:scale-105 transition duration-300"
+          >
+            Reply Master AI
+          </Link>
+          <Link
+            href="/"
+            className="text-sm lg:text-xl xl:text-xl text-white hover:underline"
+          >
+            Back to Home
+          </Link>
+        </div>
+      </nav>
       <div className="min-h-screen bg-gradient-to-br from-sky-50 via-indigo-50 to-purple-100 dark:from-gray-900 dark:via-sky-900 dark:to-indigo-950 text-gray-800 dark:text-gray-200 font-inter p-4 sm:p-6 md:p-8 selection:bg-sky-300 selection:text-sky-900 dark:selection:bg-sky-700 dark:selection:text-white">
         <nav
           className={`min-h-[820px] hidden lg:block fixed top-1/5 left-8 w-99 p-6 bg-white/70 dark:bg-gray-800/70 backdrop-blur-lg rounded-2xl shadow-2xl z-50 border border-gray-200 dark:border-gray-700/50 transition-all duration-500 ease-out ${
@@ -162,7 +179,7 @@ ${
             </div>
           </header>
 
-          <main className="space-y-16">
+          <main className="space-y-16 pb-96">
             <Section title="Introduction" id="introduction-privacy">
               {" "}
               {/* Custom ID to avoid conflict if on same page as T&C */}
@@ -829,11 +846,11 @@ ${
                 <ListItem>
                   <strong>Email:</strong>{" "}
                   <a
-                    href="mailto:info@replymaster.ai"
+                    href="mailto:support@replymaster.ai"
                     className="text-sky-600 hover:text-sky-700 dark:text-sky-400 dark:hover:text-sky-300 underline inline-flex items-center group-hover:text-sky-700"
                   >
                     {" "}
-                    info@replymaster.ai{" "}
+                    support@replymaster.ai{" "}
                     <ExternalLinkIcon className="w-4 h-4 ml-1.5 transition-transform duration-200 group-hover:scale-110" />
                   </a>
                 </ListItem>

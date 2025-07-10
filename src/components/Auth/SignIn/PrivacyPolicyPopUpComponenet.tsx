@@ -440,10 +440,10 @@ const PrivacyPolicyPopUpComponenet: React.FC = () => {
             <ListItem>
               <strong>By email:</strong>{" "}
               <a
-                href="mailto:info@replymaster.ai"
+                href="mailto:support@replymaster.ai"
                 className="text-blue-600 hover:underline inline-flex items-center"
               >
-                info@replymaster.ai{" "}
+                support@replymaster.ai{" "}
                 <ExternalLinkIcon className="w-4 h-4 ml-1.5" />
               </a>
             </ListItem>
