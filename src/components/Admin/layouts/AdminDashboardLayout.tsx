@@ -191,9 +191,10 @@ const AdminDashboardLayout: React.FC<AdminDashboardLayoutProps> = ({
           <div className="md:hidden p-3 sm:p-4 bg-white shadow flex items-center justify-between">
             <div className="flex items-center">
               <span className="text-xl font-bold text-indigo-600">
-                {userName}
+                {/* {userName} */}
+                Reply Master AI
               </span>
-              <span className="text-lg font-semibold ml-2">{userEmail}</span>
+              {/* <span className="text-lg font-semibold ml-2">{userEmail}</span> */}
             </div>
             <button
               className="text-gray-600 hover:text-indigo-600"
