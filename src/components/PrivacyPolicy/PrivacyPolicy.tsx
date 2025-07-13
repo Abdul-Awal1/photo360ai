@@ -131,19 +131,19 @@ export default function PrivacyPolicyPage() {
                 <a
                   href={`#${item.id}`}
                   className={`group flex items-center px-4 py-2.5 rounded-lg transition-all duration-250 ease-in-out text-sm font-medium
-${
-  activeSection === item.id
-    ? "bg-gradient-to-r from-sky-500 to-indigo-600 dark:from-sky-600 dark:to-indigo-700 text-white shadow-lg scale-105 ring-2 ring-offset-2 ring-offset-white dark:ring-offset-gray-800 ring-sky-400 dark:ring-sky-500"
-    : "text-gray-600 dark:text-gray-400 hover:bg-sky-100 dark:hover:bg-gray-700/80 hover:text-sky-700 dark:hover:text-sky-200 hover:pl-5"
-}`}
+                  ${
+                    activeSection === item.id
+                      ? "bg-gradient-to-r from-sky-500 to-indigo-600 dark:from-sky-600 dark:to-indigo-700 text-white shadow-lg scale-105 ring-2 ring-offset-2 ring-offset-white dark:ring-offset-gray-800 ring-sky-400 dark:ring-sky-500"
+                      : "text-gray-600 dark:text-gray-400 hover:bg-sky-100 dark:hover:bg-gray-700/80 hover:text-sky-700 dark:hover:text-sky-200 hover:pl-5"
+                  }`}
                 >
                   <ChevronRightIcon
                     className={`w-5 h-5 mr-2.5 transition-transform duration-250 ease-in-out
-${
-  activeSection === item.id
-    ? "rotate-90 text-white "
-    : "text-sky-400 dark:text-sky-500 group-hover:text-sky-600 dark:group-hover:text-sky-300 "
-}`}
+                  ${
+                    activeSection === item.id
+                      ? "rotate-90 text-white "
+                      : "text-sky-400 dark:text-sky-500 group-hover:text-sky-600 dark:group-hover:text-sky-300 "
+                  }`}
                   />
                   {item.title}
                 </a>
