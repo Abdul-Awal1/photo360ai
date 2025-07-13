@@ -12,6 +12,10 @@ import PrivacyPolicyModalComponent from "./PrivacyPolicyModalComponent";
 import PrivacyPolicyPopUpComponenet from "./PrivacyPolicyPopUpComponenet";
 
 const MainSignInComponent: React.FC = () => {
+  const [agreedToTerms, setAgreedToTerms] = useState(false);
+  const [agreedToPrivacy, setAgreedToPrivacy] = useState(false);
+  const [isTermsModalOpen, setIsTermsModalOpen] = useState(false);
+  const [isPrivacyModalOpen, setIsPrivacyModalOpen] = useState(false);
   useEffect(() => {
     console.log("Attempting");
     localStorage.removeItem("fb_user_code");
@@ -47,10 +51,7 @@ const MainSignInComponent: React.FC = () => {
     // );
     window.location.href = `https://www.facebook.com/v23.0/dialog/oauth?client_id=${clientId}&redirect_uri=${redirectUri}&scope=${scope}&auth_type=rerequest`;
   };
-  const [agreedToTerms, setAgreedToTerms] = useState(false);
-  const [agreedToPrivacy, setAgreedToPrivacy] = useState(false);
-  const [isTermsModalOpen, setIsTermsModalOpen] = useState(false);
-  const [isPrivacyModalOpen, setIsPrivacyModalOpen] = useState(false);
+
   return (
     <>
       <div className="min-h-screen bg-gray-50 flex flex-col">
@@ -125,8 +126,10 @@ const MainSignInComponent: React.FC = () => {
                       />
                       <span>Agree to Terms of Service</span>
                     </label>
+
                     <button
-                      onClick={() => setIsTermsModalOpen(true)}
+                      // onClick={() => setIsTermsModalOpen(true)}
+                      onClick={() => window.open("/terms", "_blank")}
                       className="text-blue-600 hover:underline text-sm"
                     >
                       Read now
@@ -144,7 +147,8 @@ const MainSignInComponent: React.FC = () => {
                       <span>Agree to Privacy Policy</span>
                     </label>
                     <button
-                      onClick={() => setIsPrivacyModalOpen(true)}
+                      // onChange={(e) => setAgreedToPrivacy(e.target.checked)}
+                      onClick={() => window.open("/privacy", "_blank")}
                       className="text-blue-600 hover:underline text-sm"
                     >
                       Read now
@@ -179,12 +183,12 @@ const MainSignInComponent: React.FC = () => {
         </div>
       </footer> */}
       </div>
-      <TermsandConditionModalComponent
+      {/* <TermsandConditionModalComponent
         isOpen={isTermsModalOpen}
         onClose={() => setIsTermsModalOpen(false)}
         title="Terms of Service"
       >
-        {/* This is correct: You're rendering your specific terms component inside the generic Modal */}
+       
         <TermsOfServicePopUpComponenet />
       </TermsandConditionModalComponent>
 
@@ -193,9 +197,9 @@ const MainSignInComponent: React.FC = () => {
         onClose={() => setIsPrivacyModalOpen(false)}
         title="Privacy Policy"
       >
-        {/* This is correct: You're rendering your specific terms component inside the generic Modal */}
+      
         <PrivacyPolicyPopUpComponenet />
-      </PrivacyPolicyModalComponent>
+      </PrivacyPolicyModalComponent> */}
     </>
   );
 };
