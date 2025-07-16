@@ -38,7 +38,7 @@ const MainSignInComponent: React.FC = () => {
       "pages_manage_metadata",
       "pages_read_engagement",
       "pages_manage_engagement",
-      "pages_manage_posts",
+      // "pages_manage_posts",
       // "pages_messaging",
       "pages_read_user_content",
       "public_profile",
@@ -59,8 +59,7 @@ const MainSignInComponent: React.FC = () => {
           <div className="container mx-auto flex justify-between items-center px-4">
             <Link
               href="/"
-              className="text-2xl font-bold text-gray-800 hover:text-blue-600 transition-colors duration-300"
-            >
+              className="text-2xl font-bold text-gray-800 hover:text-blue-600 transition-colors duration-300">
               Reply Master AI
             </Link>
             <Link href="/" className="text-sm text-blue-600 hover:underline">
@@ -110,8 +109,7 @@ const MainSignInComponent: React.FC = () => {
                     agreedToTerms && agreedToPrivacy
                       ? "bg-[#1877F2] text-white hover:bg-[#166FE5] focus:ring-[#1877F2]"
                       : "bg-gray-300 text-gray-600 cursor-not-allowed"
-                  }`}
-                >
+                  }`}>
                   <FaFacebook size={20} className="mr-3" />
                   Sign in With Facebook
                 </button>
@@ -130,8 +128,7 @@ const MainSignInComponent: React.FC = () => {
                     <button
                       // onClick={() => setIsTermsModalOpen(true)}
                       onClick={() => window.open("/terms", "_blank")}
-                      className="text-blue-600 hover:underline text-sm"
-                    >
+                      className="text-blue-600 hover:underline text-sm">
                       Read now
                     </button>
                   </div>
@@ -149,8 +146,7 @@ const MainSignInComponent: React.FC = () => {
                     <button
                       // onChange={(e) => setAgreedToPrivacy(e.target.checked)}
                       onClick={() => window.open("/privacy", "_blank")}
-                      className="text-blue-600 hover:underline text-sm"
-                    >
+                      className="text-blue-600 hover:underline text-sm">
                       Read now
                     </button>
                   </div>

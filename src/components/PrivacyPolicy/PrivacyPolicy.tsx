@@ -152,12 +152,11 @@ export default function PrivacyPolicyPage() {
             <div className="absolute inset-0 bg-black/25 backdrop-blur-sm opacity-80"></div>
             <div
               className="absolute inset-0 pattern-dots opacity-10"
-              // style={{
-              //   backgroundImage:
-              //     "radial-gradient(currentColor 1px, transparent 1px)",
-              //   backgroundSize: "10px 10px",
-              // }}
-            ></div>
+              style={{
+                backgroundImage:
+                  "radial-gradient(currentColor 1px, transparent 1px)",
+                backgroundSize: "10px 10px",
+              }}></div>
             {/* Subtle pattern */}
             <div className="relative z-10 p-6">
               <LockIcon className="w-20 h-20 mx-auto mb-6 text-white/90 animate-pulse" />
