@@ -14,8 +14,7 @@ import Link from "next/link";
 const Section = ({ title, children, id }) => (
   <section
     id={id}
-    className=" mb-12 p-6 sm:p-8 bg-white dark:bg-gray-800/90 rounded-xl shadow-xl transition-all duration-300 ease-in-out hover:shadow-2xl transform hover:-translate-y-1.5 border-l-4 border-transparent hover:border-sky-500 dark:hover:border-sky-400 group"
-  >
+    className=" mb-12 p-6 sm:p-8 bg-white dark:bg-gray-800/90 rounded-xl shadow-xl transition-all duration-300 ease-in-out hover:shadow-2xl transform hover:-translate-y-1.5 border-l-4 border-transparent hover:border-sky-500 dark:hover:border-sky-400 group">
     <h2 className="flex items-center text-2xl sm:text-3xl font-bold text-sky-700 dark:text-sky-300 mb-6 pb-4 border-b-2 border-sky-200 dark:border-gray-700">
       <FileTextIcon className="w-8 h-8 mr-4 text-sky-500 dark:text-sky-400 flex-shrink-0 transition-transform duration-300 group-hover:scale-110" />
       {title}
@@ -102,14 +101,12 @@ export default function PrivacyPolicyPage() {
         <div className="container mx-auto flex justify-between items-center px-4">
           <Link
             href="/"
-            className="flex items-center gap-2 text-lg lg:text-xl xl:text-2xl font-bold text-white transform hover:scale-105 transition duration-300"
-          >
+            className="flex items-center gap-2 text-lg lg:text-xl xl:text-2xl font-bold text-white transform hover:scale-105 transition duration-300">
             Reply Master AI
           </Link>
           <Link
             href="/"
-            className="text-sm lg:text-xl xl:text-xl text-white hover:underline"
-          >
+            className="text-sm lg:text-xl xl:text-xl text-white hover:underline">
             Back to Home
           </Link>
         </div>
@@ -120,8 +117,7 @@ export default function PrivacyPolicyPage() {
             isNavVisible
               ? "opacity-100 translate-x-0"
               : "opacity-0 -translate-x-10"
-          }`}
-        >
+          }`}>
           <h3 className="text-2xl font-semibold mb-6 text-sky-700 dark:text-sky-300 border-b pb-6 border-sky-200 dark:border-gray-700">
             Privacy Policy
           </h3>
@@ -135,8 +131,7 @@ export default function PrivacyPolicyPage() {
                     activeSection === item.id
                       ? "bg-gradient-to-r from-sky-500 to-indigo-600 dark:from-sky-600 dark:to-indigo-700 text-white shadow-lg scale-105 ring-2 ring-offset-2 ring-offset-white dark:ring-offset-gray-800 ring-sky-400 dark:ring-sky-500"
                       : "text-gray-600 dark:text-gray-400 hover:bg-sky-100 dark:hover:bg-gray-700/80 hover:text-sky-700 dark:hover:text-sky-200 hover:pl-5"
-                  }`}
-                >
+                  }`}>
                   <ChevronRightIcon
                     className={`w-5 h-5 mr-2.5 transition-transform duration-250 ease-in-out
                   ${
@@ -157,12 +152,12 @@ export default function PrivacyPolicyPage() {
             <div className="absolute inset-0 bg-black/25 backdrop-blur-sm opacity-80"></div>
             <div
               className="absolute inset-0 pattern-dots opacity-10"
-              style={{
-                backgroundImage:
-                  "radial-gradient(currentColor 1px, transparent 1px)",
-                backgroundSize: "10px 10px",
-              }}
-            ></div>{" "}
+              // style={{
+              //   backgroundImage:
+              //     "radial-gradient(currentColor 1px, transparent 1px)",
+              //   backgroundSize: "10px 10px",
+              // }}
+            ></div>
             {/* Subtle pattern */}
             <div className="relative z-10 p-6">
               <LockIcon className="w-20 h-20 mx-auto mb-6 text-white/90 animate-pulse" />
@@ -494,8 +489,7 @@ export default function PrivacyPolicyPage() {
 
             <Section
               title="3. How We Share Your Information"
-              id="how-share-info"
-            >
+              id="how-share-info">
               <p>
                 We are deeply committed to minimizing data sharing and
                 maintaining the confidentiality of your personal information.
@@ -703,8 +697,7 @@ export default function PrivacyPolicyPage() {
 
             <Section
               title="6. Your Data Protection Rights"
-              id="data-protection-rights"
-            >
+              id="data-protection-rights">
               <p>
                 Depending on your geographical location and the applicable data
                 protection laws (such as the General Data Protection Regulation
@@ -811,8 +804,7 @@ export default function PrivacyPolicyPage() {
 
             <Section
               title="9. Changes to This Privacy Policy"
-              id="changes-policy"
-            >
+              id="changes-policy">
               <p>
                 We reserve the right, at our sole discretion, to update or
                 modify this Privacy Policy from time to time to reflect changes
@@ -847,8 +839,7 @@ export default function PrivacyPolicyPage() {
                   <strong>Email:</strong>{" "}
                   <a
                     href="mailto:support@replymaster.ai"
-                    className="text-sky-600 hover:text-sky-700 dark:text-sky-400 dark:hover:text-sky-300 underline inline-flex items-center group-hover:text-sky-700"
-                  >
+                    className="text-sky-600 hover:text-sky-700 dark:text-sky-400 dark:hover:text-sky-300 underline inline-flex items-center group-hover:text-sky-700">
                     {" "}
                     support@replymaster.ai{" "}
                     <ExternalLinkIcon className="w-4 h-4 ml-1.5 transition-transform duration-200 group-hover:scale-110" />
@@ -860,8 +851,7 @@ export default function PrivacyPolicyPage() {
                     href="https://replymaster.ai/"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-sky-600 hover:text-sky-700 dark:text-sky-400 dark:hover:text-sky-300 underline inline-flex items-center group-hover:text-sky-700"
-                  >
+                    className="text-sky-600 hover:text-sky-700 dark:text-sky-400 dark:hover:text-sky-300 underline inline-flex items-center group-hover:text-sky-700">
                     {" "}
                     https://replymaster.ai/{" "}
                     <ExternalLinkIcon className="w-4 h-4 ml-1.5 transition-transform duration-200 group-hover:scale-110" />
@@ -879,15 +869,13 @@ export default function PrivacyPolicyPage() {
             <p className="text-sm">
               <a
                 href="/terms"
-                className="hover:text-sky-700 dark:hover:text-sky-300 transition-colors duration-200 ease-in-out px-2 py-1 rounded-md hover:bg-sky-100 dark:hover:bg-gray-700"
-              >
+                className="hover:text-sky-700 dark:hover:text-sky-300 transition-colors duration-200 ease-in-out px-2 py-1 rounded-md hover:bg-sky-100 dark:hover:bg-gray-700">
                 Terms of Service
               </a>
               <span className="mx-1.5 text-gray-400 dark:text-gray-600">|</span>
               <a
                 href="#introduction-privacy"
-                className="hover:text-sky-700 dark:hover:text-sky-300 transition-colors duration-200 ease-in-out px-2 py-1 rounded-md hover:bg-sky-100 dark:hover:bg-gray-700"
-              >
+                className="hover:text-sky-700 dark:hover:text-sky-300 transition-colors duration-200 ease-in-out px-2 py-1 rounded-md hover:bg-sky-100 dark:hover:bg-gray-700">
                 Back to Top
               </a>
             </p>
