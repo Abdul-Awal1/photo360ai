@@ -102,7 +102,12 @@ export default function PrivacyPolicyPage() {
           <Link
             href="/"
             className="flex items-center gap-2 text-lg lg:text-xl xl:text-2xl font-bold text-white transform hover:scale-105 transition duration-300">
-            Reply Master AI
+            {/* Reply Master AI */}
+            <img
+              src="/Logo.svg"
+              alt="Reply Master AI Logo"
+              className="w-58 h-8"
+            />
           </Link>
           <Link
             href="/"

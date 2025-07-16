@@ -54,7 +54,13 @@ const Navbar: React.FC = () => {
           className="flex items-center gap-2 text-2xl md:text-sm lg:text-xl xl:text-2xl font-bold text-white transform hover:scale-105 transition duration-300"
         >
           {/* <img src="/images/rm.png" alt="Logo" className="w-100 h-20" /> */}
-          Reply Master AI
+          <img
+            src="/Logo.svg"
+            alt="Reply Master AI Logo"
+            className="w-58 h-8"
+          />
+
+          {/* Reply Master AI */}
         </SmoothScrollLink>
 
         {/* Desktop Menu */}
