@@ -95,9 +95,9 @@ const DashboardLayout: React.FC<DashboardLayoutProps> = ({
       {/* Sidebar */}
       <div
         className={`fixed inset-y-0 left-0 z-50 w-72 bg-slate-900 text-slate-200 p-5 flex flex-col transform transition-transform duration-300 ease-in-out
-       flex-shrink-0  shadow-2xl rounded-r-xl overflow-y-auto${
-         isMobileMenuOpen ? "translate-x-0" : "-translate-x-full"
-       } md:relative md:translate-x-0 md:z-0`}
+  flex-shrink-0 shadow-2xl rounded-r-xl overflow-y-auto ${
+    isMobileMenuOpen ? "translate-x-0" : "-translate-x-full"
+  } md:relative md:translate-x-0 md:z-0`}
       >
         <div className="flex items-center justify-between mb-2">
           <div className="flex items-center">
