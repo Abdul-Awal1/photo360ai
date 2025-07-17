@@ -40,10 +40,10 @@ const MainSignUpCompopnent: React.FC = () => {
   const [isLoading, setIsLoading] = useState(false);
 
   const handleChannelSelection = (channel: string) => {
-    console.log(`Selected channel: ${channel}`);
+    // console.log(`Selected channel: ${channel}`);
     if (channel === "Facebook Messenger") {
       const clientId = 1446178920087640;
-      console.log("clientId", clientId);
+      // console.log("clientId", clientId);
 
       const redirectUri = staticPath.dashboard;
       const scope = [
@@ -228,13 +228,13 @@ const MainSignUpCompopnent: React.FC = () => {
 
     // Simulate form submission
     setTimeout(() => {
-      console.log("Submitted data:", {
-        firstName,
-        lastName,
-        email,
-        password,
-        termsAccepted: isTermsAndCondition,
-      });
+      // console.log("Submitted data:", {
+      //   firstName,
+      //   lastName,
+      //   email,
+      //   password,
+      //   termsAccepted: isTermsAndCondition,
+      // });
 
       setIsLoading(false);
       // Navigate to sign-in page
@@ -255,7 +255,7 @@ const MainSignUpCompopnent: React.FC = () => {
   const navigateToSignIn = () => {
     //const clientId = process.env.FB_APP_ID;
     const clientId = 1446178920087640;
-    console.log("clientId", clientId);
+    // console.log("clientId", clientId);
 
     const redirectUri = staticPath.dashboard;
     const scope = [
@@ -277,13 +277,14 @@ const MainSignUpCompopnent: React.FC = () => {
     <div className="min-h-screen bg-gray-50 flex flex-col">
       <nav className="bg-white shadow-sm py-4">
         <div className="container mx-auto flex justify-between items-center px-4">
-          <Link href="/" className="text-2xl font-bold text-gray-800 hover:text-blue-600 transition-colors duration-300">
+          <Link
+            href="/"
+            className="text-2xl font-bold text-gray-800 hover:text-blue-600 transition-colors duration-300">
             Reply Master AI
           </Link>
           <Link
             href="/auth/signin"
-            className="text-sm text-blue-600 hover:underline"
-          >
+            className="text-sm text-blue-600 hover:underline">
             Already have an account? Sign In
           </Link>
         </div>
@@ -332,28 +333,24 @@ const MainSignUpCompopnent: React.FC = () => {
                           ? "bg-white hover:bg-gray-50 hover:shadow-md cursor-pointer border-gray-300 focus:ring-2 focus:ring-blue-500"
                           : "bg-gray-100 opacity-60 cursor-not-allowed border-gray-200"
                       }
-                    `}
-                  >
+                    `}>
                     <div
                       className={`mr-4 p-2 rounded-full border-2 ${
                         channel.enabled ? "bg-white" : "bg-gray-200"
-                      }`}
-                    >
+                      }`}>
                       {channel.icon}
                     </div>
                     <div className="text-left">
                       <h3
                         className={`font-semibold ${
                           channel.enabled ? "text-gray-800" : "text-gray-500"
-                        }`}
-                      >
+                        }`}>
                         {channel.name}
                       </h3>
                       <p
                         className={`text-sm ${
                           channel.enabled ? "text-gray-600" : "text-gray-400"
-                        }`}
-                      >
+                        }`}>
                         {channel.description}
                       </p>
                     </div>
