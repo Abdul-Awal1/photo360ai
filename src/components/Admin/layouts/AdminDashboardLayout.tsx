@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Head from "next/head";
 import {
   FiHome,
@@ -11,6 +11,7 @@ import {
   FiLogOut,
   FiX,
   FiMenu,
+  FiBell,
 } from "react-icons/fi";
 
 interface NavItem {
@@ -99,6 +100,55 @@ const AdminDashboardLayout: React.FC<AdminDashboardLayoutProps> = ({
     }
   }, []);
 
+  const [showNotifications, setShowNotifications] = useState(false);
+  const [showMessages, setShowMessages] = useState(false);
+  const [notifications, setNotifications] = useState([
+    { id: 1, text: "New user registered", timestamp: Date.now(), read: false },
+    {
+      id: 2,
+      text: "System updated",
+      timestamp: Date.now() - 3600000,
+      read: true,
+    },
+  ]);
+  const [messages, setMessages] = useState([
+    {
+      id: 1,
+      sender: "Admin",
+      text: "Welcome to the dashboard!",
+      timestamp: Date.now(),
+      read: false,
+    },
+  ]);
+  const markNotificationAsRead = (id: number) => {
+    setNotifications((prev) =>
+      prev.map((n) => (n.id === id ? { ...n, read: true } : n))
+    );
+  };
+
+  const markMessageAsRead = (id: number) => {
+    setMessages((prev) =>
+      prev.map((m) => (m.id === id ? { ...m, read: true } : m))
+    );
+  };
+
+  const notifRef = useRef(null);
+  const msgRef = useRef(null);
+  useEffect(() => {
+    const handleClickOutside = (event) => {
+      if (
+        notifRef.current &&
+        !notifRef.current.contains(event.target) &&
+        msgRef.current &&
+        !msgRef.current.contains(event.target)
+      ) {
+        setShowNotifications(false);
+        setShowMessages(false);
+      }
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
   return (
     <>
       <Head>
@@ -189,21 +239,219 @@ const AdminDashboardLayout: React.FC<AdminDashboardLayoutProps> = ({
         <div className="flex-1 flex flex-col min-w-0">
           {/* Mobile Header */}
           <div className="md:hidden p-3 sm:p-4 bg-white shadow flex items-center justify-between">
-            <div className="flex items-center">
-              <span className="text-xl font-bold text-indigo-600">
-                {/* {userName} */}
-                Reply Master AI
-              </span>
-              {/* <span className="text-lg font-semibold ml-2">{userEmail}</span> */}
+            <span className="text-xl font-bold text-indigo-600">
+              Reply Master AI
+            </span>
+            <div className="flex items-center space-x-4 relative">
+              {/* Notifications */}
+              <div className="relative" ref={notifRef}>
+                <button
+                  onClick={() => {
+                    setShowNotifications(!showNotifications);
+                    setShowMessages(false);
+                  }}
+                  className="p-2 rounded-full hover:bg-gray-200 transition relative"
+                >
+                  <FiBell className="w-6 h-6 text-gray-700" />
+                  {notifications.filter((n) => !n.read).length > 0 && (
+                    <span className="absolute -top-1 -right-1 px-2 py-0.5 text-xs font-bold text-white bg-red-600 rounded-full">
+                      {notifications.filter((n) => !n.read).length}
+                    </span>
+                  )}
+                </button>
+                {showNotifications && (
+                  <div className="absolute right-0 mt-2 w-80 bg-white border border-gray-200 rounded-lg shadow-xl z-10">
+                    <div className="p-4 border-b font-semibold text-gray-800">
+                      Notifications
+                    </div>
+                    <div className="max-h-80 overflow-y-auto">
+                      {notifications.length ? (
+                        notifications.map((notif) => (
+                          <div
+                            key={notif.id}
+                            className={`p-3 border-b last:border-b-0 cursor-pointer hover:bg-gray-50 ${
+                              notif.read ? "bg-white" : "bg-blue-50"
+                            }`}
+                            onClick={() => markNotificationAsRead(notif.id)}
+                          >
+                            <p className="text-sm">{notif.text}</p>
+                            <p className="text-xs text-gray-500">
+                              {new Date(notif.timestamp).toLocaleString()}
+                            </p>
+                          </div>
+                        ))
+                      ) : (
+                        <p className="p-4 text-center text-sm text-gray-500">
+                          No new notifications.
+                        </p>
+                      )}
+                    </div>
+                  </div>
+                )}
+              </div>
+              {/* Messages */}
+              <div className="relative" ref={msgRef}>
+                <button
+                  onClick={() => {
+                    setShowMessages(!showMessages);
+                    setShowNotifications(false);
+                  }}
+                  className="p-2 rounded-full hover:bg-gray-200 transition relative"
+                >
+                  <FiMessageSquare className="w-6 h-6 text-gray-700" />
+                  {messages.filter((m) => !m.read).length > 0 && (
+                    <span className="absolute -top-1 -right-1 px-2 py-0.5 text-xs font-bold text-white bg-red-600 rounded-full">
+                      {messages.filter((m) => !m.read).length}
+                    </span>
+                  )}
+                </button>
+                {showMessages && (
+                  <div className="absolute right-0 mt-2 w-80 bg-white border border-gray-200 rounded-lg shadow-xl z-10">
+                    <div className="p-4 border-b font-semibold text-gray-800">
+                      Messages
+                    </div>
+                    <div className="max-h-80 overflow-y-auto">
+                      {messages.length ? (
+                        messages.map((msg) => (
+                          <div
+                            key={msg.id}
+                            className={`p-3 border-b last:border-b-0 cursor-pointer hover:bg-gray-50 ${
+                              msg.read ? "bg-white" : "bg-blue-50"
+                            }`}
+                            onClick={() => markMessageAsRead(msg.id)}
+                          >
+                            <p className="text-sm font-semibold">
+                              {msg.sender}
+                            </p>
+                            <p className="text-sm text-gray-800">{msg.text}</p>
+                            <p className="text-xs text-gray-500">
+                              {new Date(msg.timestamp).toLocaleString()}
+                            </p>
+                          </div>
+                        ))
+                      ) : (
+                        <p className="p-4 text-center text-sm text-gray-500">
+                          No new messages.
+                        </p>
+                      )}
+                    </div>
+                  </div>
+                )}
+              </div>
+              <button
+                className="text-gray-600 hover:text-indigo-600"
+                onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+              >
+                <FiMenu className="w-6 h-6" />
+              </button>
             </div>
-            <button
-              className="text-gray-600 hover:text-indigo-600"
-              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            >
-              <FiMenu className="w-6 h-6" />
-            </button>
+          </div>
+          {/* Top Navbar */}
+          <div className="hidden md:flex justify-between items-center bg-white px-6 py-4 border-b shadow-sm">
+            <h1 className="text-xl font-semibold text-gray-800">
+              Welcome to your Dashboard!
+            </h1>
+            <div className="flex items-center space-x-4 relative">
+              {/* Notifications */}
+              <div className="relative" ref={notifRef}>
+                <button
+                  onClick={() => {
+                    setShowNotifications(!showNotifications);
+                    setShowMessages(false);
+                  }}
+                  className="p-2 rounded-full hover:bg-gray-200 transition relative"
+                >
+                  <FiBell className="w-6 h-6 text-gray-700" />
+                  {notifications.filter((n) => !n.read).length > 0 && (
+                    <span className="absolute -top-1 -right-1 px-2 py-0.5 text-xs font-bold text-white bg-red-600 rounded-full">
+                      {notifications.filter((n) => !n.read).length}
+                    </span>
+                  )}
+                </button>
+                {showNotifications && (
+                  <div className="absolute right-0 mt-2 w-80 bg-white border border-gray-200 rounded-lg shadow-xl z-10">
+                    <div className="p-4 border-b font-semibold text-gray-800">
+                      Notifications
+                    </div>
+                    <div className="max-h-80 overflow-y-auto">
+                      {notifications.length ? (
+                        notifications.map((notif) => (
+                          <div
+                            key={notif.id}
+                            className={`p-3 border-b last:border-b-0 cursor-pointer hover:bg-gray-50 ${
+                              notif.read ? "bg-white" : "bg-blue-50"
+                            }`}
+                            onClick={() => markNotificationAsRead(notif.id)}
+                          >
+                            <p className="text-sm">{notif.text}</p>
+                            <p className="text-xs text-gray-500">
+                              {new Date(notif.timestamp).toLocaleString()}
+                            </p>
+                          </div>
+                        ))
+                      ) : (
+                        <p className="p-4 text-center text-sm text-gray-500">
+                          No new notifications.
+                        </p>
+                      )}
+                    </div>
+                  </div>
+                )}
+              </div>
+
+              {/* Messages */}
+              <div className="relative" ref={msgRef}>
+                <button
+                  onClick={() => {
+                    setShowMessages(!showMessages);
+                    setShowNotifications(false);
+                  }}
+                  className="p-2 rounded-full hover:bg-gray-200 transition relative"
+                >
+                  <FiMessageSquare className="w-6 h-6 text-gray-700" />
+                  {messages.filter((m) => !m.read).length > 0 && (
+                    <span className="absolute -top-1 -right-1 px-2 py-0.5 text-xs font-bold text-white bg-red-600 rounded-full">
+                      {messages.filter((m) => !m.read).length}
+                    </span>
+                  )}
+                </button>
+                {showMessages && (
+                  <div className="absolute right-0 mt-2 w-80 bg-white border border-gray-200 rounded-lg shadow-xl z-10">
+                    <div className="p-4 border-b font-semibold text-gray-800">
+                      Messages
+                    </div>
+                    <div className="max-h-80 overflow-y-auto">
+                      {messages.length ? (
+                        messages.map((msg) => (
+                          <div
+                            key={msg.id}
+                            className={`p-3 border-b last:border-b-0 cursor-pointer hover:bg-gray-50 ${
+                              msg.read ? "bg-white" : "bg-blue-50"
+                            }`}
+                            onClick={() => markMessageAsRead(msg.id)}
+                          >
+                            <p className="text-sm font-semibold">
+                              {msg.sender}
+                            </p>
+                            <p className="text-sm text-gray-800">{msg.text}</p>
+                            <p className="text-xs text-gray-500">
+                              {new Date(msg.timestamp).toLocaleString()}
+                            </p>
+                          </div>
+                        ))
+                      ) : (
+                        <p className="p-4 text-center text-sm text-gray-500">
+                          No new messages.
+                        </p>
+                      )}
+                    </div>
+                  </div>
+                )}
+              </div>
+            </div>
           </div>
 
+          {/* Main Content */}
           <main className="flex-1 p-3 sm:p-4 md:p-8 overflow-y-auto">
             {children}
           </main>
@@ -214,3 +462,25 @@ const AdminDashboardLayout: React.FC<AdminDashboardLayoutProps> = ({
 };
 
 export default AdminDashboardLayout;
+//  <div className="flex-1 flex flex-col min-w-0">
+//           Mobile Header
+//           <div className="md:hidden p-3 sm:p-4 bg-white shadow flex items-center justify-between">
+//             <div className="flex items-center">
+//               <span className="text-xl font-bold text-indigo-600">
+//                 {userName}
+//                 Reply Master AI
+//               </span>
+//               <span className="text-lg font-semibold ml-2">{userEmail}</span>
+//             </div>
+//             <button
+//               className="text-gray-600 hover:text-indigo-600"
+//               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+//             >
+//               <FiMenu className="w-6 h-6" />
+//             </button>
+//           </div>
+
+//           <main className="flex-1 p-3 sm:p-4 md:p-8 overflow-y-auto">
+//             {children}
+//           </main>
+//         </div>
