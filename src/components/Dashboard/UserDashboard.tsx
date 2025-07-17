@@ -16,7 +16,7 @@ const UserDashboard: React.FC = () => {
   const params = useParams<{ id: string }>();
   useEffect(() => {
     const exchangeCodeForToken = async () => {
-      console.log("dfhsfigr", params);
+      // console.log("dfhsfigr", params);
       const { code } = router.query;
 
       if (code) {
