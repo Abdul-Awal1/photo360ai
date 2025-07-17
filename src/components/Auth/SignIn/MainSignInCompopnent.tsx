@@ -17,20 +17,20 @@ const MainSignInComponent: React.FC = () => {
   const [isTermsModalOpen, setIsTermsModalOpen] = useState(false);
   const [isPrivacyModalOpen, setIsPrivacyModalOpen] = useState(false);
   useEffect(() => {
-    console.log("Attempting");
+    // console.log("Attempting");
     localStorage.removeItem("fb_user_code");
   }, []);
   const handleFacebookLogin = () => {
-    console.log(
-      "Attempting Facebook login...",
-      localStorage.getItem("fb_user_code")
-    );
+    // console.log(
+    //   "Attempting Facebook login...",
+    //   localStorage.getItem("fb_user_code")
+    // );
 
     //  alert("Facebook login functionality to be implemented.");
     //const clientId = process.env.FB_APP_ID;
     //const clientId = 1446178920087640;
     const clientId = process.env.NEXT_PUBLIC_FB_APP_ID;
-    console.log("clientId", process.env.NEXT_PUBLIC_FB_APP_ID);
+    // console.log("clientId", process.env.NEXT_PUBLIC_FB_APP_ID);
 
     const redirectUri = `${process.env.NEXT_PUBLIC_FB_REDIRECT_URL}/dashboard`;
 
