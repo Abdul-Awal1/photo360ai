@@ -41,19 +41,19 @@ const AboutUs = () => {
   const teamMembers = [
     {
       name: "Md. Nayeem Sagor",
-      role: "AI Engineer",
+      role: "Software Engineer",
       imageUrl: "https://placehold.co/400x400/A9CCE3/000000?text=Sagor",
       description: "Bridges front-end, back-end, and AI",
     },
     {
       name: "Marziah Khanam",
-      role: "AI Engineer",
+      role: "Software Engineer",
       imageUrl: "https://placehold.co/400x400/A9CCE3/000000?text=Marziah",
       description: "Bridges front-end, back-end, and AI",
     },
     {
       name: "Md Abdul Awal",
-      role: "AI Engineer",
+      role: "Software Engineer",
       imageUrl: "https://placehold.co/400x400/A9CCE3/000000?text=Awal",
       description: "Bridges front-end, back-end, and AI",
     },
