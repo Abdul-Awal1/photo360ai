@@ -76,12 +76,12 @@ const DashboardMain: React.FC = () => {
   useEffect(() => {
     // console.log("router", router);
     const fb_user_code = localStorage.getItem("fb_user_code");
-    console.log("first time--++", fb_user_code);
+    // console.log("first time--++", fb_user_code);
     if (!fb_user_code) {
-      console.log("first time--", fb_user_code);
+      // console.log("first time--", fb_user_code);
       handleFBLogin();
     } else {
-      console.log("2nd time--", fb_user_code);
+      // console.log("2nd time--", fb_user_code);
       handleFBLoginWithToken();
     }
     //  handleFBLoginWithToken();
@@ -119,7 +119,7 @@ const DashboardMain: React.FC = () => {
     }
   };
   useEffect(() => {
-    console.log("Calling Env ", process.env.NEXT_PUBLIC_BACKEND_SERVER);
+    // console.log("Calling Env ", process.env.NEXT_PUBLIC_BACKEND_SERVER);
   }, []);
   const handleFBLoginWithToken = async () => {
     setIsLoading(true);
@@ -163,12 +163,12 @@ const DashboardMain: React.FC = () => {
         return response.json();
       })
       .then((data) => {
-        console.log("reload", data);
+        // console.log("reload", data);
         setPages(data.pages); // Store pages to let user choose
         setIsLoading(false);
       })
       .catch((error) => {
-        console.error("Error:", error);
+        // console.error("Error:", error);
         setIsLoading(false);
       });
   };
@@ -211,8 +211,7 @@ const DashboardMain: React.FC = () => {
       userName={userName}
       userEmail={userEmail}
       setUserName={setUserName}
-      setUserEmail={setUserEmail}
-    >
+      setUserEmail={setUserEmail}>
       {renderContent()}
     </AdminDashboardLayout>
   );

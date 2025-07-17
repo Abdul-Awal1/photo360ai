@@ -23,16 +23,16 @@ const DashboardOverview: React.FC<DashboardOverviewProps> = ({
   const [isLoading, setIsLoading] = useState(true);
   const [data, setData] = useState({});
   useEffect(() => {
-    // const fb_user_email = localStorage.getItem("fb_user_email") || "";
-    const fb_user_email = "das014803@gmail.com";
+    const fb_user_email = localStorage.getItem("fb_user_email") || "";
+    // const fb_user_email = "das014803@gmail.com";
 
-    // if (fb_user_email) {
-    //   getDashboardData(fb_user_email);
-    // }
-    getDashboardData(fb_user_email);
+    if (fb_user_email) {
+      getDashboardData(fb_user_email);
+    }
+    // getDashboardData(fb_user_email);
   }, []);
   const getDashboardData = async (email: String) => {
-    console.log("reload1", "test1");
+    // console.log("reload1", "test1");
     fetch(
       `${process.env.NEXT_PUBLIC_BACKEND_SERVER}/api/v1/users/get-dashboard-info`,
       {
@@ -45,18 +45,18 @@ const DashboardOverview: React.FC<DashboardOverviewProps> = ({
       }
     )
       .then((response) => {
-        console.log("reload", response);
+        // console.log("reload", response);
         setIsLoading(false);
         return response.json();
       })
       .then((data) => {
         setIsLoading(false);
-        console.log("reload", data.data);
+        // console.log("reload", data.data);
         setData(data.data);
       })
       .catch((error) => {
         setIsLoading(false);
-        console.error("Error:", error);
+        // console.error("Error:", error);
       });
   };
 
@@ -67,7 +67,7 @@ const DashboardOverview: React.FC<DashboardOverviewProps> = ({
           Dashboard Overview
         </h2>
         <>
-          {!isLoading ? (
+          {isLoading ? (
             <>
               <DashboardSkeleton />
             </>
