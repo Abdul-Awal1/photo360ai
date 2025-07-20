@@ -67,7 +67,7 @@ const DashboardOverview: React.FC<DashboardOverviewProps> = ({
           Dashboard Overview
         </h2>
         <>
-          {isLoading ? (
+          {!isLoading ? (
             <>
               <DashboardSkeleton />
             </>
