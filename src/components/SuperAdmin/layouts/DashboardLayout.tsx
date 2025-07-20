@@ -47,8 +47,8 @@ const DashboardLayout: React.FC<DashboardLayoutProps> = ({
       icon: <RiUserSettingsLine className="w-5 h-5 mr-3" />,
     },
     {
-      name: "Tenant Management",
-      section: "tenants",
+      name: "Blog",
+      section: "blog",
       icon: <RiBuildingLine className="w-5 h-5 mr-3" />,
     },
     {
