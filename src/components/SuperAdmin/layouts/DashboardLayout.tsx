@@ -51,24 +51,36 @@ const DashboardLayout: React.FC<DashboardLayoutProps> = ({
       section: "blog",
       icon: <RiBuildingLine className="w-5 h-5 mr-3" />,
     },
+    ,
+    // {
+    //   name: "System Monitoring",
+    //   section: "monitoring",
+    //   icon: <RiComputerLine className="w-5 h-5 mr-3" />,
+    // },
+
     {
-      name: "System Monitoring",
-      section: "monitoring",
+      name: "Contact Us",
+      section: "contactus",
       icon: <RiComputerLine className="w-5 h-5 mr-3" />,
     },
     {
-      name: "Global Settings",
-      section: "settings",
+      name: "Promotion",
+      section: "promotion",
       icon: <RiSettings3Line className="w-5 h-5 mr-3" />,
     },
+    // {
+    //   name: "Audit Logs",
+    //   section: "audit-logs",
+    //   icon: <RiFileList3Line className="w-5 h-5 mr-3" />,
+    // },
+    // {
+    //   name: "Security Center",
+    //   section: "security",
+    //   icon: <RiShieldUserLine className="w-5 h-5 mr-3" />,
+    // },
     {
-      name: "Audit Logs",
-      section: "audit-logs",
-      icon: <RiFileList3Line className="w-5 h-5 mr-3" />,
-    },
-    {
-      name: "Security Center",
-      section: "security",
+      name: "Pages",
+      section: "pages",
       icon: <RiShieldUserLine className="w-5 h-5 mr-3" />,
     },
     {
