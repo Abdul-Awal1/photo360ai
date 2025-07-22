@@ -12,6 +12,8 @@ import InboxAutomation from "../Admin/sections/InboxAutomation";
 import AISettings from "../Admin/sections/AISettings";
 import ActivityLogs from "../Admin/sections/ActivityLogs";
 import AnalyticsComingSoon from "../Admin/sections/AnalyticsComingSoon";
+import PricingSection from "../Admin/sections/PricingSection";
+
 const DashboardMain: React.FC = () => {
   const searchParams = useSearchParams();
   const router = useRouter();
@@ -185,8 +187,8 @@ const DashboardMain: React.FC = () => {
             isLoading={isLoading}
           />
         );
-      case "commentManagement":
-        return <CommentManagement />;
+      case "upgradeYourPlan":
+        return <PricingSection />;
       case "negativeCommentDetection":
         return <NegativeCommentDetection />;
       case "inboxAutomation":
@@ -211,7 +213,8 @@ const DashboardMain: React.FC = () => {
       userName={userName}
       userEmail={userEmail}
       setUserName={setUserName}
-      setUserEmail={setUserEmail}>
+      setUserEmail={setUserEmail}
+    >
       {renderContent()}
     </AdminDashboardLayout>
   );
