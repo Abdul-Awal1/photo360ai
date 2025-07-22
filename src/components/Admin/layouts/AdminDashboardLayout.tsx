@@ -53,11 +53,11 @@ const AdminDashboardLayout: React.FC<AdminDashboardLayoutProps> = ({
       section: "pagesManagement",
       icon: <FiFileText className="w-5 h-5 mr-3" />,
     },
-    // {
-    //   name: "Comment Management",
-    //   section: "commentManagement",
-    //   icon: <FiMessageSquare className="w-5 h-5 mr-3" />,
-    // },
+    {
+      name: "Upgrade your plan",
+      section: "upgradeYourPlan",
+      icon: <FiMessageSquare className="w-5 h-5 mr-3" />,
+    },
     // {
     //   name: "Negative Comment Detection (Coming Soon)",
     //   section: "negativeCommentDetection",
