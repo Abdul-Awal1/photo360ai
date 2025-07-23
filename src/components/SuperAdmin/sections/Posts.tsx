@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import { FiEye } from "react-icons/fi";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 
@@ -88,9 +89,9 @@ const Posts = () => {
                 <td className="py-3 px-4 text-sm">
                   <button
                     onClick={() => openPost(post)}
-                    className="text-blue-600 hover:text-blue-800 text-sm font-medium px-3 py-1 rounded-lg bg-blue-100 hover:bg-blue-200"
+                    className="flex items-center text-blue-600 hover:text-blue-800 text-sm font-medium px-3 py-1 rounded-lg bg-blue-100 hover:bg-blue-200"
                   >
-                    View
+                    <FiEye className="mr-1" /> View
                   </button>
                 </td>
               </tr>
