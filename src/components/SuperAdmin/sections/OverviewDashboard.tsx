@@ -33,9 +33,9 @@ const OverviewDashboard: React.FC<OverviewDashboardProps> = ({
         Superadmin Overview
       </h2>
 
-      <div className="grid grid-cols-1 md:grid-cols-1 lg:grid-cols-2 2xl:grid-cols-4 gap-6 mb-8">
+      <div className="grid grid-cols-1 md:grid-cols-1 lg:grid-cols-2 2xl:grid-cols-4 gap-6 mb-8 ">
         {/* Total Users */}
-        <div className="bg-white p-6 rounded-lg shadow-md border-l-4 border-sky-500 flex flex-col justify-between">
+        <div className="bg-white p-6 rounded-lg shadow-md border-l-4 border-sky-500 flex flex-col justify-between transition-transform hover:scale-[1.02] overflow-hidden">
           <div className="flex justify-between items-start gap-5">
             <h3 className="text-base font-semibold text-gray-600 whitespace-normal break-words">
               Total Users
@@ -48,7 +48,7 @@ const OverviewDashboard: React.FC<OverviewDashboardProps> = ({
         </div>
 
         {/* Active Pages */}
-        <div className="bg-white p-6 rounded-lg shadow-md border-l-4 border-blue-500 flex flex-col justify-between">
+        <div className="bg-white p-6 rounded-lg shadow-md border-l-4 border-blue-500 flex flex-col justify-between transition-transform hover:scale-[1.02] overflow-hidden">
           <div className="flex justify-between items-start gap-5">
             <h3 className="text-base font-semibold text-gray-600 whitespace-normal break-words">
               Active Pages
@@ -61,7 +61,7 @@ const OverviewDashboard: React.FC<OverviewDashboardProps> = ({
         </div>
 
         {/* Total Pages */}
-        <div className="bg-white p-6 rounded-lg shadow-md border-l-4 border-teal-500 flex flex-col justify-between">
+        <div className="bg-white p-6 rounded-lg shadow-md border-l-4 border-teal-500 flex flex-col justify-between transition-transform hover:scale-[1.02] overflow-hidden">
           <div className="flex justify-between items-start gap-5">
             <h3 className="text-base font-semibold text-gray-600 whitespace-normal break-words">
               Total Pages
@@ -74,7 +74,7 @@ const OverviewDashboard: React.FC<OverviewDashboardProps> = ({
         </div>
 
         {/* Total Comments Processed */}
-        <div className="bg-white p-6 rounded-lg shadow-md border-l-4 border-amber-500 flex flex-col justify-between">
+        <div className="bg-white p-6 rounded-lg shadow-md border-l-4 border-amber-500 flex flex-col justify-between transition-transform hover:scale-[1.02] overflow-hidden">
           <div className="flex justify-between items-start gap-5">
             <h3 className="text-base font-semibold text-gray-600 whitespace-normal break-words">
               Total Comments Processed
@@ -87,7 +87,7 @@ const OverviewDashboard: React.FC<OverviewDashboardProps> = ({
         </div>
 
         {/* Total Detected Negative Comments */}
-        <div className="bg-white p-6 rounded-lg shadow-md border-l-4 border-rose-500 flex flex-col justify-between">
+        <div className="bg-white p-6 rounded-lg shadow-md border-l-4 border-rose-500 flex flex-col justify-between transition-transform hover:scale-[1.02] overflow-hidden">
           <div className="flex justify-between items-start gap-5">
             <h3 className="text-base font-semibold text-gray-600 whitespace-normal break-words">
               Total Detected Negative Comments
@@ -100,7 +100,7 @@ const OverviewDashboard: React.FC<OverviewDashboardProps> = ({
         </div>
 
         {/* Total Number of Posts */}
-        <div className="bg-white p-6 rounded-lg shadow-md border-l-4 border-indigo-500 flex flex-col justify-between">
+        <div className="bg-white p-6 rounded-lg shadow-md border-l-4 border-indigo-500 flex flex-col justify-between transition-transform hover:scale-[1.02] overflow-hidden">
           <div className="flex justify-between items-start gap-5">
             <h3 className="text-base font-semibold text-gray-600 whitespace-normal break-words">
               Total Number of Posts
