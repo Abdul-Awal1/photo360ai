@@ -50,7 +50,7 @@ const SuperAdmin: React.FC = () => {
         return <Comments />;
       case "reply":
         return <Replies />;
-      case "reply":
+      case "announcements":
         return <AnnouncementsSection />;
       default:
         return <OverviewDashboard />;
