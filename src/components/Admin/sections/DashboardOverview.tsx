@@ -75,7 +75,7 @@ const DashboardOverview: React.FC<DashboardOverviewProps> = ({
             <>
               <div className="grid grid-cols-1 md:grid-cols-1 lg:grid-cols-2 2xl:grid-cols-4 gap-6">
                 {/* Total Connected Pages */}
-                <div className="bg-white p-6 rounded-lg shadow-md border-l-4 border-blue-500 flex flex-col justify-between">
+                <div className="bg-white p-6 rounded-lg shadow-md border-l-4 border-blue-500 flex flex-col justify-between transition-transform hover:scale-[1.02] overflow-hidden">
                   <div className="flex justify-between items-start gap-5">
                     <h3 className="ttext-base font-semibold text-gray-600 whitespace-normal break-words">
                       Total Connected Pages
@@ -88,7 +88,7 @@ const DashboardOverview: React.FC<DashboardOverviewProps> = ({
                 </div>
 
                 {/* Comments Processed */}
-                <div className="bg-white p-6 rounded-lg shadow-md border-l-4 border-purple-500 flex flex-col justify-between">
+                <div className="bg-white p-6 rounded-lg shadow-md border-l-4 border-purple-500 flex flex-col justify-between transition-transform hover:scale-[1.02] overflow-hidden">
                   <div className="flex justify-between items-start gap-5">
                     <h3 className="text-base font-semibold text-gray-600 whitespace-normal break-words">
                       Comments Processed (7d)
@@ -101,7 +101,7 @@ const DashboardOverview: React.FC<DashboardOverviewProps> = ({
                 </div>
 
                 {/* AI Replies */}
-                <div className="bg-white p-6 rounded-lg shadow-md border-l-4 border-green-500 flex flex-col justify-between">
+                <div className="bg-white p-6 rounded-lg shadow-md border-l-4 border-green-500 flex flex-col justify-between transition-transform hover:scale-[1.02] overflow-hidden">
                   <div className="flex justify-between items-start gap-5">
                     <h3 className="text-base font-semibold text-gray-600 whitespace-normal break-words">
                       AI Replies (7d)
@@ -114,7 +114,7 @@ const DashboardOverview: React.FC<DashboardOverviewProps> = ({
                 </div>
 
                 {/* Negative Comments Flagged */}
-                <div className="bg-white p-6 rounded-lg shadow-md border-l-4 border-red-500 flex flex-col justify-between">
+                <div className="bg-white p-6 rounded-lg shadow-md border-l-4 border-red-500 flex flex-col justify-between transition-transform hover:scale-[1.02] overflow-hidden">
                   <div className="flex justify-between items-start gap-5">
                     <h3 className="text-base font-semibold text-gray-600 whitespace-normal break-words">
                       Negative Comments Flagged
