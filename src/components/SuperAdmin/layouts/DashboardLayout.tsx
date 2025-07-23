@@ -175,7 +175,7 @@ const DashboardLayout: React.FC<DashboardLayoutProps> = ({
         <div className="mt-auto space-y-4">
           <button
             onClick={handleLogout}
-            className="w-full py-3 px-4 font-semibold rounded-lg flex items-center justify-center transition bg-gradient-to-r from-sky-500 to-indigo-600 text-white hover:shadow-lg hover:scale-105"
+            className="w-full py-3 px-4 font-semibold rounded-lg flex items-center justify-center transition bg-gradient-to-r from-sky-500 to-indigo-600 text-white hover:shadow-lg hover:scale-105 mt-[20px]"
           >
             <FiLogOut className="w-5 h-5 mr-2" />
             Logout
