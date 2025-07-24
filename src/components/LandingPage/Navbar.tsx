@@ -68,7 +68,7 @@ const Navbar: React.FC = () => {
           {[
             { id: "how-it-works", label: "How It Works" },
             { id: "features", label: "Features" },
-            { id: "testimonials", label: "Success Stories" },
+            { id: "demo", label: "Watch Demo" },
             { id: "pricing", label: "Pricing" },
           ].map(({ id, label }) => (
             <li key={id}>

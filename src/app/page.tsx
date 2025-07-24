@@ -85,7 +85,7 @@ export default function HomePage() {
           <BenefitsSection />
           <FeaturesSection />
           <DemoSection />
-          <TestimonialsSection />
+          {/* <TestimonialsSection /> */}
           <PricingSection />
           <IntegrationsSection />
           <FAQsSection />
