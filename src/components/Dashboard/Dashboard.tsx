@@ -101,6 +101,7 @@ const DashboardMain: React.FC = () => {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ code }),
+        credentials: "include", // Correct way to send cookies/credentials
       }
     );
     // console.log("Calling Env ",process.env.NEXT_PUBLIC_BACKEND_SERVER)
@@ -151,7 +152,7 @@ const DashboardMain: React.FC = () => {
 
     fetch(`${process.env.NEXT_PUBLIC_BACKEND_SERVER}/api/fb/pages`, {
       method: "POST",
-      //credentials: "include", // correct placement
+      credentials: "include", // correct placement
       headers: {
         "Content-Type": "application/json",
       },
