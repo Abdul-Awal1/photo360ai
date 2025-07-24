@@ -52,6 +52,7 @@ const PricingSection: React.FC = () => {
         headers: {
           "Content-Type": "application/json",
         },
+        credentials: "include", // correct placement
       });
       if (response.status === 200) {
         console.log("reload", response.data);
@@ -264,7 +265,8 @@ const PricingSection: React.FC = () => {
               billingCycle === "monthly"
                 ? "bg-blue-600 text-white shadow-lg"
                 : "text-gray-700 hover:bg-gray-100"
-            }`}>
+            }`}
+          >
             Monthly
           </button>
           <button
@@ -273,7 +275,8 @@ const PricingSection: React.FC = () => {
               billingCycle === "yearly"
                 ? "bg-blue-600 text-white shadow-lg"
                 : "text-gray-700 hover:bg-gray-100"
-            }`}>
+            }`}
+          >
             Yearly{" "}
             <span className="text-xs bg-green-100 text-green-700 font-bold ml-1 px-2 py-0.5 rounded-full">
               (Save 20%)
@@ -295,7 +298,8 @@ const PricingSection: React.FC = () => {
                   ? "transform scale-105 ring-4 ring-yellow-400 z-10"
                   : "hover:-translate-y-2"
               }`}
-              style={{ transitionDelay: `${index * 100}ms` }}>
+              style={{ transitionDelay: `${index * 100}ms` }}
+            >
               {plan.popular && (
                 <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-yellow-400 text-gray-800 text-xs font-bold px-4 py-1.5 rounded-full shadow-lg flex items-center">
                   <Star size={14} className="mr-1 text-yellow-600" /> Most
@@ -306,27 +310,31 @@ const PricingSection: React.FC = () => {
                 <h3
                   className={`text-2xl font-bold mb-3 ${
                     plan.popular ? "text-yellow-400" : "text-blue-600"
-                  }`}>
+                  }`}
+                >
                   {plan.packageName}
                 </h3>
                 <p
                   className={`mb-6 h-16 text-sm ${
                     plan.popular ? "text-gray-100" : "text-gray-600"
-                  }`}>
+                  }`}
+                >
                   {plan.description}
                 </p>
                 <div className="mb-6">
                   <span
                     className={`text-5xl font-extrabold ${
                       plan.popular ? "text-white" : "text-gray-900"
-                    }`}>
+                    }`}
+                  >
                     {plan.price}
                   </span>
                   {plan.priceSuffix && (
                     <span
                       className={`text-lg ml-1 ${
                         plan.popular ? "text-gray-200" : "text-gray-500"
-                      }`}>
+                      }`}
+                    >
                       {plan.priceSuffix}
                     </span>
                   )}
@@ -334,7 +342,8 @@ const PricingSection: React.FC = () => {
                 <ul
                   className={`text-left space-y-3 mb-8 flex-grow text-sm ${
                     plan.popular ? "text-gray-100" : "text-gray-700"
-                  }`}>
+                  }`}
+                >
                   {/* {plan.features.map((feature, fIndex) => (
                     <li key={fIndex} className="flex items-start">
                       <CheckCircle
@@ -349,7 +358,8 @@ const PricingSection: React.FC = () => {
                 </ul>
                 <button
                   onClick={() => handlePayment(plan)}
-                  className={`w-full text-center py-3 px-6 rounded-lg font-semibold transition-transform duration-300 hover:scale-105 shadow-md hover:shadow-lg text-base ${styles.buttonClass}`}>
+                  className={`w-full text-center py-3 px-6 rounded-lg font-semibold transition-transform duration-300 hover:scale-105 shadow-md hover:shadow-lg text-base ${styles.buttonClass}`}
+                >
                   {plan.buttonText}
                 </button>
               </div>

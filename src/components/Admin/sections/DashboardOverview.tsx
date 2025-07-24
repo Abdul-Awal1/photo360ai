@@ -37,7 +37,7 @@ const DashboardOverview: React.FC<DashboardOverviewProps> = ({
       `${process.env.NEXT_PUBLIC_BACKEND_SERVER}/api/v1/users/get-dashboard-info`,
       {
         method: "POST",
-        //credentials: "include", // correct placement
+        credentials: "include", // correct placement
         headers: {
           "Content-Type": "application/json",
         },

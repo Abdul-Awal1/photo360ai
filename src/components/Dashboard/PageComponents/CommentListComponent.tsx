@@ -70,6 +70,7 @@ const CommentListComponent: React.FC<postData> = ({ post, onBack }) => {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ commentId: commentId, message: text }),
+          credentials: "include", // correct placement
         }
       );
       // console.log("Calling Env ",process.env.NEXT_PUBLIC_BACKEND_SERVER)
@@ -113,6 +114,7 @@ const CommentListComponent: React.FC<postData> = ({ post, onBack }) => {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ commentId: commentId }),
+          credentials: "include", // correct placement
         }
       );
 
@@ -252,6 +254,8 @@ const CommentListComponent: React.FC<postData> = ({ post, onBack }) => {
         headers: {
           "Content-Type": "application/json",
         },
+        credentials: "include", // correct placement
+
         // No body in GET requests
       });
 
@@ -284,20 +288,23 @@ const CommentListComponent: React.FC<postData> = ({ post, onBack }) => {
         <div className="flex justify-end space-x-3">
           <button
             onClick={cancelDelete}
-            className="px-4 py-2 text-sm font-medium text-gray-700 bg-gray-200 rounded-md hover:bg-gray-300 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-500">
+            className="px-4 py-2 text-sm font-medium text-gray-700 bg-gray-200 rounded-md hover:bg-gray-300 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-500"
+          >
             Cancel
           </button>
           <button
             onClick={() => handleDeleteComment(commentId)}
             disabled={deleteLoading === commentId}
-            className="px-4 py-2 text-sm font-medium text-white bg-red-600 rounded-md hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500 disabled:opacity-50 disabled:cursor-not-allowed flex items-center">
+            className="px-4 py-2 text-sm font-medium text-white bg-red-600 rounded-md hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500 disabled:opacity-50 disabled:cursor-not-allowed flex items-center"
+          >
             {deleteLoading === commentId ? (
               <>
                 <svg
                   className="animate-spin -ml-1 mr-2 h-4 w-4 text-white"
                   xmlns="http://www.w3.org/2000/svg"
                   fill="none"
-                  viewBox="0 0 24 24">
+                  viewBox="0 0 24 24"
+                >
                   <circle
                     className="opacity-25"
                     cx="12"
@@ -356,7 +363,8 @@ const CommentListComponent: React.FC<postData> = ({ post, onBack }) => {
         comment.sentiment === "Negative"
           ? "border-red-300 bg-red-50"
           : "border-gray-200 bg-white"
-      }`}>
+      }`}
+    >
       <div className="flex justify-between items-start">
         <div>
           <p className="font-semibold text-gray-800">{comment.commentorName}</p>
@@ -371,7 +379,8 @@ const CommentListComponent: React.FC<postData> = ({ post, onBack }) => {
         <div className="mt-4 p-3 bg-indigo-50 border border-indigo-200 rounded-lg">
           <label
             htmlFor={`reply-${comment.commentId}`}
-            className="text-sm font-semibold text-indigo-800">
+            className="text-sm font-semibold text-indigo-800"
+          >
             Reply to {comment.commentorName}
           </label>
           <textarea
@@ -380,12 +389,14 @@ const CommentListComponent: React.FC<postData> = ({ post, onBack }) => {
             rows="3"
             placeholder="Write your reply..."
             value={replyText}
-            onChange={(e) => setReplyText(e.target.value)}></textarea>
+            onChange={(e) => setReplyText(e.target.value)}
+          ></textarea>
           <div className="mt-2 flex justify-end">
             <div className="mt-2 flex justify-end space-x-2">
               <button
                 onClick={() => handleCancelReply()}
-                className="bg-gray-500 text-white font-semibold py-2 px-4 rounded-md hover:bg-gray-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-500 transition duration-200 ease-in-out">
+                className="bg-gray-500 text-white font-semibold py-2 px-4 rounded-md hover:bg-gray-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-500 transition duration-200 ease-in-out"
+              >
                 Cancel
               </button>
               <button
@@ -393,14 +404,16 @@ const CommentListComponent: React.FC<postData> = ({ post, onBack }) => {
                 className="bg-indigo-600 text-white font-semibold py-2 px-4 rounded-md hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition duration-200 ease-in-out flex justify-center items-center"
                 disabled={
                   !replyText.trim() || aiReplySendLoading === comment.commentId
-                }>
+                }
+              >
                 {aiReplySendLoading === comment.commentId ? (
                   <>
                     <svg
                       className="animate-spin -ml-1 mr-1 h-4 w-4 text-white"
                       xmlns="http://www.w3.org/2000/svg"
                       fill="none"
-                      viewBox="0 0 24 24">
+                      viewBox="0 0 24 24"
+                    >
                       <circle
                         className="opacity-25"
                         cx="12"
@@ -432,7 +445,8 @@ const CommentListComponent: React.FC<postData> = ({ post, onBack }) => {
               onClick={() => handleAiReply(comment.commentId, index)}
               // onClick={() => setAiReplyLoading(!aiReplyLoading)}
               className="text-indigo-600 hover:underline flex items-center"
-              disabled={aiReplyLoading === comment.commentId}>
+              disabled={aiReplyLoading === comment.commentId}
+            >
               {/* {aiReplyLoading === comment.commentId ? (
                 <>
                   <svg
@@ -467,14 +481,16 @@ const CommentListComponent: React.FC<postData> = ({ post, onBack }) => {
             <button
               className="text-red-600 hover:underline cursor-pointer flex items-center"
               onClick={() => confirmDelete(comment.commentId)}
-              disabled={deleteLoading === comment.commentId}>
+              disabled={deleteLoading === comment.commentId}
+            >
               {deleteLoading === comment.commentId ? (
                 <>
                   <svg
                     className="animate-spin -ml-1 mr-1 h-4 w-4 text-red-600"
                     xmlns="http://www.w3.org/2000/svg"
                     fill="none"
-                    viewBox="0 0 24 24">
+                    viewBox="0 0 24 24"
+                  >
                     <circle
                       className="opacity-25"
                       cx="12"
@@ -527,18 +543,21 @@ const CommentListComponent: React.FC<postData> = ({ post, onBack }) => {
     <div className="p-6 bg-white rounded-lg shadow-md">
       <button
         onClick={onBack}
-        className="flex items-center text-indigo-600 hover:text-indigo-800 font-semibold mb-6 group">
+        className="flex items-center text-indigo-600 hover:text-indigo-800 font-semibold mb-6 group"
+      >
         <svg
           className="w-5 h-5 mr-2 transition-transform group-hover:-translate-x-1"
           fill="none"
           stroke="currentColor"
           viewBox="0 0 24 24"
-          xmlns="http://www.w3.org/2000/svg">
+          xmlns="http://www.w3.org/2000/svg"
+        >
           <path
             strokeLinecap="round"
             strokeLinejoin="round"
             strokeWidth="2"
-            d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+            d="M10 19l-7-7m0 0l7-7m-7 7h18"
+          ></path>
         </svg>
         Back to Posts
       </button>
@@ -563,7 +582,8 @@ const CommentListComponent: React.FC<postData> = ({ post, onBack }) => {
                   activeTab === "positive"
                     ? "border-indigo-500 text-indigo-600"
                     : "border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300"
-                } whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm`}>
+                } whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm`}
+              >
                 Positive Comments({positiveComments.length})
               </button>
               <button
@@ -572,7 +592,8 @@ const CommentListComponent: React.FC<postData> = ({ post, onBack }) => {
                   activeTab === "negative"
                     ? "border-red-500 text-red-600"
                     : "border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300"
-                } whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm`}>
+                } whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm`}
+              >
                 Negative Comments({negativeComments.length})
               </button>
             </nav>
@@ -602,7 +623,8 @@ const CommentListComponent: React.FC<postData> = ({ post, onBack }) => {
                 <button
                   onClick={() => paginate(currentPage - 1)}
                   disabled={currentPage === 1}
-                  className="px-3 py-1 text-sm font-medium text-gray-600 bg-white border border-gray-300 rounded-l-md hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed">
+                  className="px-3 py-1 text-sm font-medium text-gray-600 bg-white border border-gray-300 rounded-l-md hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed"
+                >
                   Previous
                 </button>
                 {Array.from({ length: totalPages }, (_, i) => i + 1).map(
@@ -614,7 +636,8 @@ const CommentListComponent: React.FC<postData> = ({ post, onBack }) => {
                         currentPage === number
                           ? "bg-indigo-600 text-white border-indigo-600"
                           : "bg-white text-gray-600 border-gray-300 hover:bg-gray-50"
-                      }`}>
+                      }`}
+                    >
                       {number}
                     </button>
                   )
@@ -622,7 +645,8 @@ const CommentListComponent: React.FC<postData> = ({ post, onBack }) => {
                 <button
                   onClick={() => paginate(currentPage + 1)}
                   disabled={currentPage === totalPages}
-                  className="px-3 py-1 text-sm font-medium text-gray-600 bg-white border border-gray-300 rounded-r-md hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed">
+                  className="px-3 py-1 text-sm font-medium text-gray-600 bg-white border border-gray-300 rounded-r-md hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed"
+                >
                   Next
                 </button>
               </div>
