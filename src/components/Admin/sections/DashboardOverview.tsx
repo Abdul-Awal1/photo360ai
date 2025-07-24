@@ -62,12 +62,12 @@ const DashboardOverview: React.FC<DashboardOverviewProps> = ({
 
   return (
     <Card>
-      <div className="p-6">
+      <div className="">
         <h2 className="text-2xl font-bold text-gray-800 mb-6">
           Dashboard Overview
         </h2>
         <>
-          {!isLoading ? (
+          {isLoading ? (
             <>
               <DashboardSkeleton />
             </>
