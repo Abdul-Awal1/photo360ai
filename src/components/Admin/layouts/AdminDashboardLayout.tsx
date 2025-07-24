@@ -13,6 +13,7 @@ import {
   FiMenu,
   FiBell,
 } from "react-icons/fi";
+import { RiUserSettingsLine } from "react-icons/ri";
 
 interface NavItem {
   name: string;
@@ -172,16 +173,18 @@ const AdminDashboardLayout: React.FC<AdminDashboardLayoutProps> = ({
             isMobileMenuOpen ? "translate-x-0" : "-translate-x-full"
           } overflow-y-auto`}
         >
-          <div className="flex items-center justify-center mb-4">
-            <div className="flex flex-col justify-center items-center border-b border-gray-700 pb-2">
-              <span className="text-2xl font-bold text-indigo-400 truncate max-w-60 text-center">
-                {userName}
-              </span>
-              <span className="text-sm font-semibold truncate max-w-[240px] text-center">
-                {userEmail}
-              </span>
+          <div className="flex items-center justify-between mb-2">
+            <div className="flex items-center">
+              <RiUserSettingsLine className="w-8 h-8 text-indigo-400 mr-3" />
+              <div className="flex flex-col  ">
+                <span className="text-2xl font-bold  truncate max-w-60 ">
+                  {userName}
+                </span>
+                <span className="text-sm font-semibold truncate max-w-[240px] text-center border-b border-gray-700 pb-2">
+                  {userEmail}
+                </span>
+              </div>
             </div>
-
             {isMobileMenuOpen && (
               <button
                 className="absolute top-2 right-2 text-gray-300 hover:text-white"

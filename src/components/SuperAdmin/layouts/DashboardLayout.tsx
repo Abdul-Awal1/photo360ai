@@ -15,6 +15,13 @@ import {
   RiMenuLine,
   RiCloseLine,
   RiBankCardLine,
+  RiArticleLine,
+  RiPhoneLine,
+  RiGiftLine,
+  RiPagesLine,
+  RiFileListLine,
+  RiMessage2Line,
+  RiReplyLine,
 } from "react-icons/ri";
 
 interface DashboardLayoutProps {
@@ -49,7 +56,7 @@ const DashboardLayout: React.FC<DashboardLayoutProps> = ({
     {
       name: "Blog",
       section: "blog",
-      icon: <RiBuildingLine className="w-5 h-5 mr-3" />,
+      icon: <RiArticleLine className="w-5 h-5 mr-3" />,
     },
     ,
     // {
@@ -61,12 +68,12 @@ const DashboardLayout: React.FC<DashboardLayoutProps> = ({
     {
       name: "Contact Us",
       section: "contactus",
-      icon: <RiComputerLine className="w-5 h-5 mr-3" />,
+      icon: <RiPhoneLine className="w-5 h-5 mr-3" />,
     },
     {
       name: "Promotion",
       section: "promotion",
-      icon: <RiSettings3Line className="w-5 h-5 mr-3" />,
+      icon: <RiGiftLine className="w-5 h-5 mr-3" />,
     },
     // {
     //   name: "Audit Logs",
@@ -81,7 +88,22 @@ const DashboardLayout: React.FC<DashboardLayoutProps> = ({
     {
       name: "Pages",
       section: "pages",
-      icon: <RiShieldUserLine className="w-5 h-5 mr-3" />,
+      icon: <RiPagesLine className="w-5 h-5 mr-3" />,
+    },
+    {
+      name: "Posts",
+      section: "posts",
+      icon: <RiFileListLine className="w-5 h-5 mr-3" />,
+    },
+    {
+      name: "Comments",
+      section: "comments",
+      icon: <RiMessage2Line className="w-5 h-5 mr-3" />,
+    },
+    {
+      name: "Reply",
+      section: "reply",
+      icon: <RiReplyLine className="w-5 h-5 mr-3" />,
     },
     {
       name: "Announcements",
@@ -91,7 +113,7 @@ const DashboardLayout: React.FC<DashboardLayoutProps> = ({
   ];
 
   const handleLogout = () => {
-    window.location.href = "/";
+    window.location.href = "/auth/superadmin/signin";
   };
 
   return (
@@ -153,7 +175,7 @@ const DashboardLayout: React.FC<DashboardLayoutProps> = ({
         <div className="mt-auto space-y-4">
           <button
             onClick={handleLogout}
-            className="w-full py-3 px-4 font-semibold rounded-lg flex items-center justify-center transition bg-gradient-to-r from-sky-500 to-indigo-600 text-white hover:shadow-lg hover:scale-105"
+            className="w-full py-3 px-4 font-semibold rounded-lg flex items-center justify-center transition bg-gradient-to-r from-sky-500 to-indigo-600 text-white hover:shadow-lg hover:scale-105 mt-[20px]"
           >
             <FiLogOut className="w-5 h-5 mr-2" />
             Logout
