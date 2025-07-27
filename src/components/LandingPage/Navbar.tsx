@@ -142,11 +142,8 @@ const Navbar: React.FC = () => {
               </li>
               <li className="flex items-center gap-3 text-lg text-gray-800 hover:text-blue-600 transition">
                 {/* <FaUsers className="text-purple-500" /> */}
-                <SmoothScrollLink
-                  href="#testimonials"
-                  onClick={handleLinkClick}
-                >
-                  Success Stories
+                <SmoothScrollLink href="#demo" onClick={handleLinkClick}>
+                  Watch Demo
                 </SmoothScrollLink>
               </li>
               <li className="flex items-center gap-3 text-lg text-gray-800 hover:text-blue-600 transition">
