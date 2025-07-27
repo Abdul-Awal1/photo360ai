@@ -22,6 +22,7 @@ const DashboardMain: React.FC = () => {
   const [isPageSubscribed, setIsPageSubscribed] = useState(false); // Default to 'overview'
   const [pages, setPages] = useState<any[]>([]);
   const [isLoading, setIsLoading] = useState(true);
+  const [isLoading2, setIsLoading2] = useState(false);
   const [userName, setUserName] = useState("");
   const [userEmail, setUserEmail] = useState("");
   useEffect(() => {
@@ -161,6 +162,7 @@ const DashboardMain: React.FC = () => {
       .then((response) => {
         if (!response.ok) {
           setIsLoading(false);
+          setIsLoading2(false);
           throw new Error(`HTTP error! status: ${response.status}`);
         }
         return response.json();
@@ -169,12 +171,20 @@ const DashboardMain: React.FC = () => {
         // console.log("reload", data);
         setPages(data.pages); // Store pages to let user choose
         setIsLoading(false);
+        setIsLoading2(false);
       })
       .catch((error) => {
         // console.error("Error:", error);
         setIsLoading(false);
+        setIsLoading2(false);
       });
   };
+  useEffect(() => {
+    // const fb_user_email = localStorage.getItem("fb_user_email");
+    if (isLoading2) {
+      handleFBLoginWithToken();
+    }
+  }, [isLoading2]);
 
   const renderContent = () => {
     switch (activeSection) {
@@ -186,6 +196,8 @@ const DashboardMain: React.FC = () => {
             setIsPageSubscribed={setIsPageSubscribed}
             pages={pages}
             isLoading={isLoading}
+            handleFBLoginWithToken={handleFBLoginWithToken}
+            setIsLoading2={setIsLoading2}
           />
         );
       case "upgradeYourPlan":

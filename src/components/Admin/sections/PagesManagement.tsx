@@ -22,12 +22,16 @@ interface PagesManagementProps {
   pages?: Page[];
   setIsPageSubscribed: Dispatch<SetStateAction<boolean>>;
   isLoading: boolean;
+  handleFBLoginWithToken: () => Promise<void>;
+  setIsLoading2: boolean;
 }
 
 const PagesManagement: React.FC<PagesManagementProps> = ({
   pages,
   setIsPageSubscribed,
   isLoading,
+  handleFBLoginWithToken,
+  setIsLoading2,
 }) => {
   const [selectedPage, setSelectedPage] = useState(null);
   const [pageIsConnect, setPageIsConnect] = useState(false);
@@ -184,14 +188,13 @@ const PagesManagement: React.FC<PagesManagementProps> = ({
     </div>
   );
 
-  const [isLoading2, setIsLoading2] = useState(false);
   const handleRefresh = () => {
     console.log("Refreshing pages...");
     // Simulate reload
     setIsLoading2(true);
-    setTimeout(() => setIsLoading2(false), 1000);
-  };
 
+    //  setTimeout(() => setIsLoading2(false), 1000);
+  };
   return (
     <Card>
       <div className="flex items-center justify-between mb-6">
