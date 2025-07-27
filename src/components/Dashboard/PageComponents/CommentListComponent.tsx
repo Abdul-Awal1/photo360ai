@@ -151,17 +151,17 @@ const CommentListComponent: React.FC<postData> = ({ post, onBack }) => {
     console.log("Refreshing pages...");
     // Simulate reload
     setIsLoading2(true);
-   // setTimeout(() => setIsLoading2(false), 1000);
+    // setTimeout(() => setIsLoading2(false), 1000);
   };
 
-   useEffect(() => {
-      // const fb_user_email = localStorage.getItem("fb_user_email");
-      if (isLoading2) {
-           setTimeout(async () => {
-          await getCommentsListsByPostId(post);
-        }, 5000);
-      }
-    }, [isLoading2]);
+  useEffect(() => {
+    // const fb_user_email = localStorage.getItem("fb_user_email");
+    if (isLoading2) {
+      setTimeout(async () => {
+        await getCommentsListsByPostId(post);
+      }, 5000);
+    }
+  }, [isLoading2]);
 
   // Function to show delete confirmation
   const confirmDelete = (commentId) => {
@@ -201,9 +201,7 @@ const CommentListComponent: React.FC<postData> = ({ post, onBack }) => {
           acc[curr.commentId] = { ...curr, replies: [] };
         } else if (curr.CommentType === "reply") {
           if (acc[curr.parentId]) {
-            acc[   setTimeout(async () => {
-          await getCommentsListsByPostId(post);
-        }, 5000);curr.parentId].replies.push(curr);
+            acc[curr.parentId].replies.push(curr);
           } else {
             acc[curr.parentId] = { replies: [curr] };
           }
@@ -279,7 +277,7 @@ const CommentListComponent: React.FC<postData> = ({ post, onBack }) => {
       });
 
       if (!response.ok) {
-         setIsLoading2(false);
+        setIsLoading2(false);
         setIsLoading(false);
         throw new Error(`HTTP error! status: ${response.status}`);
       }
@@ -288,10 +286,10 @@ const CommentListComponent: React.FC<postData> = ({ post, onBack }) => {
       // console.log("postId", data?.data);
       setComments(data?.data); // Uncomment if needed
       setIsLoading(false);
-        setIsLoading2(false);
+      setIsLoading2(false);
     } catch (error) {
       setIsLoading(false);
-        setIsLoading2(false);
+      setIsLoading2(false);
       // console.error("Error fetching post lists by pageId:", error);
     }
   };
