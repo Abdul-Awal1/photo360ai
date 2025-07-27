@@ -15,7 +15,10 @@ import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 // Dummy data for social links and payment methods
 const socialLinks = [
-  { href: "https://facebook.com", icon: <FaFacebookF size={16} /> },
+  {
+    href: "https://www.facebook.com/profile.php?id=61578871918010",
+    icon: <FaFacebookF size={16} />,
+  },
   { href: "https://twitter.com", icon: <SiX size={16} /> },
   { href: "https://linkedin.com", icon: <FaLinkedinIn size={16} /> },
 ];
