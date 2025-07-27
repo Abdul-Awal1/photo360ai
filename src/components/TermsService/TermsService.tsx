@@ -195,8 +195,8 @@ export default function TermsAndConditionsPage() {
                 Welcome to {companyName}! These Terms and Conditions ("Terms")
                 govern your access to and use of the {companyName} SaaS platform
                 ("Service"), an AI-powered Facebook Page Manager that automates
-                replies to comments and inbox messages, detects negative
-                feedback, and notifies administrators in real-time.
+                replies to comments, detects negative feedback, and notifies
+                administrators in real-time.
               </p>
               <p>
                 By accessing or using our Service, you agree to be bound by
@@ -258,13 +258,12 @@ export default function TermsAndConditionsPage() {
                   AI-powered engine is designed to intelligently generate and
                   post relevant, context-aware, and human-like responses
                   directly to comments on your designated Facebook Page posts.
-                  Concurrently, it efficiently handles incoming direct messages
-                  within your Facebook Page inbox, providing instant, accurate,
-                  and appropriate replies to a wide range of user inquiries.
-                  This comprehensive automation aims to maintain consistently
-                  high engagement levels, foster positive customer relations,
-                  and significantly reduce the manual workload typically
-                  associated with active social media management.
+                  Providing instant, accurate, and appropriate replies to a wide
+                  range of user inquiries. This comprehensive automation aims to
+                  maintain consistently high engagement levels, foster positive
+                  customer relations, and significantly reduce the manual
+                  workload typically associated with active social media
+                  management.
                 </ListItem>
                 <ListItem>
                   <strong>2.2 Negative Feedback Detection:</strong> The Service

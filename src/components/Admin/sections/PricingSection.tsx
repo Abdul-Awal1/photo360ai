@@ -77,7 +77,7 @@ const PricingSection: React.FC = () => {
           description: "Experience Reply Master AI for 7 days.",
           features: [
             "Auto-reply to comments",
-            "Inbox message handling",
+            // "Inbox message handling",
             "Negative feedback detection",
             "Real-time notifications",
             "Limited AI responses",
@@ -139,7 +139,7 @@ const PricingSection: React.FC = () => {
           description: "Experience Reply Master AI for 7 days.",
           features: [
             "Auto-reply to comments",
-            "Inbox message handling",
+            // "Inbox message handling",
             "Negative feedback detection",
             "Real-time notifications",
             "Limited AI responses",

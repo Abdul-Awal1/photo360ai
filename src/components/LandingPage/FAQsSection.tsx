@@ -31,7 +31,7 @@ const FAQsSection: React.FC = () => {
     {
       question: "Is there a free trial available?",
       answer:
-        "Yes! We offer a 7-day free trial with no credit card required. This allows you to experience the full power of Reply Master AI and see its impact on your Facebook page engagement firsthand.",
+        "Yes! We offer a 14-day free trial with no credit card required. This allows you to experience the full power of Reply Master AI and see its impact on your Facebook page engagement firsthand.",
     },
   ];
 
