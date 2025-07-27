@@ -246,7 +246,7 @@ const CommentListComponent: React.FC<postData> = ({ post, onBack }) => {
     );
     url.searchParams.append("pageId", post.pageId);
     url.searchParams.append("postId", post.postId);
-    url.searchParams.append("createdBy", fb_user_email);
+    // url.searchParams.append("createdBy", fb_user_email);
 
     try {
       const response = await fetch(url.toString(), {

@@ -156,7 +156,7 @@ const PostListComponent: React.FC<PageData> = ({ page, onBack }) => {
       `${process.env.NEXT_PUBLIC_BACKEND_SERVER}/api/v1/posts`
     );
     url.searchParams.append("pageId", page.pageId);
-    url.searchParams.append("createdBy", fb_user_email);
+    // url.searchParams.append("createdBy", fb_user_email);
 
     try {
       const response = await fetch(url.toString(), {
