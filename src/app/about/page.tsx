@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import AboutUs from "@/components/AboutUs/AboutUs";
 
 const Privacy: React.FC = () => {
+  console.log("Hello");
   return (
     <>
       <AboutUs />
