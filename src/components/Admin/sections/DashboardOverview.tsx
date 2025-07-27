@@ -37,11 +37,11 @@ const DashboardOverview: React.FC<DashboardOverviewProps> = ({
       `${process.env.NEXT_PUBLIC_BACKEND_SERVER}/api/v1/users/get-dashboard-info`,
       {
         method: "POST",
-        //credentials: "include", // correct placement
+        credentials: "include", // correct placement
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify({ email: email }), // body must be a JSON string
+        // body: JSON.stringify({ email: email }), // body must be a JSON string
       }
     )
       .then((response) => {
@@ -62,12 +62,12 @@ const DashboardOverview: React.FC<DashboardOverviewProps> = ({
 
   return (
     <Card>
-      <div className="p-6">
+      <div className="">
         <h2 className="text-2xl font-bold text-gray-800 mb-6">
           Dashboard Overview
         </h2>
         <>
-          {!isLoading ? (
+          {isLoading ? (
             <>
               <DashboardSkeleton />
             </>

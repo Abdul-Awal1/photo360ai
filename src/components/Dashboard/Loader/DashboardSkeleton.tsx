@@ -14,7 +14,7 @@ const DashboardSkeletonList = () => {
 
   return (
     <Card>
-      <div className="p-6">
+      <div className="">
         <div className="grid grid-cols-1 md:grid-cols-1 lg:grid-cols-2 2xl:grid-cols-4 gap-6">
           {/* Map over the array to render skeleton cards */}
           {skeletonItems.map((item, index) => (

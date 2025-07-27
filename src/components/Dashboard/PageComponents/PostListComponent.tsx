@@ -156,7 +156,7 @@ const PostListComponent: React.FC<PageData> = ({ page, onBack }) => {
       `${process.env.NEXT_PUBLIC_BACKEND_SERVER}/api/v1/posts`
     );
     url.searchParams.append("pageId", page.pageId);
-    url.searchParams.append("createdBy", fb_user_email);
+    // url.searchParams.append("createdBy", fb_user_email);
 
     try {
       const response = await fetch(url.toString(), {
@@ -164,6 +164,8 @@ const PostListComponent: React.FC<PageData> = ({ page, onBack }) => {
         headers: {
           "Content-Type": "application/json",
         },
+        credentials: "include", // correct placement
+
         // No body in GET requests
       });
 
@@ -208,18 +210,21 @@ const PostListComponent: React.FC<PageData> = ({ page, onBack }) => {
           <div className="p-6 bg-white rounded-lg shadow-md">
             <button
               onClick={onBack}
-              className="flex items-center text-indigo-600 hover:text-indigo-800 font-semibold mb-6 group">
+              className="flex items-center text-indigo-600 hover:text-indigo-800 font-semibold mb-6 group"
+            >
               <svg
                 className="w-5 h-5 mr-2 transition-transform group-hover:-translate-x-1"
                 fill="none"
                 stroke="currentColor"
                 viewBox="0 0 24 24"
-                xmlns="http://www.w3.org/2000/svg">
+                xmlns="http://www.w3.org/2000/svg"
+              >
                 <path
                   strokeLinecap="round"
                   strokeLinejoin="round"
                   strokeWidth="2"
-                  d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+                  d="M10 19l-7-7m0 0l7-7m-7 7h18"
+                ></path>
               </svg>
               Back to All Pages
             </button>
@@ -261,12 +266,14 @@ const PostListComponent: React.FC<PageData> = ({ page, onBack }) => {
                         currentPosts.map((post) => (
                           <tr
                             key={post.id}
-                            className="border-b border-gray-200 last:border-b-0 hover:bg-gray-50">
+                            className="border-b border-gray-200 last:border-b-0 hover:bg-gray-50"
+                          >
                             <td className="py-3 px-4 text-sm text-gray-800 max-w-md">
                               {/* Make post content clickable to view comments */}
                               <button
                                 onClick={() => setSelectedPostForComments(post)}
-                                className="text-indigo-600 hover:underline font-semibold text-left block w-full overflow-hidden text-ellipsis whitespace-nowrap">
+                                className="text-indigo-600 hover:underline font-semibold text-left block w-full overflow-hidden text-ellipsis whitespace-nowrap"
+                              >
                                 {post?.content}
                               </button>
                             </td>
@@ -290,7 +297,8 @@ const PostListComponent: React.FC<PageData> = ({ page, onBack }) => {
                             <td className="py-3 px-4 text-sm">
                               <button
                                 onClick={() => setViewingPost(post)}
-                                className="text-indigo-600 hover:text-indigo-900 mr-3">
+                                className="text-indigo-600 hover:text-indigo-900 mr-3"
+                              >
                                 View Post
                               </button>
                               {/* <button className="text-green-600 hover:text-green-900">
@@ -303,7 +311,8 @@ const PostListComponent: React.FC<PageData> = ({ page, onBack }) => {
                         <tr>
                           <td
                             colSpan="5"
-                            className="text-center py-8 text-gray-500">
+                            className="text-center py-8 text-gray-500"
+                          >
                             New posts will appear here.
                           </td>
                         </tr>
@@ -324,7 +333,8 @@ const PostListComponent: React.FC<PageData> = ({ page, onBack }) => {
                   <button
                     onClick={() => paginate(currentPage - 1)}
                     disabled={currentPage === 1}
-                    className="px-3 py-1 text-sm font-medium text-gray-600 bg-white border border-gray-300 rounded-l-md hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed">
+                    className="px-3 py-1 text-sm font-medium text-gray-600 bg-white border border-gray-300 rounded-l-md hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed"
+                  >
                     Previous
                   </button>
                   {Array.from({ length: totalPages }, (_, i) => i + 1).map(
@@ -336,7 +346,8 @@ const PostListComponent: React.FC<PageData> = ({ page, onBack }) => {
                           currentPage === number
                             ? "bg-indigo-600 text-white border-indigo-600"
                             : "bg-white text-gray-600 border-gray-300 hover:bg-gray-50"
-                        }`}>
+                        }`}
+                      >
                         {number}
                       </button>
                     )
@@ -344,7 +355,8 @@ const PostListComponent: React.FC<PageData> = ({ page, onBack }) => {
                   <button
                     onClick={() => paginate(currentPage + 1)}
                     disabled={currentPage === totalPages}
-                    className="px-3 py-1 text-sm font-medium text-gray-600 bg-white border border-gray-300 rounded-r-md hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed">
+                    className="px-3 py-1 text-sm font-medium text-gray-600 bg-white border border-gray-300 rounded-r-md hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed"
+                  >
                     Next
                   </button>
                 </div>

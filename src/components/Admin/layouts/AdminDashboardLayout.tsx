@@ -54,11 +54,11 @@ const AdminDashboardLayout: React.FC<AdminDashboardLayoutProps> = ({
       section: "pagesManagement",
       icon: <FiFileText className="w-5 h-5 mr-3" />,
     },
-    {
-      name: "Upgrade your plan",
-      section: "upgradeYourPlan",
-      icon: <FiMessageSquare className="w-5 h-5 mr-3" />,
-    },
+    // {
+    //   name: "Upgrade your plan",
+    //   section: "upgradeYourPlan",
+    //   icon: <FiMessageSquare className="w-5 h-5 mr-3" />,
+    // },
     // {
     //   name: "Negative Comment Detection (Coming Soon)",
     //   section: "negativeCommentDetection",
@@ -350,12 +350,12 @@ const AdminDashboardLayout: React.FC<AdminDashboardLayoutProps> = ({
             </div>
           </div>
           {/* Top Navbar */}
-          <div className="hidden md:flex justify-between items-center bg-white px-6 py-4 border-b shadow-sm">
+          {/* <div className="hidden md:flex justify-between items-center bg-white px-6 py-4 border-b shadow-sm">
             <h1 className="text-xl font-semibold text-gray-800">
               Welcome to your Dashboard!
             </h1>
             <div className="flex items-center space-x-4 relative">
-              {/* Notifications */}
+             
               <div className="relative" ref={notifRef}>
                 <button
                   onClick={() => {
@@ -402,7 +402,7 @@ const AdminDashboardLayout: React.FC<AdminDashboardLayoutProps> = ({
                 )}
               </div>
 
-              {/* Messages */}
+              
               <div className="relative" ref={msgRef}>
                 <button
                   onClick={() => {
@@ -452,7 +452,7 @@ const AdminDashboardLayout: React.FC<AdminDashboardLayoutProps> = ({
                 )}
               </div>
             </div>
-          </div>
+          </div> */}
 
           {/* Main Content */}
           <main className="flex-1 p-3 sm:p-4 md:p-8 overflow-y-auto">
