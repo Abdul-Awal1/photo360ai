@@ -52,8 +52,8 @@ const PagesManagement: React.FC<PagesManagementProps> = ({
           body: JSON.stringify({
             pageId: page?.pageId,
             // email: fb_user_email,
-            credentials: "include", // Correct way to send cookies/credentials
           }),
+          credentials: "include", // correct placement
         }
       );
 
