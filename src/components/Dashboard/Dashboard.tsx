@@ -156,7 +156,7 @@ const DashboardMain: React.FC = () => {
       headers: {
         "Content-Type": "application/json",
       },
-      body: JSON.stringify({ email: fb_user_email }), // body must be a JSON string
+      // body: JSON.stringify({ email: fb_user_email }), // body must be a JSON string
     })
       .then((response) => {
         if (!response.ok) {
