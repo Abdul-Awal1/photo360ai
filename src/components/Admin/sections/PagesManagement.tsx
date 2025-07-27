@@ -3,6 +3,7 @@ import SkeletonTable from "@/components/Dashboard/Loader/SkeletonTable";
 import PostListComponent from "@/components/Dashboard/PageComponents/PostListComponent";
 import Card from "@/components/SuperAdmin/ui/Card";
 import React, { useEffect, useState, Dispatch, SetStateAction } from "react";
+import { FiRefreshCw } from "react-icons/fi";
 import { toast } from "react-toastify";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
@@ -183,11 +184,26 @@ const PagesManagement: React.FC<PagesManagementProps> = ({
     </div>
   );
 
+  const [isLoading2, setIsLoading2] = useState(false);
+  const handleRefresh = () => {
+    console.log("Refreshing pages...");
+    // Simulate reload
+    setIsLoading2(true);
+    setTimeout(() => setIsLoading2(false), 1000);
+  };
+
   return (
     <Card>
-      <h2 className="text-2xl font-bold text-gray-800 mb-6">
-        Pages Management
-      </h2>
+      <div className="flex items-center justify-between mb-6">
+        <h2 className="text-2xl font-bold text-gray-800">Pages Management</h2>
+        <button
+          onClick={handleRefresh}
+          className="flex items-center gap-2 bg-gray-100 hover:bg-gray-200 text-gray-700 font-medium py-1.5 px-4 rounded-md shadow-sm transition"
+        >
+          <FiRefreshCw className="h-5 w-5" />
+          Refresh
+        </button>
+      </div>
       {/* <button
         onClick={() => alert("Simulating Facebook authorization flow...")} // Using alert for simulation as per instructions, but would be a modal in real app
         className="mb-6 bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-4 rounded-lg shadow-md transition duration-200 ease-in-out">

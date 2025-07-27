@@ -195,7 +195,13 @@ const PostListComponent: React.FC<PageData> = ({ page, onBack }) => {
     }
     //getPostListsByPageId(page);
   }, [page]);
-
+  const [isLoading2, setIsLoading2] = useState(false);
+  const handleRefresh = () => {
+    console.log("Refreshing pages...");
+    // Simulate reload
+    setIsLoading2(true);
+    setTimeout(() => setIsLoading2(false), 1000);
+  };
   return (
     <>
       {selectedPostForComments ? (
@@ -228,11 +234,19 @@ const PostListComponent: React.FC<PageData> = ({ page, onBack }) => {
               </svg>
               Back to All Pages
             </button>
-            <h2 className="text-2xl font-bold text-gray-800 mb-6">
-              Manage Posts for:{" "}
-              <span className="text-indigo-600">{page.name}</span>
-            </h2>
-
+            <div className="flex items-center justify-between mb-6">
+              <h2 className="text-2xl font-bold text-gray-800 mb-6">
+                Manage Posts for:{" "}
+                <span className="text-indigo-600">{page.name}</span>
+              </h2>
+              <button
+                onClick={handleRefresh}
+                className="flex items-center gap-2 bg-gray-100 hover:bg-gray-200 text-gray-700 font-medium py-1.5 px-4 rounded-md shadow-sm transition"
+              >
+                <FiRefreshCw className="h-5 w-5" />
+                Refresh
+              </button>
+            </div>
             <div className="overflow-x-auto">
               {isLoading ? (
                 <>
