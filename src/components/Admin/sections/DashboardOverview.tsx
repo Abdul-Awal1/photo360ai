@@ -41,7 +41,7 @@ const DashboardOverview: React.FC<DashboardOverviewProps> = ({
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify({ email: email }), // body must be a JSON string
+        // body: JSON.stringify({ email: email }), // body must be a JSON string
       }
     )
       .then((response) => {

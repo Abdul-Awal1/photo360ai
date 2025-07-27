@@ -51,7 +51,7 @@ const PagesManagement: React.FC<PagesManagementProps> = ({
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
             pageId: page?.pageId,
-            email: fb_user_email,
+            // email: fb_user_email,
             credentials: "include", // Correct way to send cookies/credentials
           }),
         }
@@ -88,7 +88,7 @@ const PagesManagement: React.FC<PagesManagementProps> = ({
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
             pageId: pageId,
-            email: fb_user_email,
+            // email: fb_user_email,
           }),
           credentials: "include", // correct placement
         }
