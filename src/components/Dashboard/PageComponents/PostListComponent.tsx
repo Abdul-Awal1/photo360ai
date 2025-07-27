@@ -3,6 +3,7 @@ import React, { useEffect, useState } from "react";
 import PostViewModal from "./PostViewModal";
 import CommentListComponent from "./CommentListComponent";
 import SkeletonTable from "../Loader/SkeletonTable";
+import { FiRefreshCw } from "react-icons/fi";
 interface PageData {
   page: {};
   onBack: () => void;
@@ -170,6 +171,7 @@ const PostListComponent: React.FC<PageData> = ({ page, onBack }) => {
       });
 
       if (!response.ok) {
+        setIsLoading2(false);
         setIsLoading(false);
         throw new Error(`HTTP error! status: ${response.status}`);
       }
@@ -178,8 +180,10 @@ const PostListComponent: React.FC<PageData> = ({ page, onBack }) => {
       // console.log("reload", data?.data);
       setPosts(data?.data); // Uncomment if needed
       setIsLoading(false);
+      setIsLoading2(false);
     } catch (error) {
       setIsLoading(false);
+      setIsLoading2(false);
       // console.error("Error fetching post lists by pageId:", error);
     }
   };
@@ -200,8 +204,14 @@ const PostListComponent: React.FC<PageData> = ({ page, onBack }) => {
     console.log("Refreshing pages...");
     // Simulate reload
     setIsLoading2(true);
-    setTimeout(() => setIsLoading2(false), 1000);
+    // setTimeout(() => setIsLoading2(false), 1000);
   };
+  useEffect(() => {
+    // const fb_user_email = localStorage.getItem("fb_user_email");
+    if (isLoading2) {
+      getPostListsByPageId(page);
+    }
+  }, [isLoading2]);
   return (
     <>
       {selectedPostForComments ? (
