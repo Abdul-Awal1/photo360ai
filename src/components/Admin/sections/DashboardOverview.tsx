@@ -46,7 +46,6 @@ const DashboardOverview: React.FC<DashboardOverviewProps> = ({
     )
       .then((response) => {
         console.log("reload", response);
-        setIsLoading(false);
         return response.json();
       })
       .then((data) => {
