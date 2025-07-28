@@ -24,14 +24,14 @@ const DashboardOverview: React.FC<DashboardOverviewProps> = ({
   const [data, setData] = useState({});
   useEffect(() => {
     // const fb_user_email = localStorage.getItem("fb_user_email") || "";
-    const fb_user_email = "das014803@gmail.com";
+    // const fb_user_email = "das014803@gmail.com";
 
     // if (fb_user_email) {
     //   getDashboardData(fb_user_email);
     // }
-    getDashboardData(fb_user_email);
+    getDashboardData();
   }, []);
-  const getDashboardData = async (email: String) => {
+  const getDashboardData = async () => {
     // console.log("reload1", "test1");
     fetch(
       `${process.env.NEXT_PUBLIC_BACKEND_SERVER}/api/v1/users/get-dashboard-info`,
@@ -45,14 +45,19 @@ const DashboardOverview: React.FC<DashboardOverviewProps> = ({
       }
     )
       .then((response) => {
-        // console.log("reload", response);
+        console.log("reload", response);
         setIsLoading(false);
         return response.json();
       })
       .then((data) => {
-        setIsLoading(false);
-        // console.log("reload", data.data);
-        setData(data.data);
+        if (data.status === 410) {
+          localStorage.clear();
+          window.location.replace("/auth/signin");
+        } else {
+          setIsLoading(false);
+          // console.log("reload", data.data);
+          setData(data.data);
+        }
       })
       .catch((error) => {
         setIsLoading(false);
