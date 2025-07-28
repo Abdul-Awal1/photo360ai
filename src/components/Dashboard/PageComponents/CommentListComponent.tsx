@@ -151,6 +151,7 @@ const CommentListComponent: React.FC<postData> = ({ post, onBack }) => {
     console.log("Refreshing pages...");
     // Simulate reload
     setIsLoading2(true);
+    setIsLoading(true);
     // setTimeout(() => setIsLoading2(false), 1000);
   };
 
@@ -159,7 +160,7 @@ const CommentListComponent: React.FC<postData> = ({ post, onBack }) => {
     if (isLoading2) {
       setTimeout(async () => {
         await getCommentsListsByPostId(post);
-      }, 5000);
+      }, 1000);
     }
   }, [isLoading2]);
 
