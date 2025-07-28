@@ -198,9 +198,9 @@ export default function PrivacyPolicyPage() {
                 Page Manager SaaS platform ("Service").Our aim is to be fully
                 transparent about our data practices, empowering you with the
                 knowledge to make informed decisions about your privacy.We
-                collect Facebook Page content (comments, posts, messages) only
-                to enable Page owners to manage and respond via our app.We don't
-                share or sell this data.
+                collect Facebook Page content (comments, posts) only to enable
+                Page owners to manage and respond via our app.We don't share or
+                sell this data.
               </p>
               <p>
                 By accessing, subscribing to, or otherwise utilizing our
@@ -293,11 +293,11 @@ export default function PrivacyPolicyPage() {
                     <strong>Interaction Metadata:</strong> Beyond the content
                     itself, we collect various metadata related to these
                     interactions.This includes precise timestamps (indicating
-                    when a comment or message was posted or updated), and other
-                    contextual data relevant to the interaction on your page
-                    (post ID).This metadata helps us to understand the broader
-                    context and timing of interactions, leading to more accurate
-                    Al responses, robust analytics, and effective moderation.
+                    when a comment was posted or updated), and other contextual
+                    data relevant to the interaction on your page (post ID).This
+                    metadata helps us to understand the broader context and
+                    timing of interactions, leading to more accurate Al
+                    responses, robust analytics, and effective moderation.
                   </ListItem>
                 </ul>
               </SubSection>
@@ -440,8 +440,7 @@ export default function PrivacyPolicyPage() {
                     features, special offers, product updates, or other services
                     we believe may be of significant interest to you.You always
                     retain the full right to opt-out of receiving these
-                    marketing communications at any time through your account
-                    settings or by following the unsubscribe link in the emails.
+                    marketing communications at any time through your emails.
                   </ListItem>
                 </ul>
               </SubSection>
