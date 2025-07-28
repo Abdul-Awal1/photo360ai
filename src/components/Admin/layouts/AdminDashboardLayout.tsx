@@ -42,6 +42,7 @@ const AdminDashboardLayout: React.FC<AdminDashboardLayoutProps> = ({
   setUserEmail,
 }) => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
 
   const navItems: NavItem[] = [
     {
@@ -87,8 +88,31 @@ const AdminDashboardLayout: React.FC<AdminDashboardLayoutProps> = ({
   ];
 
   const handleLogout = () => {
-    localStorage.clear();
-    window.location.replace("/");
+    setIsLoading(true);
+    fetch(`${process.env.NEXT_PUBLIC_BACKEND_SERVER}/api/v1/users/logout`, {
+      method: "POST",
+      credentials: "include", // correct placement
+      headers: {
+        "Content-Type": "application/json",
+      },
+      // body: JSON.stringify({ email: fb_user_email }), // body must be a JSON string
+    })
+      .then((response) => {
+        if (!response.ok) {
+          setIsLoading(false);
+          throw new Error(`HTTP error! status: ${response.status}`);
+        }
+        return response.json();
+      })
+      .then((data) => {
+        setIsLoading(false);
+        localStorage.clear();
+        window.location.replace("/");
+      })
+      .catch((error) => {
+        // console.error("Error:", error);
+        setIsLoading(false);
+      });
   };
   useEffect(() => {
     const fb_user_email = localStorage.getItem("fb_user_email") || "";
@@ -150,8 +174,22 @@ const AdminDashboardLayout: React.FC<AdminDashboardLayoutProps> = ({
     document.addEventListener("mousedown", handleClickOutside);
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
+  const FullPageLoader = () => (
+    <div className="fixed top-0 left-0 w-full h-1 bg-indigo-100 z-[9999]">
+      <div className="relative w-full h-full overflow-hidden">
+        <div className="loader-bar"></div>
+      </div>
+    </div>
+  );
   return (
     <>
+      {isLoading ? (
+        <>
+          <FullPageLoader />
+        </>
+      ) : (
+        <></>
+      )}
       <Head>
         <title>AI Dashboard</title>
         <link rel="icon" href="/favicon.ico" />
