@@ -582,18 +582,11 @@ const CommentListComponent: React.FC<postData> = ({ post, onBack }) => {
         </svg>
         Back to Posts
       </button>
-      <div className="flex items-center justify-between mb-6">
-        <h2 className="text-2xl font-bold text-gray-800 mb-4">
-          Comments for Post
-        </h2>
-        <button
-          onClick={handleRefresh}
-          className="flex items-center gap-2 bg-gray-100 hover:bg-gray-200 text-gray-700 font-medium py-1.5 px-4 rounded-md shadow-sm transition"
-        >
-          <FiRefreshCw className="h-5 w-5" />
-          Refresh
-        </button>
-      </div>
+
+      <h2 className="text-2xl font-bold text-gray-800 mb-4">
+        Comments for Post
+      </h2>
+
       <div className="bg-gray-50 p-4 rounded-lg mb-6 border border-gray-200">
         <p className="text-gray-700 whitespace-pre-wrap">{post.content}</p>
       </div>
@@ -605,28 +598,37 @@ const CommentListComponent: React.FC<postData> = ({ post, onBack }) => {
         <>
           {/* Tabs */}
           <div className="border-b border-gray-200 mb-6">
-            <nav className="-mb-px flex space-x-8" aria-label="Tabs">
-              <button
-                onClick={() => setActiveTab("positive")}
-                className={`${
-                  activeTab === "positive"
-                    ? "border-indigo-500 text-indigo-600"
-                    : "border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300"
-                } whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm`}
-              >
-                Positive Comments({positiveComments.length})
-              </button>
-              <button
-                onClick={() => setActiveTab("negative")}
-                className={`${
-                  activeTab === "negative"
-                    ? "border-red-500 text-red-600"
-                    : "border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300"
-                } whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm`}
-              >
-                Negative Comments({negativeComments.length})
-              </button>
-            </nav>
+            <div className="flex items-center justify-between mb-6">
+              <nav className="-mb-px flex space-x-8" aria-label="Tabs">
+                <button
+                  onClick={() => setActiveTab("positive")}
+                  className={`${
+                    activeTab === "positive"
+                      ? "border-indigo-500 text-indigo-600"
+                      : "border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300"
+                  } whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm`}
+                >
+                  Positive Comments({positiveComments.length})
+                </button>
+                <button
+                  onClick={() => setActiveTab("negative")}
+                  className={`${
+                    activeTab === "negative"
+                      ? "border-red-500 text-red-600"
+                      : "border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300"
+                  } whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm`}
+                >
+                  Negative Comments({negativeComments.length})
+                </button>
+                <button
+                  onClick={handleRefresh}
+                  className="flex items-center gap-2 bg-gray-100 hover:bg-gray-200 text-gray-700 font-medium py-1.5 px-4 rounded-md shadow-sm transition"
+                >
+                  <FiRefreshCw className="h-5 w-5" />
+                  Refresh
+                </button>
+              </nav>
+            </div>
           </div>
           {/* Comments List */}
           <div className="space-y-4">
