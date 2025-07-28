@@ -268,13 +268,13 @@ export default function TermsAndConditionsPage() {
                 <ListItem>
                   <strong>2.2 Negative Feedback Detection:</strong> The Service
                   incorporates advanced real-time sentiment analysis technology.
-                  This system continuously monitors all incoming comments and
-                  messages on your connected Facebook Pages for negative tones,
-                  critical language, expressions of dissatisfaction, or
-                  potentially damaging content. This proactive detection
-                  mechanism is meticulously designed to swiftly identify and
-                  flag feedback that may pose a risk to your brand's reputation,
-                  allowing for timely intervention.
+                  This system continuously monitors all incoming comments on
+                  your connected Facebook Pages for negative tones, critical
+                  language, expressions of dissatisfaction, or potentially
+                  damaging content. This proactive detection mechanism is
+                  meticulously designed to swiftly identify and flag feedback
+                  that may pose a risk to your brand's reputation, allowing for
+                  timely intervention.
                 </ListItem>
                 <ListItem>
                   <strong>2.3 Real-time Notifications:</strong> Upon the
@@ -283,10 +283,9 @@ export default function TermsAndConditionsPage() {
                   have configured within your AI settings, the Service sends
                   instant, real-time alerts. These notifications are dispatched
                   to designated page administrators via preferred channels
-                  (e.g., email, in-dashboard alerts), ensuring that human
-                  oversight can be exercised swiftly to address sensitive
-                  situations, mitigate potential crises, and protect your
-                  brand's public image.
+                  (e.g., in-dashboard alerts), ensuring that human oversight can
+                  be exercised swiftly to address sensitive situations, mitigate
+                  potential crises, and protect your brand's public image.
                 </ListItem>
                 <ListItem>
                   <strong>2.4 Knowledge Base Integration:</strong> Users are
@@ -304,13 +303,12 @@ export default function TermsAndConditionsPage() {
                   <strong>2.5 Analytics Dashboard:</strong> The Service provides
                   a comprehensive and intuitive analytics dashboard. This
                   centralized interface offers an insightful overview of your
-                  AI's performance, key engagement metrics, detailed comment and
-                  message volume trends, sentiment distribution (positive,
-                  neutral, negative), and other relevant operational data. This
-                  dashboard serves as a vital tool for monitoring the
-                  effectiveness of the AI, identifying areas for strategic
-                  improvement, and gaining actionable insights into your
-                  Facebook Page's interactions.
+                  AI's performance, key engagement metrics, detailed comment
+                  volume trends, sentiment distribution (positive, neutral,
+                  negative), and other relevant operational data. This dashboard
+                  serves as a vital tool for monitoring the effectiveness of the
+                  AI, identifying areas for strategic improvement, and gaining
+                  actionable insights into your Facebook Page's interactions.
                 </ListItem>
                 <ListItem>
                   <strong>2.6 Page Management Interface:</strong> {companyName}{" "}
@@ -481,10 +479,10 @@ export default function TermsAndConditionsPage() {
                 rights, title, and interest in and to all content, data,
                 information, and materials that you provide, upload, transmit,
                 store, or otherwise make available through the Service. This
-                includes, but is not limited to, Facebook comments, inbox
-                messages, and any information or data you input into the
-                knowledge base for AI training ("Your Content"). We do not claim
-                any ownership rights over Your Content.
+                includes, but is not limited to, Facebook comments and any
+                information or data you input into the knowledge base for AI
+                training ("Your Content"). We do not claim any ownership rights
+                over Your Content.
               </p>
               <p>
                 <strong>5.2. License to {companyName}:</strong> To enable us to
@@ -512,10 +510,10 @@ export default function TermsAndConditionsPage() {
                 through a clearly defined opt-in feature within the Service.
                 Data that is sent to third-party AI API providers, such as
                 OpenAI, for the sole purpose of processing your specific
-                requests (e.g., generating a reply to a particular comment or
-                message), is subject to the respective third-party provider's
-                data usage policies. We configure our API calls to adhere to the
-                default privacy settings of these providers, which are generally
+                requests (e.g., generating a reply to a particular comment), is
+                subject to the respective third-party provider's data usage
+                policies. We configure our API calls to adhere to the default
+                privacy settings of these providers, which are generally
                 designed to prevent your data from being used for their general
                 model training.
               </p>
@@ -563,8 +561,7 @@ export default function TermsAndConditionsPage() {
                   <strong>Spamming/Unauthorized Solicitation:</strong> Transmit
                   any unsolicited or unauthorized advertising, promotional
                   materials, junk mail, spam, chain letters, pyramid schemes, or
-                  any other form of unauthorized solicitation. This includes
-                  using the AI to generate or send mass unsolicited messages.
+                  any other form of unauthorized solicitation.
                 </ListItem>
                 <ListItem>
                   <strong>Impersonation:</strong> Impersonate any person or
