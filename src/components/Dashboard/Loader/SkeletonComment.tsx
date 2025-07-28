@@ -46,8 +46,8 @@ const SkeletonComment: React.FC = ({ items = 3 }) => {
       {/* Tabs Placeholder */}
       <div className="border-b border-gray-200 mb-6">
         <div className="flex space-x-8">
-          <div className="h-5 w-32 bg-gray-200 rounded-t-md animate-pulse"></div>
-          <div className="h-5 w-36 bg-gray-200 rounded-t-md animate-pulse"></div>
+          {/* <div className="h-5 w-32 bg-gray-200 rounded-t-md animate-pulse"></div>
+          <div className="h-5 w-36 bg-gray-200 rounded-t-md animate-pulse"></div> */}
         </div>
       </div>
 
