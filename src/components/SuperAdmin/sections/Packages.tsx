@@ -11,59 +11,60 @@ import {
 } from "react-icons/hi";
 import { FaRegSadTear } from "react-icons/fa";
 import { MdOutlinePages } from "react-icons/md";
+import axios from "axios";
 
 const Packages = () => {
   const [open, setOpen] = useState(false);
   const [packages, setPackages] = useState([
     {
-      name: "Starter",
+      packageName: "Starter",
       price: "$9.99",
-      autoReplyLimit: 50,
-      negativeFeedbackDetection: true,
-      timeLimitedResponse: 5,
-      analyticsDashboard: false,
-      pageConnections: 1,
-      report: false,
-      multiAdmin: false,
-      multiPlatform: false,
+      noOfAutoReply: 50,
+      isNegativeFeedback: true,
+      responseTime: 5,
+      isAnalyticsDashboard: false,
+      maxPages: 1,
+      isReport: false,
+      isMultiAdmin: false,
+      isMultiPlatform: false,
     },
     {
-      name: "Pro",
+      packageName: "Pro",
       price: "$29.99",
-      autoReplyLimit: 200,
-      negativeFeedbackDetection: true,
-      timeLimitedResponse: 10,
-      analyticsDashboard: true,
-      pageConnections: 5,
-      report: true,
-      multiAdmin: true,
-      multiPlatform: true,
+      noOfAutoReply: 200,
+      isNegativeFeedback: true,
+      responseTime: 10,
+      isAnalyticsDashboard: true,
+      maxPages: 5,
+      isReport: true,
+      isMultiAdmin: true,
+      isMultiPlatform: true,
     },
     {
-      name: "Enterprise",
+      packageName: "Enterprise",
       price: "$99.99",
-      autoReplyLimit: 1000,
-      negativeFeedbackDetection: true,
-      timeLimitedResponse: 20,
-      analyticsDashboard: true,
-      pageConnections: 20,
-      report: true,
-      multiAdmin: true,
-      multiPlatform: true,
+      noOfAutoReply: 1000,
+      isNegativeFeedback: true,
+      responseTime: 20,
+      isAnalyticsDashboard: true,
+      maxPages: 20,
+      isReport: true,
+      isMultiAdmin: true,
+      isMultiPlatform: true,
     },
   ]);
 
   const [formData, setFormData] = useState({
-    name: "",
+    packageName: "",
     price: "",
-    autoReplyLimit: "",
-    timeLimitedResponse: "",
-    negativeFeedbackDetection: false,
-    analyticsDashboard: false,
-    report: false,
-    multiAdmin: false,
-    multiPlatform: false,
-    pageConnections: "",
+    noOfAutoReply: "",
+    responseTime: "",
+    isNegativeFeedback: false,
+    isAnalyticsDashboard: false,
+    isReport: false,
+    isMultiAdmin: false,
+    isMultiPlatform: false,
+    maxPages: "",
   });
 
   const handleChange = (e) => {
@@ -74,31 +75,46 @@ const Packages = () => {
     }));
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    const newPackage = {
+    const data = {
       ...formData,
-      autoReplyLimit: Number(formData.autoReplyLimit),
-      timeLimitedResponse: Number(formData.timeLimitedResponse),
-      pageConnections: Number(formData.pageConnections),
+      noOfAutoReply: Number(formData.noOfAutoReply),
+      responseTime: Number(formData.responseTime),
+      maxPages: Number(formData.maxPages),
     };
-    setPackages((prev) => [...prev, newPackage]);
+    const url = `${process.env.NEXT_PUBLIC_BACKEND_SERVER}/api/v1/subscription-plans/create-package`;
+
+    try {
+      const response = await axios.post(url, {
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(data),
+        credentials: "include", // correct placement
+      });
+      if (response.status === 200) {
+        console.log("reload", response.data);
+      }
+    } catch (error) {
+      console.error("Error fetching post lists by pageId:", error);
+    }
     setFormData({
-      name: "",
+      packageName: "",
       price: "",
-      autoReplyLimit: "",
-      timeLimitedResponse: "",
-      negativeFeedbackDetection: false,
-      analyticsDashboard: false,
-      report: false,
-      multiAdmin: false,
-      multiPlatform: false,
-      pageConnections: "",
+      noOfAutoReply: "",
+      responseTime: "",
+      isNegativeFeedback: false,
+      isAnalyticsDashboard: false,
+      isReport: false,
+      isMultiAdmin: false,
+      isMultiPlatform: false,
+      maxPages: "",
     });
     setOpen(false);
   };
 
-  const getBadgeColor = (name) => {
+  const getBadgeColor = (name: string) => {
     switch (name) {
       case "Starter":
         return "bg-green-100 text-green-700";
@@ -132,7 +148,7 @@ const Packages = () => {
       "Page Connections": (
         <MdOutlinePages className="w-4 h-4 mr-2 text-indigo-500" />
       ),
-      Report: value ? (
+      isReport: value ? (
         <HiOutlineCheckCircle className="w-4 h-4 mr-2 text-green-500" />
       ) : (
         <HiOutlineXCircle className="w-4 h-4 mr-2 text-red-500" />
@@ -164,8 +180,7 @@ const Packages = () => {
         </h2>
         <button
           onClick={() => setOpen(true)}
-          className="w-full sm:w-auto bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2 px-4 rounded-lg shadow-md flex items-center justify-center gap-2 transition-transform hover:scale-105"
-        >
+          className="w-full sm:w-auto bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2 px-4 rounded-lg shadow-md flex items-center justify-center gap-2 transition-transform hover:scale-105">
           <HiPlus className="w-5 h-5" />
           Create New Package
         </button>
@@ -181,44 +196,46 @@ const Packages = () => {
           packages.map((pkg, index) => (
             <div
               key={index}
-              className="relative p-5 bg-white border rounded-xl shadow-lg transition-transform hover:scale-[1.02] overflow-hidden"
-            >
+              className="relative p-5 bg-white border rounded-xl shadow-lg transition-transform hover:scale-[1.02] overflow-hidden">
               <div className="absolute top-0 left-0 right-0 h-2 bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500" />
               <div className="flex justify-between items-center mt-2">
                 <p className="font-extrabold text-2xl text-gray-800">
-                  {pkg.name}
+                  {pkg.packageName}
                 </p>
                 <span
                   className={`text-xs px-3 py-1 rounded-full font-semibold ${getBadgeColor(
-                    pkg.name
-                  )}`}
-                >
-                  {pkg.name}
+                    pkg.packageName
+                  )}`}>
+                  {pkg.packageName}
                 </span>
               </div>
               <p className="text-sm text-gray-500 mb-4">{pkg.price} / month</p>
               <div className="mt-2 space-y-2">
-                <Feature label="Auto reply limit" value={pkg.autoReplyLimit} />
+                <Feature label="Auto reply limit" value={pkg.noOfAutoReply} />
                 <Feature
                   label="Negative feedback detection"
-                  value={pkg.negativeFeedbackDetection}
+                  value={pkg.isNegativeFeedback}
                   isBoolean
                 />
                 <Feature
                   label="Time-limited AI response"
-                  value={`${pkg.timeLimitedResponse} sec`}
+                  value={`${pkg.responseTime} sec`}
                 />
                 <Feature
                   label="Analytics Dashboard"
-                  value={pkg.analyticsDashboard}
+                  value={pkg.isAnalyticsDashboard}
                   isBoolean
                 />
-                <Feature label="Page Connections" value={pkg.pageConnections} />
-                <Feature label="Report" value={pkg.report} isBoolean />
-                <Feature label="Multi Admin" value={pkg.multiAdmin} isBoolean />
+                <Feature label="Page Connections" value={pkg.maxPages} />
+                <Feature label="isReport" value={pkg.isReport} isBoolean />
+                <Feature
+                  label="Multi Admin"
+                  value={pkg.isMultiAdmin}
+                  isBoolean
+                />
                 <Feature
                   label="Multi Platform"
-                  value={pkg.multiPlatform}
+                  value={pkg.isMultiPlatform}
                   isBoolean
                 />
               </div>
@@ -248,8 +265,8 @@ const Packages = () => {
                   Package Name
                 </label>
                 <input
-                  name="name"
-                  value={formData.name}
+                  name="packageName"
+                  value={formData.packageName}
                   onChange={handleChange}
                   type="text"
                   required
@@ -278,8 +295,8 @@ const Packages = () => {
                   Auto reply comments per user
                 </label>
                 <input
-                  name="autoReplyLimit"
-                  value={formData.autoReplyLimit}
+                  name="noOfAutoReply"
+                  value={formData.noOfAutoReply}
                   onChange={handleChange}
                   type="number"
                   className="w-full px-3 py-2 border border-gray-300 rounded-md"
@@ -291,8 +308,8 @@ const Packages = () => {
                   Limited AI response time (sec)
                 </label>
                 <input
-                  name="timeLimitedResponse"
-                  value={formData.timeLimitedResponse}
+                  name="responseTime"
+                  value={formData.responseTime}
                   onChange={handleChange}
                   type="number"
                   className="w-full px-3 py-2 border border-gray-300 rounded-md"
@@ -301,11 +318,11 @@ const Packages = () => {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {[
-                  "negativeFeedbackDetection",
-                  "analyticsDashboard",
-                  "report",
-                  "multiAdmin",
-                  "multiPlatform",
+                  "isNegativeFeedback",
+                  "isisAnalyticsDashboard",
+                  "isReport",
+                  "isisMultiAdmin",
+                  "isisMultiPlatform",
                 ].map((key) => (
                   <div key={key} className="flex items-center justify-between">
                     <span className="text-sm font-medium text-gray-700 capitalize">
@@ -330,8 +347,8 @@ const Packages = () => {
                   Number of Pages
                 </label>
                 <input
-                  name="pageConnections"
-                  value={formData.pageConnections}
+                  name="maxPages"
+                  value={formData.maxPages}
                   onChange={handleChange}
                   type="number"
                   placeholder="5"
@@ -343,14 +360,12 @@ const Packages = () => {
                 <button
                   type="button"
                   onClick={() => setOpen(false)}
-                  className="bg-gray-200 hover:bg-gray-300 text-gray-800 font-bold py-2 px-4 rounded-lg"
-                >
+                  className="bg-gray-200 hover:bg-gray-300 text-gray-800 font-bold py-2 px-4 rounded-lg">
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2 px-4 rounded-lg shadow-lg"
-                >
+                  className="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2 px-4 rounded-lg shadow-lg">
                   Save Package
                 </button>
               </div>
