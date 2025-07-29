@@ -285,7 +285,7 @@ const AdminDashboardLayout: React.FC<AdminDashboardLayoutProps> = ({
             </span>
             <div className="flex items-center space-x-4 relative">
               {/* Notifications */}
-              <div className="relative" ref={notifRef}>
+              {/* <div className="relative" ref={notifRef}>
                 <button
                   onClick={() => {
                     setShowNotifications(!showNotifications);
@@ -329,9 +329,9 @@ const AdminDashboardLayout: React.FC<AdminDashboardLayoutProps> = ({
                     </div>
                   </div>
                 )}
-              </div>
+              </div> */}
               {/* Messages */}
-              <div className="relative" ref={msgRef}>
+              {/* <div className="relative" ref={msgRef}>
                 <button
                   onClick={() => {
                     setShowMessages(!showMessages);
@@ -378,7 +378,7 @@ const AdminDashboardLayout: React.FC<AdminDashboardLayoutProps> = ({
                     </div>
                   </div>
                 )}
-              </div>
+              </div> */}
               <button
                 className="text-gray-600 hover:text-indigo-600"
                 onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}

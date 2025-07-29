@@ -2,7 +2,13 @@
 import React from "react";
 import SmoothScrollLink from "./SmoothScrollLink";
 import Link from "next/link";
-import { MessageSquare, ThumbsUp, Wand2 } from "lucide-react";
+import {
+  CheckCircle2,
+  FileCheck2,
+  MessageSquare,
+  ThumbsUp,
+  Wand2,
+} from "lucide-react";
 
 const HeroSection: React.FC = () => {
   return (
@@ -10,6 +16,20 @@ const HeroSection: React.FC = () => {
       id="hero"
       className="gradient-bg-hero text-white py-16 md:py-24 text-center rounded-b-3xl shadow-xl relative overflow-hidden"
     >
+      {/* Left Side Card - Visible on larger screens */}
+      {/* <div className="hidden xl:block absolute top-1/2 left-10 2xl:left-40 animate-fade-in-left w-64">
+        <img
+          src="/Asset2.svg"
+          alt="14 Days Free Trial"
+          className="w-full h-auto"
+        />
+      </div> */}
+
+      {/* Right Side Card - Visible on larger screens */}
+      {/* <div className="hidden xl:block absolute top-1/2 right-10 2xl:right-24 animate-fade-in-right w-80">
+        <img src="/Asset1.svg" alt="Features List" className="w-full h-auto" />
+      </div> */}
+
       <div className="container mx-auto px-4 relative z-10">
         <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold leading-tight mb-6">
           Meet Your AI-Powered Facebook Page Manager.

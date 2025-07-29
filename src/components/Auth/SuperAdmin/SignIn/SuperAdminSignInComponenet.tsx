@@ -3,6 +3,7 @@ import React, { useState } from "react";
 import { ShieldCheck, Mail, Lock, LogIn, Eye, EyeOff } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import axios from "axios";
 
 const SuperAdminSignIn: React.FC = () => {
   const router = useRouter();
@@ -13,20 +14,28 @@ const SuperAdminSignIn: React.FC = () => {
   const [error, setError] = useState("");
   const [showPassword, setShowPassword] = useState(false); // 👈 Password toggle state
 
-  const handleLogin = (e: React.FormEvent) => {
+  const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
     setError("");
     setIsLoading(true);
 
-    setTimeout(() => {
-      if (email === "superadmin@gmail.com" && password === "123456") {
-        console.log("Login successful");
+    const url = `${process.env.NEXT_PUBLIC_BACKEND_SERVER}/api/v1/super-admin/login-super-admin`;
+
+    try {
+      const response = await axios.post(url, {
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ email: email, password: password }),
+        credentials: "include", // correct placement
+      });
+      console.log("reload", response.data);
+      if (response.status === 200) {
         router.push("/superadmin");
-      } else {
-        setError("Invalid credentials. Please try again.");
       }
-      setIsLoading(false);
-    }, 1500);
+    } catch (error) {
+      console.error("Error fetching post lists by pageId:", error);
+    }
   };
 
   return (
