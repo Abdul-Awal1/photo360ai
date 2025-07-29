@@ -65,9 +65,14 @@ const PagesManagement: React.FC<PagesManagementProps> = ({
       const data = await res.json();
       if (data.success) {
         // console.log("page connected====", data);
-        toast.success(`${page.name} connected successfully!`);
-        setIsPageSubscribed(true);
-        setPageIsConnect(false);
+        if (data.status === 410) {
+          localStorage.clear();
+          window.location.replace("/auth/signin");
+        } else {
+          toast.success(`${page.name} connected successfully!`);
+          setIsPageSubscribed(true);
+          setPageIsConnect(false);
+        }
       } else {
         toast.error(data.message || `Failed to connect ${page.name}`);
       }
@@ -102,8 +107,13 @@ const PagesManagement: React.FC<PagesManagementProps> = ({
       const data = await res.json();
       if (data.success) {
         //  console.log("page disconnected====", data);
-        toast.success(`${pageName} disconnected successfully!`);
-        setIsPageSubscribed(true);
+        if (data.status === 410) {
+          localStorage.clear();
+          window.location.replace("/auth/signin");
+        } else {
+          toast.success(`${pageName} disconnected successfully!`);
+          setIsPageSubscribed(true);
+        }
       } else {
         toast.error(data.message || `Failed to disconnect ${pageName}`);
       }
@@ -243,6 +253,9 @@ const PagesManagement: React.FC<PagesManagementProps> = ({
               </th> */}
                       <th className="py-3 px-4 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
                         Actions
+                      </th>
+                      <th className="py-3 px-4 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
+                        Connected By
                       </th>
                     </tr>
                   </thead>
@@ -390,6 +403,11 @@ const PagesManagement: React.FC<PagesManagementProps> = ({
                               ? "Disconnect"
                               : "Connect"}{" "}
                           </button>
+                        </td>
+                        <td className="py-3 px-4 text-sm text-gray-800">
+                          <span className="font-semibold">
+                            {page.isOwner === true ? <>You</> : <>Other</>}
+                          </span>
                         </td>
                       </tr>
                     ))}

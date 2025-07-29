@@ -78,7 +78,10 @@ const CommentListComponent: React.FC<postData> = ({ post, onBack }) => {
 
       const data = await res.json();
       // console.log("Calling data 1", data);
-      if (data.status === 200) {
+      if (data.status === 410) {
+        localStorage.clear();
+        window.location.replace("/auth/signin");
+      } else if (data.status === 200) {
         toast.success(data.message || "Reply to the Comment successfully!");
         setIsLoading(true);
         setTimeout(async () => {
@@ -120,8 +123,10 @@ const CommentListComponent: React.FC<postData> = ({ post, onBack }) => {
       );
 
       const data = await res.json();
-
-      if (data.status === 200) {
+      if (data.status === 410) {
+        localStorage.clear();
+        window.location.replace("/auth/signin");
+      } else if (data.status === 200) {
         // Remove the comment from local state immediately for better UX
         setComments((prevComments) =>
           prevComments.filter((comment) => comment.commentId !== commentId)
@@ -285,9 +290,14 @@ const CommentListComponent: React.FC<postData> = ({ post, onBack }) => {
 
       const data = await response.json();
       // console.log("postId", data?.data);
-      setComments(data?.data); // Uncomment if needed
-      setIsLoading(false);
-      setIsLoading2(false);
+      if (data.status === 410) {
+        localStorage.clear();
+        window.location.replace("/auth/signin");
+      } else {
+        setComments(data?.data); // Uncomment if needed
+        setIsLoading(false);
+        setIsLoading2(false);
+      }
     } catch (error) {
       setIsLoading(false);
       setIsLoading2(false);
