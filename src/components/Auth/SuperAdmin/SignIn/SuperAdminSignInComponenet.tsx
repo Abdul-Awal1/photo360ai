@@ -22,13 +22,16 @@ const SuperAdminSignIn: React.FC = () => {
     const url = `${process.env.NEXT_PUBLIC_BACKEND_SERVER}/api/v1/super-admin/login-super-admin`;
 
     try {
-      const response = await axios.post(url, {
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: { email: email, password: password },
-        credentials: "include", // correct placement
-      });
+      const response = await axios.post(
+        url,
+        { email: email, password: password },
+        {
+          headers: {
+            "Content-Type": "application/json",
+          },
+          withCredentials: true,
+        } // correct placement
+      );
       console.log("reload", response.data);
       if (response.status === 200) {
         router.push("/superadmin");
