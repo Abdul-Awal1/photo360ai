@@ -178,9 +178,14 @@ const PostListComponent: React.FC<PageData> = ({ page, onBack }) => {
 
       const data = await response.json();
       // console.log("reload", data?.data);
-      setPosts(data?.data); // Uncomment if needed
-      setIsLoading(false);
-      setIsLoading2(false);
+      if (data.status === 410) {
+        localStorage.clear();
+        window.location.replace("/auth/signin");
+      } else {
+        setPosts(data?.data); // Uncomment if needed
+        setIsLoading(false);
+        setIsLoading2(false);
+      }
     } catch (error) {
       setIsLoading(false);
       setIsLoading2(false);

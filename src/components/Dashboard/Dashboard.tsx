@@ -79,7 +79,7 @@ const DashboardMain: React.FC = () => {
   useEffect(() => {
     // console.log("router", router);
     const fb_user_code = localStorage.getItem("fb_user_code");
-    // console.log("first time--++", fb_user_code);
+    console.log("first time--++", fb_user_code);
     if (!fb_user_code) {
       // console.log("first time--", fb_user_code);
       handleFBLogin();
@@ -93,8 +93,11 @@ const DashboardMain: React.FC = () => {
   const handleFBLogin = async () => {
     setIsLoading(true);
     const code = searchParams.get("code");
-    if (!code) return;
-
+    if (!code) {
+      localStorage.clear();
+      window.location.replace("/auth/signin");
+      return;
+    }
     // Get list of pages
     const res = await fetch(
       `${process.env.NEXT_PUBLIC_BACKEND_SERVER}/api/fb/login`,
@@ -168,10 +171,15 @@ const DashboardMain: React.FC = () => {
         return response.json();
       })
       .then((data) => {
-        // console.log("reload", data);
-        setPages(data.pages); // Store pages to let user choose
-        setIsLoading(false);
-        setIsLoading2(false);
+        if (data.status === 410) {
+          localStorage.clear();
+          window.location.replace("/auth/signin");
+        } else {
+          // console.log("reload", data);
+          setPages(data.pages); // Store pages to let user choose
+          setIsLoading(false);
+          setIsLoading2(false);
+        }
       })
       .catch((error) => {
         // console.error("Error:", error);
