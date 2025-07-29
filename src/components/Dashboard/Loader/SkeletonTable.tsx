@@ -1,5 +1,5 @@
 /**
- * A skeleton loader component for a single table row.
+ * A skeleton loader component for a single table row with four columns.
  */
 const SkeletonRow = () => (
   <tr className="border-b border-gray-200 last:border-b-0 dark:border-gray-700">
@@ -12,11 +12,14 @@ const SkeletonRow = () => (
     <td className="py-3 px-4">
       <div className="animate-pulse h-8 w-28 bg-gray-300 dark:bg-gray-600 rounded-md"></div>
     </td>
+    <td className="py-3 px-4">
+      <div className="animate-pulse h-4 bg-gray-300 dark:bg-gray-600 rounded w-5/6"></div>
+    </td>
   </tr>
 );
 
 /**
- * A skeleton loader for the entire table, including the header.
+ * A skeleton loader for the entire table with four columns, including the header.
  */
 const SkeletonTable: React.FC = () => {
   return (
@@ -32,6 +35,9 @@ const SkeletonTable: React.FC = () => {
           <th className="py-3 px-4 text-left">
             <div className="animate-pulse h-4 bg-gray-300 dark:bg-gray-600 rounded w-1/4"></div>
           </th>
+          <th className="py-3 px-4 text-left">
+            <div className="animate-pulse h-4 bg-gray-300 dark:bg-gray-600 rounded w-1/2"></div>
+          </th>
         </tr>
       </thead>
       <tbody>
@@ -43,4 +49,5 @@ const SkeletonTable: React.FC = () => {
     </table>
   );
 };
+
 export default SkeletonTable;
