@@ -90,7 +90,7 @@ const Packages = () => {
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify(data),
+        body: data,
         credentials: "include", // correct placement
       });
       if (response.status === 200) {
