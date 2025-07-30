@@ -9,10 +9,13 @@ import {
   FaRegCommentDots,
   FaExclamationTriangle,
   FaRegNewspaper,
+  FaComments,
+  FaUserCheck,
 } from "react-icons/fa";
-import { IoDocumentsOutline } from "react-icons/io5";
-import { MdOutlinePageview } from "react-icons/md";
-
+import { IoDocumentsOutline, IoDocumentTextOutline } from "react-icons/io5";
+import { MdOutlineMarkEmailRead, MdOutlinePageview } from "react-icons/md";
+import { BiSolidMessageDetail } from "react-icons/bi"; // NEW for reply icon
+import { PiNotePencilFill } from "react-icons/pi"; // NEW for post icon
 interface OverviewDashboardProps {
   users?: any[];
   tenants?: any[];
@@ -83,7 +86,7 @@ const OverviewDashboard: React.FC<OverviewDashboardProps> = ({
           </>
         ) : (
           <>
-            <div className="grid grid-cols-1 md:grid-cols-1 lg:grid-cols-2 2xl:grid-cols-4 gap-6 mb-8 ">
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-1 lg:grid-cols-2 2xl:grid-cols-4 gap-6 mb-8 ">
               {/* Total Users */}
               <div className="bg-white p-6 rounded-lg shadow-md border-l-4 border-sky-500 flex flex-col justify-between transition-transform hover:scale-[1.02] overflow-hidden">
                 <div className="flex justify-between items-start gap-5">
@@ -96,30 +99,52 @@ const OverviewDashboard: React.FC<OverviewDashboardProps> = ({
                   {data?.totalUsers ?? 0}
                 </p>
               </div>
-
+              {/* Active Users */}
+              <div className="bg-white p-6 rounded-lg shadow-md border-l-4 border-sky-500 flex flex-col justify-between transition-transform hover:scale-[1.02] overflow-hidden">
+                <div className="flex justify-between items-start gap-5">
+                  <h3 className="text-base font-semibold text-gray-600 whitespace-normal break-words">
+                    Active Users
+                  </h3>
+                  <FaUserCheck className="w-8 h-8 text-sky-500 flex-shrink-0" />
+                </div>
+                <p className="text-4xl font-bold text-gray-800 mt-4 break-words max-w-full">
+                  {data?.totalActiveUsers ?? 0}
+                </p>
+              </div>
+              {/* Total Pages */}
+              <div className="bg-white p-6 rounded-lg shadow-md border-l-4 border-blue-500 flex flex-col justify-between transition-transform hover:scale-[1.02] overflow-hidden">
+                <div className="flex justify-between items-start gap-5">
+                  <h3 className="text-base font-semibold text-gray-600 whitespace-normal break-words">
+                    Total Pages
+                  </h3>
+                  <IoDocumentsOutline className="w-8 h-8 text-blue-500 flex-shrink-0" />
+                </div>
+                <p className="text-4xl font-bold text-gray-800 mt-4 break-words max-w-full">
+                  {data?.totalPages ?? 0}
+                </p>
+              </div>
               {/* Active Pages */}
               <div className="bg-white p-6 rounded-lg shadow-md border-l-4 border-blue-500 flex flex-col justify-between transition-transform hover:scale-[1.02] overflow-hidden">
                 <div className="flex justify-between items-start gap-5">
                   <h3 className="text-base font-semibold text-gray-600 whitespace-normal break-words">
                     Active Pages
                   </h3>
-                  <IoDocumentsOutline className="w-8 h-8 text-blue-500 flex-shrink-0" />
+                  <IoDocumentTextOutline className="w-8 h-8 text-blue-500 flex-shrink-0" />
                 </div>
                 <p className="text-4xl font-bold text-gray-800 mt-4 break-words max-w-full">
                   {data?.totalActivePages ?? 0}
                 </p>
               </div>
-
-              {/* Total Pages */}
+              {/* Total Post */}
               <div className="bg-white p-6 rounded-lg shadow-md border-l-4 border-teal-500 flex flex-col justify-between transition-transform hover:scale-[1.02] overflow-hidden">
                 <div className="flex justify-between items-start gap-5">
                   <h3 className="text-base font-semibold text-gray-600 whitespace-normal break-words">
-                    Total Pages
+                    Total Post
                   </h3>
                   <MdOutlinePageview className="w-8 h-8 text-teal-500 flex-shrink-0" />
                 </div>
                 <p className="text-4xl font-bold text-gray-800 mt-4 break-words max-w-full">
-                  {data?.totalPages ?? 0}
+                  {data?.totalPosts ?? 0}
                 </p>
               </div>
 
@@ -135,7 +160,18 @@ const OverviewDashboard: React.FC<OverviewDashboardProps> = ({
                   {data?.totalComments ?? 0}
                 </p>
               </div>
-
+              {/* Total Reply */}
+              <div className="bg-white p-6 rounded-lg shadow-md border-l-4 border-teal-500 flex flex-col justify-between transition-transform hover:scale-[1.02] overflow-hidden">
+                <div className="flex justify-between items-start gap-5">
+                  <h3 className="text-base font-semibold text-gray-600 whitespace-normal break-words">
+                    Total Reply
+                  </h3>
+                  <MdOutlineMarkEmailRead className="w-8 h-8 text-teal-500 flex-shrink-0" />
+                </div>
+                <p className="text-4xl font-bold text-gray-800 mt-4 break-words max-w-full">
+                  {data?.totalReplies ?? 0}
+                </p>
+              </div>
               {/* Total Detected Negative Comments */}
               <div className="bg-white p-6 rounded-lg shadow-md border-l-4 border-rose-500 flex flex-col justify-between transition-transform hover:scale-[1.02] overflow-hidden">
                 <div className="flex justify-between items-start gap-5">
@@ -149,16 +185,16 @@ const OverviewDashboard: React.FC<OverviewDashboardProps> = ({
                 </p>
               </div>
 
-              {/* Total Number of Posts */}
+              {/* Total Slang */}
               <div className="bg-white p-6 rounded-lg shadow-md border-l-4 border-indigo-500 flex flex-col justify-between transition-transform hover:scale-[1.02] overflow-hidden">
                 <div className="flex justify-between items-start gap-5">
                   <h3 className="text-base font-semibold text-gray-600 whitespace-normal break-words">
-                    Total Number of Posts
+                    Total Detected Slang Comments
                   </h3>
                   <FaRegNewspaper className="w-8 h-8 text-indigo-500 flex-shrink-0" />
                 </div>
                 <p className="text-4xl font-bold text-gray-800 mt-4 break-words max-w-full">
-                  {data?.totalPosts ?? 0}
+                  {data?.totalSlangComments ?? 0}
                 </p>
               </div>
             </div>

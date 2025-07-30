@@ -233,7 +233,13 @@ const HeroSection: React.FC = () => {
             </div>
           </div>
           <div className="absolute -bottom-16 -right-10 md:-bottom-[100px] md:-right-[130px] lg:-bottom-[100px] lg:-right-[130px] w-32 h-32 md:w-48 md:h-48 bg-[#1d4ed8] rounded-full flex items-center justify-center text-white text-5xl font-bold ai-illustration-float opacity-80">
-            🤖
+            <div className="">
+              <img
+                src="/Icon_W.svg" // Replace with your actual file path
+                alt="Robot"
+                className="w-12 h-12 md:w-16 md:h-16 object-contain bg-opacity-100"
+              />
+            </div>
           </div>
         </div>
       </div>
