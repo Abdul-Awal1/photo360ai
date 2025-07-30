@@ -72,23 +72,19 @@ const Packages = () => {
   const getAllPackages = async () => {
     const url = `${process.env.NEXT_PUBLIC_BACKEND_SERVER}/api/v1/subscription-plans/get-all-packages`;
 
-    try {
-      const response = await axios.post(
-        url,
-        {
-          headers: {
-            "Content-Type": "application/json",
-          },
-          withCredentials: true,
-        } // correct placement
-      );
-      if (response.status === 200) {
-        console.log("reload", response.data);
-        setPackages(response.data);
-      }
-    } catch (error) {
-      console.error("Error fetching post lists by pageId:", error);
-    }
+    axios({
+      method: "post",
+      url: url,
+      withCredentials: true,
+    })
+      .then(function (response) {
+        if (response.status === 200) {
+          console.log("reload", response.data);
+        }
+      })
+      .catch(function (error) {
+        console.error("Error fetching post lists by pageId:", error);
+      });
   };
 
   const handleChange = (e) => {
