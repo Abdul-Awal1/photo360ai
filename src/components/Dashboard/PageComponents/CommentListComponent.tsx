@@ -752,7 +752,7 @@ const CommentListComponent: React.FC<postData> = ({ post, onBack }) => {
           Refresh
         </button>
       </div>
-      <div className="mb-6 text-right">
+      {/* <div className="mb-6 text-right">
         <button
           onClick={() => setIsInfoModalOpen(true)}
           className="bg-indigo-600 text-white font-semibold py-2 px-4 rounded-md hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition duration-200 ease-in-out"
@@ -764,7 +764,7 @@ const CommentListComponent: React.FC<postData> = ({ post, onBack }) => {
           post where you can hide this information from the facebook or the
           user. which will reply with using the reply master ai like this.
         </p>
-      </div>
+      </div> */}
       <div className="bg-gray-50 p-4 rounded-lg mb-6 border border-gray-200">
         <p className="text-gray-700 whitespace-pre-wrap">{post.content}</p>
       </div>
