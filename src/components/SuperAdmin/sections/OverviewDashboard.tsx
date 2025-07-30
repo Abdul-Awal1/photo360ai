@@ -16,6 +16,7 @@ import { IoDocumentsOutline, IoDocumentTextOutline } from "react-icons/io5";
 import { MdOutlineMarkEmailRead, MdOutlinePageview } from "react-icons/md";
 import { BiSolidMessageDetail } from "react-icons/bi"; // NEW for reply icon
 import { PiNotePencilFill } from "react-icons/pi"; // NEW for post icon
+import SuperAdminDashboardSkeleton from "@/components/Dashboard/Loader/SuperAdminDashboardSkeleton";
 interface OverviewDashboardProps {
   users?: any[];
   tenants?: any[];
@@ -82,11 +83,11 @@ const OverviewDashboard: React.FC<OverviewDashboardProps> = ({
       <>
         {isLoading ? (
           <>
-            <DashboardSkeleton />
+            <SuperAdminDashboardSkeleton />
           </>
         ) : (
           <>
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-1 lg:grid-cols-2 2xl:grid-cols-4 gap-6 mb-8 ">
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-1 lg:grid-cols-2 2xl:grid-cols-3 gap-6 mb-8 ">
               {/* Total Users */}
               <div className="bg-white p-6 rounded-lg shadow-md border-l-4 border-sky-500 flex flex-col justify-between transition-transform hover:scale-[1.02] overflow-hidden">
                 <div className="flex justify-between items-start gap-5">

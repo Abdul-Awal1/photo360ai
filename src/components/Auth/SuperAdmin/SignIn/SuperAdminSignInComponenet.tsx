@@ -44,14 +44,30 @@ const SuperAdminSignIn: React.FC = () => {
   return (
     <div className="min-h-screen bg-gray-50 text-gray-800 flex flex-col font-sans">
       {/* Navigation Bar */}
-      <nav className="bg-white shadow-sm py-4">
+      {/* <nav className="bg-white shadow-sm py-4">
         <div className="container mx-auto flex justify-between items-center px-4">
           <Link
             href="/"
-            className="text-2xl font-bold text-gray-800 hover:text-blue-600 transition-colors duration-300">
+            className="text-2xl font-bold text-gray-800 hover:text-blue-600 transition-colors duration-300"
+          >
             Reply Master AI
           </Link>
           <Link href="/" className="text-sm text-blue-600 hover:underline">
+            Back to Home
+          </Link>
+        </div>
+      </nav> */}
+      <nav className="gradient-bg-hero shadow-md py-4">
+        <div className="container mx-auto flex justify-between items-center px-4">
+          <Link href="/" className="inline-block">
+            <img
+              src="/Logo.svg"
+              alt="Reply Master AI Logo"
+              className="h-8 w-auto"
+            />
+          </Link>
+
+          <Link href="/" className="text-sm text-white hover:underline">
             Back to Home
           </Link>
         </div>
@@ -92,7 +108,8 @@ const SuperAdminSignIn: React.FC = () => {
                 <div>
                   <label
                     htmlFor="email"
-                    className="block text-sm font-medium text-gray-600 mb-2">
+                    className="block text-sm font-medium text-gray-600 mb-2"
+                  >
                     Email Address
                   </label>
                   <div className="relative">
@@ -119,7 +136,8 @@ const SuperAdminSignIn: React.FC = () => {
                   <div className="flex justify-between items-center mb-2">
                     <label
                       htmlFor="password"
-                      className="block text-sm font-medium text-gray-600">
+                      className="block text-sm font-medium text-gray-600"
+                    >
                       Password
                     </label>
                     {/* <a
@@ -149,7 +167,8 @@ const SuperAdminSignIn: React.FC = () => {
                       type="button"
                       onClick={() => setShowPassword(!showPassword)}
                       className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600"
-                      tabIndex={-1}>
+                      tabIndex={-1}
+                    >
                       {showPassword ? <EyeOff size={20} /> : <Eye size={20} />}
                     </button>
                   </div>
@@ -171,25 +190,29 @@ const SuperAdminSignIn: React.FC = () => {
                                bg-[#1877F2] text-white hover:bg-[#166FE5] focus:ring-[#1877F2]
                                hover:from-blue-700 hover:to-cyan-600 hover:shadow-blue-500/40 hover:shadow-lg
                                focus:outline-none focus:ring-4 focus:ring-blue-500/50
-                               disabled:bg-gray-400 disabled:shadow-none disabled:cursor-not-allowed">
+                               disabled:bg-gray-400 disabled:shadow-none disabled:cursor-not-allowed"
+                  >
                     {isLoading ? (
                       <>
                         <svg
                           className="animate-spin -ml-1 mr-3 h-5 w-5 text-white"
                           xmlns="http://www.w3.org/2000/svg"
                           fill="none"
-                          viewBox="0 0 24 24">
+                          viewBox="0 0 24 24"
+                        >
                           <circle
                             className="opacity-25"
                             cx="12"
                             cy="12"
                             r="10"
                             stroke="currentColor"
-                            strokeWidth="4"></circle>
+                            strokeWidth="4"
+                          ></circle>
                           <path
                             className="opacity-75"
                             fill="currentColor"
-                            d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                            d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
+                          ></path>
                         </svg>
                         Authenticating...
                       </>
