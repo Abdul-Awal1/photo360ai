@@ -86,13 +86,16 @@ const Packages = () => {
     const url = `${process.env.NEXT_PUBLIC_BACKEND_SERVER}/api/v1/subscription-plans/create-package`;
 
     try {
-      const response = await axios.post(url, {
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: data,
-        credentials: "include", // correct placement
-      });
+      const response = await axios.post(
+        url,
+        data,
+        {
+          headers: {
+            "Content-Type": "application/json",
+          },
+          withCredentials: true,
+        } // correct placement
+      );
       if (response.status === 200) {
         console.log("reload", response.data);
       }
