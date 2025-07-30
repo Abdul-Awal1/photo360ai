@@ -106,7 +106,7 @@ const OverviewDashboard: React.FC<OverviewDashboardProps> = ({
                   <IoDocumentsOutline className="w-8 h-8 text-blue-500 flex-shrink-0" />
                 </div>
                 <p className="text-4xl font-bold text-gray-800 mt-4 break-words max-w-full">
-                  {data?.totalActiveUsers ?? 0}
+                  {data?.totalActivePages ?? 0}
                 </p>
               </div>
 
