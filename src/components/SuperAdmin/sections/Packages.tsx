@@ -1,5 +1,5 @@
 "use client";
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import {
   HiPlus,
   HiOutlineArchive,
@@ -66,6 +66,30 @@ const Packages = () => {
     isMultiPlatform: false,
     maxPages: "",
   });
+  useEffect(() => {
+    getAllPackages();
+  }, []);
+  const getAllPackages = async () => {
+    const url = `${process.env.NEXT_PUBLIC_BACKEND_SERVER}/api/v1/subscription-plans/get-all-packages`;
+
+    try {
+      const response = await axios.post(
+        url,
+        {
+          headers: {
+            "Content-Type": "application/json",
+          },
+          withCredentials: true,
+        } // correct placement
+      );
+      if (response.status === 200) {
+        console.log("reload", response.data);
+        setPackages(response.data);
+      }
+    } catch (error) {
+      console.error("Error fetching post lists by pageId:", error);
+    }
+  };
 
   const handleChange = (e) => {
     const { name, type, value, checked } = e.target;
@@ -231,7 +255,7 @@ const Packages = () => {
                   isBoolean
                 />
                 <Feature label="Page Connections" value={pkg.maxPages} />
-                <Feature label="isReport" value={pkg.isReport} isBoolean />
+                <Feature label="Report" value={pkg.isReport} isBoolean />
                 <Feature
                   label="Multi Admin"
                   value={pkg.isMultiAdmin}
