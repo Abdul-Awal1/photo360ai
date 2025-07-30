@@ -15,44 +15,7 @@ import axios from "axios";
 
 const Packages = () => {
   const [open, setOpen] = useState(false);
-  const [packages, setPackages] = useState([
-    {
-      packageName: "Starter",
-      price: 9.99,
-      noOfAutoReply: 50,
-      isNegativeFeedback: true,
-      responseTime: 5,
-      isAnalyticsDashboard: false,
-      maxPages: 1,
-      isReport: false,
-      isMultiAdmin: false,
-      isMultiPlatform: false,
-    },
-    {
-      packageName: "Pro",
-      price: 29.99,
-      noOfAutoReply: 200,
-      isNegativeFeedback: true,
-      responseTime: 10,
-      isAnalyticsDashboard: true,
-      maxPages: 5,
-      isReport: true,
-      isMultiAdmin: true,
-      isMultiPlatform: true,
-    },
-    {
-      packageName: "Enterprise",
-      price: 99.99,
-      noOfAutoReply: 1000,
-      isNegativeFeedback: true,
-      responseTime: 20,
-      isAnalyticsDashboard: true,
-      maxPages: 20,
-      isReport: true,
-      isMultiAdmin: true,
-      isMultiPlatform: true,
-    },
-  ]);
+  const [packages, setPackages] = useState([]);
 
   const [formData, setFormData] = useState({
     packageName: "",
@@ -80,6 +43,7 @@ const Packages = () => {
       .then(function (response) {
         if (response.status === 200) {
           console.log("reload", response.data);
+          setPackages(response.data);
         }
       })
       .catch(function (error) {
