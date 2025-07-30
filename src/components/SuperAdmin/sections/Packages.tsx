@@ -18,7 +18,7 @@ const Packages = () => {
   const [packages, setPackages] = useState([
     {
       packageName: "Starter",
-      price: "$9.99",
+      price: 9.99,
       noOfAutoReply: 50,
       isNegativeFeedback: true,
       responseTime: 5,
@@ -30,7 +30,7 @@ const Packages = () => {
     },
     {
       packageName: "Pro",
-      price: "$29.99",
+      price: 29.99,
       noOfAutoReply: 200,
       isNegativeFeedback: true,
       responseTime: 10,
@@ -42,7 +42,7 @@ const Packages = () => {
     },
     {
       packageName: "Enterprise",
-      price: "$99.99",
+      price: 99.99,
       noOfAutoReply: 1000,
       isNegativeFeedback: true,
       responseTime: 20,
@@ -56,7 +56,7 @@ const Packages = () => {
 
   const [formData, setFormData] = useState({
     packageName: "",
-    price: "",
+    price: 0.0,
     noOfAutoReply: "",
     responseTime: "",
     isNegativeFeedback: false,
@@ -82,6 +82,7 @@ const Packages = () => {
       noOfAutoReply: Number(formData.noOfAutoReply),
       responseTime: Number(formData.responseTime),
       maxPages: Number(formData.maxPages),
+      price: Number(formData.price),
     };
     const url = `${process.env.NEXT_PUBLIC_BACKEND_SERVER}/api/v1/subscription-plans/create-package`;
 
@@ -104,7 +105,7 @@ const Packages = () => {
     }
     setFormData({
       packageName: "",
-      price: "",
+      price: 0.0,
       noOfAutoReply: "",
       responseTime: "",
       isNegativeFeedback: false,
@@ -286,9 +287,9 @@ const Packages = () => {
                   name="price"
                   value={formData.price}
                   onChange={handleChange}
-                  type="text"
+                  type="number"
                   required
-                  placeholder="$0.00"
+                  placeholder="0.00"
                   className="w-full px-3 py-2 border border-gray-300 rounded-md"
                 />
               </div>
@@ -322,10 +323,10 @@ const Packages = () => {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {[
                   "isNegativeFeedback",
-                  "isisAnalyticsDashboard",
+                  "isAnalyticsDashboard",
                   "isReport",
-                  "isisMultiAdmin",
-                  "isisMultiPlatform",
+                  "isMultiAdmin",
+                  "isMultiPlatform",
                 ].map((key) => (
                   <div key={key} className="flex items-center justify-between">
                     <span className="text-sm font-medium text-gray-700 capitalize">
