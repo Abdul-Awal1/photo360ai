@@ -366,21 +366,43 @@ const PostListComponent: React.FC<PageData> = ({ page, onBack }) => {
                   >
                     Previous
                   </button>
-                  {Array.from({ length: totalPages }, (_, i) => i + 1).map(
-                    (number) => (
-                      <button
-                        key={number}
-                        onClick={() => paginate(number)}
-                        className={`px-3 py-1 text-sm font-medium border-t border-b ${
-                          currentPage === number
-                            ? "bg-indigo-600 text-white border-indigo-600"
-                            : "bg-white text-gray-600 border-gray-300 hover:bg-gray-50"
-                        }`}
-                      >
-                        {number}
-                      </button>
-                    )
-                  )}
+                  {Array.from({ length: totalPages }, (_, i) => i + 1)
+                    .filter((number) => {
+                      return (
+                        number <= 3 || // first 3 pages
+                        number > totalPages - 3 || // last 3 pages
+                        number === currentPage // always show current page if it's in the middle
+                      );
+                    })
+                    .reduce((acc, number, i, array) => {
+                      if (i > 0 && number - array[i - 1] > 1) {
+                        acc.push("ellipsis");
+                      }
+                      acc.push(number);
+                      return acc;
+                    }, [] as (number | "ellipsis")[])
+                    .map((item, index) =>
+                      item === "ellipsis" ? (
+                        <span
+                          key={`ellipsis-${index}`}
+                          className="px-2 text-sm text-gray-600"
+                        >
+                          ...
+                        </span>
+                      ) : (
+                        <button
+                          key={item}
+                          onClick={() => paginate(item)}
+                          className={`px-3 py-1 text-sm font-medium border-t border-b ${
+                            currentPage === item
+                              ? "bg-indigo-600 text-white border-indigo-600"
+                              : "bg-white text-gray-600 border-gray-300 hover:bg-gray-50"
+                          }`}
+                        >
+                          {item}
+                        </button>
+                      )
+                    )}
                   <button
                     onClick={() => paginate(currentPage + 1)}
                     disabled={currentPage === totalPages}
