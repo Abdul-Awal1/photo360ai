@@ -103,7 +103,8 @@ const ContactUs = () => {
         <div className="container mx-auto flex justify-between items-center px-4">
           <Link
             href="/"
-            className="flex items-center gap-2 text-lg lg:text-xl xl:text-2xl font-bold text-white transform hover:scale-105 transition duration-300">
+            className="flex items-center gap-2 text-lg lg:text-xl xl:text-2xl font-bold text-white transform hover:scale-105 transition duration-300"
+          >
             {/* Reply Master AI
              */}
             <img
@@ -114,7 +115,8 @@ const ContactUs = () => {
           </Link>
           <Link
             href="/"
-            className="text-sm lg:text-xl xl:text-xl text-white hover:underline">
+            className="text-sm lg:text-xl xl:text-xl text-white hover:underline"
+          >
             Back to Home
           </Link>
         </div>
@@ -143,7 +145,8 @@ const ContactUs = () => {
                 {modalError && (
                   <div
                     className="bg-red-100 border-l-4 border-red-500 text-red-700 px-4 py-3 rounded-md relative mb-6"
-                    role="alert">
+                    role="alert"
+                  >
                     {modalError}
                   </div>
                 )}
@@ -196,11 +199,13 @@ const ContactUs = () => {
                       placeholder="Your Message..."
                       // required
                       className="w-full pl-12 pr-4 py-3 rounded-lg bg-gray-100 border border-gray-300 focus:ring-2 focus:ring-blue-500 focus:outline-none resize-y"
-                      onChange={(e) => setMessage(e.target.value)}></textarea>
+                      onChange={(e) => setMessage(e.target.value)}
+                    ></textarea>
                   </div>
                   <button
                     type="submit"
-                    className="w-full bg-gradient-to-r from-blue-500 to-purple-600 text-white py-3 rounded-lg font-semibold hover:from-blue-600 hover:to-purple-700 transition shadow-lg transform hover:scale-105">
+                    className="w-full bg-gradient-to-r from-blue-500 to-purple-600 text-white py-3 rounded-lg font-semibold hover:from-blue-600 hover:to-purple-700 transition shadow-lg transform hover:scale-105"
+                  >
                     Send Message
                   </button>
                 </form>
@@ -225,8 +230,9 @@ const ContactUs = () => {
                   <div>
                     <h3 className="text-xl font-bold">Email Us</h3>
                     <a
-                      // href="mailto:info@replymaster.ai"
-                      className="text-blue-600">
+                      href="mailto:support@replymaster.ai"
+                      className="text-blue-600"
+                    >
                       support@replymaster.ai{" "}
                     </a>
                   </div>
