@@ -163,8 +163,8 @@ export default function TermsAndConditionsPage() {
             {/* Close button for mobile navigation */}
             <button
               onClick={() => setIsMobileNavOpen(false)}
-              className="lg:hidden text-gray-500 dark:text-gray-400 hover:text-sky-600 dark:hover:text-sky-300 p-1"
-              aria-label="Close navigation menu"
+              className="llg:hidden text-gray-500 dark:text-gray-400 hover:text-white dark:hover:text-sky-300 p-2 rounded-md hover:bg-gradient-to-r hover:from-sky-600 hover:to-indigo-700
+transition-colors"
             >
               <XIcon className="w-7 h-7" />
             </button>
