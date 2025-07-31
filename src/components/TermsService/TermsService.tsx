@@ -163,8 +163,8 @@ export default function TermsAndConditionsPage() {
             {/* Close button for mobile navigation */}
             <button
               onClick={() => setIsMobileNavOpen(false)}
-              className="lg:hidden text-gray-500 dark:text-gray-400 hover:text-sky-600 dark:hover:text-sky-300 p-1"
-              aria-label="Close navigation menu"
+              className="llg:hidden text-gray-500 dark:text-gray-400 hover:text-white dark:hover:text-sky-300 p-2 rounded-md hover:bg-gradient-to-r hover:from-sky-600 hover:to-indigo-700
+transition-colors"
             >
               <XIcon className="w-7 h-7" />
             </button>
@@ -639,6 +639,14 @@ export default function TermsAndConditionsPage() {
                   disseminate, or promote content that is hateful,
                   discriminatory, promotes violence, incites illegal activities,
                   or is otherwise illegal, unethical, or harmful.
+                </ListItem>
+                <ListItem>
+                  <strong>Promotional Communications:</strong> By using our
+                  Service, you consent to receive promotional emails and updates
+                  from us, including information about new features, offers, and
+                  services. You may option out of these communications at any
+                  time by following the unsubscribe instructions included in the
+                  emails.
                 </ListItem>
               </ul>
             </Section>

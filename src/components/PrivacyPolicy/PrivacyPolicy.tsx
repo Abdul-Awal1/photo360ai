@@ -6,6 +6,8 @@ import {
   FileTextIcon,
   LockIcon,
   ExternalLinkIcon,
+  MenuIcon, // Added for mobile menu
+  XIcon, // Added for closing mobile menu
 } from "lucide-react"; // Using LockIcon for privacy
 import { useEffect, useState } from "react";
 import Link from "next/link";
@@ -95,7 +97,7 @@ export default function PrivacyPolicyPage() {
       });
     };
   }, [navItems]);
-
+  const [isMobileNavOpen, setIsMobileNavOpen] = useState(false);
   return (
     <>
       <nav className="gradient-bg-hero shadow-md py-4 z-50 sticky top-0">
@@ -111,26 +113,65 @@ export default function PrivacyPolicyPage() {
               className="w-58 h-8"
             />
           </Link>
-          <Link
-            href="/"
-            className="text-sm lg:text-xl xl:text-xl text-white hover:underline"
-          >
-            Back to Home
-          </Link>
+          <div className="flex items-center gap-4">
+            <Link
+              href="/"
+              className="text-sm lg:text-xl xl:text-xl text-white hover:underline"
+            >
+              Back to Home
+            </Link>
+            {/* Hamburger Menu Button - Visible on mobile screens */}
+            <button
+              onClick={() => setIsMobileNavOpen(true)}
+              className="lg:hidden text-white p-2 rounded-md hover:bg-white/20 transition-colors "
+              aria-label="Open navigation menu"
+            >
+              <MenuIcon className="w-6 h-6" />
+            </button>
+          </div>
         </div>
       </nav>
+      {/* Main container */}
       <div className="min-h-screen bg-gradient-to-br from-sky-50 via-indigo-50 to-purple-100 dark:from-gray-900 dark:via-sky-900 dark:to-indigo-950 text-gray-800 dark:text-gray-200 font-inter p-4 sm:p-6 md:p-8 selection:bg-sky-300 selection:text-sky-900 dark:selection:bg-sky-700 dark:selection:text-white">
+        {/* Mobile Navigation Overlay */}
+        {isMobileNavOpen && (
+          <div
+            className="lg:hidden fixed inset-0 bg-black/60 backdrop-blur-sm z-50"
+            onClick={() => setIsMobileNavOpen(false)}
+            aria-hidden="true"
+          ></div>
+        )}
+        {/* Side Navigation (Table of Contents) */}
         <nav
-          className={`min-h-[820px] hidden lg:block fixed top-1/5 left-8 w-99 p-6 bg-white/70 dark:bg-gray-800/70 backdrop-blur-lg rounded-2xl shadow-2xl z-50 border border-gray-200 dark:border-gray-700/50 transition-all duration-500 ease-out ${
-            isNavVisible
-              ? "opacity-100 translate-x-0"
-              : "opacity-0 -translate-x-10"
-          }`}
+          className={`
+            fixed top-0 left-0 h-full w-80 p-6 bg-white/95 dark:bg-gray-800/95 backdrop-blur-lg shadow-2xl z-[60] border-r border-gray-200 dark:border-gray-700/50
+            transition-transform duration-300 ease-in-out
+            ${isMobileNavOpen ? "translate-x-0" : "-translate-x-full"}
+            lg:translate-x-0 lg:block lg:fixed lg:top-[11%] lg:left-8  lg:h-auto lg:w-auto lg:max-w-[300px] lg:rounded-2xl
+            lg:transition-all lg:duration-500 lg:ease-out
+            ${
+              isNavVisible
+                ? "lg:opacity-100 lg:translate-x-0 "
+                : "lg:opacity-0 lg:-translate-x-10"
+            }
+          `}
         >
-          <h3 className="text-2xl font-semibold mb-6 text-sky-700 dark:text-sky-300 border-b pb-6 border-sky-200 dark:border-gray-700">
-            Privacy Policy
-          </h3>
-          <ul className="space-y-2.5 max-w-[250px]">
+          <div className="flex justify-between items-center mb-6 pb-4 border-b border-sky-200 dark:border-gray-700">
+            <h3 className="text-xl font-semibold text-sky-700 dark:text-sky-300">
+              Privacy Policy
+            </h3>
+
+            {/* Close button for mobile navigation */}
+            <button
+              onClick={() => setIsMobileNavOpen(false)}
+              className="lg:hidden text-gray-500 dark:text-gray-400 hover:text-white dark:hover:text-sky-300 p-2 rounded-md hover:bg-gradient-to-r hover:from-sky-600 hover:to-indigo-700
+transition-colors"
+              aria-label="Close navigation menu"
+            >
+              <XIcon className="w-6 h-6 " />
+            </button>
+          </div>
+          <ul className="space-y-2.5 max-w-[250px] max-h-[calc(100vh-120px)] lg:max-h-[70vh] overflow-x-hidden">
             {navItems.map((item) => (
               <li key={item.id}>
                 <a
@@ -184,7 +225,7 @@ export default function PrivacyPolicyPage() {
             </div>
           </header>
 
-          <main className="space-y-16 pb-96">
+          <main className="space-y-16 pb-0">
             <Section title="Introduction" id="introduction-privacy">
               {" "}
               {/* Custom ID to avoid conflict if on same page as T&C */}
