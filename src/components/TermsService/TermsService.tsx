@@ -106,15 +106,12 @@ export default function TermsAndConditionsPage() {
             <img
               src="/Logo.svg"
               alt="Reply Master AI Logo"
-              className="w-58 h-8"
+              className="w-[150px] sm:w-[232px] h-8"
             />
             {/* Reply Master AI */}
           </Link>
           <div className="flex items-center gap-4">
-            <Link
-              href="/"
-              className="text-sm lg:text-xl xl:text-xl text-white hover:underline"
-            >
+            <Link href="/" className="text-sm  text-white hover:underline">
               Back to Home
             </Link>
             {/* Hamburger Menu Button - Visible on mobile screens */}
@@ -163,7 +160,7 @@ export default function TermsAndConditionsPage() {
             {/* Close button for mobile navigation */}
             <button
               onClick={() => setIsMobileNavOpen(false)}
-              className="llg:hidden text-gray-500 dark:text-gray-400 hover:text-white dark:hover:text-sky-300 p-2 rounded-md hover:bg-gradient-to-r hover:from-sky-600 hover:to-indigo-700
+              className="lg:hidden text-gray-500 dark:text-gray-400 hover:text-white dark:hover:text-sky-300 p-2 rounded-md hover:bg-gradient-to-r hover:from-sky-600 hover:to-indigo-700
 transition-colors"
             >
               <XIcon className="w-7 h-7" />
