@@ -110,14 +110,11 @@ export default function PrivacyPolicyPage() {
             <img
               src="/Logo.svg"
               alt="Reply Master AI Logo"
-              className="w-58 h-8"
+              className="w-[150px] sm:w-[232px] h-8"
             />
           </Link>
           <div className="flex items-center gap-4">
-            <Link
-              href="/"
-              className="text-sm lg:text-xl xl:text-xl text-white hover:underline"
-            >
+            <Link href="/" className="text-sm  text-white hover:underline">
               Back to Home
             </Link>
             {/* Hamburger Menu Button - Visible on mobile screens */}

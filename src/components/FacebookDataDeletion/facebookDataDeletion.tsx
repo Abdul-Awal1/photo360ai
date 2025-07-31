@@ -29,10 +29,7 @@ const DataDeletionInstructions = () => {
               className="w-58 h-8"
             />
           </Link>
-          <Link
-            href="/"
-            className="text-sm lg:text-xl xl:text-xl text-white hover:underline"
-          >
+          <Link href="/" className="text-sm  text-white hover:underline">
             Back to Home
           </Link>
         </div>
