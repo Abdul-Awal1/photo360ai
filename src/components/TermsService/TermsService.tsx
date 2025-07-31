@@ -640,6 +640,14 @@ export default function TermsAndConditionsPage() {
                   discriminatory, promotes violence, incites illegal activities,
                   or is otherwise illegal, unethical, or harmful.
                 </ListItem>
+                <ListItem>
+                  <strong>Promotional Communications:</strong> By using our
+                  Service, you consent to receive promotional emails and updates
+                  from us, including information about new features, offers, and
+                  services. You may option out of these communications at any
+                  time by following the unsubscribe instructions included in the
+                  emails.
+                </ListItem>
               </ul>
             </Section>
 
