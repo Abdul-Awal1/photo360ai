@@ -19,8 +19,11 @@ const socialLinks = [
     href: "https://www.facebook.com/profile.php?id=61578871918010",
     icon: <FaFacebookF size={16} />,
   },
-  { href: "https://twitter.com", icon: <SiX size={16} /> },
-  { href: "https://linkedin.com", icon: <FaLinkedinIn size={16} /> },
+  { href: "https://x.com/LtdBabylon11666", icon: <SiX size={16} /> },
+  {
+    href: "https://www.linkedin.com/company/108109138/",
+    icon: <FaLinkedinIn size={16} />,
+  },
 ];
 
 // const paymentMethods = ["Visa", "MasterCard", "PayPal", "Stripe"];
