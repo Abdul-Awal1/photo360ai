@@ -78,7 +78,7 @@ const BenefitsSection: React.FC = () => {
             <ul className="space-y-3 text-lg pb-10">
               {beforeBenefits.map((item, index) => (
                 <li key={index} className="text-gray-600 flex items-start">
-                  <span className="font-semibold text-red-500 w-10 flex-shrink-0 pt-1">
+                  <span className="font-semibold text-red-500 w-10 flex-shrink-0 pt-0">
                     {item.icon}
                   </span>
                   <span>
@@ -100,7 +100,7 @@ const BenefitsSection: React.FC = () => {
             <ul className="space-y-3 text-lg pb-10">
               {afterBenefits.map((item, index) => (
                 <li key={index} className="text-blue-600 flex items-start">
-                  <span className="font-semibold text-green-600 w-10 flex-shrink-0 pt-1">
+                  <span className="font-semibold text-green-600 w-10 flex-shrink-0 pt-0">
                     {item.icon}
                   </span>
                   <span>

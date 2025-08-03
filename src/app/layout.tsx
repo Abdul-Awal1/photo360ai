@@ -8,7 +8,7 @@ const inter = Inter({ subsets: ["latin"] });
 export const metadata: Metadata = {
   title: "Reply Master AI - Your Ultimate Facebook Page Manager",
   description:
-    "Reply Master AI instantly replies to comments, inbox messages, detects negativity, and notifies admins – all in real time.",
+    "Reply Master AI instantly replies to comments,detects negativity, and notifies admins – all in real time.",
   icons: { icon: "/favicon.png" }, // Uncomment if you have a favicon
 };
 
