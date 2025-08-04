@@ -81,6 +81,7 @@ const UserManagement: React.FC = () => {
         headers: {
           "Content-Type": "application/json",
         },
+        credentials: "include", // correct placement
         // No body in GET requests
       });
 
@@ -147,8 +148,7 @@ const UserManagement: React.FC = () => {
             </h3>
             <button
               onClick={onClose}
-              className="text-gray-400 hover:text-gray-600"
-            >
+              className="text-gray-400 hover:text-gray-600">
               <X size={20} />
             </button>
           </div>
@@ -164,23 +164,20 @@ const UserManagement: React.FC = () => {
           <div className="flex justify-end space-x-3">
             <button
               onClick={onClose}
-              className="px-4 py-2 text-sm font-medium text-gray-700 bg-gray-200 rounded-md hover:bg-gray-300"
-            >
+              className="px-4 py-2 text-sm font-medium text-gray-700 bg-gray-200 rounded-md hover:bg-gray-300">
               Cancel
             </button>
             <button
               onClick={onConfirm}
               disabled={isLoading}
-              className={`px-4 py-2 text-sm font-medium text-white rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed flex items-center ${buttonClass}`}
-            >
+              className={`px-4 py-2 text-sm font-medium text-white rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed flex items-center ${buttonClass}`}>
               {isLoading ? (
                 <>
                   <svg
                     className="animate-spin -ml-1 mr-2 h-4 w-4 text-white"
                     xmlns="http://www.w3.org/2000/svg"
                     fill="none"
-                    viewBox="0 0 24 24"
-                  >
+                    viewBox="0 0 24 24">
                     <circle
                       className="opacity-25"
                       cx="12"
@@ -299,8 +296,7 @@ const UserManagement: React.FC = () => {
                       {currentPosts.map((data) => (
                         <tr
                           key={data._id}
-                          className="border-b hover:bg-gray-50"
-                        >
+                          className="border-b hover:bg-gray-50">
                           <td className="py-3 px-4 text-sm text-gray-800">
                             {data.name}
                           </td>
@@ -313,8 +309,7 @@ const UserManagement: React.FC = () => {
                                 data.isActive === true
                                   ? "bg-green-100 text-green-800"
                                   : "bg-red-100 text-red-800"
-                              }`}
-                            >
+                              }`}>
                               {data.isActive === true ? "Active" : "Not Active"}
                             </span>
                           </td>
@@ -335,14 +330,12 @@ const UserManagement: React.FC = () => {
                           <td className="py-3 px-4 text-sm space-y-2 md:space-y-0 md:space-x-2 md:flex">
                             <button
                               onClick={() => handleViewUser(data._id)}
-                              className="flex items-center justify-center w-full md:w-auto bg-sky-100 text-sky-700 hover:bg-sky-200 px-3 py-1 text-xs font-semibold rounded-md transition-colors"
-                            >
+                              className="flex items-center justify-center w-full md:w-auto bg-sky-100 text-sky-700 hover:bg-sky-200 px-3 py-1 text-xs font-semibold rounded-md transition-colors">
                               <Eye className="w-4 h-4 mr-1" /> View
                             </button>
                             <button
                               onClick={() => handleEditUser(data._id)}
-                              className="flex items-center justify-center w-full md:w-auto bg-indigo-100 text-indigo-700 hover:bg-indigo-200 px-3 py-1 text-xs font-semibold rounded-md transition-colors"
-                            >
+                              className="flex items-center justify-center w-full md:w-auto bg-indigo-100 text-indigo-700 hover:bg-indigo-200 px-3 py-1 text-xs font-semibold rounded-md transition-colors">
                               <Pencil className="w-4 h-4 mr-1" /> Status Change
                             </button>
                           </td>
@@ -359,8 +352,7 @@ const UserManagement: React.FC = () => {
                         <div className="bg-white p-6 rounded-2xl shadow-xl w-full max-w-md relative">
                           <button
                             onClick={handleCloseModals}
-                            className="absolute top-3 right-3 text-gray-400 hover:text-gray-600"
-                          >
+                            className="absolute top-3 right-3 text-gray-400 hover:text-gray-600">
                             <X className="w-5 h-5" />
                           </button>
 
@@ -538,8 +530,7 @@ const UserManagement: React.FC = () => {
                           <div className="flex justify-end mt-6">
                             <button
                               onClick={handleCloseModals}
-                              className="bg-indigo-600 hover:bg-indigo-700 text-white font-medium px-4 py-2 rounded shadow"
-                            >
+                              className="bg-indigo-600 hover:bg-indigo-700 text-white font-medium px-4 py-2 rounded shadow">
                               Close
                             </button>
                           </div>
@@ -556,8 +547,7 @@ const UserManagement: React.FC = () => {
                           currentPage === 1
                             ? "opacity-50 cursor-not-allowed bg-gray-200"
                             : "hover:bg-blue-100 border-blue-400"
-                        }`}
-                      >
+                        }`}>
                         Previous
                       </button>
 
@@ -569,8 +559,7 @@ const UserManagement: React.FC = () => {
                             currentPage === i + 1
                               ? "bg-blue-600 text-white border-blue-600"
                               : "text-blue-600 hover:bg-blue-100 border-blue-400"
-                          }`}
-                        >
+                          }`}>
                           {i + 1}
                         </button>
                       ))}
@@ -582,8 +571,7 @@ const UserManagement: React.FC = () => {
                           currentPage === totalPages
                             ? "opacity-50 cursor-not-allowed bg-gray-200"
                             : "hover:bg-blue-100 border-blue-400"
-                        }`}
-                      >
+                        }`}>
                         Next
                       </button>
                     </div>

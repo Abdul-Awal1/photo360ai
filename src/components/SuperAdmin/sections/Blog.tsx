@@ -54,6 +54,7 @@ const SuperAdminBlogModeration: React.FC = () => {
         headers: {
           "Content-Type": "application/json",
         },
+        credentials: "include", // correct placement
         // No body in GET requests
       });
 
@@ -115,6 +116,7 @@ const SuperAdminBlogModeration: React.FC = () => {
           "Content-Type": "application/json",
         },
         body: JSON.stringify({ blogId: id }),
+        credentials: "include", // correct placement
       });
 
       if (!response.ok) {
@@ -152,8 +154,7 @@ const SuperAdminBlogModeration: React.FC = () => {
             {initialBlogList.map((data) => (
               <tr
                 key={data._id}
-                className="border-t hover:bg-gray-50 transition-colors"
-              >
+                className="border-t hover:bg-gray-50 transition-colors">
                 <td className="px-4 py-2">{data?.email}</td>
                 <td className="px-4 py-2">{data?.title}</td>
                 <td className="px-4 py-2">
@@ -165,8 +166,7 @@ const SuperAdminBlogModeration: React.FC = () => {
                           data.isApproved === "Denied"
                         ? "bg-red-100 text-red-700"
                         : "bg-yellow-100 text-yellow-800"
-                    }`}
-                  >
+                    }`}>
                     {data.isApproved === true || data.isApproved === "Accepted"
                       ? "Accepted"
                       : data.isApproved === false ||
@@ -178,14 +178,12 @@ const SuperAdminBlogModeration: React.FC = () => {
                 <td className="px-4 py-2 flex flex-wrap gap-2">
                   <button
                     onClick={() => handleView(data._id)}
-                    className="flex items-center gap-1 text-sky-700 hover:bg-sky-100 px-3 py-1 rounded text-xs"
-                  >
+                    className="flex items-center gap-1 text-sky-700 hover:bg-sky-100 px-3 py-1 rounded text-xs">
                     <Eye className="w-4 h-4" /> View
                   </button>
                   <button
                     onClick={() => changeStatus(data._id)}
-                    className="flex items-center gap-1 text-green-700 hover:bg-green-100 px-3 py-1 rounded text-xs"
-                  >
+                    className="flex items-center gap-1 text-green-700 hover:bg-green-100 px-3 py-1 rounded text-xs">
                     <CheckCircle className="w-4 h-4" /> Change Status
                   </button>
                   {/* <button
@@ -207,8 +205,7 @@ const SuperAdminBlogModeration: React.FC = () => {
           <div className="bg-white rounded-xl shadow-xl  w-full mx-4 animate-fadeIn relative max-w-4xl max-h-[90vh] flex flex-col transition-transform duration-300 overflow-y-auto flex-grow">
             <button
               onClick={handleCloseModal}
-              className="absolute top-3 right-3 text-gray-500 hover:text-gray-700"
-            >
+              className="absolute top-3 right-3 text-gray-500 hover:text-gray-700">
               ✕
             </button>
             <div className="p-6">
@@ -244,8 +241,7 @@ const SuperAdminBlogModeration: React.FC = () => {
               <div className="mt-6 text-right">
                 <button
                   onClick={handleCloseModal}
-                  className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 text-sm rounded-md"
-                >
+                  className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 text-sm rounded-md">
                   Close
                 </button>
               </div>
