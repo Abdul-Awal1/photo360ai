@@ -53,6 +53,7 @@ const UserManagement: React.FC = () => {
   const [isEditModalOpen, setIsEditModalOpen] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
   const [initialUserList, setInitialUserList] = useState([]);
+
   const handleViewUser = (userId: string) => {
     const user = initialUserList.find((u) => u._id === userId);
     setSelectedUser(user || null);

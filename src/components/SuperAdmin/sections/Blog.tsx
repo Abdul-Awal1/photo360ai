@@ -2,39 +2,39 @@
 "use client";
 import React, { useEffect, useState } from "react";
 import { Eye, CheckCircle, XCircle } from "lucide-react";
-
+import Image from "next/image";
 interface Blog {
   id: string;
   email: string;
   title: string;
-  content: string;
+  description: string;
   status: "Pending" | "Accepted" | "Denied";
-  image?: string;
+  photo?: string;
 }
 
-const initialBlogs: Blog[] = [
-  {
-    id: "1",
-    email: "author@example.com",
-    title: "Sunset",
-    content:
-      "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.",
-    status: "Pending",
-    image: "/blog1.png",
-  },
-  {
-    id: "2",
-    email: "writer@example.com",
-    title: "React Tips and Tricks",
-    content:
-      "Description, in its core, is the act of using words to portray a person, place, object, or idea, aiming to create a mental image for the reader or listener. It involves detailing characteristics, features, or qualities to help someone",
-    status: "Pending",
-    image: "/blog1.png",
-  },
-];
+// const initialBlogs: Blog[] = [
+//   {
+//     id: "1",
+//     email: "author@example.com",
+//     title: "Sunset",
+//     content:
+//       "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.",
+//     status: "Pending",
+//     image: "/blog1.png",
+//   },
+//   {
+//     id: "2",
+//     email: "writer@example.com",
+//     title: "React Tips and Tricks",
+//     content:
+//       "Description, in its core, is the act of using words to portray a person, place, object, or idea, aiming to create a mental image for the reader or listener. It involves detailing characteristics, features, or qualities to help someone",
+//     status: "Pending",
+//     image: "/blog1.png",
+//   },
+// ];
 
 const SuperAdminBlogModeration: React.FC = () => {
-  const [blogs, setBlogs] = useState<Blog[]>(initialBlogs);
+  // const [blogs, setBlogs] = useState<Blog[]>(initialBlogs);
   const [selectedBlog, setSelectedBlog] = useState<Blog | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
@@ -63,7 +63,7 @@ const SuperAdminBlogModeration: React.FC = () => {
       }
 
       const data = await response.json();
-      console.log("User List", data.data);
+      console.log("User List", data);
       // setInitialUserList(data?.data);
       setInitialBlogList(data?.data);
       setIsLoading(false);
@@ -74,8 +74,9 @@ const SuperAdminBlogModeration: React.FC = () => {
     }
   };
 
-  const handleView = (blog: Blog) => {
-    setSelectedBlog(blog);
+  const handleView = (userId: string) => {
+    const user = initialBlogList.find((u) => u._id === userId);
+    setSelectedBlog(user || null);
     setIsModalOpen(true);
   };
 
@@ -99,7 +100,39 @@ const SuperAdminBlogModeration: React.FC = () => {
     setSelectedBlog(null);
     setIsModalOpen(false);
   };
+  const [changeStatusList, setChangeStatusList] = useState();
 
+  const changeStatus = async (id) => {
+    // Build URL with query parameters
+
+    const url = new URL(
+      `${process.env.NEXT_PUBLIC_BACKEND_SERVER}/api/v1/blog/change-blog-status`
+    );
+    try {
+      const response = await fetch(url.toString(), {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ blogId: id }),
+      });
+
+      if (!response.ok) {
+        setIsLoading(false);
+        throw new Error(`HTTP error! status: ${response.status}`);
+      }
+
+      const data = await response.json();
+      console.log("Status", data.data);
+      // setInitialUserList(data?.data);
+      getBlogList();
+      setIsLoading(false);
+      // setCurrentPage(1);
+    } catch (error) {
+      setIsLoading(false);
+      // console.error("Error fetching post lists by pageId:", error);
+    }
+  };
   return (
     <div className="p-6 bg-white shadow rounded-lg">
       <h2 className="text-2xl font-bold text-gray-800 mb-4">
@@ -123,38 +156,44 @@ const SuperAdminBlogModeration: React.FC = () => {
               >
                 <td className="px-4 py-2">{data?.email}</td>
                 <td className="px-4 py-2">{data?.title}</td>
-                {/* <td className="px-4 py-2">
+                <td className="px-4 py-2">
                   <span
                     className={`px-2 py-1 text-xs rounded-full font-semibold ${
-                      blog.status === "Accepted"
+                      data.isApproved === true || data.isApproved === "Accepted"
                         ? "bg-green-100 text-green-800"
-                        : blog.status === "Denied"
+                        : data.isApproved === false ||
+                          data.isApproved === "Denied"
                         ? "bg-red-100 text-red-700"
                         : "bg-yellow-100 text-yellow-800"
                     }`}
                   >
-                    {blog.status}
+                    {data.isApproved === true || data.isApproved === "Accepted"
+                      ? "Accepted"
+                      : data.isApproved === false ||
+                        data.isApproved === "Denied"
+                      ? "Denied"
+                      : data.isApproved}
                   </span>
-                </td> */}
+                </td>
                 <td className="px-4 py-2 flex flex-wrap gap-2">
                   <button
-                    onClick={() => handleView(blog)}
+                    onClick={() => handleView(data._id)}
                     className="flex items-center gap-1 text-sky-700 hover:bg-sky-100 px-3 py-1 rounded text-xs"
                   >
                     <Eye className="w-4 h-4" /> View
                   </button>
                   <button
-                    onClick={() => handleAccept(blog.id)}
+                    onClick={() => changeStatus(data._id)}
                     className="flex items-center gap-1 text-green-700 hover:bg-green-100 px-3 py-1 rounded text-xs"
                   >
-                    <CheckCircle className="w-4 h-4" /> Accept
+                    <CheckCircle className="w-4 h-4" /> Change Status
                   </button>
-                  <button
-                    onClick={() => handleDeny(blog.id)}
+                  {/* <button
+                    onClick={() => changeStatus(data._id)}
                     className="flex items-center gap-1 text-red-700 hover:bg-red-100 px-3 py-1 rounded text-xs"
                   >
                     <XCircle className="w-4 h-4" /> Deny
-                  </button>
+                  </button> */}
                 </td>
               </tr>
             ))}
@@ -164,8 +203,8 @@ const SuperAdminBlogModeration: React.FC = () => {
 
       {/* View Blog Modal */}
       {isModalOpen && selectedBlog && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-40">
-          <div className="bg-white rounded-xl shadow-xl max-w-2xl w-full mx-4 animate-fadeIn relative">
+        <div className="fixed inset-0 z-50 p-6 flex items-center justify-center bg-black bg-opacity-40 ">
+          <div className="bg-white rounded-xl shadow-xl  w-full mx-4 animate-fadeIn relative max-w-4xl max-h-[90vh] flex flex-col transition-transform duration-300 overflow-y-auto flex-grow">
             <button
               onClick={handleCloseModal}
               className="absolute top-3 right-3 text-gray-500 hover:text-gray-700"
@@ -177,16 +216,18 @@ const SuperAdminBlogModeration: React.FC = () => {
                 {selectedBlog.title}
               </h3>
 
-              {selectedBlog.image && (
-                <img
-                  src={selectedBlog.image}
-                  alt="Blog Banner"
+              {selectedBlog?.photo && (
+                <Image
+                  src={`${process.env.NEXT_PUBLIC_BACKEND_SERVER}/uploads/${selectedBlog?.photo}`}
                   className="w-full rounded-md mb-4 object-cover max-h-64"
+                  width={800}
+                  height={800}
+                  alt={selectedBlog.title}
                 />
               )}
 
               <div className="flex justify-between text-sm text-gray-500 mb-3">
-                <span>By: {selectedBlog.email}</span>
+                <span>By: {selectedBlog.username}</span>
                 <span>
                   Date:{" "}
                   {new Date().toLocaleString(undefined, {
@@ -197,7 +238,7 @@ const SuperAdminBlogModeration: React.FC = () => {
               </div>
 
               <p className="text-gray-700 text-sm whitespace-pre-line">
-                {selectedBlog.content}
+                {selectedBlog.description}
               </p>
 
               <div className="mt-6 text-right">
