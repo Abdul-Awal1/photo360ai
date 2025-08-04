@@ -492,8 +492,8 @@ const Blog = () => {
                           <Image
                             src={`${process.env.NEXT_PUBLIC_BACKEND_SERVER}/uploads/${post.photo}`}
                             className="w-full h-48 object-cover"
-                            width={200}
-                            height={200}
+                            width={800}
+                            height={800}
                             alt={post.title}
                           />
                           <div className="p-6">
