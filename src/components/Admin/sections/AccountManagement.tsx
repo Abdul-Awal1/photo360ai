@@ -1,9 +1,11 @@
 "use client";
+import ProfileSkeleton from "@/components/Dashboard/Loader/ProfileSkeleton";
 import React, { useEffect, useState } from "react";
 
 const AccountManagement: React.FC = () => {
   const [showEditProfileModal, setShowEditProfileModal] = useState(false);
   const [editableAccount, setEditableAccount] = useState(null);
+  const [isLoading, setIsLoading] = useState(true);
   const [account, setAccount] = useState({
     name: "John Doe",
     email: "john.doe@example.com",
@@ -105,13 +107,13 @@ const AccountManagement: React.FC = () => {
           localStorage.clear();
           window.location.replace("/auth/signin");
         } else {
-          // setIsLoading(false);
+          setIsLoading(false);
           console.log("reload", data);
           //setData(data.data);
         }
       })
       .catch((error) => {
-        // setIsLoading(false);
+        setIsLoading(false);
         // console.error("Error:", error);
       });
   };
@@ -155,119 +157,124 @@ const AccountManagement: React.FC = () => {
       <h2 className="text-2xl font-bold text-gray-800 mb-6">
         Account Management
       </h2>
-
-      {/* Profile Information Card */}
-      <div className="bg-white p-6 rounded-lg shadow-lg border border-gray-200 mb-8">
-        <div className="flex justify-between items-start">
-          <div>
-            <h3 className="text-xl font-bold text-gray-800 mb-4">
-              Profile Information
-            </h3>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-4 text-gray-700">
-              <p>
-                <strong>Name:</strong> {account.name}
-              </p>
-              <p>
-                <strong>Email:</strong> {account.email}
-              </p>
-              <p>
-                <strong>Phone:</strong> {account.phoneNumber}
-              </p>
-              <p>
-                <strong>Member Since:</strong>{" "}
-                {new Date(account.memberSince).toLocaleDateString()}
-              </p>
+      {isLoading ? (
+        <>
+          <ProfileSkeleton />
+        </>
+      ) : (
+        <>
+          {/* Profile Information Card */}
+          <div className="bg-white p-6 rounded-lg shadow-lg border border-gray-200 mb-8">
+            <div className="flex justify-between items-start">
+              <div>
+                <h3 className="text-xl font-bold text-gray-800 mb-4">
+                  Profile Information
+                </h3>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-4 text-gray-700">
+                  <p>
+                    <strong>Name:</strong> {account.name}
+                  </p>
+                  <p>
+                    <strong>Email:</strong> {account.email}
+                  </p>
+                  <p>
+                    <strong>Phone:</strong> {account.phoneNumber}
+                  </p>
+                  <p>
+                    <strong>Member Since:</strong>{" "}
+                    {new Date(account.memberSince).toLocaleDateString()}
+                  </p>
+                </div>
+              </div>
+              <button
+                onClick={handleEditProfileClick}
+                className="bg-indigo-100 text-indigo-700 font-semibold py-2 px-4 rounded-lg hover:bg-indigo-200 transition duration-200"
+              >
+                Edit Phone
+              </button>
             </div>
           </div>
-          <button
-            onClick={handleEditProfileClick}
-            className="bg-indigo-100 text-indigo-700 font-semibold py-2 px-4 rounded-lg hover:bg-indigo-200 transition duration-200"
-          >
-            Edit Phone
-          </button>
-        </div>
-      </div>
-
-      {/* Notification Settings Card */}
-      <div className="bg-white p-6 rounded-lg shadow-lg border border-gray-200 mb-8">
-        <h3 className="text-xl font-bold text-gray-800 mb-4">
-          Notification Settings
-        </h3>
-        <div className="flex justify-between items-center">
-          <div>
-            <p className="font-medium text-gray-700">Promotional Emails</p>
-            <p className="text-sm text-gray-500">
-              Receive updates on new features, special offers, and tips.
-            </p>
+          {/* Notification Settings Card */}
+          <div className="bg-white p-6 rounded-lg shadow-lg border border-gray-200 mb-8">
+            <h3 className="text-xl font-bold text-gray-800 mb-4">
+              Notification Settings
+            </h3>
+            <div className="flex justify-between items-center">
+              <div>
+                <p className="font-medium text-gray-700">Promotional Emails</p>
+                <p className="text-sm text-gray-500">
+                  Receive updates on new features, special offers, and tips.
+                </p>
+              </div>
+              <label className="relative inline-flex items-center cursor-pointer">
+                <input
+                  type="checkbox"
+                  className="sr-only peer"
+                  checked={account.promotionalEmails}
+                  onChange={handleTogglePromotionalEmails}
+                />
+                <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-indigo-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border after:border-gray-300 after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-indigo-600"></div>
+              </label>
+            </div>
           </div>
-          <label className="relative inline-flex items-center cursor-pointer">
-            <input
-              type="checkbox"
-              className="sr-only peer"
-              checked={account.promotionalEmails}
-              onChange={handleTogglePromotionalEmails}
-            />
-            <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-indigo-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border after:border-gray-300 after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-indigo-600"></div>
-          </label>
-        </div>
-      </div>
-
-      {/* Subscriptions Section */}
-      <div>
-        <h3 className="text-xl font-bold text-gray-800 mb-4">
-          Your Subscriptions
-        </h3>
-        <div className="overflow-x-auto">
-          <table className="min-w-full bg-white rounded-lg overflow-hidden shadow-sm">
-            <thead className="bg-gray-100 border-b border-gray-200">
-              <tr>
-                <th className="py-3 px-4 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
-                  Plan Name
-                </th>
-                <th className="py-3 px-4 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
-                  Status
-                </th>
-                <th className="py-3 px-4 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
-                  Price
-                </th>
-                <th className="py-3 px-4 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
-                  Billing Cycle
-                </th>
-                <th className="py-3 px-4 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
-                  Next Payment / End Date
-                </th>
-                {/* <th className="py-3 px-4 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
+          {/* Subscriptions Section */}
+          <div>
+            <h3 className="text-xl font-bold text-gray-800 mb-4">
+              Your Subscriptions
+            </h3>
+            <div className="overflow-x-auto">
+              <table className="min-w-full bg-white rounded-lg overflow-hidden shadow-sm">
+                <thead className="bg-gray-100 border-b border-gray-200">
+                  <tr>
+                    <th className="py-3 px-4 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
+                      Plan Name
+                    </th>
+                    <th className="py-3 px-4 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
+                      Status
+                    </th>
+                    <th className="py-3 px-4 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
+                      Price
+                    </th>
+                    <th className="py-3 px-4 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
+                      Billing Cycle
+                    </th>
+                    <th className="py-3 px-4 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
+                      Next Payment / End Date
+                    </th>
+                    {/* <th className="py-3 px-4 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
                   Actions
                 </th> */}
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-gray-200">
-              {account.subscriptions.map((sub) => (
-                <tr key={sub.id} className="hover:bg-gray-50">
-                  <td className="py-4 px-4 text-sm font-medium text-gray-900">
-                    {sub.name}
-                  </td>
-                  <td className="py-4 px-4 text-sm">
-                    <span
-                      className={`px-2 py-1 inline-flex text-xs leading-5 font-semibold rounded-full ${
-                        sub.status === "Active"
-                          ? "bg-green-100 text-green-800"
-                          : "bg-red-100 text-red-800"
-                      }`}
-                    >
-                      {sub.status}
-                    </span>
-                  </td>
-                  <td className="py-4 px-4 text-sm text-gray-700">
-                    ${sub.price.toFixed(2)}
-                  </td>
-                  <td className="py-4 px-4 text-sm text-gray-700">
-                    {sub.billingCycle}
-                  </td>
-                  <td className="py-4 px-4 text-sm text-gray-700">
-                    {sub.status === "Active" ? sub.nextPayment : sub.endDate}
-                  </td>
-                  {/* <td className="py-4 px-4 text-sm font-medium">
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-gray-200">
+                  {account.subscriptions.map((sub) => (
+                    <tr key={sub.id} className="hover:bg-gray-50">
+                      <td className="py-4 px-4 text-sm font-medium text-gray-900">
+                        {sub.name}
+                      </td>
+                      <td className="py-4 px-4 text-sm">
+                        <span
+                          className={`px-2 py-1 inline-flex text-xs leading-5 font-semibold rounded-full ${
+                            sub.status === "Active"
+                              ? "bg-green-100 text-green-800"
+                              : "bg-red-100 text-red-800"
+                          }`}
+                        >
+                          {sub.status}
+                        </span>
+                      </td>
+                      <td className="py-4 px-4 text-sm text-gray-700">
+                        ${sub.price.toFixed(2)}
+                      </td>
+                      <td className="py-4 px-4 text-sm text-gray-700">
+                        {sub.billingCycle}
+                      </td>
+                      <td className="py-4 px-4 text-sm text-gray-700">
+                        {sub.status === "Active"
+                          ? sub.nextPayment
+                          : sub.endDate}
+                      </td>
+                      {/* <td className="py-4 px-4 text-sm font-medium">
                     {sub.status === "Active" ? (
                       <>
                         <button
@@ -289,12 +296,14 @@ const AccountManagement: React.FC = () => {
                       <span className="text-gray-500">N/A</span>
                     )}
                   </td> */}
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </div>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </>
+      )}
 
       {/* Edit Profile Modal */}
       <Modal
