@@ -7,6 +7,7 @@ import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import SkeletonList from "../Dashboard/Loader/SkeletonList";
 import Link from "next/link";
+import axios from "axios";
 const Blog = () => {
   // State for mobile navigation menu
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -23,76 +24,9 @@ const Blog = () => {
 
   // State to manage closing animation for the modal
   const [isModalClosing, setIsModalClosing] = useState(false);
-
-  // Firebase Auth and Firestore instances
-  const [auth, setAuth] = useState(null);
-  const [db, setDb] = useState(null);
-  const [userId, setUserId] = useState(null);
-  const [isAuthReady, setIsAuthReady] = useState(false);
   const [initialPosts, setInitialPosts] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
-
-  // Initial hardcoded blog posts
-  // const initialPosts = [
-  //   {
-  //     id: 1,
-  //     title: "How AI is Transforming Your Facebook Page Management",
-  //     excerpt:
-  //       "Leverage the power of AI to save time and effort in managing your Facebook page. Learn about automated replies, negative comment detection, and more.",
-  //     imageUrl: "https://placehold.co/600x400/AED6F1/000000?text=AI+Management",
-  //     author: "Reply Master Team",
-  //     date: "2025-06-15",
-  //   },
-  //   {
-  //     id: 2,
-  //     title: "Why Instant Customer Response Matters for Your Business",
-  //     excerpt:
-  //       "In today's fast-paced digital world, immediacy is key. Discover how quick responses improve customer satisfaction and retention.",
-  //     imageUrl:
-  //       "https://placehold.co/600x400/D4EFDF/000000?text=Customer+Response",
-  //     author: "John Doe",
-  //     date: "2025-06-10",
-  //   },
-  //   {
-  //     id: 3,
-  //     title: "Handling Negative Comments: How AI Can Help",
-  //     excerpt:
-  //       "Dealing with negative feedback can be challenging. Learn how our AI helps protect your brand and resolve issues quickly.",
-  //     imageUrl:
-  //       "https://placehold.co/600x400/FADBD8/000000?text=Negative+Comments",
-  //     author: "Jane Smith",
-  //     date: "2025-06-05",
-  //   },
-  //   {
-  //     id: 4,
-  //     title: "Boost Your Facebook Engagement: AI's Secret Tips",
-  //     excerpt:
-  //       "Looking for more engagement on your Facebook page? Utilize AI-powered strategies that can increase the reach and impact of your posts.",
-  //     imageUrl:
-  //       "https://placehold.co/600x400/D6DBDF/000000?text=Engagement+Tips",
-  //     author: "Reply Master Team",
-  //     date: "2025-05-30",
-  //   },
-  //   {
-  //     id: 5,
-  //     title: "Part 2: Optimizing Your Social Media Strategy with AI Tools",
-  //     excerpt:
-  //       "A deeper dive into using AI tools to enhance your social media presence. From analytics to content generation.",
-  //     imageUrl:
-  //       "https://placehold.co/600x400/C39BD3/000000?text=Social+Media+AI",
-  //     author: "Ahmed Chowdhury",
-  //     date: "2025-05-25",
-  //   },
-  //   {
-  //     id: 6,
-  //     title: "Future of Customer Service: Automated and Personalized",
-  //     excerpt:
-  //       "The future of customer service is closer than you think. Explore how AI enables personalized and efficient support.",
-  //     imageUrl: "https://placehold.co/600x400/A2D9CE/000000?text=Future+CS",
-  //     author: "Farzana Begum",
-  //     date: "2025-05-20",
-  //   },
-  // ];
+  const [modalImageFile, setModalImageFile] = useState(null);
 
   const [blogPosts, setBlogPosts] = useState(initialPosts); // State to hold current blog posts
 
@@ -148,7 +82,7 @@ const Blog = () => {
       setModalError("File is too large. Maximum size is 2MB.");
       return;
     }
-
+    setModalImageFile(file); // <- Save actual file
     const reader = new FileReader();
     reader.onload = () => {
       setModalImageSrc(reader.result); // Set the image source to the base64 string
@@ -177,22 +111,18 @@ const Blog = () => {
       setModalError("Description is a required field.");
       return;
     }
+    // const file1 = base64toFile(avatarUrl.current, file.name, file.type);
+    // Call the POST API using Axios to upload the photo
+    const formData = new FormData();
+    formData.append("email", modalEmail);
+    formData.append("username", modalUsername);
+    formData.append("title", modalTitle);
+    formData.append("description", modalDescription);
+    formData.append("photo", modalImageFile); // MUST be a File object
 
     fetch(`${process.env.NEXT_PUBLIC_BACKEND_SERVER}/api/v1/blog/add-blog`, {
       method: "POST",
-      //credentials: "include", // correct placement
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        email: modalEmail,
-        username: modalUsername,
-        title: modalTitle,
-        description: modalDescription,
-        photo:
-          modalImageSrc ||
-          `https://placehold.co/600x400/cccccc/000000?text=${modalTitle}`,
-      }), // body must be a JSON string
+      body: formData,
     })
       .then(async (response) => {
         if (!response.ok) {
@@ -235,27 +165,6 @@ const Blog = () => {
           toast.error("Failed to add blog");
         }
       });
-
-    // // Create a new blog post object
-    // const newPost = {
-    //   title: modalTitle || "Untitled Post", // Default title if not provided
-    //   excerpt: modalDescription || "No description provided.", // Default description
-    //   imageUrl:
-    //     modalImageSrc ||
-    //     `https://placehold.co/600x400/cccccc/000000?text=${modalTitle}`, // Placeholder if no image
-    //   author: modalUsername || "Anonymous", // Default author
-    // };
-
-    //addBlogPost(newPost); // Call the function to add the post to the main blogPosts state
-
-    // Reset modal form fields and close the modal
-    // setModalEmail("");
-    // setModalUsername("");
-    // setModalTitle("");
-    // setModalDescription("");
-    // setModalImageSrc(null);
-    // setModalError("");
-    // handleCloseModal();
   };
 
   useEffect(() => {
@@ -348,8 +257,7 @@ const Blog = () => {
         <div className="container mx-auto flex justify-between items-center px-4">
           <Link
             href="/"
-            className="flex items-center gap-2 text-lg lg:text-xl xl:text-2xl font-bold text-white transform hover:scale-105 transition duration-300"
-          >
+            className="flex items-center gap-2 text-lg lg:text-xl xl:text-2xl font-bold text-white transform hover:scale-105 transition duration-300">
             {/* Reply Master AI */}
             <img
               src="/Logo.svg"
@@ -369,21 +277,18 @@ const Blog = () => {
           <div
             className={`fixed inset-0 bg-black bg-opacity-60 flex justify-center items-center z-50 p-4 transition-opacity duration-300 ${
               isModalOpen ? "opacity-100" : "opacity-0"
-            } ${isModalClosing ? "opacity-0" : ""}`}
-          >
+            } ${isModalClosing ? "opacity-0" : ""}`}>
             <div
               className={`bg-white rounded-xl shadow-2xl w-full max-w-4xl max-h-full flex flex-col transition-transform duration-300 ${
                 isModalOpen ? "scale-100" : "scale-95"
-              } ${isModalClosing ? "scale-95" : ""}`}
-            >
+              } ${isModalClosing ? "scale-95" : ""}`}>
               <div className="flex justify-between items-center p-5 border-b bg-gray-50 rounded-t-xl">
                 <h2 className="text-2xl font-bold text-gray-800">
                   Create a New Blog Post
                 </h2>
                 <button
                   onClick={handleCloseModal}
-                  className="text-gray-400 hover:text-gray-800 text-3xl transition-colors"
-                >
+                  className="text-gray-400 hover:text-gray-800 text-3xl transition-colors">
                   &times;
                 </button>
               </div>
@@ -392,16 +297,14 @@ const Blog = () => {
                 {modalError && (
                   <div
                     className="bg-red-100 border-l-4 border-red-500 text-red-700 px-4 py-3 rounded-md relative mb-6"
-                    role="alert"
-                  >
+                    role="alert">
                     {modalError}
                   </div>
                 )}
 
                 <form
                   onSubmit={handleSubmitModal}
-                  className="grid grid-cols-1 md:grid-cols-2 gap-8"
-                >
+                  className="grid grid-cols-1 md:grid-cols-2 gap-8">
                   <div className="flex flex-col items-center justify-center p-4 border-2 border-dashed rounded-lg text-center bg-gray-50 h-full">
                     {modalImageSrc ? (
                       <div className="w-full">
@@ -422,14 +325,12 @@ const Blog = () => {
                           fill="none"
                           stroke="currentColor"
                           viewBox="0 0 24 24"
-                          xmlns="http://www.w3.org/2000/svg"
-                        >
+                          xmlns="http://www.w3.org/2000/svg">
                           <path
                             strokeLinecap="round"
                             strokeLinejoin="round"
                             strokeWidth="1.5"
-                            d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"
-                          ></path>
+                            d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
                         </svg>
                         <p className="font-semibold">Add a cover photo</p>
                         <p className="text-xs">(JPG/PNG, max 2MB)</p>
@@ -445,8 +346,7 @@ const Blog = () => {
                     <button
                       type="button"
                       onClick={triggerFileSelectModal}
-                      className="mt-4flex items-center gap-2 bg-gradient-to-r from-blue-500 to-indigo-600 text-white font-semibold py-3 px-6 rounded-lg hover:from-blue-600 hover:to-indigo-700 transition duration-300 shadow-md hover:shadow-lg transform hover:-translate-y-1"
-                    >
+                      className="mt-4flex items-center gap-2 bg-gradient-to-r from-blue-500 to-indigo-600 text-white font-semibold py-3 px-6 rounded-lg hover:from-blue-600 hover:to-indigo-700 transition duration-300 shadow-md hover:shadow-lg transform hover:-translate-y-1">
                       {modalImageSrc ? "Change Photo" : "Upload Photo"}
                     </button>
                   </div>
@@ -482,15 +382,13 @@ const Blog = () => {
                       required
                       onChange={(e) => setModalDescription(e.target.value)}
                       rows="6"
-                      className="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition"
-                    ></textarea>
+                      className="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition"></textarea>
                   </div>
 
                   <div className="md:col-span-2 flex justify-end pt-4">
                     <button
                       type="submit"
-                      className="flex items-center gap-2 bg-gradient-to-r from-blue-500 to-indigo-600 text-white font-semibold py-3 px-6 rounded-lg hover:from-blue-600 hover:to-indigo-700 transition duration-300 shadow-md hover:shadow-lg transform hover:-translate-y-1"
-                    >
+                      className="flex items-center gap-2 bg-gradient-to-r from-blue-500 to-indigo-600 text-white font-semibold py-3 px-6 rounded-lg hover:from-blue-600 hover:to-indigo-700 transition duration-300 shadow-md hover:shadow-lg transform hover:-translate-y-1">
                       Publish Blog
                     </button>
                   </div>
@@ -504,21 +402,18 @@ const Blog = () => {
           <div
             className={`fixed inset-0 bg-black bg-opacity-60 flex justify-center items-center z-50 p-4 transition-opacity duration-300 ${
               isReadMoreModalOpen ? "opacity-100" : "opacity-0"
-            } ${isReadMoreClosing ? "opacity-0" : ""}`}
-          >
+            } ${isReadMoreClosing ? "opacity-0" : ""}`}>
             <div
               className={`bg-white rounded-xl shadow-2xl w-full max-w-4xl max-h-[90vh] flex flex-col transition-transform duration-300 ${
                 isReadMoreModalOpen ? "scale-100" : "scale-95"
-              } ${isReadMoreClosing ? "scale-95" : ""}`}
-            >
+              } ${isReadMoreClosing ? "scale-95" : ""}`}>
               <div className="flex justify-between items-center p-5 border-b bg-gray-50 rounded-t-xl">
                 <h2 className="text-2xl font-bold text-gray-800">
                   {selectedPost.title}
                 </h2>
                 <button
                   onClick={handleCloseReadMoreModal}
-                  className="text-gray-400 hover:text-gray-800 text-3xl transition-colors"
-                >
+                  className="text-gray-400 hover:text-gray-800 text-3xl transition-colors">
                   &times;
                 </button>
               </div>
@@ -543,8 +438,7 @@ const Blog = () => {
               <div className="p-4 border-t bg-gray-50 rounded-b-xl flex justify-end">
                 <button
                   onClick={handleCloseReadMoreModal}
-                  className="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 transition duration-300 shadow-sm"
-                >
+                  className="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 transition duration-300 shadow-sm">
                   Close
                 </button>
               </div>
@@ -574,8 +468,7 @@ const Blog = () => {
               {/* Button to open the blog writer modal */}
               <button
                 onClick={openModal}
-                className="flex items-center gap-2 bg-gradient-to-r from-blue-500 to-indigo-600 text-white font-semibold py-3 px-6 rounded-lg hover:from-blue-600 hover:to-indigo-700 transition duration-300 shadow-md hover:shadow-lg transform hover:-translate-y-1"
-              >
+                className="flex items-center gap-2 bg-gradient-to-r from-blue-500 to-indigo-600 text-white font-semibold py-3 px-6 rounded-lg hover:from-blue-600 hover:to-indigo-700 transition duration-300 shadow-md hover:shadow-lg transform hover:-translate-y-1">
                 <PlusCircle className="w-5 h-5" /> {/* Lucide React icon */}
                 Write a Blog
               </button>
@@ -594,8 +487,7 @@ const Blog = () => {
                       {currentPosts.map((post) => (
                         <div
                           key={post.id}
-                          className="bg-white rounded-xl shadow-lg overflow-hidden transform hover:-translate-y-2 transition-all duration-300 hover:shadow-2xl"
-                        >
+                          className="bg-white rounded-xl shadow-lg overflow-hidden transform hover:-translate-y-2 transition-all duration-300 hover:shadow-2xl">
                           <img
                             src={post.photo}
                             alt={post.title}
@@ -616,8 +508,7 @@ const Blog = () => {
                             </div>
                             <button
                               onClick={() => handleReadMoreClick(post)}
-                              className="inline-block bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700 transition duration-300"
-                            >
+                              className="inline-block bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700 transition duration-300">
                               Read More
                             </button>
                           </div>
@@ -633,8 +524,7 @@ const Blog = () => {
                           currentPage === 1
                             ? "opacity-50 cursor-not-allowed bg-gray-200"
                             : "hover:bg-blue-100 border-blue-400"
-                        }`}
-                      >
+                        }`}>
                         Previous
                       </button>
 
@@ -646,8 +536,7 @@ const Blog = () => {
                             currentPage === i + 1
                               ? "bg-blue-600 text-white border-blue-600"
                               : "text-blue-600 hover:bg-blue-100 border-blue-400"
-                          }`}
-                        >
+                          }`}>
                           {i + 1}
                         </button>
                       ))}
@@ -659,8 +548,7 @@ const Blog = () => {
                           currentPage === totalPages
                             ? "opacity-50 cursor-not-allowed bg-gray-200"
                             : "hover:bg-blue-100 border-blue-400"
-                        }`}
-                      >
+                        }`}>
                         Next
                       </button>
                     </div>
