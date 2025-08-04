@@ -333,3 +333,12 @@ gradient-bg-hero {
   animation: indeterminate-progress 2.1s cubic-bezier(0.65, 0.815, 0.735, 0.395)
     infinite;
 }
+.pulse-icon {
+  animation-name: pulse;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  position: absolute;
+  color: white;
+  will-change: transform, opacity; /* Performance optimization */
+  opacity: 0.2;
+}

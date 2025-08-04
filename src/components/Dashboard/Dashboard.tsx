@@ -13,6 +13,7 @@ import AISettings from "../Admin/sections/AISettings";
 import ActivityLogs from "../Admin/sections/ActivityLogs";
 import AnalyticsComingSoon from "../Admin/sections/AnalyticsComingSoon";
 import PricingSection from "../Admin/sections/PricingSection";
+import AccountManagement from "../Admin/sections/AccountManagement";
 
 const DashboardMain: React.FC = () => {
   const searchParams = useSearchParams();
@@ -208,6 +209,8 @@ const DashboardMain: React.FC = () => {
             setIsLoading2={setIsLoading2}
           />
         );
+      case "account-management":
+        return <AccountManagement />;
       case "upgradeYourPlan":
         return <PricingSection />;
       case "negativeCommentDetection":
