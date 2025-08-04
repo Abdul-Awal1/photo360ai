@@ -202,7 +202,7 @@ const UserManagement: React.FC = () => {
                               onClick={() => handleEditUser(data._id)}
                               className="flex items-center justify-center w-full md:w-auto bg-indigo-100 text-indigo-700 hover:bg-indigo-200 px-3 py-1 text-xs font-semibold rounded-md transition-colors"
                             >
-                              <Pencil className="w-4 h-4 mr-1" /> Edit
+                              <Pencil className="w-4 h-4 mr-1" /> Status Change
                             </button>
                           </td>
                         </tr>
