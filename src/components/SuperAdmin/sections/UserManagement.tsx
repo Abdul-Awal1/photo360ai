@@ -8,8 +8,11 @@ import {
   Eye,
   X,
   Pencil,
+  AlertTriangle,
 } from "lucide-react";
 import UserTableSkeleton from "@/components/Dashboard/Loader/UserTableSkeleton";
+import { toast } from "react-toastify";
+import { ToastContainer } from "react-toastify";
 
 interface User {
   id: string;
@@ -54,12 +57,6 @@ const UserManagement: React.FC = () => {
     const user = initialUserList.find((u) => u._id === userId);
     setSelectedUser(user || null);
     setIsViewModalOpen(true);
-  };
-
-  const handleEditUser = (userId: string) => {
-    const user = initialUserList.find((u) => u._id === userId);
-    setSelectedUser(user || null);
-    setIsEditModalOpen(true);
   };
 
   const handleCloseModals = () => {
@@ -115,8 +112,151 @@ const UserManagement: React.FC = () => {
       setCurrentPage(page);
     }
   };
+
+  interface StatusChangeModalProps {
+    isOpen: boolean;
+    onClose: () => void;
+    onConfirm: () => void;
+    user: { name: string; isActive: boolean } | null;
+    isLoading: boolean;
+  }
+
+  const StatusChangeModal: React.FC<StatusChangeModalProps> = ({
+    isOpen,
+    onClose,
+    onConfirm,
+    user,
+    isLoading,
+  }) => {
+    if (!isOpen || !user) return null;
+
+    const isActivating = !user.isActive;
+    const actionText = isActivating ? "activate" : "deactivate";
+    const buttonClass = isActivating
+      ? "bg-green-600 hover:bg-green-700 focus:ring-green-500"
+      : "bg-red-600 hover:bg-red-700 focus:ring-red-500";
+    const buttonText = isActivating ? "Yes, Activate" : "Yes, Deactivate";
+
+    return (
+      <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 transition-opacity">
+        <div className="bg-white rounded-lg p-6 max-w-md w-full mx-4 shadow-xl">
+          <div className="flex justify-between items-start">
+            <h3 className="text-lg font-semibold text-gray-900 mb-4">
+              Confirm Status Change
+            </h3>
+            <button
+              onClick={onClose}
+              className="text-gray-400 hover:text-gray-600"
+            >
+              <X size={20} />
+            </button>
+          </div>
+
+          <div className="flex items-start text-gray-600 mb-6">
+            <AlertTriangle className="w-10 h-10 mr-4 text-yellow-500" />
+            <p>
+              Are you sure you want to <strong>{actionText}</strong> the account
+              for <strong>{user.name}</strong>?
+            </p>
+          </div>
+
+          <div className="flex justify-end space-x-3">
+            <button
+              onClick={onClose}
+              className="px-4 py-2 text-sm font-medium text-gray-700 bg-gray-200 rounded-md hover:bg-gray-300"
+            >
+              Cancel
+            </button>
+            <button
+              onClick={onConfirm}
+              disabled={isLoading}
+              className={`px-4 py-2 text-sm font-medium text-white rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed flex items-center ${buttonClass}`}
+            >
+              {isLoading ? (
+                <>
+                  <svg
+                    className="animate-spin -ml-1 mr-2 h-4 w-4 text-white"
+                    xmlns="http://www.w3.org/2000/svg"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                  >
+                    <circle
+                      className="opacity-25"
+                      cx="12"
+                      cy="12"
+                      r="10"
+                      stroke="currentColor"
+                      strokeWidth="4"
+                    />
+                    <path
+                      className="opacity-75"
+                      fill="currentColor"
+                      d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
+                    />
+                  </svg>
+                  Updating...
+                </>
+              ) : (
+                buttonText
+              )}
+            </button>
+          </div>
+        </div>
+      </div>
+    );
+  };
+  // --- End of Modal Component ---
+
+  const handleEditUser = (userId: string) => {
+    const user = initialUserList.find((u) => u._id === userId);
+    setSelectedUser(user || null);
+    setIsEditModalOpen(true);
+  };
+  const [isUpdatingStatus, setIsUpdatingStatus] = useState(false);
+  const handleConfirmStatusChange = async () => {
+    if (!selectedUser) return;
+
+    setIsUpdatingStatus(true);
+    const newStatus = !selectedUser.isActive;
+
+    // try {
+    //   const response = await fetch(
+    //     `${process.env.NEXT_PUBLIC_BACKEND_SERVER}/api/v1/users/status/${selectedUser._id}`,
+    //     {
+    //       method: "PATCH",
+    //       headers: { "Content-Type": "application/json" },
+    //       body: JSON.stringify({ isActive: newStatus }),
+    //     }
+    //   );
+
+    //   if (!response.ok) {
+    //     const errorData = await response.json();
+    //     throw new Error(errorData.message || "Failed to update status.");
+    //   }
+
+    //   setInitialUserList((prev) =>
+    //     prev.map((user) =>
+    //       user._id === selectedUser._id
+    //         ? { ...user, isActive: newStatus }
+    //         : user
+    //     )
+    //   );
+    //   toast.success(`User status successfully updated!`);
+    //   handleCloseModals();
+    // } catch (error) {
+    //   console.error("Error updating user status:", error);
+    //   toast.error((error as Error).message || "An unexpected error occurred.");
+    // } finally {
+    //   setIsUpdatingStatus(false);
+    // }
+  };
   return (
     <>
+      <ToastContainer
+        position="top-right"
+        autoClose={5000}
+        hideProgressBar={false}
+      />
       <div className="p-6 bg-white rounded-lg shadow-md">
         <h2 className="text-2xl font-bold text-gray-800 mb-6">
           User Management
@@ -406,112 +546,6 @@ const UserManagement: React.FC = () => {
                       </div>
                     )}
 
-                    {/* Edit Modal */}
-                    {isEditModalOpen && selectedUser && (
-                      <div className="fixed inset-0 flex items-center justify-center bg-black bg-opacity-30 z-50">
-                        <div className="bg-white p-6 rounded-lg w-96 shadow-lg">
-                          <h3 className="text-lg font-bold mb-4">Edit User</h3>
-                          <form
-                            onSubmit={(e) => {
-                              e.preventDefault();
-                              setUsers(
-                                users.map((u) =>
-                                  u.id === selectedUser.id ? selectedUser : u
-                                )
-                              );
-                              handleCloseModals();
-                            }}
-                            className="space-y-4"
-                          >
-                            <div>
-                              <label className="block text-sm font-medium text-gray-700">
-                                Name
-                              </label>
-                              <input
-                                type="text"
-                                value={selectedUser.name}
-                                onChange={(e) =>
-                                  setSelectedUser({
-                                    ...selectedUser,
-                                    name: e.target.value,
-                                  })
-                                }
-                                className="mt-1 block w-full border border-gray-300 rounded px-3 py-2"
-                              />
-                            </div>
-                            <div>
-                              <label className="block text-sm font-medium text-gray-700">
-                                Email
-                              </label>
-                              <input
-                                type="email"
-                                value={selectedUser.email}
-                                onChange={(e) =>
-                                  setSelectedUser({
-                                    ...selectedUser,
-                                    email: e.target.value,
-                                  })
-                                }
-                                className="mt-1 block w-full border border-gray-300 rounded px-3 py-2"
-                              />
-                            </div>
-                            <div>
-                              <label className="block text-sm font-medium text-gray-700">
-                                Package
-                              </label>
-                              <select
-                                value={selectedUser.package}
-                                onChange={(e) =>
-                                  setSelectedUser({
-                                    ...selectedUser,
-                                    package: e.target.value,
-                                  })
-                                }
-                                className="mt-1 block w-full border border-gray-300 rounded px-3 py-2"
-                              >
-                                <option value="Basic">Basic</option>
-                                <option value="Pro">Pro</option>
-                                <option value="Enterprise">Enterprise</option>
-                              </select>
-                            </div>
-                            <div>
-                              <label className="block text-sm font-medium text-gray-700">
-                                Status
-                              </label>
-                              <select
-                                value={selectedUser.status}
-                                onChange={(e) =>
-                                  setSelectedUser({
-                                    ...selectedUser,
-                                    status: e.target.value,
-                                  })
-                                }
-                                className="mt-1 block w-full border border-gray-300 rounded px-3 py-2"
-                              >
-                                <option value="Active">Active</option>
-                                <option value="Inactive">Inactive</option>
-                              </select>
-                            </div>
-                            <div className="flex justify-end gap-2 pt-2">
-                              <button
-                                type="button"
-                                onClick={handleCloseModals}
-                                className="bg-gray-300 hover:bg-gray-400 px-4 py-2 rounded"
-                              >
-                                Cancel
-                              </button>
-                              <button
-                                type="submit"
-                                className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded"
-                              >
-                                Save
-                              </button>
-                            </div>
-                          </form>
-                        </div>
-                      </div>
-                    )}
-
                     {/* Pagination Controls */}
                     <div className="flex justify-center mt-16 space-x-2 flex-wrap">
                       <button
@@ -562,6 +596,14 @@ const UserManagement: React.FC = () => {
             )}
           </>
         )}
+        {/* Edit Status Modal */}
+        <StatusChangeModal
+          isOpen={isEditModalOpen}
+          onClose={handleCloseModals}
+          onConfirm={handleConfirmStatusChange}
+          user={selectedUser}
+          isLoading={isUpdatingStatus}
+        />
       </div>
     </>
   );

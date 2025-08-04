@@ -1,6 +1,6 @@
 // src/components/sections/SuperAdminBlogModeration.tsx
 "use client";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Eye, CheckCircle, XCircle } from "lucide-react";
 
 interface Blog {
@@ -37,6 +37,42 @@ const SuperAdminBlogModeration: React.FC = () => {
   const [blogs, setBlogs] = useState<Blog[]>(initialBlogs);
   const [selectedBlog, setSelectedBlog] = useState<Blog | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [isLoading, setIsLoading] = useState(true);
+  const [initialBlogList, setInitialBlogList] = useState([]);
+  useEffect(() => {
+    getBlogList();
+  }, []);
+
+  const getBlogList = async () => {
+    // Build URL with query parameters
+    const url = new URL(
+      `${process.env.NEXT_PUBLIC_BACKEND_SERVER}/api/v1/blog/get-all-blog`
+    );
+    try {
+      const response = await fetch(url.toString(), {
+        method: "GET",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        // No body in GET requests
+      });
+
+      if (!response.ok) {
+        setIsLoading(false);
+        throw new Error(`HTTP error! status: ${response.status}`);
+      }
+
+      const data = await response.json();
+      console.log("User List", data.data);
+      // setInitialUserList(data?.data);
+      setInitialBlogList(data?.data);
+      setIsLoading(false);
+      // setCurrentPage(1);
+    } catch (error) {
+      setIsLoading(false);
+      // console.error("Error fetching post lists by pageId:", error);
+    }
+  };
 
   const handleView = (blog: Blog) => {
     setSelectedBlog(blog);
@@ -80,14 +116,14 @@ const SuperAdminBlogModeration: React.FC = () => {
             </tr>
           </thead>
           <tbody>
-            {blogs.map((blog) => (
+            {initialBlogList.map((data) => (
               <tr
-                key={blog.id}
+                key={data._id}
                 className="border-t hover:bg-gray-50 transition-colors"
               >
-                <td className="px-4 py-2">{blog.email}</td>
-                <td className="px-4 py-2">{blog.title}</td>
-                <td className="px-4 py-2">
+                <td className="px-4 py-2">{data?.email}</td>
+                <td className="px-4 py-2">{data?.title}</td>
+                {/* <td className="px-4 py-2">
                   <span
                     className={`px-2 py-1 text-xs rounded-full font-semibold ${
                       blog.status === "Accepted"
@@ -99,7 +135,7 @@ const SuperAdminBlogModeration: React.FC = () => {
                   >
                     {blog.status}
                   </span>
-                </td>
+                </td> */}
                 <td className="px-4 py-2 flex flex-wrap gap-2">
                   <button
                     onClick={() => handleView(blog)}
