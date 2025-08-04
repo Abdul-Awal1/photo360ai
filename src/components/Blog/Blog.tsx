@@ -420,10 +420,17 @@ const Blog = () => {
               </div>
 
               <div className="p-6 md:p-8 overflow-y-auto flex-grow">
-                <img
+                {/* <img
                   src={selectedPost.photo}
                   alt={selectedPost.title}
                   className="w-full h-64 object-cover rounded-lg mb-6"
+                /> */}
+                <Image
+                  src={`${process.env.NEXT_PUBLIC_BACKEND_SERVER}/uploads/${selectedPost.photo}`}
+                  className="w-full h-64 object-cover rounded-lg mb-6"
+                  width={800}
+                  height={800}
+                  alt={selectedPost.title}
                 />
                 <div className="flex justify-between items-center text-gray-600 text-sm mb-4">
                   <span>By: {selectedPost.username}</span>
