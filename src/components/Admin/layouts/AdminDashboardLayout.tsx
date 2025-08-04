@@ -12,6 +12,7 @@ import {
   FiX,
   FiMenu,
   FiBell,
+  FiUser,
 } from "react-icons/fi";
 import { RiUserSettingsLine } from "react-icons/ri";
 
@@ -55,6 +56,12 @@ const AdminDashboardLayout: React.FC<AdminDashboardLayoutProps> = ({
       section: "pagesManagement",
       icon: <FiFileText className="w-5 h-5 mr-3" />,
     },
+    {
+      name: "Account Management",
+      section: "account-management",
+      icon: <FiUser className="w-5 h-5 mr-3" />,
+    },
+
     // {
     //   name: "Upgrade your plan",
     //   section: "upgradeYourPlan",

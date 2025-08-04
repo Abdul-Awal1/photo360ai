@@ -1,5 +1,5 @@
 // File: src/app/components/LandingPage/HeroSection.tsx
-import React from "react";
+import React, { useMemo } from "react";
 import SmoothScrollLink from "./SmoothScrollLink";
 import Link from "next/link";
 import {
@@ -8,9 +8,150 @@ import {
   MessageSquare,
   ThumbsUp,
   Wand2,
+  Facebook,
+  Instagram,
+  Star,
+  Zap,
+  Bell,
+  Brain,
+  MessageCircle as WhatsAppIcon,
+  ShoppingCart,
 } from "lucide-react";
 
 const HeroSection: React.FC = () => {
+  const backgroundIcons = [
+    {
+      Icon: Instagram,
+      style: {
+        top: "15%",
+        left: "10%",
+        fontSize: "24px",
+        animationDelay: "0.5s",
+        animationDuration: "5s",
+      },
+    },
+    {
+      Icon: Facebook,
+      style: {
+        top: "20%",
+        left: "88%",
+        fontSize: "28px",
+        animationDelay: "1s",
+        animationDuration: "6s",
+      },
+    },
+    {
+      Icon: MessageSquare,
+      style: {
+        top: "80%",
+        left: "8%",
+        fontSize: "22px",
+        animationDelay: "1.5s",
+        animationDuration: "7s",
+      },
+    },
+    {
+      Icon: ThumbsUp,
+      style: {
+        top: "85%",
+        left: "90%",
+        fontSize: "26px",
+        animationDelay: "2s",
+        animationDuration: "5.5s",
+      },
+    },
+    {
+      Icon: WhatsAppIcon,
+      style: {
+        top: "50%",
+        left: "5%",
+        fontSize: "25px",
+        animationDelay: "0.2s",
+        animationDuration: "6.5s",
+      },
+    },
+    {
+      Icon: ShoppingCart,
+      style: {
+        top: "45%",
+        left: "93%",
+        fontSize: "28px",
+        animationDelay: "2.5s",
+        animationDuration: "7s",
+      },
+    },
+    {
+      Icon: Star,
+      style: {
+        top: "5%",
+        left: "20%",
+        fontSize: "20px",
+        animationDelay: "3s",
+        animationDuration: "5s",
+      },
+    },
+    {
+      Icon: Brain,
+      style: {
+        top: "5%",
+        left: "80%",
+        fontSize: "20px",
+        animationDelay: "3.5s",
+        animationDuration: "6s",
+      },
+    },
+    {
+      Icon: MessageSquare,
+      style: {
+        top: "15%",
+        left: "65%",
+        fontSize: "22px",
+        animationDelay: "4s",
+        animationDuration: "7.5s",
+      },
+    },
+    {
+      Icon: Zap,
+      style: {
+        top: "3%",
+        left: "50%",
+        fontSize: "24px",
+        animationDelay: "1.2s",
+        animationDuration: "5.8s",
+      },
+    },
+    {
+      Icon: Bell,
+      style: {
+        top: "38%",
+        left: "30%",
+        fontSize: "26px",
+        animationDelay: "2.8s",
+        animationDuration: "6.2s",
+      },
+    },
+    {
+      Icon: ThumbsUp,
+      style: {
+        top: "65%",
+        left: "80%",
+        fontSize: "28px",
+        animationDelay: "0.8s",
+        animationDuration: "7.1s",
+      },
+    },
+    {
+      Icon: Star,
+      style: {
+        top: "95%",
+        left: "45%",
+        fontSize: "21px",
+        animationDelay: "4.5s",
+        animationDuration: "5.3s",
+      },
+    },
+  ];
+
   return (
     <section
       id="hero"
@@ -29,7 +170,17 @@ const HeroSection: React.FC = () => {
       {/* <div className="hidden xl:block absolute top-1/2 right-10 2xl:right-24 animate-fade-in-right w-80">
         <img src="/Asset1.svg" alt="Features List" className="w-full h-auto" />
       </div> */}
-
+      {/* Container for the animated background icons */}
+      <div className="absolute inset-0 z-0 overflow-hidden">
+        {backgroundIcons.map((data, index) => (
+          <data.Icon
+            key={index}
+            className="pulse-icon"
+            style={data.style}
+            strokeWidth={1.5}
+          />
+        ))}
+      </div>
       <div className="container mx-auto px-4 relative z-10">
         <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold leading-tight mb-6">
           Meet Your AI-Powered Facebook Page Manager.
