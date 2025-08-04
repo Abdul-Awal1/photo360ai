@@ -97,7 +97,7 @@ const Navbar: React.FC = () => {
         {/* Mobile Menu Button */}
         <div className="md:hidden">
           <button
-            className="text-gray-600 hover:text-blue-600 focus:outline-none"
+            className="text-white focus:outline-none"
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
           >
             <HiOutlineMenu className="w-6 h-6" />
