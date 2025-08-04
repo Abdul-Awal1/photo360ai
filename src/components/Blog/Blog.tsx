@@ -7,6 +7,7 @@ import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import SkeletonList from "../Dashboard/Loader/SkeletonList";
 import Link from "next/link";
+import Image from "next/image";
 import axios from "axios";
 const Blog = () => {
   // State for mobile navigation menu
@@ -488,10 +489,12 @@ const Blog = () => {
                         <div
                           key={post.id}
                           className="bg-white rounded-xl shadow-lg overflow-hidden transform hover:-translate-y-2 transition-all duration-300 hover:shadow-2xl">
-                          <img
-                            src={post.photo}
-                            alt={post.title}
+                          <Image
+                            src={`${process.env.NEXT_PUBLIC_BACKEND_SERVER}/uploads/${post.photo}`}
                             className="w-full h-48 object-cover"
+                            width={200}
+                            height={200}
+                            alt={post.title}
                           />
                           <div className="p-6">
                             <h3 className="text-xl font-semibold text-gray-800 mb-2 h-14 overflow-hidden">
