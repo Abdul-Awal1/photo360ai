@@ -96,8 +96,8 @@ const Footer: React.FC = () => {
           <div className="grid grid-cols-1 gap-8 text-left sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-5 mb-8">
             {/* Column 1: Company Info */}
             <div>
-              <h3 className="font-semibold text-white ">Reply Master AI</h3>
-              <ul className="space-y-3">
+              <h3 className="font-semibold text-white mb-4">Reply Master AI</h3>
+              <ul className="space-y-2">
                 {/* <li className="flex items-center">
                   <MapPin
                     size={18}
