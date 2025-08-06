@@ -60,7 +60,7 @@ const PageListSuperAdminComponent: React.FC<PageData> = ({ email, onBack }) => {
       }
 
       const data = await response.json();
-      // console.log("reload", data?.data);
+      console.log("pages............", data);
       if (data.status === 410) {
         localStorage.clear();
         window.location.replace("/auth/signin");
