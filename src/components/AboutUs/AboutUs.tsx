@@ -240,7 +240,7 @@ const AboutUs = () => {
       </section>
 
       {/* Team Section */}
-      <section
+      {/* <section
         ref={teamRef}
         className={`py-20 bg-white transition-all duration-1000 ease-in-out ${
           isTeamVisible
@@ -256,10 +256,9 @@ const AboutUs = () => {
             A small team of builders, tinkerers, and AI thinkers — making social
             media smarter.
           </p>
-
-          {/* New Team Layout Container */}
+          New Team Layout Container
           <div className="flex flex-col items-center gap-y-10">
-            {/* Row 1: 4 people */}
+            Row 1: 4 people
             <div className="grid w-full max-w-5xl grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4">
               {teamMembers.slice(0, 4).map((member) => (
                 <div
@@ -281,8 +280,7 @@ const AboutUs = () => {
                 </div>
               ))}
             </div>
-
-            {/* Row 2: 2 people */}
+            Row 2: 2 people
             <div className="grid w-full max-w-xl grid-cols-1 gap-0 sm:grid-cols-2">
               {teamMembers.slice(4, 6).map((member) => (
                 <div
@@ -304,8 +302,7 @@ const AboutUs = () => {
                 </div>
               ))}
             </div>
-
-            {/* Row 3: 2 people */}
+            Row 3: 2 people
             <div className="grid w-full max-w-xl grid-cols-1 gap-0 sm:grid-cols-2">
               {teamMembers.slice(6, 8).map((member) => (
                 <div
@@ -329,7 +326,7 @@ const AboutUs = () => {
             </div>
           </div>
         </div>
-      </section>
+      </section> */}
     </div>
   );
 };
