@@ -26,10 +26,10 @@ const PageListSuperAdminComponent: React.FC<PageData> = ({ email, onBack }) => {
 
   const indexOfLastPost = currentPage * postsPerPage;
   const indexOfFirstPost = indexOfLastPost - postsPerPage;
-  const currentPosts = pagePosts.slice(indexOfFirstPost, indexOfLastPost);
-  const totalPages = Math.ceil(pagePosts.length / postsPerPage);
+  // const currentPosts = pagePosts.slice(indexOfFirstPost, indexOfLastPost);
+  // const totalPages = Math.ceil(pagePosts.length / postsPerPage);
 
-  const paginate = (pageNumber) => setCurrentPage(pageNumber);
+  // const paginate = (pageNumber) => setCurrentPage(pageNumber);
 
   const getPostListsByPageId = async (email) => {
     setIsLoading(true);
@@ -38,7 +38,7 @@ const PageListSuperAdminComponent: React.FC<PageData> = ({ email, onBack }) => {
     const url = new URL(
       `${process.env.NEXT_PUBLIC_BACKEND_SERVER}/api/v1/pages/get-all-pages-of-an-user-by-superadmin`
     );
-    url.searchParams.append("pageId", page.pageId);
+    // url.searchParams.append("pageId", page.pageId);
 
     try {
       const response = await fetch(url.toString(), {
@@ -111,21 +111,18 @@ const PageListSuperAdminComponent: React.FC<PageData> = ({ email, onBack }) => {
           <div className="p-6 bg-white rounded-lg shadow-md">
             <button
               onClick={onBack}
-              className="flex items-center text-indigo-600 hover:text-indigo-800 font-semibold mb-6 group"
-            >
+              className="flex items-center text-indigo-600 hover:text-indigo-800 font-semibold mb-6 group">
               <svg
                 className="w-5 h-5 mr-2 transition-transform group-hover:-translate-x-1"
                 fill="none"
                 stroke="currentColor"
                 viewBox="0 0 24 24"
-                xmlns="http://www.w3.org/2000/svg"
-              >
+                xmlns="http://www.w3.org/2000/svg">
                 <path
                   strokeLinecap="round"
                   strokeLinejoin="round"
                   strokeWidth="2"
-                  d="M10 19l-7-7m0 0l7-7m-7 7h18"
-                ></path>
+                  d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
               </svg>
               Back to All Pages
             </button>
@@ -136,8 +133,7 @@ const PageListSuperAdminComponent: React.FC<PageData> = ({ email, onBack }) => {
               </h2>
               <button
                 onClick={handleRefresh}
-                className="flex items-center gap-2 bg-gray-100 hover:bg-gray-200 text-gray-700 font-medium py-1.5 px-4 rounded-md shadow-sm transition"
-              >
+                className="flex items-center gap-2 bg-gray-100 hover:bg-gray-200 text-gray-700 font-medium py-1.5 px-4 rounded-md shadow-sm transition">
                 <FiRefreshCw className="h-5 w-5" />
                 Refresh
               </button>
@@ -171,18 +167,16 @@ const PageListSuperAdminComponent: React.FC<PageData> = ({ email, onBack }) => {
                       </tr>
                     </thead>
                     <tbody>
-                      {currentPosts.length > 0 ? (
-                        currentPosts.map((post) => (
+                      {posts.length > 0 ? (
+                        posts.map((post) => (
                           <tr
                             key={post.id}
-                            className="border-b border-gray-200 last:border-b-0 hover:bg-gray-50"
-                          >
+                            className="border-b border-gray-200 last:border-b-0 hover:bg-gray-50">
                             <td className="py-3 px-4 text-sm text-gray-800 max-w-md">
                               {/* Make post content clickable to view comments */}
                               <button
                                 onClick={() => setSelectedPostForComments(post)}
-                                className="text-indigo-600 hover:underline font-semibold text-left block w-full overflow-hidden text-ellipsis whitespace-nowrap"
-                              >
+                                className="text-indigo-600 hover:underline font-semibold text-left block w-full overflow-hidden text-ellipsis whitespace-nowrap">
                                 {post?.content}
                               </button>
                             </td>
@@ -206,8 +200,7 @@ const PageListSuperAdminComponent: React.FC<PageData> = ({ email, onBack }) => {
                             <td className="py-3 px-4 text-sm">
                               <button
                                 onClick={() => setViewingPost(post)}
-                                className="text-indigo-600 hover:text-indigo-900 mr-3"
-                              >
+                                className="text-indigo-600 hover:text-indigo-900 mr-3">
                                 View Post
                               </button>
                               {/* <button className="text-green-600 hover:text-green-900">
@@ -220,8 +213,7 @@ const PageListSuperAdminComponent: React.FC<PageData> = ({ email, onBack }) => {
                         <tr>
                           <td
                             colSpan="5"
-                            className="text-center py-8 text-gray-500"
-                          >
+                            className="text-center py-8 text-gray-500">
                             New posts will appear here.
                           </td>
                         </tr>
@@ -231,7 +223,7 @@ const PageListSuperAdminComponent: React.FC<PageData> = ({ email, onBack }) => {
                 </>
               )}
             </div>
-            {totalPages > 1 && (
+            {/* {totalPages > 1 && (
               <div className="flex justify-between items-center mt-6">
                 <span className="text-sm text-gray-600">
                   Showing {indexOfFirstPost + 1} to{" "}
@@ -242,8 +234,7 @@ const PageListSuperAdminComponent: React.FC<PageData> = ({ email, onBack }) => {
                   <button
                     onClick={() => paginate(currentPage - 1)}
                     disabled={currentPage === 1}
-                    className="px-3 py-1 text-sm font-medium text-gray-600 bg-white border border-gray-300 rounded-l-md hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed"
-                  >
+                    className="px-3 py-1 text-sm font-medium text-gray-600 bg-white border border-gray-300 rounded-l-md hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed">
                     Previous
                   </button>
                   {Array.from({ length: totalPages }, (_, i) => i + 1)
@@ -265,8 +256,7 @@ const PageListSuperAdminComponent: React.FC<PageData> = ({ email, onBack }) => {
                       item === "ellipsis" ? (
                         <span
                           key={`ellipsis-${index}`}
-                          className="px-2 text-sm text-gray-600"
-                        >
+                          className="px-2 text-sm text-gray-600">
                           ...
                         </span>
                       ) : (
@@ -277,8 +267,7 @@ const PageListSuperAdminComponent: React.FC<PageData> = ({ email, onBack }) => {
                             currentPage === item
                               ? "bg-indigo-600 text-white border-indigo-600"
                               : "bg-white text-gray-600 border-gray-300 hover:bg-gray-50"
-                          }`}
-                        >
+                          }`}>
                           {item}
                         </button>
                       )
@@ -286,13 +275,12 @@ const PageListSuperAdminComponent: React.FC<PageData> = ({ email, onBack }) => {
                   <button
                     onClick={() => paginate(currentPage + 1)}
                     disabled={currentPage === totalPages}
-                    className="px-3 py-1 text-sm font-medium text-gray-600 bg-white border border-gray-300 rounded-r-md hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed"
-                  >
+                    className="px-3 py-1 text-sm font-medium text-gray-600 bg-white border border-gray-300 rounded-r-md hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed">
                     Next
                   </button>
                 </div>
               </div>
-            )}
+            )} */}
             <PostViewSuperAdminModal
               post={viewingPost}
               onClose={() => setViewingPost(null)}
