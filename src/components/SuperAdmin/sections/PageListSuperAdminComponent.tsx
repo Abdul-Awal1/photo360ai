@@ -24,8 +24,8 @@ const PageListSuperAdminComponent: React.FC<PageData> = ({ email, onBack }) => {
   //   ? posts.filter((p) => p.pageId === page?.pageId)
   //   : [];
 
-  const indexOfLastPost = currentPage * postsPerPage;
-  const indexOfFirstPost = indexOfLastPost - postsPerPage;
+  // const indexOfLastPost = currentPage * postsPerPage;
+  // const indexOfFirstPost = indexOfLastPost - postsPerPage;
   // const currentPosts = pagePosts.slice(indexOfFirstPost, indexOfLastPost);
   // const totalPages = Math.ceil(pagePosts.length / postsPerPage);
 
@@ -129,7 +129,7 @@ const PageListSuperAdminComponent: React.FC<PageData> = ({ email, onBack }) => {
             <div className="flex items-center justify-between mb-6">
               <h2 className="text-2xl font-bold text-gray-800 mb-6">
                 Manage Posts for:{" "}
-                <span className="text-indigo-600">{page.name}</span>
+                {/* <span className="text-indigo-600">{page.name}</span> */}
               </h2>
               <button
                 onClick={handleRefresh}
