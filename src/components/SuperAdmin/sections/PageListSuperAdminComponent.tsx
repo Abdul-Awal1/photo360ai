@@ -48,7 +48,9 @@ const PageListSuperAdminComponent: React.FC<PageData> = ({ email, onBack }) => {
         },
         credentials: "include", // correct placement
 
-        body: { email: email },
+        body: JSON.stringify({
+          email: email,
+        }),
       });
 
       if (!response.ok) {
