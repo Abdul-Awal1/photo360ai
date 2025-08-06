@@ -80,7 +80,15 @@ const AboutUs = () => {
       name: "Liakat Hossain",
       role: "Co-Founder & CEO",
       description: "Dreamed it. Built the team, and driving execution.",
-      imageUrl: "https://placehold.co/400x400/A9CCE3/000000?text=Liakat",
+      imageUrl:
+        "https://placehold.co/400x400/A9CCE3/000000?text=Liakat Hossain",
+    },
+    {
+      name: "SM Emdadul Islam",
+      role: "Founder",
+      description: "Mentor and Inspiration",
+      imageUrl:
+        "https://placehold.co/400x400/A9CCE3/000000?text=SM Emdadul Islam",
     },
   ];
 
@@ -234,91 +242,91 @@ const AboutUs = () => {
       {/* Team Section */}
       <section
         ref={teamRef}
-        className="py-20 bg-white transition-all duration-1000"
-        style={{
-          opacity: isTeamVisible ? 1 : 0,
-          transform: isTeamVisible ? "none" : "translateY(40px)",
-        }}
+        className={`py-20 bg-white transition-all duration-1000 ease-in-out ${
+          isTeamVisible
+            ? "opacity-100 translate-y-0"
+            : "opacity-0 translate-y-10"
+        }`}
       >
         <div className="container mx-auto px-4 text-center">
           <h2 className="text-4xl font-bold mb-6">
             The People Behind the Platform
           </h2>
-          <p className="text-gray-600 mb-12">
+          <p className="text-gray-600 mb-12 text-lg">
             A small team of builders, tinkerers, and AI thinkers — making social
             media smarter.
           </p>
 
-          {/* Row 1: 4 people */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 mb-10">
-            {teamMembers.slice(0, 4).map((member, i) => (
-              <div
-                key={member.name}
-                className="transform transition duration-500 hover:scale-105"
-                style={{ transitionDelay: `${i * 100}ms` }}
-              >
-                <img
-                  src={member.imageUrl}
-                  alt={member.name}
-                  className="w-32 h-32 mx-auto rounded-full shadow-md mb-4 object-cover border-4 border-blue-100"
-                />
-                <h4 className="text-xl font-semibold">{member.name}</h4>
-                <p className="text-blue-600 font-medium">{member.role}</p>
-                {member.description && (
-                  <p className="text-gray-500 text-sm mt-2 px-2">
-                    {member.description}
-                  </p>
-                )}
-              </div>
-            ))}
-          </div>
+          {/* New Team Layout Container */}
+          <div className="flex flex-col items-center gap-y-10">
+            {/* Row 1: 4 people */}
+            <div className="grid w-full max-w-5xl grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4">
+              {teamMembers.slice(0, 4).map((member) => (
+                <div
+                  key={member.name}
+                  className="transform transition duration-500 hover:scale-105"
+                >
+                  <img
+                    src={member.imageUrl}
+                    alt={member.name}
+                    className="w-32 h-32 mx-auto rounded-full shadow-md mb-4 object-cover border-4 border-blue-100"
+                  />
+                  <h4 className="text-xl font-semibold">{member.name}</h4>
+                  <p className="text-blue-600 font-medium">{member.role}</p>
+                  {member.description && (
+                    <p className="text-gray-500 text-sm mt-2 px-2">
+                      {member.description}
+                    </p>
+                  )}
+                </div>
+              ))}
+            </div>
 
-          {/* Row 2: 2 people */}
-          <div className="flex flex-wrap justify-center gap-10 mb-10">
-            {teamMembers.slice(4, 6).map((member, i) => (
-              <div
-                key={member.name}
-                className="transform transition duration-500 hover:scale-105"
-                style={{ transitionDelay: `${(i + 4) * 100}ms` }}
-              >
-                <img
-                  src={member.imageUrl}
-                  alt={member.name}
-                  className="w-32 h-32 mx-auto rounded-full shadow-md mb-4 object-cover border-4 border-blue-100"
-                />
-                <h4 className="text-xl font-semibold">{member.name}</h4>
-                <p className="text-blue-600 font-medium">{member.role}</p>
-                {member.description && (
-                  <p className="text-gray-500 text-sm mt-2 px-2">
-                    {member.description}
-                  </p>
-                )}
-              </div>
-            ))}
-          </div>
+            {/* Row 2: 2 people */}
+            <div className="grid w-full max-w-xl grid-cols-1 gap-0 sm:grid-cols-2">
+              {teamMembers.slice(4, 6).map((member) => (
+                <div
+                  key={member.name}
+                  className="transform transition duration-500 hover:scale-105"
+                >
+                  <img
+                    src={member.imageUrl}
+                    alt={member.name}
+                    className="w-32 h-32 mx-auto rounded-full shadow-md mb-4 object-cover border-4 border-blue-100"
+                  />
+                  <h4 className="text-xl font-semibold">{member.name}</h4>
+                  <p className="text-blue-600 font-medium">{member.role}</p>
+                  {member.description && (
+                    <p className="text-gray-500 text-sm mt-2 px-2">
+                      {member.description}
+                    </p>
+                  )}
+                </div>
+              ))}
+            </div>
 
-          {/* Row 3: 1 person */}
-          <div className="flex justify-center">
-            {teamMembers.slice(6, 7).map((member, i) => (
-              <div
-                key={member.name}
-                className="transform transition duration-500 hover:scale-105"
-                style={{ transitionDelay: `${(i + 6) * 100}ms` }}
-              >
-                <img
-                  src={member.imageUrl}
-                  alt={member.name}
-                  className="w-32 h-32 mx-auto rounded-full shadow-md mb-4 object-cover border-4 border-blue-100"
-                />
-                <h4 className="text-xl font-semibold">{member.name}</h4>
-                <p className="text-blue-600 font-medium">{member.role}</p>
-                {member.description && (
-                  <p className="text-gray-500 text-sm mt-2 px-2">
-                    {member.description}
-                  </p>
-                )}
-              </div>
-            ))}
+            {/* Row 3: 2 people */}
+            <div className="grid w-full max-w-xl grid-cols-1 gap-0 sm:grid-cols-2">
+              {teamMembers.slice(6, 8).map((member) => (
+                <div
+                  key={member.name}
+                  className="transform transition duration-500 hover:scale-105"
+                >
+                  <img
+                    src={member.imageUrl}
+                    alt={member.name}
+                    className="w-60 h-32 mx-auto rounded-full shadow-md mb-4 object-cover border-4 border-blue-100"
+                  />
+                  <h4 className="text-xl font-semibold">{member.name}</h4>
+                  <p className="text-blue-600 font-medium">{member.role}</p>
+                  {member.description && (
+                    <p className="text-gray-500 text-sm mt-2 px-2">
+                      {member.description}
+                    </p>
+                  )}
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </section>
