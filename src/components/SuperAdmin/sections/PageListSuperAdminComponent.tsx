@@ -244,23 +244,8 @@ const PageListSuperAdminComponent: React.FC<PageData> = ({ email, onBack }) => {
                               {/* <td className="py-3 px-4 text-sm text-gray-800">
                   {page.lastSync}
                 </td> */}
-                              <td className="py-3 px-4 text-sm">
-                                {/* <button
-                    onClick={() =>
-                      alert(`Viewing activity log for ${page.name}`)
-                    }
-                    className="text-indigo-600 hover:text-indigo-900 mr-3"
-                  >
-                    Logs
-                  </button> */}
-                                {/* <button
-                    onClick={() =>
-                      alert(`Editing AI settings for ${page.name}`)
-                    }
-                    className="text-indigo-600 hover:text-indigo-900 mr-3"
-                  >
-                    Edit AI
-                  </button> */}
+                              {/* <td className="py-3 px-4 text-sm">
+                                
                                 <button
                                   onClick={() =>
                                     page.isConnected
@@ -304,7 +289,7 @@ const PageListSuperAdminComponent: React.FC<PageData> = ({ email, onBack }) => {
                                     ? "Disconnect"
                                     : "Connect"}{" "}
                                 </button>
-                              </td>
+                              </td> */}
                               <td className="py-3 px-4 text-sm text-gray-800">
                                 <span className="font-semibold">
                                   {page.isOwner === true ? (
