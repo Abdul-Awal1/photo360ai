@@ -78,17 +78,19 @@ const PostListSuperAdminComponent: React.FC<PageData> = ({ page, onBack }) => {
     const url = new URL(
       `${process.env.NEXT_PUBLIC_BACKEND_SERVER}/api/v1/pages/get-all-posts-of-a-page-by-superadmin`
     );
-    url.searchParams.append("pageId", page.pageId);
+    // url.searchParams.append("pageId", page.pageId);
     // url.searchParams.append("createdBy", fb_user_email);
 
     try {
       const response = await fetch(url.toString(), {
-        method: "GET",
+        method: "POST",
         headers: {
           "Content-Type": "application/json",
         },
         credentials: "include", // correct placement
-
+        body: JSON.stringify({
+          pageId: page.pageId,
+        }),
         // No body in GET requests
       });
       console.log("response...", response);
