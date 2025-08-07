@@ -265,18 +265,21 @@ const CommentListSuperAdminComponent: React.FC<postData> = ({
     const url = new URL(
       `${process.env.NEXT_PUBLIC_BACKEND_SERVER}/api/v1/pages/get-all-comments-of-a-post-by-superadmin`
     );
-    url.searchParams.append("pageId", post.pageId);
-    url.searchParams.append("postId", post.postId);
+    // url.searchParams.append("pageId", post.pageId);
+    // url.searchParams.append("postId", post.postId);
     // url.searchParams.append("createdBy", fb_user_email);
 
     try {
       const response = await fetch(url.toString(), {
-        method: "GET",
+        method: "POST",
         headers: {
           "Content-Type": "application/json",
         },
         credentials: "include", // correct placement
-
+        body: JSON.stringify({
+          pageId: post.pageId,
+          postId: post.postId,
+        }),
         // No body in GET requests
       });
 
