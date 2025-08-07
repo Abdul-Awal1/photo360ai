@@ -73,7 +73,7 @@ const PostListSuperAdminComponent: React.FC<PageData> = ({ page, onBack }) => {
   const getPostListsByPageId = async (page) => {
     setIsLoading(true);
     // const fb_user_email = localStorage.getItem("fb_user_email");
-
+    console.log("page...", page);
     // Build URL with query parameters
     const url = new URL(
       `${process.env.NEXT_PUBLIC_BACKEND_SERVER}/api/v1/pages/get-all-posts-of-a-page-by-superadmin`
@@ -91,7 +91,7 @@ const PostListSuperAdminComponent: React.FC<PageData> = ({ page, onBack }) => {
 
         // No body in GET requests
       });
-
+      console.log("response...", response);
       if (!response.ok) {
         setIsLoading2(false);
         setIsLoading(false);
