@@ -202,6 +202,20 @@ const PagesManagement: React.FC<PagesManagementProps> = ({
 
     //  setTimeout(() => setIsLoading2(false), 1000);
   };
+
+  // Pagination State and Logic
+  const [currentPage, setCurrentPage] = useState(1); // Current page number
+  const userPerPage = 10; // Number of posts to display per page
+  const totalPages = pages ? Math.ceil(pages.length / userPerPage) : 1; // Calculate total pages
+  const indexOfLastUser = currentPage * userPerPage;
+  const indexOfFirstPost = indexOfLastUser - userPerPage;
+  const currentPosts = pages?.slice(indexOfFirstPost, indexOfLastUser); // Posts for the current page
+  // Function to navigate to a specific page
+  const goToPage = (page: number) => {
+    if (page >= 1 && page <= totalPages) {
+      setCurrentPage(page);
+    }
+  };
   return (
     <Card>
       <div className="flex items-center justify-between mb-6">
@@ -255,7 +269,7 @@ const PagesManagement: React.FC<PagesManagementProps> = ({
                     </tr>
                   </thead>
                   <tbody>
-                    {pages?.map((page) => (
+                    {currentPosts?.map((page) => (
                       <tr
                         key={page.id}
                         className="border-b border-gray-200 last:border-b-0 hover:bg-gray-50">
@@ -401,6 +415,46 @@ const PagesManagement: React.FC<PagesManagementProps> = ({
                     ))}
                   </tbody>
                 </table>
+                {/* Pagination Controls */}
+                <div className="flex justify-center mt-16 space-x-2 flex-wrap">
+                  <button
+                    onClick={() => goToPage(currentPage - 1)}
+                    disabled={currentPage === 1}
+                    className={`px-4 py-2 rounded-md border text-blue-600 transition-colors ${
+                      currentPage === 1
+                        ? "opacity-50 cursor-not-allowed bg-gray-200"
+                        : "hover:bg-blue-100 border-blue-400"
+                    }`}
+                  >
+                    Previous
+                  </button>
+
+                  {[...Array(totalPages)].map((_, i) => (
+                    <button
+                      key={i + 1}
+                      onClick={() => goToPage(i + 1)}
+                      className={`px-4 py-2 rounded-md border transition-colors ${
+                        currentPage === i + 1
+                          ? "bg-blue-600 text-white border-blue-600"
+                          : "text-blue-600 hover:bg-blue-100 border-blue-400"
+                      }`}
+                    >
+                      {i + 1}
+                    </button>
+                  ))}
+
+                  <button
+                    onClick={() => goToPage(currentPage + 1)}
+                    disabled={currentPage === totalPages}
+                    className={`px-4 py-2 rounded-md border text-blue-600 transition-colors ${
+                      currentPage === totalPages
+                        ? "opacity-50 cursor-not-allowed bg-gray-200"
+                        : "hover:bg-blue-100 border-blue-400"
+                    }`}
+                  >
+                    Next
+                  </button>
+                </div>
               </>
             ) : (
               <>
