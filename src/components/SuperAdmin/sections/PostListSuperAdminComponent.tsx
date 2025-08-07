@@ -116,15 +116,9 @@ const PostListSuperAdminComponent: React.FC<PageData> = ({ page, onBack }) => {
   };
 
   useEffect(() => {
-    // const fb_user_email = localStorage.getItem("fb_user_email");
-
-    if (fb_user_email) {
-      if (page) {
-        getPostListsByPageId(page);
-      }
-      // console.log("page Data", page);
+    if (page) {
+      getPostListsByPageId(page);
     }
-    //getPostListsByPageId(page);
   }, [page]);
   const [isLoading2, setIsLoading2] = useState(false);
   const handleRefresh = () => {
