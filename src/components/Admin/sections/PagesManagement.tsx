@@ -23,7 +23,7 @@ interface PagesManagementProps {
   setIsPageSubscribed: Dispatch<SetStateAction<boolean>>;
   isLoading: boolean;
   handleFBLoginWithToken: () => Promise<void>;
-  setIsLoading2: boolean;
+  setIsLoading2: Dispatch<SetStateAction<boolean>>;
 }
 
 const PagesManagement: React.FC<PagesManagementProps> = ({
