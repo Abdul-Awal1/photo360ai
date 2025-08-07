@@ -161,7 +161,7 @@ const PageListSuperAdminComponent: React.FC<PageData> = ({ email, onBack }) => {
                               Actions
                             </th> */}
                             <th className="py-3 px-4 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
-                              Connected By
+                              Owner/Connected By
                             </th>
                           </tr>
                         </thead>
@@ -292,10 +292,10 @@ const PageListSuperAdminComponent: React.FC<PageData> = ({ email, onBack }) => {
                               </td> */}
                               <td className="py-3 px-4 text-sm text-gray-800">
                                 <span className="font-semibold">
-                                  {page.isOwner === true ? (
-                                    <>You</>
+                                  {page.isConnected === true ? (
+                                    <>{page.showConnectedBy}</>
                                   ) : (
-                                    <>Other</>
+                                    <>{page.owner}</>
                                   )}
                                 </span>
                               </td>
