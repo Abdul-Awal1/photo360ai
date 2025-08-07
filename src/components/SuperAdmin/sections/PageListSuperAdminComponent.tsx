@@ -1,11 +1,10 @@
 "use client";
 import React, { useEffect, useState } from "react";
-
 import { FiRefreshCw } from "react-icons/fi";
 import SkeletonTable from "@/components/Dashboard/Loader/SkeletonTable";
 import PostViewSuperAdminModal from "./PostViewSuperAdminModal";
-import CommentListSuperAdminComponent from "./CommentListSuperAdminComponent";
 import PostListSuperAdminComponent from "./PostListSuperAdminComponent";
+
 interface PageData {
   email: {};
   onBack: () => void;
@@ -60,12 +59,12 @@ const PageListSuperAdminComponent: React.FC<PageData> = ({ email, onBack }) => {
       }
 
       const data = await response.json();
-      console.log("pages............", data);
+      console.log("pages............", data.pages);
       if (data.status === 410) {
         localStorage.clear();
         window.location.replace("/auth/signin");
       } else {
-        setPosts(data?.data); // Uncomment if needed
+        setPosts(data?.pages); // Uncomment if needed
         setIsLoading(false);
         setIsLoading2(false);
       }
