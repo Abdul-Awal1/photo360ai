@@ -23,7 +23,7 @@ interface PagesManagementProps {
   setIsPageSubscribed: Dispatch<SetStateAction<boolean>>;
   isLoading: boolean;
   handleFBLoginWithToken: () => Promise<void>;
-  setIsLoading2: Dispatch<SetStateAction<boolean>>;
+  setIsLoading2: boolean;
 }
 
 const PagesManagement: React.FC<PagesManagementProps> = ({
@@ -205,17 +205,6 @@ const PagesManagement: React.FC<PagesManagementProps> = ({
 
     //  setTimeout(() => setIsLoading2(false), 1000);
   };
-
-  const [currentPage, setCurrentPage] = useState(1);
-  const [pagesPerPage] = useState(5);
-
-  // Pagination Logic
-  const indexOfLastPage = currentPage * pagesPerPage;
-  const indexOfFirstPage = indexOfLastPage - pagesPerPage;
-  const currentPages = pages?.slice(indexOfFirstPage, indexOfLastPage);
-  const totalPages = Math.ceil(pages.length / pagesPerPage);
-
-  const paginate = (pageNumber) => setCurrentPage(pageNumber);
   return (
     <Card>
       <div className="flex items-center justify-between mb-6">
@@ -271,7 +260,7 @@ const PagesManagement: React.FC<PagesManagementProps> = ({
                     </tr>
                   </thead>
                   <tbody>
-                    {currentPages?.map((page) => (
+                    {pages?.map((page) => (
                       <tr
                         key={page.id}
                         className="border-b border-gray-200 last:border-b-0 hover:bg-gray-50"
@@ -424,47 +413,6 @@ const PagesManagement: React.FC<PagesManagementProps> = ({
                     ))}
                   </tbody>
                 </table>
-                {/* Pagination Controls */}
-                {totalPages > 1 && (
-                  <div className="flex justify-between items-center mt-6">
-                    <span className="text-sm text-gray-600">
-                      Showing {indexOfFirstPage + 1} to{" "}
-                      {Math.min(indexOfLastPage, pages.length)} of{" "}
-                      {pages.length} pages
-                    </span>
-                    <div className="flex items-center">
-                      <button
-                        onClick={() => paginate(currentPage - 1)}
-                        disabled={currentPage === 1}
-                        className="px-3 py-1 text-sm font-medium text-gray-600 bg-white border border-gray-300 rounded-l-md hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed"
-                      >
-                        Previous
-                      </button>
-                      {Array.from({ length: totalPages }, (_, i) => i + 1).map(
-                        (number) => (
-                          <button
-                            key={number}
-                            onClick={() => paginate(number)}
-                            className={`px-3 py-1 text-sm font-medium border-t border-b ${
-                              currentPage === number
-                                ? "bg-indigo-600 text-white border-indigo-600"
-                                : "bg-white text-gray-600 border-gray-300 hover:bg-gray-50"
-                            }`}
-                          >
-                            {number}
-                          </button>
-                        )
-                      )}
-                      <button
-                        onClick={() => paginate(currentPage + 1)}
-                        disabled={currentPage === totalPages}
-                        className="px-3 py-1 text-sm font-medium text-gray-600 bg-white border border-gray-300 rounded-r-md hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed"
-                      >
-                        Next
-                      </button>
-                    </div>
-                  </div>
-                )}
               </>
             ) : (
               <>
