@@ -11,34 +11,30 @@ interface PageData {
 }
 
 const PageListSuperAdminComponent: React.FC<PageData> = ({ email, onBack }) => {
-  const [posts, setPosts] = useState([]);
+  const [pages, setPages] = useState([]);
   const [viewingPost, setViewingPost] = useState(null);
   const [selectedPostForComments, setSelectedPostForComments] = useState(null);
   const [currentPage, setCurrentPage] = useState(1);
-  const [postsPerPage] = useState(5); // Number of posts per page
+  const [pagesPerPage] = useState(5); // Number of pages per page
   const [isLoading, setIsLoading] = useState(true);
-
+  const [isLoading2, setIsLoading2] = useState(false);
   // Filter posts for the current page
   // const pagePosts = Array.isArray(posts)
   //   ? posts.filter((p) => p.pageId === page?.pageId)
   //   : [];
 
-  // const indexOfLastPost = currentPage * postsPerPage;
-  // const indexOfFirstPost = indexOfLastPost - postsPerPage;
-  // const currentPosts = pagePosts.slice(indexOfFirstPost, indexOfLastPost);
-  // const totalPages = Math.ceil(pagePosts.length / postsPerPage);
+  const indexOfLastPage = currentPage * pagesPerPage;
+  const indexOfFirstPage = indexOfLastPage - pagesPerPage;
+  const currentPages = pages.slice(indexOfFirstPage, indexOfLastPage);
+  const totalPages = Math.ceil(pages.length / pagesPerPage);
 
-  // const paginate = (pageNumber) => setCurrentPage(pageNumber);
+  const paginate = (pageNumber) => setCurrentPage(pageNumber);
 
-  const getPostListsByPageId = async (email) => {
+  const getPageListsByUserEmail = async (email) => {
     setIsLoading(true);
-
-    // Build URL with query parameters
     const url = new URL(
       `${process.env.NEXT_PUBLIC_BACKEND_SERVER}/api/v1/pages/get-all-pages-of-an-user-by-superadmin`
     );
-    // url.searchParams.append("pageId", page.pageId);
-
     try {
       const response = await fetch(url.toString(), {
         method: "POST",
@@ -64,7 +60,7 @@ const PageListSuperAdminComponent: React.FC<PageData> = ({ email, onBack }) => {
         localStorage.clear();
         window.location.replace("/auth/signin");
       } else {
-        setPosts(data?.pages); // Uncomment if needed
+        setPages(data?.pages); // Uncomment if needed
         setIsLoading(false);
         setIsLoading2(false);
       }
@@ -76,16 +72,11 @@ const PageListSuperAdminComponent: React.FC<PageData> = ({ email, onBack }) => {
   };
 
   useEffect(() => {
-    // const fb_user_email = localStorage.getItem("fb_user_email");
-
     if (email) {
-      getPostListsByPageId(email);
+      getPageListsByUserEmail(email);
     }
-    // console.log("page Data", page);
-
-    //getPostListsByPageId(page);
   }, [email]);
-  const [isLoading2, setIsLoading2] = useState(false);
+
   const handleRefresh = () => {
     console.log("Refreshing pages...");
     // Simulate reload
@@ -95,7 +86,7 @@ const PageListSuperAdminComponent: React.FC<PageData> = ({ email, onBack }) => {
   useEffect(() => {
     // const fb_user_email = localStorage.getItem("fb_user_email");
     if (isLoading2) {
-      getPostListsByPageId(email);
+      getPageListsByUserEmail(email);
     }
   }, [isLoading2]);
   return (
@@ -125,11 +116,11 @@ const PageListSuperAdminComponent: React.FC<PageData> = ({ email, onBack }) => {
                   strokeWidth="2"
                   d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
               </svg>
-              Back to All Pages
+              Back to All Users
             </button>
             <div className="flex items-center justify-between mb-6">
               <h2 className="text-2xl font-bold text-gray-800 mb-6">
-                Manage Posts for:{" "}
+                Manage Pages for:
                 {/* <span className="text-indigo-600">{page.name}</span> */}
               </h2>
               <button
@@ -146,90 +137,204 @@ const PageListSuperAdminComponent: React.FC<PageData> = ({ email, onBack }) => {
                 </>
               ) : (
                 <>
-                  {" "}
-                  <table className="min-w-full bg-white rounded-lg overflow-hidden shadow-sm">
-                    <thead className="bg-gray-100 border-b border-gray-200">
-                      <tr>
-                        <th className="py-3 px-4 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
-                          Post Content
-                        </th>
-                        {/* <th className="py-3 px-4 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
-                Likes
+                  {pages?.length > 0 ? (
+                    <>
+                      <table className="min-w-full bg-white rounded-lg overflow-hidden shadow-sm">
+                        <thead className="bg-gray-100 border-b border-gray-200">
+                          <tr>
+                            <th className="py-3 px-4 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
+                              Page Name
+                            </th>
+                            <th className="py-3 px-4 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
+                              Status
+                            </th>
+                            {/* <th className="py-3 px-4 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
+                AI Auto-Replies
               </th> */}
-                        <th className="py-3 px-4 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
-                          Comments
-                        </th>
-                        {/* <th className="py-3 px-4 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
-                AI Auto-Reply
+                            {/* <th className="py-3 px-4 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
+                Negative Detection
               </th> */}
-                        <th className="py-3 px-4 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
-                          Actions
-                        </th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {posts.length > 0 ? (
-                        posts.map((post) => (
-                          <tr
-                            key={post.id}
-                            className="border-b border-gray-200 last:border-b-0 hover:bg-gray-50">
-                            <td className="py-3 px-4 text-sm text-gray-800 max-w-md">
-                              {/* Make post content clickable to view comments */}
-                              <button
-                                onClick={() => setSelectedPostForComments(post)}
-                                className="text-indigo-600 hover:underline font-semibold text-left block w-full overflow-hidden text-ellipsis whitespace-nowrap">
-                                {post?.content}
-                              </button>
-                            </td>
-                            {/* <td className="py-3 px-4 text-sm text-gray-800">
-                    {post.likes}
-                  </td> */}
-                            <td className="py-3 px-4 text-sm text-indigo-600">
-                              {post?.commentCount}
-                            </td>
-                            {/* <td className="py-3 px-4">
-                    <label className="relative inline-flex items-center cursor-pointer">
-                      <input
-                        type="checkbox"
-                        className="sr-only peer"
-                        checked={post.aiEnabled}
-                        onChange={() => togglePostAi(post.id)}
-                      />
-                      <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border after:border-gray-300 after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
-                    </label>
-                  </td> */}
-                            <td className="py-3 px-4 text-sm">
-                              <button
-                                onClick={() => setViewingPost(post)}
-                                className="text-indigo-600 hover:text-indigo-900 mr-3">
-                                View Post
-                              </button>
-                              {/* <button className="text-green-600 hover:text-green-900">
-                      Boost
-                    </button> */}
-                            </td>
+                            {/* <th className="py-3 px-4 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
+                Last Sync
+              </th> */}
+                            <th className="py-3 px-4 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
+                              Actions
+                            </th>
+                            <th className="py-3 px-4 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
+                              Connected By
+                            </th>
                           </tr>
-                        ))
-                      ) : (
-                        <tr>
-                          <td
-                            colSpan="5"
-                            className="text-center py-8 text-gray-500">
-                            New posts will appear here.
-                          </td>
-                        </tr>
-                      )}
-                    </tbody>
-                  </table>
+                        </thead>
+                        <tbody>
+                          {pages?.map((page) => (
+                            <tr
+                              key={page.id}
+                              className="border-b border-gray-200 last:border-b-0 hover:bg-gray-50">
+                              <td className="py-3 px-4 text-sm text-gray-800">
+                                {page.isConnected ? (
+                                  <button
+                                    onClick={() => setSelectedPage(page)}
+                                    className="text-indigo-600 hover:underline font-semibold text-left">
+                                    {page.name}
+                                  </button>
+                                ) : (
+                                  <div className="relative group cursor-not-allowed inline-block">
+                                    <span className="text-gray-500 font-semibold">
+                                      {page.name}
+                                    </span>
+                                    <div className="absolute bottom-full mb-2 left-1/2 transform -translate-x-1/2 hidden group-hover:block bg-slate-700 text-white text-xs rounded px-2 py-1 shadow-lg z-10 whitespace-nowrap">
+                                      Not Connected
+                                    </div>
+                                  </div>
+                                )}
+                              </td>
+                              <td className="py-3 px-4 text-sm text-gray-800">
+                                <span
+                                  className={`px-2 py-1 rounded-full text-xs font-semibold ${
+                                    page.isConnected
+                                      ? "bg-green-100 text-green-800"
+                                      : "bg-red-100 text-red-800"
+                                  }`}>
+                                  {page.isConnected
+                                    ? "Activate"
+                                    : "Not Activate"}
+                                </span>
+                              </td>
+                              {/* <td className="py-3 px-4">
+                  <label className="relative inline-flex items-center cursor-pointer">
+                    <input
+                      type="checkbox"
+                      className="sr-only peer"
+                      checked={page.aiEnabled}
+                      // onChange={() =>
+                      //   setPages(
+                      //     pages.map((p) =>
+                      //       p.id === page.id
+                      //         ? { ...p, aiEnabled: !p.aiEnabled }
+                      //         : p
+                      //     )
+                      //   )
+                      // }
+                    />
+                    <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border after:border-gray-300 after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
+                  </label>
+                </td> */}
+                              {/* <td className="py-3 px-4">
+                  <label className="relative inline-flex items-center cursor-pointer">
+                    <input
+                      type="checkbox"
+                      className="sr-only peer"
+                      checked={page.negativeDetection}
+                      // onChange={() =>
+                      //   setPages(
+                      //     pages.map((p) =>
+                      //       p.id === page.id
+                      //         ? {
+                      //             ...p,
+                      //             negativeDetection: !p.negativeDetection,
+                      //           }
+                      //         : p
+                      //     )
+                      //   )
+                      // }
+                    />
+                    <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border after:border-gray-300 after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
+                  </label>
+                </td> */}
+                              {/* <td className="py-3 px-4 text-sm text-gray-800">
+                  {page.lastSync}
+                </td> */}
+                              <td className="py-3 px-4 text-sm">
+                                {/* <button
+                    onClick={() =>
+                      alert(`Viewing activity log for ${page.name}`)
+                    }
+                    className="text-indigo-600 hover:text-indigo-900 mr-3"
+                  >
+                    Logs
+                  </button> */}
+                                {/* <button
+                    onClick={() =>
+                      alert(`Editing AI settings for ${page.name}`)
+                    }
+                    className="text-indigo-600 hover:text-indigo-900 mr-3"
+                  >
+                    Edit AI
+                  </button> */}
+                                <button
+                                  onClick={() =>
+                                    page.isConnected
+                                      ? setDisConnectingPageId(page.pageId)
+                                      : handleClickConnectPage(page)
+                                  }
+                                  className="text-green-800 hover:text-green-900 flex "
+                                  disabled={
+                                    disConnectingPageId === page.pageId ||
+                                    connectingPageId === page.pageId
+                                  }>
+                                  {connectingPageId === page.pageId ||
+                                  disConnectingPageId === page.pageId ? (
+                                    <>
+                                      <svg
+                                        className="animate-spin -ml-1 mr-2 h-5 w-5 text-green-800"
+                                        xmlns="http://www.w3.org/2000/svg"
+                                        fill="none"
+                                        viewBox="0 0 24 24">
+                                        <circle
+                                          className="opacity-25"
+                                          cx="12"
+                                          cy="12"
+                                          r="10"
+                                          stroke="currentColor"
+                                          strokeWidth="4"></circle>
+                                        <path
+                                          className="opacity-75"
+                                          fill="currentColor"
+                                          d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                                      </svg>
+                                    </>
+                                  ) : (
+                                    <></>
+                                  )}
+                                  {disConnectingPageId === page.pageId
+                                    ? "Disconnecting... "
+                                    : connectingPageId === page.pageId
+                                    ? "Connecting... "
+                                    : page.isConnected
+                                    ? "Disconnect"
+                                    : "Connect"}{" "}
+                                </button>
+                              </td>
+                              <td className="py-3 px-4 text-sm text-gray-800">
+                                <span className="font-semibold">
+                                  {page.isOwner === true ? (
+                                    <>You</>
+                                  ) : (
+                                    <>Other</>
+                                  )}
+                                </span>
+                              </td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </>
+                  ) : (
+                    <>
+                      <p className="text-gray-500 text-center pb-8 justify-center w-full">
+                        No page found.
+                      </p>
+                    </>
+                  )}
                 </>
               )}
             </div>
-            {/* {totalPages > 1 && (
+            {totalPages > 1 && (
               <div className="flex justify-between items-center mt-6">
                 <span className="text-sm text-gray-600">
-                  Showing {indexOfFirstPost + 1} to{" "}
-                  {Math.min(indexOfLastPost, pagePosts.length)} of{" "}
-                  {pagePosts.length} posts
+                  Showing {indexOfFirstPage + 1} to{" "}
+                  {Math.min(indexOfLastPage, pages.length)} of {pages.length}{" "}
+                  pages
                 </span>
                 <div className="flex items-center">
                   <button
@@ -281,7 +386,7 @@ const PageListSuperAdminComponent: React.FC<PageData> = ({ email, onBack }) => {
                   </button>
                 </div>
               </div>
-            )} */}
+            )}
             <PostViewSuperAdminModal
               post={viewingPost}
               onClose={() => setViewingPost(null)}
