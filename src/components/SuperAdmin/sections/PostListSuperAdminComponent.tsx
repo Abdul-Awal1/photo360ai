@@ -76,7 +76,7 @@ const PostListSuperAdminComponent: React.FC<PageData> = ({ page, onBack }) => {
 
     // Build URL with query parameters
     const url = new URL(
-      `${process.env.NEXT_PUBLIC_BACKEND_SERVER}/api/v1/posts`
+      `${process.env.NEXT_PUBLIC_BACKEND_SERVER}/api/v1/pages/get-all-posts-of-a-page-by-superadmin`
     );
     url.searchParams.append("pageId", page.pageId);
     // url.searchParams.append("createdBy", fb_user_email);
