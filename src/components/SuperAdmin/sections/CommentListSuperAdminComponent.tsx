@@ -251,15 +251,9 @@ const CommentListSuperAdminComponent: React.FC<postData> = ({
   useEffect(() => {}, [positiveComments, negativeComments, comments]);
 
   useEffect(() => {
-    const fb_user_email = localStorage.getItem("fb_user_email");
-
-    if (fb_user_email) {
-      if (post) {
-        getCommentsListsByPostId(post);
-      }
-      // console.log("post Data", post);
+    if (post) {
+      getCommentsListsByPostId(post);
     }
-    //getCommentsListsByPostId(post);
   }, [post]);
 
   const getCommentsListsByPostId = async (post) => {
