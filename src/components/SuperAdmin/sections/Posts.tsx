@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { FiEye } from "react-icons/fi";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
@@ -27,9 +27,48 @@ const initialPosts = [
 ];
 
 const Posts = () => {
-  const [posts, setPosts] = useState(initialPosts);
+  const [posts, setPosts] = useState([]);
   const [selectedPost, setSelectedPost] = useState(null);
+  const getPostLists = async () => {
+    //  setIsLoading(true);
+    const url = new URL(
+      `${process.env.NEXT_PUBLIC_BACKEND_SERVER}/api/v1/pages/get-posts-by-superadmin`
+    );
+    try {
+      const response = await fetch(url.toString(), {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        credentials: "include", // correct placement
+      });
 
+      if (!response.ok) {
+        // setIsLoading2(false);
+        // setIsLoading(false);
+        throw new Error(`HTTP error! status: ${response.status}`);
+      }
+
+      const data = await response.json();
+      console.log("posts............", data.data);
+      if (data.status === 410) {
+        localStorage.clear();
+        window.location.replace("/auth/signin");
+      } else {
+        setPosts(data.data.postList); // Uncomment if needed
+        // setIsLoading(false);
+        // setIsLoading2(false);
+      }
+    } catch (error) {
+      // setIsLoading(false);
+      // setIsLoading2(false);
+      console.error("Error fetching post lists by pageId:", error);
+    }
+  };
+
+  useEffect(() => {
+    getPostLists();
+  }, []);
   const openPost = (post) => {
     setSelectedPost(post);
   };
@@ -47,8 +86,7 @@ const Posts = () => {
         <p className="text-gray-700 whitespace-pre-line">{post.content}</p>
         <button
           onClick={closeModal}
-          className="absolute top-2 right-2 text-gray-500 hover:text-gray-800"
-        >
+          className="absolute top-2 right-2 text-gray-500 hover:text-gray-800">
           &#10005;
         </button>
       </div>
@@ -78,8 +116,7 @@ const Posts = () => {
             {posts.map((post) => (
               <tr
                 key={post.id}
-                className="border-b border-gray-200 last:border-b-0 hover:bg-gray-50"
-              >
+                className="border-b border-gray-200 last:border-b-0 hover:bg-gray-50">
                 <td className="py-3 px-4 text-sm text-gray-800 font-medium">
                   {post.pageName}
                 </td>
@@ -89,8 +126,7 @@ const Posts = () => {
                 <td className="py-3 px-4 text-sm">
                   <button
                     onClick={() => openPost(post)}
-                    className="flex items-center text-blue-600 hover:text-blue-800 text-sm font-medium px-3 py-1 rounded-lg bg-blue-100 hover:bg-blue-200"
-                  >
+                    className="flex items-center text-blue-600 hover:text-blue-800 text-sm font-medium px-3 py-1 rounded-lg bg-blue-100 hover:bg-blue-200">
                     <FiEye className="mr-1" /> View
                   </button>
                 </td>

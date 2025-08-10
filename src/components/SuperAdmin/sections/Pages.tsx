@@ -9,7 +9,7 @@ const Pages = () => {
   const [confirmDisConnectingPage, setConfirmDisConnectingPage] =
     useState(null);
 
-  const getPageListsByUserEmail = async () => {
+  const getPageLists = async () => {
     //  setIsLoading(true);
     const url = new URL(
       `${process.env.NEXT_PUBLIC_BACKEND_SERVER}/api/v1/pages/get-pages-by-superadmin`
@@ -47,7 +47,7 @@ const Pages = () => {
   };
 
   useEffect(() => {
-    getPageListsByUserEmail();
+    getPageLists();
   }, []);
 
   const handleDisconnect = (id) => {
