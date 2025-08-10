@@ -11,7 +11,7 @@ const PostViewModal: React.FC<PostPopData> = ({ post, onClose }) => {
 
   return (
     <div className="fixed inset-0 bg-black bg-opacity-60 z-50 flex justify-center items-center p-4">
-      <div className="bg-white rounded-lg shadow-2xl w-full max-w-2xl transform transition-all scale-100 opacity-100">
+      <div className="bg-white rounded-lg shadow-2xl w-full max-w-2xl transform transition-all scale-100 opacity-100 max-h-[90vh] flex flex-col">
         <div className="p-6 border-b border-gray-200 flex justify-between items-center">
           <h3 className="text-xl font-bold text-gray-800">Post Details</h3>
           <button
@@ -34,7 +34,7 @@ const PostViewModal: React.FC<PostPopData> = ({ post, onClose }) => {
             </svg>
           </button>
         </div>
-        <div className="p-6">
+        <div className="p-6 overflow-y-auto flex-1">
           <p className="text-gray-700 whitespace-pre-wrap">{post.content}</p>
         </div>
         <div className="p-6 bg-gray-50 rounded-b-lg flex justify-start items-center space-x-6 text-sm text-gray-600">
