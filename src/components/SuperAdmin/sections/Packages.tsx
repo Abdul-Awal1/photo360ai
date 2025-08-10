@@ -12,10 +12,12 @@ import {
 import { FaRegSadTear } from "react-icons/fa";
 import { MdOutlinePages } from "react-icons/md";
 import axios from "axios";
+import PackageSkeleton from "@/components/Dashboard/Loader/PackageSkeleton";
 
 const Packages = () => {
   const [open, setOpen] = useState(false);
   const [packages, setPackages] = useState([]);
+  const [isLoading, setIsLoading] = useState(true);
 
   const [formData, setFormData] = useState({
     packageName: "",
@@ -44,10 +46,12 @@ const Packages = () => {
         if (response.status === 200) {
           console.log("reload", response.data);
           setPackages(response.data);
+          setIsLoading(false);
         }
       })
       .catch(function (error) {
         console.error("Error fetching post lists by pageId:", error);
+        setIsLoading(false);
       });
   };
 
@@ -168,7 +172,8 @@ const Packages = () => {
         </h2>
         <button
           onClick={() => setOpen(true)}
-          className="w-full sm:w-auto bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2 px-4 rounded-lg shadow-md flex items-center justify-center gap-2 transition-transform hover:scale-105">
+          className="w-full sm:w-auto bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2 px-4 rounded-lg shadow-md flex items-center justify-center gap-2 transition-transform hover:scale-105"
+        >
           <HiPlus className="w-5 h-5" />
           Create New Package
         </button>
@@ -178,65 +183,82 @@ const Packages = () => {
         <HiOutlineArchive className="w-6 h-6 mr-2 text-purple-500" />
         Existing Packages
       </h3>
-
-      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-1  lg:grid-cols-2  xl:grid-cols-3 gap-6">
-        {packages.length > 0 ? (
-          packages.map((pkg, index) => (
-            <div
-              key={index}
-              className="relative p-5 bg-white border rounded-xl shadow-lg transition-transform hover:scale-[1.02] overflow-hidden">
-              <div className="absolute top-0 left-0 right-0 h-2 bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500" />
-              <div className="flex justify-between items-center mt-2">
-                <p className="font-extrabold text-2xl text-gray-800">
-                  {pkg.packageName}
+      {isLoading ? (
+        <>
+          <PackageSkeleton />
+        </>
+      ) : (
+        <>
+          {" "}
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-1  lg:grid-cols-2  xl:grid-cols-3 gap-6">
+            {packages.length > 0 ? (
+              packages.map((pkg, index) => (
+                <div
+                  key={index}
+                  className="relative p-5 bg-white border rounded-xl shadow-lg transition-transform hover:scale-[1.02] overflow-hidden"
+                >
+                  <div className="absolute top-0 left-0 right-0 h-2 bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500" />
+                  <div className="flex justify-between items-center mt-2">
+                    <p className="font-extrabold text-2xl text-gray-800">
+                      {pkg.packageName}
+                    </p>
+                    <span
+                      className={`text-xs px-3 py-1 rounded-full font-semibold ${getBadgeColor(
+                        pkg.packageName
+                      )}`}
+                    >
+                      {pkg.packageName}
+                    </span>
+                  </div>
+                  <p className="text-sm text-gray-500 mb-4">
+                    {pkg.price} / month
+                  </p>
+                  <div className="mt-2 space-y-2">
+                    <Feature
+                      label="Auto reply limit"
+                      value={pkg.noOfAutoReply}
+                    />
+                    <Feature
+                      label="Negative feedback detection"
+                      value={pkg.isNegativeFeedback}
+                      isBoolean
+                    />
+                    <Feature
+                      label="Time-limited AI response"
+                      value={`${pkg.responseTime} sec`}
+                    />
+                    <Feature
+                      label="Analytics Dashboard"
+                      value={pkg.isAnalyticsDashboard}
+                      isBoolean
+                    />
+                    <Feature label="Page Connections" value={pkg.maxPages} />
+                    <Feature label="Report" value={pkg.isReport} isBoolean />
+                    <Feature
+                      label="Multi Admin"
+                      value={pkg.isMultiAdmin}
+                      isBoolean
+                    />
+                    <Feature
+                      label="Multi Platform"
+                      value={pkg.isMultiPlatform}
+                      isBoolean
+                    />
+                  </div>
+                </div>
+              ))
+            ) : (
+              <div className="col-span-full text-center text-gray-500 p-8 bg-gray-100 rounded-xl">
+                <FaRegSadTear className="w-12 h-12 mx-auto mb-4 text-gray-400" />
+                <p className="font-semibold text-lg">No packages yet!</p>
+                <p className="text-sm">
+                  Click "Create New Package" to add one.
                 </p>
-                <span
-                  className={`text-xs px-3 py-1 rounded-full font-semibold ${getBadgeColor(
-                    pkg.packageName
-                  )}`}>
-                  {pkg.packageName}
-                </span>
               </div>
-              <p className="text-sm text-gray-500 mb-4">{pkg.price} / month</p>
-              <div className="mt-2 space-y-2">
-                <Feature label="Auto reply limit" value={pkg.noOfAutoReply} />
-                <Feature
-                  label="Negative feedback detection"
-                  value={pkg.isNegativeFeedback}
-                  isBoolean
-                />
-                <Feature
-                  label="Time-limited AI response"
-                  value={`${pkg.responseTime} sec`}
-                />
-                <Feature
-                  label="Analytics Dashboard"
-                  value={pkg.isAnalyticsDashboard}
-                  isBoolean
-                />
-                <Feature label="Page Connections" value={pkg.maxPages} />
-                <Feature label="Report" value={pkg.isReport} isBoolean />
-                <Feature
-                  label="Multi Admin"
-                  value={pkg.isMultiAdmin}
-                  isBoolean
-                />
-                <Feature
-                  label="Multi Platform"
-                  value={pkg.isMultiPlatform}
-                  isBoolean
-                />
-              </div>
-            </div>
-          ))
-        ) : (
-          <div className="col-span-full text-center text-gray-500 p-8 bg-gray-100 rounded-xl">
-            <FaRegSadTear className="w-12 h-12 mx-auto mb-4 text-gray-400" />
-            <p className="font-semibold text-lg">No packages yet!</p>
-            <p className="text-sm">Click "Create New Package" to add one.</p>
+            )}
           </div>
-        )}
-      </div>
+        </>
+      )}
 
       {/* Modal */}
       {open && (
@@ -348,12 +370,14 @@ const Packages = () => {
                 <button
                   type="button"
                   onClick={() => setOpen(false)}
-                  className="bg-gray-200 hover:bg-gray-300 text-gray-800 font-bold py-2 px-4 rounded-lg">
+                  className="bg-gray-200 hover:bg-gray-300 text-gray-800 font-bold py-2 px-4 rounded-lg"
+                >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2 px-4 rounded-lg shadow-lg">
+                  className="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2 px-4 rounded-lg shadow-lg"
+                >
                   Save Package
                 </button>
               </div>

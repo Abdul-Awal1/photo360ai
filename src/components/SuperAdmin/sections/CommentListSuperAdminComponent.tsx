@@ -320,20 +320,23 @@ const CommentListSuperAdminComponent: React.FC<postData> = ({
         <div className="flex justify-end space-x-3">
           <button
             onClick={cancelDelete}
-            className="px-4 py-2 text-sm font-medium text-gray-700 bg-gray-200 rounded-md hover:bg-gray-300 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-500">
+            className="px-4 py-2 text-sm font-medium text-gray-700 bg-gray-200 rounded-md hover:bg-gray-300 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-500"
+          >
             Cancel
           </button>
           <button
             onClick={() => handleDeleteComment(commentId)}
             disabled={deleteLoading === commentId}
-            className="px-4 py-2 text-sm font-medium text-white bg-red-600 rounded-md hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500 disabled:opacity-50 disabled:cursor-not-allowed flex items-center">
+            className="px-4 py-2 text-sm font-medium text-white bg-red-600 rounded-md hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500 disabled:opacity-50 disabled:cursor-not-allowed flex items-center"
+          >
             {deleteLoading === commentId ? (
               <>
                 <svg
                   className="animate-spin -ml-1 mr-2 h-4 w-4 text-white"
                   xmlns="http://www.w3.org/2000/svg"
                   fill="none"
-                  viewBox="0 0 24 24">
+                  viewBox="0 0 24 24"
+                >
                   <circle
                     className="opacity-25"
                     cx="12"
@@ -392,7 +395,8 @@ const CommentListSuperAdminComponent: React.FC<postData> = ({
         comment.sentiment === "Negative"
           ? "border-red-300 bg-red-50"
           : "border-gray-200 bg-white"
-      }`}>
+      }`}
+    >
       <div className="flex justify-between items-start">
         <div>
           <p className="font-semibold text-gray-800">{comment.commentorName}</p>
@@ -407,7 +411,8 @@ const CommentListSuperAdminComponent: React.FC<postData> = ({
         <div className="mt-4 p-3 bg-indigo-50 border border-indigo-200 rounded-lg">
           <label
             htmlFor={`reply-${comment.commentId}`}
-            className="text-sm font-semibold text-indigo-800">
+            className="text-sm font-semibold text-indigo-800"
+          >
             Reply to {comment.commentorName}
           </label>
           <textarea
@@ -416,12 +421,14 @@ const CommentListSuperAdminComponent: React.FC<postData> = ({
             rows="3"
             placeholder="Write your reply..."
             value={replyText}
-            onChange={(e) => setReplyText(e.target.value)}></textarea>
+            onChange={(e) => setReplyText(e.target.value)}
+          ></textarea>
           <div className="mt-2 flex justify-end">
             <div className="mt-2 flex justify-end space-x-2">
               <button
                 onClick={() => handleCancelReply()}
-                className="bg-gray-500 text-white font-semibold py-2 px-4 rounded-md hover:bg-gray-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-500 transition duration-200 ease-in-out">
+                className="bg-gray-500 text-white font-semibold py-2 px-4 rounded-md hover:bg-gray-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-500 transition duration-200 ease-in-out"
+              >
                 Cancel
               </button>
               <button
@@ -429,14 +436,16 @@ const CommentListSuperAdminComponent: React.FC<postData> = ({
                 className="bg-indigo-600 text-white font-semibold py-2 px-4 rounded-md hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition duration-200 ease-in-out flex justify-center items-center"
                 disabled={
                   !replyText.trim() || aiReplySendLoading === comment.commentId
-                }>
+                }
+              >
                 {aiReplySendLoading === comment.commentId ? (
                   <>
                     <svg
                       className="animate-spin -ml-1 mr-1 h-4 w-4 text-white"
                       xmlns="http://www.w3.org/2000/svg"
                       fill="none"
-                      viewBox="0 0 24 24">
+                      viewBox="0 0 24 24"
+                    >
                       <circle
                         className="opacity-25"
                         cx="12"
@@ -464,12 +473,12 @@ const CommentListSuperAdminComponent: React.FC<postData> = ({
       <div className="mt-3 flex space-x-4 text-sm pt-2 border-t border-gray-100">
         {comment.sentiment === "Negative" ? (
           <>
-            <button
+            {/* <button
               onClick={() => handleAiReply(comment.commentId, index)}
               // onClick={() => setAiReplyLoading(!aiReplyLoading)}
               className="text-indigo-600 hover:underline flex items-center"
               disabled={aiReplyLoading === comment.commentId}>
-              {/* {aiReplyLoading === comment.commentId ? (
+              {aiReplyLoading === comment.commentId ? (
                 <>
                   <svg
                     className="animate-spin -ml-1 mr-3 h-5 w-5 text-indigo-500"
@@ -495,22 +504,24 @@ const CommentListSuperAdminComponent: React.FC<postData> = ({
                 </>
               ) : (
                 "Reply with AI"
-              )} */}
+              )}
               "Reply with AI"
-            </button>
+            </button> */}
             {/* <button className="text-gray-600 hover:underline">Hide</button> */}
-
+            {/* 
             <button
               className="text-red-600 hover:underline cursor-pointer flex items-center"
               onClick={() => confirmDelete(comment.commentId)}
-              disabled={deleteLoading === comment.commentId}>
+              disabled={deleteLoading === comment.commentId}
+            >
               {deleteLoading === comment.commentId ? (
                 <>
                   <svg
                     className="animate-spin -ml-1 mr-1 h-4 w-4 text-red-600"
                     xmlns="http://www.w3.org/2000/svg"
                     fill="none"
-                    viewBox="0 0 24 24">
+                    viewBox="0 0 24 24"
+                  >
                     <circle
                       className="opacity-25"
                       cx="12"
@@ -530,7 +541,7 @@ const CommentListSuperAdminComponent: React.FC<postData> = ({
               ) : (
                 "Delete"
               )}
-            </button>
+            </button> */}
           </>
         ) : (
           <></>
@@ -603,7 +614,8 @@ const CommentListSuperAdminComponent: React.FC<postData> = ({
             </h3>
             <button
               onClick={onClose}
-              className="text-gray-500 hover:text-gray-800 text-3xl leading-none">
+              className="text-gray-500 hover:text-gray-800 text-3xl leading-none"
+            >
               &times;
             </button>
           </div>
@@ -612,7 +624,8 @@ const CommentListSuperAdminComponent: React.FC<postData> = ({
             <div className="mb-6">
               <label
                 htmlFor="description"
-                className="block text-sm font-semibold text-gray-700 mb-2">
+                className="block text-sm font-semibold text-gray-700 mb-2"
+              >
                 Description
               </label>
               <textarea
@@ -621,7 +634,8 @@ const CommentListSuperAdminComponent: React.FC<postData> = ({
                 rows="4"
                 placeholder="Manage your post caption and also add caption or hide caption from the Facebook like this."
                 value={description}
-                onChange={(e) => setDescription(e.target.value)}></textarea>
+                onChange={(e) => setDescription(e.target.value)}
+              ></textarea>
             </div>
 
             {/* Question Answer Section */}
@@ -633,11 +647,13 @@ const CommentListSuperAdminComponent: React.FC<postData> = ({
                 {qaPairs.map((pair, index) => (
                   <div
                     key={pair.id}
-                    className="p-4 bg-gray-50 rounded-lg border border-gray-200 relative">
+                    className="p-4 bg-gray-50 rounded-lg border border-gray-200 relative"
+                  >
                     <button
                       onClick={() => handleRemoveQaPair(pair.id)}
                       className="absolute top-2 right-2 text-red-500 hover:text-red-700"
-                      title="Remove Q&A">
+                      title="Remove Q&A"
+                    >
                       <FiTrash2 size={18} />
                     </button>
                     <div className="mb-2">
@@ -665,7 +681,8 @@ const CommentListSuperAdminComponent: React.FC<postData> = ({
                         value={pair.answer}
                         onChange={(e) =>
                           handleQaChange(pair.id, "answer", e.target.value)
-                        }></textarea>
+                        }
+                      ></textarea>
                     </div>
                   </div>
                 ))}
@@ -673,7 +690,8 @@ const CommentListSuperAdminComponent: React.FC<postData> = ({
               <button
                 onClick={handleAddQaPair}
                 disabled={qaPairs.length >= 10}
-                className="mt-4 flex items-center gap-2 text-indigo-600 hover:text-indigo-800 font-medium py-2 px-4 rounded-md border-2 border-dashed border-indigo-400 hover:bg-indigo-50 transition disabled:opacity-50 disabled:cursor-not-allowed">
+                className="mt-4 flex items-center gap-2 text-indigo-600 hover:text-indigo-800 font-medium py-2 px-4 rounded-md border-2 border-dashed border-indigo-400 hover:bg-indigo-50 transition disabled:opacity-50 disabled:cursor-not-allowed"
+              >
                 <FiPlus />
                 Question Answer
               </button>
@@ -682,12 +700,14 @@ const CommentListSuperAdminComponent: React.FC<postData> = ({
           <div className="flex justify-end space-x-3 mt-6 pt-4 border-t">
             <button
               onClick={onClose}
-              className="px-4 py-2 text-sm font-medium text-gray-700 bg-gray-200 rounded-md hover:bg-gray-300 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-500">
+              className="px-4 py-2 text-sm font-medium text-gray-700 bg-gray-200 rounded-md hover:bg-gray-300 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-500"
+            >
               Cancel
             </button>
             <button
               onClick={handleSave}
-              className="px-6 py-2 text-sm font-medium text-white bg-indigo-600 rounded-md hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+              className="px-6 py-2 text-sm font-medium text-white bg-indigo-600 rounded-md hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500"
+            >
               Save
             </button>
           </div>
@@ -702,18 +722,21 @@ const CommentListSuperAdminComponent: React.FC<postData> = ({
     <div className="p-6 bg-white rounded-lg shadow-md">
       <button
         onClick={onBack}
-        className="flex items-center text-indigo-600 hover:text-indigo-800 font-semibold mb-6 group">
+        className="flex items-center text-indigo-600 hover:text-indigo-800 font-semibold mb-6 group"
+      >
         <svg
           className="w-5 h-5 mr-2 transition-transform group-hover:-translate-x-1"
           fill="none"
           stroke="currentColor"
           viewBox="0 0 24 24"
-          xmlns="http://www.w3.org/2000/svg">
+          xmlns="http://www.w3.org/2000/svg"
+        >
           <path
             strokeLinecap="round"
             strokeLinejoin="round"
             strokeWidth="2"
-            d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+            d="M10 19l-7-7m0 0l7-7m-7 7h18"
+          ></path>
         </svg>
         Back to Posts
       </button>
@@ -723,7 +746,8 @@ const CommentListSuperAdminComponent: React.FC<postData> = ({
         </h2>
         <button
           onClick={handleRefresh}
-          className="flex items-center gap-2 bg-gray-100 hover:bg-gray-200 text-gray-700 font-medium py-1.5 px-4 rounded-md shadow-sm transition">
+          className="flex items-center gap-2 bg-gray-100 hover:bg-gray-200 text-gray-700 font-medium py-1.5 px-4 rounded-md shadow-sm transition"
+        >
           <FiRefreshCw className="h-5 w-5" />
           Refresh
         </button>
@@ -759,7 +783,8 @@ const CommentListSuperAdminComponent: React.FC<postData> = ({
                   activeTab === "positive"
                     ? "border-indigo-500 text-indigo-600"
                     : "border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300"
-                } whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm`}>
+                } whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm`}
+              >
                 Positive Comments({positiveComments.length})
               </button>
               <button
@@ -768,7 +793,8 @@ const CommentListSuperAdminComponent: React.FC<postData> = ({
                   activeTab === "negative"
                     ? "border-red-500 text-red-600"
                     : "border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300"
-                } whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm`}>
+                } whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm`}
+              >
                 Negative Comments({negativeComments.length})
               </button>
             </nav>
@@ -798,7 +824,8 @@ const CommentListSuperAdminComponent: React.FC<postData> = ({
                 <button
                   onClick={() => paginate(currentPage - 1)}
                   disabled={currentPage === 1}
-                  className="px-3 py-1 text-sm font-medium text-gray-600 bg-white border border-gray-300 rounded-l-md hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed">
+                  className="px-3 py-1 text-sm font-medium text-gray-600 bg-white border border-gray-300 rounded-l-md hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed"
+                >
                   Previous
                 </button>
                 {Array.from({ length: totalPages }, (_, i) => i + 1)
@@ -820,7 +847,8 @@ const CommentListSuperAdminComponent: React.FC<postData> = ({
                     item === "ellipsis" ? (
                       <span
                         key={`ellipsis-${index}`}
-                        className="px-2 text-sm text-gray-600">
+                        className="px-2 text-sm text-gray-600"
+                      >
                         ...
                       </span>
                     ) : (
@@ -831,7 +859,8 @@ const CommentListSuperAdminComponent: React.FC<postData> = ({
                           currentPage === item
                             ? "bg-indigo-600 text-white border-indigo-600"
                             : "bg-white text-gray-600 border-gray-300 hover:bg-gray-50"
-                        }`}>
+                        }`}
+                      >
                         {item}
                       </button>
                     )
@@ -839,7 +868,8 @@ const CommentListSuperAdminComponent: React.FC<postData> = ({
                 <button
                   onClick={() => paginate(currentPage + 1)}
                   disabled={currentPage === totalPages}
-                  className="px-3 py-1 text-sm font-medium text-gray-600 bg-white border border-gray-300 rounded-r-md hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed">
+                  className="px-3 py-1 text-sm font-medium text-gray-600 bg-white border border-gray-300 rounded-r-md hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed"
+                >
                   Next
                 </button>
               </div>
