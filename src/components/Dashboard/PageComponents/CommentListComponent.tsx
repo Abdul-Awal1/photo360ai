@@ -503,9 +503,9 @@ const CommentListComponent: React.FC<postData> = ({ post, onBack }) => {
                   Generating...
                 </>
               ) : (
-                "Reply with AI"
+                   "Reply Manually"
               )} */}
-              "Reply with AI"
+              "Reply Manually"
             </button>
             {/* <button className="text-gray-600 hover:underline">Hide</button> */}
 

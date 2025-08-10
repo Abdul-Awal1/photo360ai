@@ -1,5 +1,5 @@
 "use client";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Eye, Reply } from "lucide-react";
 
 interface ContactMessage {
@@ -36,6 +36,8 @@ const ContactUsModeration: React.FC = () => {
     null
   );
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [isLoading, setIsLoading] = useState(true);
+  const [initialContactList, setInitialContactList] = useState([]);
 
   const handleView = (contact: ContactMessage) => {
     setSelectedContact(contact);
@@ -53,6 +55,42 @@ const ContactUsModeration: React.FC = () => {
     setIsModalOpen(false);
   };
 
+  useEffect(() => {
+    getSuperAdminContactList();
+  }, []);
+
+  const getSuperAdminContactList = async () => {
+    // Build URL with query parameters
+    const url = new URL(
+      `${process.env.NEXT_PUBLIC_BACKEND_SERVER}/api/v1/contact-us/get-all-contact-us-messages`
+    );
+    try {
+      const response = await fetch(url.toString(), {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        credentials: "include", // correct placement
+        // No body in GET requests
+      });
+
+      if (!response.ok) {
+        setIsLoading(false);
+        throw new Error(`HTTP error! status: ${response.status}`);
+      }
+
+      const data = await response.json();
+      console.log("User List", data);
+      // setInitialUserList(data?.data);
+      setInitialContactList(data?.data);
+      setIsLoading(false);
+      // setCurrentPage(1);
+    } catch (error) {
+      setIsLoading(false);
+      // console.error("Error fetching post lists by pageId:", error);
+    }
+  };
+
   return (
     <div className="p-6 bg-white shadow rounded-lg">
       <h2 className="text-2xl font-bold text-gray-800 mb-4">Get in Touch</h2>
@@ -62,6 +100,7 @@ const ContactUsModeration: React.FC = () => {
             <tr>
               <th className="px-4 py-3 font-medium text-gray-600">Email</th>
               <th className="px-4 py-3 font-medium text-gray-600">Username</th>
+              <th className="px-4 py-3 font-medium text-gray-600">Subject</th>
               <th className="px-4 py-3 font-medium text-gray-600">Status</th>
               <th className="px-4 py-3 font-medium text-gray-600">Actions</th>
             </tr>
@@ -74,6 +113,8 @@ const ContactUsModeration: React.FC = () => {
               >
                 <td className="px-4 py-2">{contact.email}</td>
                 <td className="px-4 py-2">{contact.username}</td>
+                <td className="px-4 py-2">{contact.subject}</td>
+
                 <td className="px-4 py-2">
                   <span
                     className={`px-2 py-1 text-xs rounded-full font-semibold ${
