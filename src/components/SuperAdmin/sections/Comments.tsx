@@ -6,7 +6,7 @@ import { FiEye } from "react-icons/fi"; // Using react-icons for the View icon
 import "react-toastify/dist/ReactToastify.css";
 
 const Comments = () => {
-  const [comments, setComments] = useState();
+  const [comments, setComments] = useState([]);
   const [selectedComment, setSelectedComment] = useState(null);
 
   const getCommentLists = async () => {
@@ -106,10 +106,10 @@ const Comments = () => {
           <tbody>
             {comments.map((comment) => (
               <tr
-                key={comment.id}
+                key={comment?.id}
                 className="border-b border-gray-200 last:border-b-0 hover:bg-gray-50">
                 <td className="py-3 px-4 text-sm text-gray-800 font-medium">
-                  {comment.pageName}
+                  {comment?.pageName}
                 </td>
                 {/* <td className="py-3 px-4 text-sm text-gray-600 truncate max-w-xs">
                   {comment.post.length > 50
