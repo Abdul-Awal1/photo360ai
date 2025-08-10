@@ -30,12 +30,12 @@ const Pages = () => {
       }
 
       const data = await response.json();
-      console.log("pages............", data);
+      console.log("pages............", data.data);
       if (data.status === 410) {
         localStorage.clear();
         window.location.replace("/auth/signin");
       } else {
-        setPages(data?.pageList); // Uncomment if needed
+        setPages(data.data.pageList); // Uncomment if needed
         // setIsLoading(false);
         // setIsLoading2(false);
       }
