@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { FiLogOut } from "react-icons/fi";
 import {
   RiDashboardLine,
@@ -36,6 +36,7 @@ const DashboardLayout: React.FC<DashboardLayoutProps> = ({
   setActiveSection,
 }) => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
 
   const navItems = [
     {
@@ -112,96 +113,156 @@ const DashboardLayout: React.FC<DashboardLayoutProps> = ({
     },
   ];
 
+  // const handleLogout = () => {
+  //   window.location.href = "/auth/superadmin/signin";
+  // };
+
   const handleLogout = () => {
-    window.location.href = "/auth/superadmin/signin";
+    setIsLoading(true);
+    fetch(
+      `${process.env.NEXT_PUBLIC_BACKEND_SERVER}/api/v1/super-admin/logout`,
+      {
+        method: "POST",
+        credentials: "include", // correct placement
+        headers: {
+          "Content-Type": "application/json",
+        },
+        // body: JSON.stringify({ email: fb_user_email }), // body must be a JSON string
+      }
+    )
+      .then((response) => {
+        if (!response.ok) {
+          setIsLoading(false);
+          throw new Error(`HTTP error! status: ${response.status}`);
+        }
+        return response.json();
+      })
+      .then((data) => {
+        setIsLoading(false);
+        localStorage.clear();
+        window.location.replace("/auth/superadmin/signin");
+      })
+      .catch((error) => {
+        // console.error("Error:", error);
+        setIsLoading(false);
+      });
   };
 
-  return (
-    <div className="h-screen bg-slate-100 font-sans text-gray-900 flex overflow-hidden">
-      {/* Overlay */}
-      {isMobileMenuOpen && (
-        <div
-          className="fixed inset-0 bg-black/50 z-40 md:hidden"
-          onClick={() => setIsMobileMenuOpen(false)}
-        />
-      )}
+  const [userName, setUserName] = useState(false);
+  const [userEmail, setUserEmail] = useState(false);
 
-      {/* Sidebar */}
-      <div
-        className={`fixed inset-y-0 left-0 z-50 w-72 bg-slate-900 text-slate-200 p-5 flex flex-col transform transition-transform duration-300 ease-in-out
+  useEffect(() => {
+    const user_email = localStorage.getItem("user_email") || "";
+    const user_name = localStorage.getItem("user_name") || "";
+    if (user_name) {
+      setUserName(user_name);
+    }
+    if (user_email) {
+      setUserEmail(user_email);
+    }
+  }, []);
+  const FullPageLoader = () => (
+    <div className="fixed top-0 left-0 w-full h-1 bg-indigo-100 z-[9999]">
+      <div className="relative w-full h-full overflow-hidden">
+        <div className="loader-bar"></div>
+      </div>
+    </div>
+  );
+  return (
+    <>
+      {isLoading ? (
+        <>
+          <FullPageLoader />
+        </>
+      ) : (
+        <></>
+      )}
+      <div className="h-screen bg-slate-100 font-sans text-gray-900 flex overflow-hidden">
+        {/* Overlay */}
+        {isMobileMenuOpen && (
+          <div
+            className="fixed inset-0 bg-black/50 z-40 md:hidden"
+            onClick={() => setIsMobileMenuOpen(false)}
+          />
+        )}
+
+        {/* Sidebar */}
+        <div
+          className={`fixed inset-y-0 left-0 z-50 w-72 bg-slate-900 text-slate-200 p-5 flex flex-col transform transition-transform duration-300 ease-in-out
   flex-shrink-0 shadow-2xl rounded-r-xl overflow-y-auto ${
     isMobileMenuOpen ? "translate-x-0" : "-translate-x-full"
   } md:relative md:translate-x-0 md:z-0`}
-      >
-        <div className="flex items-center justify-between mb-2">
-          <div className="flex items-center">
-            <RiUserSettingsLine className="w-8 h-8 text-sky-400 mr-3" />
-            <div className="flex flex-col ">
-              <span className="text-2xl font-bold">Abdul Awal</span>
-              <span className="text-sm font-semibold border-b border-gray-700 pb-2">
-                awalabdul.aiub@gmail.com
-              </span>
+        >
+          <div className="flex items-center justify-between mb-2">
+            <div className="flex items-center">
+              <RiUserSettingsLine className="w-8 h-8 text-sky-400 mr-3" />
+              <div className="flex flex-col ">
+                <span className="text-2xl font-bold"> {userName}</span>
+                <span className="text-sm font-semibold border-b border-gray-700 pb-2">
+                  {userEmail}
+                </span>
+              </div>
             </div>
-          </div>
-          <button
-            className="absolute top-2 right-2 md:hidden"
-            onClick={() => setIsMobileMenuOpen(false)}
-          >
-            <RiCloseLine className="w-6 h-6 text-white" />
-          </button>
-        </div>
-
-        <nav className="flex-grow space-y-2">
-          {navItems.map((item) => (
             <button
-              key={item.section}
-              onClick={() => {
-                setActiveSection(item.section);
-                setIsMobileMenuOpen(false);
-              }}
-              className={`w-full text-left py-3 px-4 rounded-lg flex items-center transition duration-150
+              className="absolute top-2 right-2 md:hidden"
+              onClick={() => setIsMobileMenuOpen(false)}
+            >
+              <RiCloseLine className="w-6 h-6 text-white" />
+            </button>
+          </div>
+
+          <nav className="flex-grow space-y-2">
+            {navItems.map((item) => (
+              <button
+                key={item.section}
+                onClick={() => {
+                  setActiveSection(item.section);
+                  setIsMobileMenuOpen(false);
+                }}
+                className={`w-full text-left py-3 px-4 rounded-lg flex items-center transition duration-150
               ${
                 activeSection === item.section
                   ? "bg-sky-600 text-white shadow"
                   : "hover:bg-slate-700 hover:text-white text-slate-300"
               }`}
-            >
-              {item.icon}
-              {item.name}
-            </button>
-          ))}
-        </nav>
+              >
+                {item.icon}
+                {item.name}
+              </button>
+            ))}
+          </nav>
 
-        <div className="mt-auto space-y-4">
-          <button
-            onClick={handleLogout}
-            className="w-full py-3 px-4 font-semibold rounded-lg flex items-center justify-center transition bg-gradient-to-r from-sky-500 to-indigo-600 text-white hover:shadow-lg hover:scale-105 mt-[20px]"
-          >
-            <FiLogOut className="w-5 h-5 mr-2" />
-            Logout
-          </button>
-          <div className="pt-4 border-t border-slate-700 text-sm text-slate-400">
-            <p>&copy; 2025 Superadmin </p>
+          <div className="mt-auto space-y-4">
+            <button
+              onClick={handleLogout}
+              className="w-full py-3 px-4 font-semibold rounded-lg flex items-center justify-center transition bg-gradient-to-r from-sky-500 to-indigo-600 text-white hover:shadow-lg hover:scale-105 mt-[20px]"
+            >
+              <FiLogOut className="w-5 h-5 mr-2" />
+              Logout
+            </button>
+            <div className="pt-4 border-t border-slate-700 text-sm text-slate-400">
+              <p>&copy; 2025 Superadmin </p>
+            </div>
           </div>
         </div>
+
+        {/* Main Content */}
+        <main className="flex-1 p-6 md:p-8 overflow-y-auto">
+          {/* Mobile Topbar */}
+          <div className="md:hidden flex items-center justify-between mb-4">
+            <span className="text-2xl font-bold">Abdul Awal</span>
+            <button
+              onClick={() => setIsMobileMenuOpen(true)}
+              className="text-gray-600 hover:text-sky-600"
+            >
+              <RiMenuLine className="w-6 h-6" />
+            </button>
+          </div>
+
+          {children}
+        </main>
       </div>
-
-      {/* Main Content */}
-      <main className="flex-1 p-6 md:p-8 overflow-y-auto">
-        {/* Mobile Topbar */}
-        <div className="md:hidden flex items-center justify-between mb-4">
-          <span className="text-2xl font-bold">Abdul Awal</span>
-          <button
-            onClick={() => setIsMobileMenuOpen(true)}
-            className="text-gray-600 hover:text-sky-600"
-          >
-            <RiMenuLine className="w-6 h-6" />
-          </button>
-        </div>
-
-        {children}
-      </main>
-    </div>
+    </>
   );
 };
 

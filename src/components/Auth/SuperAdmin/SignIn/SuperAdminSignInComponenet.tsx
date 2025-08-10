@@ -34,6 +34,8 @@ const SuperAdminSignIn: React.FC = () => {
       );
       console.log("reload", response.data);
       if (response.status === 200) {
+        localStorage.setItem("user_email", response?.data?.data?.email);
+        localStorage.setItem("user_name", response?.data?.data?.name);
         router.push("/superadmin");
       }
     } catch (error) {
