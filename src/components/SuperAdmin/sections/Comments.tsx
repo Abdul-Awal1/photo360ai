@@ -1,35 +1,54 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { ToastContainer } from "react-toastify";
 import { FiEye } from "react-icons/fi"; // Using react-icons for the View icon
 import "react-toastify/dist/ReactToastify.css";
 
-const initialComments = [
-  {
-    id: 1,
-    pageName: "Tech Savvy",
-    post: "Exploring the latest smartphone features...",
-    comment: "I love the camera improvements!",
-  },
-  {
-    id: 2,
-    pageName: "Health Tips BD",
-    post: "5 ways to improve your mental health",
-    comment: "Great tips, especially meditation.",
-  },
-  {
-    id: 3,
-    pageName: "Travel Diaries",
-    post: "Hidden beaches you must visit",
-    comment: "Can't wait to visit these places!",
-  },
-];
-
 const Comments = () => {
-  const [comments, setComments] = useState(initialComments);
+  const [comments, setComments] = useState();
   const [selectedComment, setSelectedComment] = useState(null);
 
+  const getCommentLists = async () => {
+    //  setIsLoading(true);
+    const url = new URL(
+      `${process.env.NEXT_PUBLIC_BACKEND_SERVER}/api/v1/pages/get-comments-by-superadmin`
+    );
+    try {
+      const response = await fetch(url.toString(), {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        credentials: "include", // correct placement
+      });
+
+      if (!response.ok) {
+        // setIsLoading2(false);
+        // setIsLoading(false);
+        throw new Error(`HTTP error! status: ${response.status}`);
+      }
+
+      const data = await response.json();
+      console.log("comments............", data.data);
+      if (data.status === 410) {
+        localStorage.clear();
+        window.location.replace("/auth/signin");
+      } else {
+        setComments(data.data.commentList); // Uncomment if needed
+        // setIsLoading(false);
+        // setIsLoading2(false);
+      }
+    } catch (error) {
+      // setIsLoading(false);
+      // setIsLoading2(false);
+      console.error("Error fetching post lists by pageId:", error);
+    }
+  };
+
+  useEffect(() => {
+    getCommentLists();
+  }, []);
   const openComment = (comment) => {
     setSelectedComment(comment);
   };
@@ -55,8 +74,7 @@ const Comments = () => {
         <button
           onClick={closeModal}
           className="absolute top-2 right-2 text-gray-500 hover:text-gray-800"
-          aria-label="Close modal"
-        >
+          aria-label="Close modal">
           &#10005;
         </button>
       </div>
@@ -89,8 +107,7 @@ const Comments = () => {
             {comments.map((comment) => (
               <tr
                 key={comment.id}
-                className="border-b border-gray-200 last:border-b-0 hover:bg-gray-50"
-              >
+                className="border-b border-gray-200 last:border-b-0 hover:bg-gray-50">
                 <td className="py-3 px-4 text-sm text-gray-800 font-medium">
                   {comment.pageName}
                 </td>
@@ -107,8 +124,7 @@ const Comments = () => {
                 <td className="py-3 px-4 text-sm">
                   <button
                     onClick={() => openComment(comment)}
-                    className="flex items-center text-blue-600 hover:text-blue-800 font-medium px-3 py-1 rounded-lg bg-blue-100 hover:bg-blue-200"
-                  >
+                    className="flex items-center text-blue-600 hover:text-blue-800 font-medium px-3 py-1 rounded-lg bg-blue-100 hover:bg-blue-200">
                     <FiEye className="mr-1" /> View
                   </button>
                 </td>

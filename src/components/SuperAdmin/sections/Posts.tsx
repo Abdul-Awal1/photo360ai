@@ -5,27 +5,6 @@ import { FiEye } from "react-icons/fi";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 
-const initialPosts = [
-  {
-    id: 1,
-    pageName: "Tech Savvy",
-    content:
-      "Discover the top 5 gadgets that will change your workflow in 2025...",
-  },
-  {
-    id: 2,
-    pageName: "Health Tips BD",
-    content:
-      "10 Proven methods to boost immunity during monsoon. Start today and see the difference...",
-  },
-  {
-    id: 3,
-    pageName: "Travel Diaries",
-    content:
-      "Top 7 hidden gems in Southeast Asia you must visit before 2026...",
-  },
-];
-
 const Posts = () => {
   const [posts, setPosts] = useState([]);
   const [selectedPost, setSelectedPost] = useState(null);
