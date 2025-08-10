@@ -46,7 +46,7 @@ const OverviewDashboard: React.FC<OverviewDashboardProps> = ({
   const getSuperAdminDashboardData = async () => {
     // console.log("reload1", "test1");
     fetch(
-      `${process.env.NEXT_PUBLIC_BACKEND_SERVER}//api/v1/super-admin/overview-data`,
+      `${process.env.NEXT_PUBLIC_BACKEND_SERVER}/api/v1/super-admin/overview-data`,
       {
         method: "POST",
         credentials: "include", // correct placement

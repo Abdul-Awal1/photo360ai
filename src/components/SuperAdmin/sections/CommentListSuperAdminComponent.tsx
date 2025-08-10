@@ -464,12 +464,12 @@ const CommentListSuperAdminComponent: React.FC<postData> = ({
       <div className="mt-3 flex space-x-4 text-sm pt-2 border-t border-gray-100">
         {comment.sentiment === "Negative" ? (
           <>
-            <button
+            {/* <button
               onClick={() => handleAiReply(comment.commentId, index)}
               // onClick={() => setAiReplyLoading(!aiReplyLoading)}
               className="text-indigo-600 hover:underline flex items-center"
               disabled={aiReplyLoading === comment.commentId}>
-              {/* {aiReplyLoading === comment.commentId ? (
+              {aiReplyLoading === comment.commentId ? (
                 <>
                   <svg
                     className="animate-spin -ml-1 mr-3 h-5 w-5 text-indigo-500"
@@ -495,11 +495,11 @@ const CommentListSuperAdminComponent: React.FC<postData> = ({
                 </>
               ) : (
                 "Reply with AI"
-              )} */}
+              )}
               "Reply with AI"
-            </button>
+            </button> */}
             {/* <button className="text-gray-600 hover:underline">Hide</button> */}
-
+            {/* 
             <button
               className="text-red-600 hover:underline cursor-pointer flex items-center"
               onClick={() => confirmDelete(comment.commentId)}
@@ -530,7 +530,7 @@ const CommentListSuperAdminComponent: React.FC<postData> = ({
               ) : (
                 "Delete"
               )}
-            </button>
+            </button> */}
           </>
         ) : (
           <></>
