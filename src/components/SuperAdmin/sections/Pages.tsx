@@ -1,26 +1,54 @@
 "use client";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { toast, ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 
-const initialPages = [
-  { id: 1, name: "Tech Savvy", isConnected: true },
-  { id: 2, name: "Health Tips BD", isConnected: false },
-  { id: 3, name: "Travel Diaries", isConnected: true },
-];
-
 const Pages = () => {
-  const [pages, setPages] = useState(initialPages);
+  const [pages, setPages] = useState([]);
   const [disConnectingPageId, setDisConnectingPageId] = useState(null);
   const [confirmDisConnectingPage, setConfirmDisConnectingPage] =
     useState(null);
 
-  const handleConnect = (id) => {
-    setPages((prev) =>
-      prev.map((p) => (p.id === id ? { ...p, isConnected: true } : p))
+  const getPageListsByUserEmail = async () => {
+    //  setIsLoading(true);
+    const url = new URL(
+      `${process.env.NEXT_PUBLIC_BACKEND_SERVER}/api/v1/pages/get-pages-by-superadmin`
     );
-    toast.success("Page connected successfully!");
+    try {
+      const response = await fetch(url.toString(), {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        credentials: "include", // correct placement
+      });
+
+      if (!response.ok) {
+        // setIsLoading2(false);
+        // setIsLoading(false);
+        throw new Error(`HTTP error! status: ${response.status}`);
+      }
+
+      const data = await response.json();
+      console.log("pages............", data.pages);
+      if (data.status === 410) {
+        localStorage.clear();
+        window.location.replace("/auth/signin");
+      } else {
+        setPages(data?.pageList); // Uncomment if needed
+        // setIsLoading(false);
+        // setIsLoading2(false);
+      }
+    } catch (error) {
+      // setIsLoading(false);
+      // setIsLoading2(false);
+      console.error("Error fetching post lists by pageId:", error);
+    }
   };
+
+  useEffect(() => {
+    getPageListsByUserEmail();
+  }, []);
 
   const handleDisconnect = (id) => {
     setConfirmDisConnectingPage(id);
@@ -48,23 +76,20 @@ const Pages = () => {
         <div className="flex justify-end space-x-3">
           <button
             onClick={cancelDelete}
-            className="px-4 py-2 text-sm font-medium text-gray-700 bg-gray-200 rounded-md hover:bg-gray-300"
-          >
+            className="px-4 py-2 text-sm font-medium text-gray-700 bg-gray-200 rounded-md hover:bg-gray-300">
             Cancel
           </button>
           <button
             onClick={() => handleDisconnect(pageId)}
             disabled={confirmDisConnectingPage === pageId}
-            className="px-4 py-2 text-sm font-medium text-white bg-red-600 rounded-md hover:bg-red-700 disabled:opacity-50 disabled:cursor-not-allowed flex items-center"
-          >
+            className="px-4 py-2 text-sm font-medium text-white bg-red-600 rounded-md hover:bg-red-700 disabled:opacity-50 disabled:cursor-not-allowed flex items-center">
             {confirmDisConnectingPage === pageId ? (
               <>
                 <svg
                   className="animate-spin -ml-1 mr-2 h-4 w-4 text-white"
                   xmlns="http://www.w3.org/2000/svg"
                   fill="none"
-                  viewBox="0 0 24 24"
-                >
+                  viewBox="0 0 24 24">
                   <circle
                     className="opacity-25"
                     cx="12"
@@ -113,8 +138,7 @@ const Pages = () => {
             {pages.map((page) => (
               <tr
                 key={page.id}
-                className="border-b border-gray-200 last:border-b-0 hover:bg-gray-50"
-              >
+                className="border-b border-gray-200 last:border-b-0 hover:bg-gray-50">
                 <td className="py-3 px-4 text-sm text-gray-800 font-medium">
                   {page.name}
                 </td>
@@ -124,8 +148,7 @@ const Pages = () => {
                       page.isConnected
                         ? "bg-green-100 text-green-800"
                         : "bg-red-100 text-red-800"
-                    }`}
-                  >
+                    }`}>
                     {page.isConnected ? "Active" : "Inactive"}
                   </span>
                 </td>
@@ -133,15 +156,13 @@ const Pages = () => {
                   {page.isConnected ? (
                     <button
                       onClick={() => setDisConnectingPageId(page.id)}
-                      className="text-red-600 hover:text-red-800 text-sm font-medium px-3 py-1 rounded-lg bg-red-100 hover:bg-red-200"
-                    >
+                      className="text-red-600 hover:text-red-800 text-sm font-medium px-3 py-1 rounded-lg bg-red-100 hover:bg-red-200">
                       Disable
                     </button>
                   ) : (
                     <button
                       onClick={() => handleConnect(page.id)}
-                      className="text-green-600 hover:text-green-800 text-sm font-medium px-3 py-1 rounded-lg bg-green-100 hover:bg-green-200"
-                    >
+                      className="text-green-600 hover:text-green-800 text-sm font-medium px-3 py-1 rounded-lg bg-green-100 hover:bg-green-200">
                       Enable
                     </button>
                   )}
