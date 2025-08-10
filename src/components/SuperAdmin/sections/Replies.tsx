@@ -119,7 +119,7 @@ const Replies = () => {
                 <td className="py-3 px-4 text-sm text-gray-800 font-medium">
                   {reply.pageName}
                 </td>
-                <td className="py-3 px-4 text-sm text-gray-600 truncate max-w-xs">
+                {/* <td className="py-3 px-4 text-sm text-gray-600 truncate max-w-xs">
                   {reply.post.length > 50
                     ? reply.post.slice(0, 50) + "..."
                     : reply.post}
@@ -133,7 +133,7 @@ const Replies = () => {
                   {reply.reply.length > 50
                     ? reply.reply.slice(0, 50) + "..."
                     : reply.reply}
-                </td>
+                </td> */}
                 <td className="py-3 px-4 text-sm">
                   <button
                     onClick={() => openReply(reply)}

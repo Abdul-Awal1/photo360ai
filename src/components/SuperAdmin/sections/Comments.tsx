@@ -111,7 +111,7 @@ const Comments = () => {
                 <td className="py-3 px-4 text-sm text-gray-800 font-medium">
                   {comment.pageName}
                 </td>
-                <td className="py-3 px-4 text-sm text-gray-600 truncate max-w-xs">
+                {/* <td className="py-3 px-4 text-sm text-gray-600 truncate max-w-xs">
                   {comment.post.length > 50
                     ? comment.post.slice(0, 50) + "..."
                     : comment.post}
@@ -120,7 +120,7 @@ const Comments = () => {
                   {comment.comment.length > 50
                     ? comment.comment.slice(0, 50) + "..."
                     : comment.comment}
-                </td>
+                </td> */}
                 <td className="py-3 px-4 text-sm">
                   <button
                     onClick={() => openComment(comment)}
