@@ -30,7 +30,7 @@ const Pages = () => {
       }
 
       const data = await response.json();
-      console.log("pages............", data.pages);
+      console.log("pages............", data);
       if (data.status === 410) {
         localStorage.clear();
         window.location.replace("/auth/signin");
