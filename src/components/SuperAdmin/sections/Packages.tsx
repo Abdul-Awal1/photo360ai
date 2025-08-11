@@ -363,7 +363,7 @@ const Packages = () => {
                   <label className="relative inline-flex items-center cursor-pointer">
                     <input
                       type="checkbox"
-                      name="Package Type (Paid)"
+                      name="packageType"
                       checked={formData["packageType"]}
                       onChange={handleChange}
                       className="sr-only peer"
