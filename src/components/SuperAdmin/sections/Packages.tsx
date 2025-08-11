@@ -29,6 +29,7 @@ const Packages = () => {
     isReport: false,
     isMultiAdmin: false,
     isMultiPlatform: false,
+    packageType: false,
     maxPages: "",
   });
   useEffect(() => {
@@ -71,6 +72,7 @@ const Packages = () => {
       responseTime: Number(formData.responseTime),
       maxPages: Number(formData.maxPages),
       price: Number(formData.price),
+      packageType: formData.packageType ? "paid" : "free",
     };
     const url = `${process.env.NEXT_PUBLIC_BACKEND_SERVER}/api/v1/subscription-plans/create-package`;
 
@@ -101,6 +103,7 @@ const Packages = () => {
       isReport: false,
       isMultiAdmin: false,
       isMultiPlatform: false,
+      packageType: false,
       maxPages: "",
     });
     setOpen(false);
@@ -172,8 +175,7 @@ const Packages = () => {
         </h2>
         <button
           onClick={() => setOpen(true)}
-          className="w-full sm:w-auto bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2 px-4 rounded-lg shadow-md flex items-center justify-center gap-2 transition-transform hover:scale-105"
-        >
+          className="w-full sm:w-auto bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2 px-4 rounded-lg shadow-md flex items-center justify-center gap-2 transition-transform hover:scale-105">
           <HiPlus className="w-5 h-5" />
           Create New Package
         </button>
@@ -189,14 +191,12 @@ const Packages = () => {
         </>
       ) : (
         <>
-          {" "}
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-1  lg:grid-cols-2  xl:grid-cols-3 gap-6">
             {packages.length > 0 ? (
               packages.map((pkg, index) => (
                 <div
                   key={index}
-                  className="relative p-5 bg-white border rounded-xl shadow-lg transition-transform hover:scale-[1.02] overflow-hidden"
-                >
+                  className="relative p-5 bg-white border rounded-xl shadow-lg transition-transform hover:scale-[1.02] overflow-hidden">
                   <div className="absolute top-0 left-0 right-0 h-2 bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500" />
                   <div className="flex justify-between items-center mt-2">
                     <p className="font-extrabold text-2xl text-gray-800">
@@ -205,8 +205,7 @@ const Packages = () => {
                     <span
                       className={`text-xs px-3 py-1 rounded-full font-semibold ${getBadgeColor(
                         pkg.packageName
-                      )}`}
-                    >
+                      )}`}>
                       {pkg.packageName}
                     </span>
                   </div>
@@ -242,6 +241,11 @@ const Packages = () => {
                     <Feature
                       label="Multi Platform"
                       value={pkg.isMultiPlatform}
+                      isBoolean
+                    />
+                    <Feature
+                      label="Package Type (Paid)"
+                      value={pkg.packageType === "paid"}
                       isBoolean
                     />
                   </div>
@@ -351,7 +355,23 @@ const Packages = () => {
                   </div>
                 ))}
               </div>
-
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div className="flex items-center justify-between">
+                  <span className="text-sm font-medium text-gray-700 capitalize">
+                    Package Type (Paid)
+                  </span>
+                  <label className="relative inline-flex items-center cursor-pointer">
+                    <input
+                      type="checkbox"
+                      name="Package Type (Paid)"
+                      checked={formData["packageType"]}
+                      onChange={handleChange}
+                      className="sr-only peer"
+                    />
+                    <div className="w-11 h-6 bg-gray-200 rounded-full peer peer-checked:bg-green-600 after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:h-5 after:w-5 after:rounded-full after:transition-all peer-checked:after:translate-x-full" />
+                  </label>
+                </div>
+              </div>
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-1">
                   Number of Pages
@@ -370,14 +390,12 @@ const Packages = () => {
                 <button
                   type="button"
                   onClick={() => setOpen(false)}
-                  className="bg-gray-200 hover:bg-gray-300 text-gray-800 font-bold py-2 px-4 rounded-lg"
-                >
+                  className="bg-gray-200 hover:bg-gray-300 text-gray-800 font-bold py-2 px-4 rounded-lg">
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2 px-4 rounded-lg shadow-lg"
-                >
+                  className="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2 px-4 rounded-lg shadow-lg">
                   Save Package
                 </button>
               </div>
