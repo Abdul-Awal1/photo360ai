@@ -67,10 +67,13 @@ const AccountManagement: React.FC = () => {
         if (data.status === 410) {
           localStorage.clear();
           window.location.replace("/auth/signin");
-        } else {
+        } else if (data.status === 200) {
           // setIsLoading(false);
+
           toast.success(`Promotional emails updated successfully!`);
           getUserInfo();
+        } else {
+          toast.error(data.message);
         }
       })
       .catch((error) => {
@@ -163,11 +166,14 @@ const AccountManagement: React.FC = () => {
         if (data.status === 410) {
           localStorage.clear();
           window.location.replace("/auth/signin");
-        } else {
+        } else if (data.status === 200) {
+          // setIsLoading(false);
           // setIsLoading(false);
           toast.success(`Phone number updated successfully!`);
           getUserInfo();
           setShowEditProfileModal(false);
+        } else {
+          toast.error(data.message);
         }
       })
       .catch((error) => {
@@ -498,7 +504,7 @@ const AccountManagement: React.FC = () => {
               id="editPhone"
               value={contactNumber}
               autoComplete="off"
-              onChange={(e) => handleChangeContactNumber(e.target.value)}
+              onChange={(e) => handleChangeContactNumber(e)}
               className="mt-1 block w-full p-2 border border-gray-300 rounded-md shadow-sm"
               ref={ContactRef}
             />
