@@ -31,6 +31,7 @@ const Packages = () => {
     isMultiPlatform: false,
     packageType: false,
     maxPages: "",
+    duration: 0,
   });
   useEffect(() => {
     getAllPackages();
@@ -72,6 +73,7 @@ const Packages = () => {
       responseTime: Number(formData.responseTime),
       maxPages: Number(formData.maxPages),
       price: Number(formData.price),
+      duration: Number(formData.duration),
       packageType: formData.packageType ? "paid" : "free",
     };
     const url = `${process.env.NEXT_PUBLIC_BACKEND_SERVER}/api/v1/subscription-plans/create-package`;
@@ -105,6 +107,7 @@ const Packages = () => {
       isMultiPlatform: false,
       packageType: false,
       maxPages: "",
+      duration: 0,
     });
     setOpen(false);
   };
@@ -248,6 +251,7 @@ const Packages = () => {
                       value={pkg.packageType === "paid"}
                       isBoolean
                     />
+                    <p className="text-sm text-gray-500 mb-4">{pkg.duration}</p>
                   </div>
                 </div>
               ))
@@ -385,7 +389,19 @@ const Packages = () => {
                   className="w-full px-3 py-2 border border-gray-300 rounded-md"
                 />
               </div>
-
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-1">
+                  Duration (in days)
+                </label>
+                <input
+                  name="duration"
+                  value={formData.duration}
+                  onChange={handleChange}
+                  type="number"
+                  placeholder="30"
+                  className="w-full px-3 py-2 border border-gray-300 rounded-md"
+                />
+              </div>
               <div className="flex flex-col sm:flex-row justify-end gap-3 pt-4">
                 <button
                   type="button"
