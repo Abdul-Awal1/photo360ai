@@ -1,6 +1,7 @@
 "use client";
 import ProfileSkeleton from "@/components/Dashboard/Loader/ProfileSkeleton";
-import React, { useEffect, useRef, useState } from "react";
+import PhoneSettingsModal from "@/components/Dashboard/Settings/PhoneSettingsModal";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import { toast } from "react-toastify";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
@@ -227,39 +228,8 @@ const AccountManagement: React.FC = () => {
       });
   };
 
-  // Generic Modal Component
-  const Modal = ({ isOpen, onClose, title, children, size = "max-w-lg" }) => {
-    if (!isOpen) return null;
-    return (
-      <div className="fixed inset-0 bg-black bg-opacity-60 z-50 flex items-center justify-center p-4 transition-opacity duration-300 ease-in-out">
-        <div
-          className={`bg-white p-6 rounded-lg shadow-xl w-full ${size} transform transition-all duration-300 ease-in-out scale-95 opacity-0 animate-modalshow`}
-        >
-          <div className="flex justify-between items-center mb-4 pb-2 border-b border-gray-200">
-            <h3 className="text-xl font-semibold text-gray-800">{title}</h3>
-            <button
-              onClick={onClose}
-              className="text-gray-500 hover:text-gray-700 text-2xl leading-none p-1 rounded-full hover:bg-gray-200 transition-colors"
-            >
-              &times;
-            </button>
-          </div>
-          <div>{children}</div>
-        </div>
-        <style>{`
-        @keyframes modalshow {
-          to {
-            opacity: 1;
-            transform: scale(1);
-          }
-        }
-        .animate-modalshow {
-          animation: modalshow 0.3s forwards;
-        }
-      `}</style>
-      </div>
-    );
-  };
+  const closeModal = useCallback(() => setShowEditProfileModal(false), []);
+  const openModal = useCallback(() => setShowEditProfileModal(true), []);
 
   return (
     <div className="p-6 bg-white rounded-lg shadow-md">
@@ -357,7 +327,7 @@ const AccountManagement: React.FC = () => {
             </div>
           </div>
           {/* Subscriptions Section */}
-          {/* <div>
+          <div>
             <h3 className="text-xl font-bold text-gray-800 mb-4">
               Your Subscriptions
             </h3>
@@ -374,22 +344,22 @@ const AccountManagement: React.FC = () => {
                     <th className="py-3 px-4 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
                       Price
                     </th>
-                    <th className="py-3 px-4 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
+                    {/* <th className="py-3 px-4 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
                       Billing Cycle
-                    </th>
+                    </th> */}
                     <th className="py-3 px-4 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
                       Next Payment / End Date
                     </th>
-                    <th className="py-3 px-4 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
-                  Actions
-                </th>
+                    {/* <th className="py-3 px-4 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
+                      Actions
+                    </th> */}
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-gray-200">
                   {account?.payments?.map((sub) => (
                     <tr key={sub.id} className="hover:bg-gray-50">
                       <td className="py-4 px-4 text-sm font-medium text-gray-900">
-                        {sub.name}
+                        {sub?.packageId?.packageName}
                       </td>
                       <td className="py-4 px-4 text-sm">
                         <span
@@ -399,55 +369,53 @@ const AccountManagement: React.FC = () => {
                               : "bg-red-100 text-red-800"
                           }`}
                         >
-                          {sub.status}
+                          {sub?.status}
                         </span>
                       </td>
                       <td className="py-4 px-4 text-sm text-gray-700">
-                        ${sub.price.toFixed(2)}
+                        ${sub?.packageId?.price.toFixed(2)}
                       </td>
-                      <td className="py-4 px-4 text-sm text-gray-700">
+                      {/* <td className="py-4 px-4 text-sm text-gray-700">
                         {sub.billingCycle}
-                      </td>
+                      </td> */}
                       <td className="py-4 px-4 text-sm text-gray-700">
-                        {sub.status === "Active"
-                          ? sub.nextPayment
-                          : sub.endDate}
+                        {new Date(sub?.expireAt).toLocaleDateString()}
                       </td>
-                      <td className="py-4 px-4 text-sm font-medium">
-                    {sub.status === "Active" ? (
-                      <>
-                        <button
-                          onClick={() =>
-                            alert("Plan change functionality coming soon!")
-                          }
-                          className="text-indigo-600 hover:text-indigo-900 mr-4"
-                        >
-                          Change Plan
-                        </button>
-                        <button
-                          onClick={() => handleCancelSubscription(sub.id)}
-                          className="text-red-600 hover:text-red-900"
-                        >
-                          Cancel
-                        </button>
-                      </>
-                    ) : (
-                      <span className="text-gray-500">N/A</span>
-                    )}
-                  </td>
+                      {/* <td className="py-4 px-4 text-sm font-medium">
+                        {sub.status === "Active" ? (
+                          <>
+                            <button
+                              onClick={() =>
+                                alert("Plan change functionality coming soon!")
+                              }
+                              className="text-indigo-600 hover:text-indigo-900 mr-4"
+                            >
+                              Change Plan
+                            </button>
+                            <button
+                              onClick={() => handleCancelSubscription(sub.id)}
+                              className="text-red-600 hover:text-red-900"
+                            >
+                              Cancel
+                            </button>
+                          </>
+                        ) : (
+                          <span className="text-gray-500">N/A</span>
+                        )}
+                      </td> */}
                     </tr>
                   ))}
                 </tbody>
               </table>
             </div>
-          </div> */}
+          </div>
         </>
       )}
 
       {/* Edit Profile Modal */}
-      <Modal
+      <PhoneSettingsModal
         isOpen={showEditProfileModal}
-        onClose={() => setShowEditProfileModal(false)}
+        onClose={closeModal}
         title="Edit Phone"
         size="max-w-xl"
       >
@@ -517,8 +485,9 @@ const AccountManagement: React.FC = () => {
           <div className="flex justify-end pt-4 border-t mt-4 space-x-2">
             <button
               onClick={() => {
-                setShowEditProfileModal(false);
+                closeModal();
                 setContactNumber(account?.user?.phoneNumber);
+                setContactNumberError("");
               }}
               className="bg-gray-200 hover:bg-gray-300 text-gray-800 font-semibold py-2 px-4 rounded-lg shadow-md transition duration-200 ease-in-out"
             >
@@ -532,7 +501,7 @@ const AccountManagement: React.FC = () => {
             </button>
           </div>
         </div>
-      </Modal>
+      </PhoneSettingsModal>
       <ToastContainer
         position="top-right"
         autoClose={3000}
