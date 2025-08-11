@@ -123,7 +123,7 @@ const HeroSection: React.FC = () => {
     {
       Icon: Bell,
       style: {
-        top: "38%",
+        top: "35%",
         left: "30%",
         fontSize: "26px",
         animationDelay: "2.8s",

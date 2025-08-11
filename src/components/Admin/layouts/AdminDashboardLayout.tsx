@@ -57,7 +57,7 @@ const AdminDashboardLayout: React.FC<AdminDashboardLayoutProps> = ({
       icon: <FiFileText className="w-5 h-5 mr-3" />,
     },
     {
-      name: "Account Management",
+      name: "Account Settings",
       section: "account-management",
       icon: <FiUser className="w-5 h-5 mr-3" />,
     },
