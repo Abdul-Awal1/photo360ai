@@ -91,6 +91,7 @@ const Packages = () => {
       );
       if (response.status === 200) {
         console.log("reload", response.data);
+        getAllPackages();
       }
     } catch (error) {
       console.error("Error fetching post lists by pageId:", error);
@@ -251,7 +252,7 @@ const Packages = () => {
                       value={pkg.packageType === "paid"}
                       isBoolean
                     />
-                    <p className="text-sm text-gray-500 mb-4">{pkg.duration}</p>
+                    <Feature label="Duration (in days)" value={pkg.duration} />
                   </div>
                 </div>
               ))
