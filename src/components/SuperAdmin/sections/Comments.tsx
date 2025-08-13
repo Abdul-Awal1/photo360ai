@@ -74,7 +74,8 @@ const Comments = () => {
         <button
           onClick={closeModal}
           className="absolute top-2 right-2 text-gray-500 hover:text-gray-800"
-          aria-label="Close modal">
+          aria-label="Close modal"
+        >
           &#10005;
         </button>
       </div>
@@ -107,7 +108,8 @@ const Comments = () => {
             {comments.map((comment) => (
               <tr
                 key={comment?.id}
-                className="border-b border-gray-200 last:border-b-0 hover:bg-gray-50">
+                className="border-b border-gray-200 last:border-b-0 hover:bg-gray-50"
+              >
                 <td className="py-3 px-4 text-sm text-gray-800 font-medium">
                   {comment?.pageName}
                 </td>
@@ -124,7 +126,8 @@ const Comments = () => {
                 <td className="py-3 px-4 text-sm">
                   <button
                     onClick={() => openComment(comment)}
-                    className="flex items-center text-blue-600 hover:text-blue-800 font-medium px-3 py-1 rounded-lg bg-blue-100 hover:bg-blue-200">
+                    className="flex items-center text-blue-600 hover:text-blue-800 font-medium px-3 py-1 rounded-lg bg-blue-100 hover:bg-blue-200"
+                  >
                     <FiEye className="mr-1" /> View
                   </button>
                 </td>

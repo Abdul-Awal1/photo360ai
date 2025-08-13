@@ -1,4 +1,5 @@
 "use client";
+import SkeletonPagesSuperAdmin from "@/components/Dashboard/Loader/SkeletonPagesSuperAdmin";
 import React, { useEffect, useState } from "react";
 import { toast, ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
@@ -8,6 +9,7 @@ const Pages = () => {
   const [disConnectingPageId, setDisConnectingPageId] = useState(null);
   const [confirmDisConnectingPage, setConfirmDisConnectingPage] =
     useState(null);
+  const [isLoading, setIsLoading] = useState(true);
 
   const getPageLists = async () => {
     //  setIsLoading(true);
@@ -25,7 +27,7 @@ const Pages = () => {
 
       if (!response.ok) {
         // setIsLoading2(false);
-        // setIsLoading(false);
+        setIsLoading(false);
         throw new Error(`HTTP error! status: ${response.status}`);
       }
 
@@ -36,11 +38,11 @@ const Pages = () => {
         window.location.replace("/auth/signin");
       } else {
         setPages(data.data.pageList); // Uncomment if needed
-        // setIsLoading(false);
+        setIsLoading(false);
         // setIsLoading2(false);
       }
     } catch (error) {
-      // setIsLoading(false);
+      setIsLoading(false);
       // setIsLoading2(false);
       console.error("Error fetching post lists by pageId:", error);
     }
@@ -76,20 +78,23 @@ const Pages = () => {
         <div className="flex justify-end space-x-3">
           <button
             onClick={cancelDelete}
-            className="px-4 py-2 text-sm font-medium text-gray-700 bg-gray-200 rounded-md hover:bg-gray-300">
+            className="px-4 py-2 text-sm font-medium text-gray-700 bg-gray-200 rounded-md hover:bg-gray-300"
+          >
             Cancel
           </button>
           <button
             onClick={() => handleDisconnect(pageId)}
             disabled={confirmDisConnectingPage === pageId}
-            className="px-4 py-2 text-sm font-medium text-white bg-red-600 rounded-md hover:bg-red-700 disabled:opacity-50 disabled:cursor-not-allowed flex items-center">
+            className="px-4 py-2 text-sm font-medium text-white bg-red-600 rounded-md hover:bg-red-700 disabled:opacity-50 disabled:cursor-not-allowed flex items-center"
+          >
             {confirmDisConnectingPage === pageId ? (
               <>
                 <svg
                   className="animate-spin -ml-1 mr-2 h-4 w-4 text-white"
                   xmlns="http://www.w3.org/2000/svg"
                   fill="none"
-                  viewBox="0 0 24 24">
+                  viewBox="0 0 24 24"
+                >
                   <circle
                     className="opacity-25"
                     cx="12"
@@ -114,64 +119,144 @@ const Pages = () => {
       </div>
     </div>
   );
+  // Pagination State and Logic
+  const [currentPage, setCurrentPage] = useState(1); // Current page number
+  const userPerPage = 10; // Number of posts to display per page
+  const totalPages = Math.ceil(pages.length / userPerPage); // Calculate total pages
+  const indexOfLastUser = currentPage * userPerPage;
+  const indexOfFirstPost = indexOfLastUser - userPerPage;
+  const currentPosts = pages.slice(indexOfFirstPost, indexOfLastUser); // Posts for the current page
+  // Function to navigate to a specific page
+  const goToPage = (page) => {
+    if (page >= 1 && page <= totalPages) {
+      setCurrentPage(page);
+    }
+  };
 
   return (
     <div className="p-6 bg-white rounded-lg shadow-md">
       <h2 className="text-2xl font-bold text-gray-800 mb-6">Pages</h2>
+      {isLoading ? (
+        <>
+          <SkeletonPagesSuperAdmin />
+        </>
+      ) : (
+        <>
+          {pages.length > 0 ? (
+            <>
+              <div className="overflow-x-auto">
+                <table className="min-w-full bg-white rounded-lg overflow-hidden shadow-sm">
+                  <thead className="bg-gray-100 border-b border-gray-200">
+                    <tr>
+                      <th className="py-3 px-4 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
+                        Page Name
+                      </th>
+                      <th className="py-3 px-4 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
+                        Owner
+                      </th>
+                      <th className="py-3 px-4 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
+                        Status
+                      </th>
+                      <th className="py-3 px-4 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
+                        Actions
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {currentPosts.map((page) => (
+                      <tr
+                        key={page.id}
+                        className="border-b border-gray-200 last:border-b-0 hover:bg-gray-50"
+                      >
+                        <td className="py-3 px-4 text-sm text-gray-800 font-medium">
+                          {page.name}
+                        </td>
+                        <td className="py-3 px-4 text-sm text-gray-800 font-medium">
+                          {page.owner}
+                        </td>
+                        <td className="py-3 px-4 text-sm">
+                          <span
+                            className={`px-2 py-1 rounded-full text-xs font-semibold ${
+                              page.isConnected
+                                ? "bg-green-100 text-green-800"
+                                : "bg-red-100 text-red-800"
+                            }`}
+                          >
+                            {page.isConnected ? "Active" : "Inactive"}
+                          </span>
+                        </td>
+                        <td className="py-3 px-4 text-sm">
+                          {page.isConnected ? (
+                            <button
+                              onClick={() => setDisConnectingPageId(page.id)}
+                              className="text-red-600 hover:text-red-800 text-sm font-medium px-3 py-1 rounded-lg bg-red-100 hover:bg-red-200"
+                            >
+                              Disable
+                            </button>
+                          ) : (
+                            <button
+                              onClick={() => handleConnect(page.id)}
+                              className="text-green-600 hover:text-green-800 text-sm font-medium px-3 py-1 rounded-lg bg-green-100 hover:bg-green-200"
+                            >
+                              Enable
+                            </button>
+                          )}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+                {/* Pagination Controls */}
+                {pages.length > userPerPage && (
+                  <div className="flex justify-center mt-16 space-x-2 flex-wrap">
+                    <button
+                      onClick={() => goToPage(currentPage - 1)}
+                      disabled={currentPage === 1}
+                      className={`px-4 py-2 rounded-md border text-blue-600 transition-colors ${
+                        currentPage === 1
+                          ? "opacity-50 cursor-not-allowed bg-gray-200"
+                          : "hover:bg-blue-100 border-blue-400"
+                      }`}
+                    >
+                      Previous
+                    </button>
 
-      <div className="overflow-x-auto">
-        <table className="min-w-full bg-white rounded-lg overflow-hidden shadow-sm">
-          <thead className="bg-gray-100 border-b border-gray-200">
-            <tr>
-              <th className="py-3 px-4 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
-                Page Name
-              </th>
-              <th className="py-3 px-4 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
-                Status
-              </th>
-              <th className="py-3 px-4 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
-                Actions
-              </th>
-            </tr>
-          </thead>
-          <tbody>
-            {pages.map((page) => (
-              <tr
-                key={page.id}
-                className="border-b border-gray-200 last:border-b-0 hover:bg-gray-50">
-                <td className="py-3 px-4 text-sm text-gray-800 font-medium">
-                  {page.name}
-                </td>
-                <td className="py-3 px-4 text-sm">
-                  <span
-                    className={`px-2 py-1 rounded-full text-xs font-semibold ${
-                      page.isConnected
-                        ? "bg-green-100 text-green-800"
-                        : "bg-red-100 text-red-800"
-                    }`}>
-                    {page.isConnected ? "Active" : "Inactive"}
-                  </span>
-                </td>
-                <td className="py-3 px-4 text-sm">
-                  {page.isConnected ? (
+                    {[...Array(totalPages)].map((_, i) => (
+                      <button
+                        key={i + 1}
+                        onClick={() => goToPage(i + 1)}
+                        className={`px-4 py-2 rounded-md border transition-colors ${
+                          currentPage === i + 1
+                            ? "bg-blue-600 text-white border-blue-600"
+                            : "text-blue-600 hover:bg-blue-100 border-blue-400"
+                        }`}
+                      >
+                        {i + 1}
+                      </button>
+                    ))}
+
                     <button
-                      onClick={() => setDisConnectingPageId(page.id)}
-                      className="text-red-600 hover:text-red-800 text-sm font-medium px-3 py-1 rounded-lg bg-red-100 hover:bg-red-200">
-                      Disable
+                      onClick={() => goToPage(currentPage + 1)}
+                      disabled={currentPage === totalPages}
+                      className={`px-4 py-2 rounded-md border text-blue-600 transition-colors ${
+                        currentPage === totalPages
+                          ? "opacity-50 cursor-not-allowed bg-gray-200"
+                          : "hover:bg-blue-100 border-blue-400"
+                      }`}
+                    >
+                      Next
                     </button>
-                  ) : (
-                    <button
-                      onClick={() => handleConnect(page.id)}
-                      className="text-green-600 hover:text-green-800 text-sm font-medium px-3 py-1 rounded-lg bg-green-100 hover:bg-green-200">
-                      Enable
-                    </button>
-                  )}
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+                  </div>
+                )}
+              </div>
+            </>
+          ) : (
+            <>
+              <p className="text-gray-500 text-center py-8">No Page found.</p>
+            </>
+          )}
+        </>
+      )}
 
       <ToastContainer />
 
