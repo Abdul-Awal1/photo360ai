@@ -56,6 +56,20 @@ const Promotion: React.FC = () => {
         // console.error("Error:", error);
       });
   };
+  // Pagination State and Logic
+  const [currentPage, setCurrentPage] = useState(1); // Current page number
+  const userPerPage = 15; // Number of posts to display per page
+  const totalPages = Math.ceil(contacts.length / userPerPage); // Calculate total pages
+  const indexOfLastUser = currentPage * userPerPage;
+  const indexOfFirstPost = indexOfLastUser - userPerPage;
+  const currentPosts = contacts.slice(indexOfFirstPost, indexOfLastUser); // Posts for the current page
+  // Function to navigate to a specific page
+  const goToPage = (page) => {
+    if (page >= 1 && page <= totalPages) {
+      setCurrentPage(page);
+    }
+  };
+
   return (
     <main className="flex justify-center items-start">
       <div className="w-full max-w-8xl bg-white rounded-lg shadow-2xl p-8 border border-gray-100 animate-fadeIn">
@@ -67,47 +81,96 @@ const Promotion: React.FC = () => {
             View the list of emails collected for our latest promotions.
           </p>
         </header>
-
-        <div className="overflow-hidden rounded-lg border border-gray-200 shadow-sm">
-          <table className="min-w-full divide-y divide-gray-100">
-            <thead className="bg-gray-100">
-              <tr>
-                <th className="px-4 py-3 text-left text-sm ffont-medium text-gray-600 uppercase tracking-wider">
-                  Email Address
-                </th>
-              </tr>
-            </thead>
-            {isLoading ? (
+        {isLoading ? (
+          <>
+            <ContactTableSkeleton />
+          </>
+        ) : (
+          <>
+            {contacts.length > 0 ? (
               <>
-                <ContactTableSkeleton />
+                {" "}
+                <div className="overflow-hidden rounded-lg border border-gray-200 shadow-sm">
+                  <table className="min-w-full divide-y divide-gray-100">
+                    <thead className="bg-gray-100">
+                      <tr>
+                        <th className="px-4 py-3 text-left text-sm ffont-medium text-gray-600 uppercase tracking-wider">
+                          Email Address
+                        </th>
+                      </tr>
+                    </thead>
+
+                    <>
+                      {" "}
+                      <tbody className="bg-white divide-y divide-gray-100">
+                        {currentPosts.map((contact) => (
+                          <tr
+                            key={contact._id}
+                            className="hover:bg-blue-50 transition-all duration-200"
+                          >
+                            <td className="px-4 py-3 text-sm text-gray-700 font-medium">
+                              {contact.email}
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </>
+                  </table>
+                  {/* Pagination */}
+                  {contacts.length > userPerPage && (
+                    <div className="flex justify-center mt-5 mb-5 space-x-2 flex-wrap">
+                      <button
+                        onClick={() => goToPage(currentPage - 1)}
+                        disabled={currentPage === 1}
+                        className={`px-4 py-2 rounded-md border text-blue-600 transition-colors ${
+                          currentPage === 1
+                            ? "opacity-50 cursor-not-allowed bg-gray-200"
+                            : "hover:bg-blue-100 border-blue-400"
+                        }`}
+                      >
+                        Previous
+                      </button>
+
+                      {[...Array(totalPages)].map((_, i) => (
+                        <button
+                          key={i + 1}
+                          onClick={() => goToPage(i + 1)}
+                          className={`px-4 py-2 rounded-md border transition-colors ${
+                            currentPage === i + 1
+                              ? "bg-blue-600 text-white border-blue-600"
+                              : "text-blue-600 hover:bg-blue-100 border-blue-400"
+                          }`}
+                        >
+                          {i + 1}
+                        </button>
+                      ))}
+
+                      <button
+                        onClick={() => goToPage(currentPage + 1)}
+                        disabled={currentPage === totalPages}
+                        className={`px-4 py-2 rounded-md border text-blue-600 transition-colors ${
+                          currentPage === totalPages
+                            ? "opacity-50 cursor-not-allowed bg-gray-200"
+                            : "hover:bg-blue-100 border-blue-400"
+                        }`}
+                      >
+                        Next
+                      </button>
+                    </div>
+                  )}
+                </div>
               </>
             ) : (
               <>
-                {" "}
-                <tbody className="bg-white divide-y divide-gray-100">
-                  {contacts.map((contact) => (
-                    <tr
-                      key={contact._id}
-                      className="hover:bg-blue-50 transition-all duration-200"
-                    >
-                      <td className="px-4 py-3 text-sm text-gray-700 font-medium">
-                        {contact.email}
-                      </td>
-                    </tr>
-                  ))}
-                  {contacts.length === 0 && (
-                    <tr>
-                      <td className="px-6 py-4 text-sm text-gray-400 italic">
-                        No emails available.
-                      </td>
-                    </tr>
-                  )}
-                </tbody>
+                <tr>
+                  <td className="px-6 py-4 text-sm text-gray-400 italic">
+                    No emails available.
+                  </td>
+                </tr>
               </>
             )}
-          </table>
-        </div>
-
+          </>
+        )}
         <footer className="mt-6 text-center">
           <p className="text-xs text-gray-400">
             This data is used for promotional communication only.

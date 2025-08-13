@@ -1,7 +1,7 @@
 import React from "react";
 
 const UserTableSkeleton = () => {
-  const skeletonRows = Array(5).fill(null); // You can change this number
+  const skeletonRows = Array(10).fill(null); // You can change this number
 
   return (
     <div className="overflow-x-auto animate-pulse">

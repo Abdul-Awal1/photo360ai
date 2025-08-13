@@ -254,11 +254,13 @@ const UserManagement: React.FC = () => {
     // }
   };
   const [selectedEmail, setSelectedEmail] = useState(null);
+  const [selectedName, setSelectedName] = useState(null);
 
   if (selectedEmail) {
     return (
       <PageListSuperAdminComponent
         email={selectedEmail}
+        name={selectedName}
         onBack={() => setSelectedEmail(null)}
       />
     );
@@ -301,6 +303,9 @@ const UserManagement: React.FC = () => {
                           Package Name
                         </th>
                         <th className="py-3 px-4 text-left text-xs font-semibold text-gray-600 uppercase">
+                          Used/Total Comments
+                        </th>
+                        <th className="py-3 px-4 text-left text-xs font-semibold text-gray-600 uppercase">
                           Subscription Expiry Date
                         </th>
                         <th className="py-3 px-4 text-left text-xs font-semibold text-gray-600 uppercase">
@@ -316,7 +321,10 @@ const UserManagement: React.FC = () => {
                         >
                           <td className="py-3 px-4 text-sm text-gray-800">
                             <button
-                              onClick={() => setSelectedEmail(data.email)}
+                              onClick={() => {
+                                setSelectedEmail(data.email);
+                                setSelectedName(data.name);
+                              }}
                               className="text-indigo-600 hover:underline font-semibold text-left"
                             >
                               {data.name}
@@ -336,9 +344,12 @@ const UserManagement: React.FC = () => {
                               {data.isActive === true ? "Active" : "Not Active"}
                             </span>
                           </td>
-
                           <td className="py-3 px-4 text-sm text-gray-800">
                             {data.subscriptionPlan?.packageName}
+                          </td>
+                          <td className="py-3 px-4 text-sm text-gray-800">
+                            {data.commentsPerPage}/
+                            {data.subscriptionPlan?.noOfAutoReply}
                           </td>
                           <td className="py-3 px-4 text-sm text-gray-800">
                             {new Date(data.expiryDate).toLocaleDateString(
@@ -350,6 +361,7 @@ const UserManagement: React.FC = () => {
                               }
                             )}
                           </td>
+
                           <td className="py-3 px-4 text-sm space-y-2 md:space-y-0 md:space-x-2 md:flex">
                             <button
                               onClick={() => handleViewUser(data._id)}
@@ -551,6 +563,23 @@ const UserManagement: React.FC = () => {
                                 {selectedUser.status}
                               </span>
                             </div> */}
+                            <div className="flex items-center gap-3">
+                              <Mail className="w-5 h-5 text-indigo-500" />
+                              <span className="font-medium">Total Pages:</span>
+                              <span>
+                                {selectedUser.subscriptionPlan?.maxPages}
+                              </span>
+                            </div>
+
+                            <div className="flex items-center gap-3">
+                              <Mail className="w-5 h-5 text-indigo-500" />
+                              <span className="font-medium">
+                                Total Connected Pages:
+                              </span>
+                              <span>
+                                {selectedUser.subscriptionPlan?.maxPages}
+                              </span>
+                            </div>
                           </div>
 
                           <div className="flex justify-end mt-6">
@@ -566,45 +595,47 @@ const UserManagement: React.FC = () => {
                     )}
 
                     {/* Pagination Controls */}
-                    <div className="flex justify-center mt-16 space-x-2 flex-wrap">
-                      <button
-                        onClick={() => goToPage(currentPage - 1)}
-                        disabled={currentPage === 1}
-                        className={`px-4 py-2 rounded-md border text-blue-600 transition-colors ${
-                          currentPage === 1
-                            ? "opacity-50 cursor-not-allowed bg-gray-200"
-                            : "hover:bg-blue-100 border-blue-400"
-                        }`}
-                      >
-                        Previous
-                      </button>
-
-                      {[...Array(totalPages)].map((_, i) => (
+                    {initialUserList.length > userPerPage && (
+                      <div className="flex justify-center mt-16 space-x-2 flex-wrap">
                         <button
-                          key={i + 1}
-                          onClick={() => goToPage(i + 1)}
-                          className={`px-4 py-2 rounded-md border transition-colors ${
-                            currentPage === i + 1
-                              ? "bg-blue-600 text-white border-blue-600"
-                              : "text-blue-600 hover:bg-blue-100 border-blue-400"
+                          onClick={() => goToPage(currentPage - 1)}
+                          disabled={currentPage === 1}
+                          className={`px-4 py-2 rounded-md border text-blue-600 transition-colors ${
+                            currentPage === 1
+                              ? "opacity-50 cursor-not-allowed bg-gray-200"
+                              : "hover:bg-blue-100 border-blue-400"
                           }`}
                         >
-                          {i + 1}
+                          Previous
                         </button>
-                      ))}
 
-                      <button
-                        onClick={() => goToPage(currentPage + 1)}
-                        disabled={currentPage === totalPages}
-                        className={`px-4 py-2 rounded-md border text-blue-600 transition-colors ${
-                          currentPage === totalPages
-                            ? "opacity-50 cursor-not-allowed bg-gray-200"
-                            : "hover:bg-blue-100 border-blue-400"
-                        }`}
-                      >
-                        Next
-                      </button>
-                    </div>
+                        {[...Array(totalPages)].map((_, i) => (
+                          <button
+                            key={i + 1}
+                            onClick={() => goToPage(i + 1)}
+                            className={`px-4 py-2 rounded-md border transition-colors ${
+                              currentPage === i + 1
+                                ? "bg-blue-600 text-white border-blue-600"
+                                : "text-blue-600 hover:bg-blue-100 border-blue-400"
+                            }`}
+                          >
+                            {i + 1}
+                          </button>
+                        ))}
+
+                        <button
+                          onClick={() => goToPage(currentPage + 1)}
+                          disabled={currentPage === totalPages}
+                          className={`px-4 py-2 rounded-md border text-blue-600 transition-colors ${
+                            currentPage === totalPages
+                              ? "opacity-50 cursor-not-allowed bg-gray-200"
+                              : "hover:bg-blue-100 border-blue-400"
+                          }`}
+                        >
+                          Next
+                        </button>
+                      </div>
+                    )}
                   </>
                 </div>
               </>

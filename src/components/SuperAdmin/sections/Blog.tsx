@@ -136,6 +136,21 @@ const SuperAdminBlogModeration: React.FC = () => {
       // console.error("Error fetching post lists by pageId:", error);
     }
   };
+
+  // Pagination State and Logic
+  const [currentPage, setCurrentPage] = useState(1); // Current page number
+  const userPerPage = 10; // Number of posts to display per page
+  const totalPages = Math.ceil(initialBlogList.length / userPerPage); // Calculate total pages
+  const indexOfLastUser = currentPage * userPerPage;
+  const indexOfFirstPost = indexOfLastUser - userPerPage;
+  const currentPosts = initialBlogList.slice(indexOfFirstPost, indexOfLastUser); // Posts for the current page
+  // Function to navigate to a specific page
+  const goToPage = (page) => {
+    if (page >= 1 && page <= totalPages) {
+      setCurrentPage(page);
+    }
+  };
+
   return (
     <div className="p-6 bg-white shadow rounded-lg">
       <h2 className="text-2xl font-bold text-gray-800 mb-4">
@@ -147,75 +162,130 @@ const SuperAdminBlogModeration: React.FC = () => {
         </>
       ) : (
         <>
-          {" "}
-          <div className="overflow-x-auto">
-            <table className="w-full text-sm text-left border">
-              <thead className="bg-gray-100">
-                <tr>
-                  <th className="px-4 py-3 font-medium text-gray-600">Email</th>
-                  <th className="px-4 py-3 font-medium text-gray-600">Title</th>
-                  <th className="px-4 py-3 font-medium text-gray-600">
-                    Status
-                  </th>
-                  <th className="px-4 py-3 font-medium text-gray-600">
-                    Actions
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                {initialBlogList.map((data) => (
-                  <tr
-                    key={data._id}
-                    className="border-t hover:bg-gray-50 transition-colors"
-                  >
-                    <td className="px-4 py-2">{data?.email}</td>
-                    <td className="px-4 py-2">{data?.title}</td>
-                    <td className="px-4 py-2">
-                      <span
-                        className={`px-2 py-1 text-xs rounded-full font-semibold ${
-                          data.isApproved === true ||
-                          data.isApproved === "Accepted"
-                            ? "bg-green-100 text-green-800"
-                            : data.isApproved === false ||
-                              data.isApproved === "Denied"
-                            ? "bg-red-100 text-red-700"
-                            : "bg-yellow-100 text-yellow-800"
-                        }`}
+          {initialBlogList.length > 0 ? (
+            <>
+              {" "}
+              <div className="overflow-x-auto">
+                <table className="w-full text-sm text-left border">
+                  <thead className="bg-gray-100">
+                    <tr>
+                      <th className="px-4 py-3 font-medium text-gray-600">
+                        Email
+                      </th>
+                      <th className="px-4 py-3 font-medium text-gray-600">
+                        Title
+                      </th>
+                      <th className="px-4 py-3 font-medium text-gray-600">
+                        Status
+                      </th>
+                      <th className="px-4 py-3 font-medium text-gray-600">
+                        Actions
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {currentPosts.map((data) => (
+                      <tr
+                        key={data._id}
+                        className="border-t hover:bg-gray-50 transition-colors"
                       >
-                        {data.isApproved === true ||
-                        data.isApproved === "Accepted"
-                          ? "Accepted"
-                          : data.isApproved === false ||
-                            data.isApproved === "Denied"
-                          ? "Denied"
-                          : data.isApproved}
-                      </span>
-                    </td>
-                    <td className="px-4 py-2 flex flex-wrap gap-2">
-                      <button
-                        onClick={() => handleView(data._id)}
-                        className="flex items-center gap-1 text-sky-700 hover:bg-sky-100 px-3 py-1 rounded text-xs"
-                      >
-                        <Eye className="w-4 h-4" /> View
-                      </button>
-                      <button
-                        onClick={() => changeStatus(data._id)}
-                        className="flex items-center gap-1 text-green-700 hover:bg-green-100 px-3 py-1 rounded text-xs"
-                      >
-                        <CheckCircle className="w-4 h-4" /> Change Status
-                      </button>
-                      {/* <button
+                        <td className="px-4 py-2">{data?.email}</td>
+                        <td className="px-4 py-2">{data?.title}</td>
+                        <td className="px-4 py-2">
+                          <span
+                            className={`px-2 py-1 text-xs rounded-full font-semibold ${
+                              data.isApproved === true ||
+                              data.isApproved === "Accepted"
+                                ? "bg-green-100 text-green-800"
+                                : data.isApproved === false ||
+                                  data.isApproved === "Denied"
+                                ? "bg-red-100 text-red-700"
+                                : "bg-yellow-100 text-yellow-800"
+                            }`}
+                          >
+                            {data.isApproved === true ||
+                            data.isApproved === "Accepted"
+                              ? "Accepted"
+                              : data.isApproved === false ||
+                                data.isApproved === "Denied"
+                              ? "Denied"
+                              : data.isApproved}
+                          </span>
+                        </td>
+                        <td className="px-4 py-2 flex flex-wrap gap-2">
+                          <button
+                            onClick={() => handleView(data._id)}
+                            className="flex items-center justify-center w-full md:w-auto bg-sky-100 text-sky-700 hover:bg-sky-200 px-3 py-1 text-xs font-semibold rounded-md transition-colors"
+                          >
+                            <Eye className="w-4 h-4" /> View
+                          </button>
+                          <button
+                            onClick={() => changeStatus(data._id)}
+                            className="flex items-center gap-1 text-green-700 hover:bg-green-100 px-3 py-1 rounded text-xs"
+                          >
+                            <CheckCircle className="w-4 h-4" /> Change Status
+                          </button>
+                          {/* <button
                     onClick={() => changeStatus(data._id)}
                     className="flex items-center gap-1 text-red-700 hover:bg-red-100 px-3 py-1 rounded text-xs"
                   >
                     <XCircle className="w-4 h-4" /> Deny
                   </button> */}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+                {/* Pagination Controls */}
+                {initialBlogList.length > userPerPage && (
+                  <div className="flex justify-center mt-16 space-x-2 flex-wrap">
+                    <button
+                      onClick={() => goToPage(currentPage - 1)}
+                      disabled={currentPage === 1}
+                      className={`px-4 py-2 rounded-md border text-blue-600 transition-colors ${
+                        currentPage === 1
+                          ? "opacity-50 cursor-not-allowed bg-gray-200"
+                          : "hover:bg-blue-100 border-blue-400"
+                      }`}
+                    >
+                      Previous
+                    </button>
+
+                    {[...Array(totalPages)].map((_, i) => (
+                      <button
+                        key={i + 1}
+                        onClick={() => goToPage(i + 1)}
+                        className={`px-4 py-2 rounded-md border transition-colors ${
+                          currentPage === i + 1
+                            ? "bg-blue-600 text-white border-blue-600"
+                            : "text-blue-600 hover:bg-blue-100 border-blue-400"
+                        }`}
+                      >
+                        {i + 1}
+                      </button>
+                    ))}
+
+                    <button
+                      onClick={() => goToPage(currentPage + 1)}
+                      disabled={currentPage === totalPages}
+                      className={`px-4 py-2 rounded-md border text-blue-600 transition-colors ${
+                        currentPage === totalPages
+                          ? "opacity-50 cursor-not-allowed bg-gray-200"
+                          : "hover:bg-blue-100 border-blue-400"
+                      }`}
+                    >
+                      Next
+                    </button>
+                  </div>
+                )}
+              </div>
+            </>
+          ) : (
+            <>
+              {" "}
+              <p className="text-gray-500 text-center py-8">No Blog found.</p>
+            </>
+          )}{" "}
         </>
       )}
 
@@ -248,10 +318,15 @@ const SuperAdminBlogModeration: React.FC = () => {
                 <span>By: {selectedBlog.username}</span>
                 <span>
                   Date:{" "}
-                  {new Date().toLocaleString(undefined, {
-                    dateStyle: "short",
-                    timeStyle: "short",
-                  })}
+                  {selectedBlog?.updatedAt
+                    ? new Date(selectedBlog.updatedAt).toLocaleString(
+                        undefined,
+                        {
+                          dateStyle: "short",
+                          timeStyle: "short",
+                        }
+                      )
+                    : "N/A"}
                 </span>
               </div>
 

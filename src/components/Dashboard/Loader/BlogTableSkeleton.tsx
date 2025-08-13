@@ -13,7 +13,7 @@ const BlogTableSkeleton = () => {
           </tr>
         </thead>
         <tbody>
-          {[...Array(5)].map((_, idx) => (
+          {[...Array(10)].map((_, idx) => (
             <tr key={idx} className="border-t">
               {/* Email */}
               <td className="px-4 py-2">

@@ -4,21 +4,30 @@ import { FiRefreshCw } from "react-icons/fi";
 import SkeletonTable from "@/components/Dashboard/Loader/SkeletonTable";
 import PostViewSuperAdminModal from "./PostViewSuperAdminModal";
 import PostListSuperAdminComponent from "./PostListSuperAdminComponent";
+import { Eye } from "lucide-react";
 
 interface PageData {
-  email: {};
+  email: String;
+  name: String;
+
   onBack: () => void;
 }
 
-const PageListSuperAdminComponent: React.FC<PageData> = ({ email, onBack }) => {
+const PageListSuperAdminComponent: React.FC<PageData> = ({
+  email,
+  name,
+  onBack,
+}) => {
   const [pages, setPages] = useState([]);
   const [selectedPage, setSelectedPage] = useState(null);
+  const [selectedPageForView, setSelectedPageForView] = useState(null);
   const [viewingPost, setViewingPost] = useState(null);
   const [selectedPostForComments, setSelectedPostForComments] = useState(null);
   const [currentPage, setCurrentPage] = useState(1);
   const [pagesPerPage] = useState(5); // Number of pages per page
   const [isLoading, setIsLoading] = useState(true);
   const [isLoading2, setIsLoading2] = useState(false);
+  const [isModalOpen, setIsModalOpen] = useState(false);
   // Filter posts for the current page
   // const pagePosts = Array.isArray(posts)
   //   ? posts.filter((p) => p.pageId === page?.pageId)
@@ -98,34 +107,49 @@ const PageListSuperAdminComponent: React.FC<PageData> = ({ email, onBack }) => {
       />
     );
   }
+
+  const handleCloseModal = () => {
+    setSelectedPage(null);
+    setIsModalOpen(false);
+  };
+
+  const handleView = (page) => {
+    // const user = pages.find((u) => u._id === userId);
+    console.log("Open Modal for view ");
+    setSelectedPageForView(page);
+    setIsModalOpen(true);
+  };
   return (
     <>
       <div className="p-6 bg-white rounded-lg shadow-md">
         <button
           onClick={onBack}
-          className="flex items-center text-indigo-600 hover:text-indigo-800 font-semibold mb-6 group">
+          className="flex items-center text-indigo-600 hover:text-indigo-800 font-semibold mb-6 group"
+        >
           <svg
             className="w-5 h-5 mr-2 transition-transform group-hover:-translate-x-1"
             fill="none"
             stroke="currentColor"
             viewBox="0 0 24 24"
-            xmlns="http://www.w3.org/2000/svg">
+            xmlns="http://www.w3.org/2000/svg"
+          >
             <path
               strokeLinecap="round"
               strokeLinejoin="round"
               strokeWidth="2"
-              d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+              d="M10 19l-7-7m0 0l7-7m-7 7h18"
+            ></path>
           </svg>
           Back to All Users
         </button>
         <div className="flex items-center justify-between mb-6">
           <h2 className="text-2xl font-bold text-gray-800 mb-6">
-            Manage Pages for:
-            {/* <span className="text-indigo-600">{page.name}</span> */}
+            Manage Pages for: <span className="text-indigo-600">{name}</span>
           </h2>
           <button
             onClick={handleRefresh}
-            className="flex items-center gap-2 bg-gray-100 hover:bg-gray-200 text-gray-700 font-medium py-1.5 px-4 rounded-md shadow-sm transition">
+            className="flex items-center gap-2 bg-gray-100 hover:bg-gray-200 text-gray-700 font-medium py-1.5 px-4 rounded-md shadow-sm transition"
+          >
             <FiRefreshCw className="h-5 w-5" />
             Refresh
           </button>
@@ -163,18 +187,23 @@ const PageListSuperAdminComponent: React.FC<PageData> = ({ email, onBack }) => {
                         <th className="py-3 px-4 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
                           Owner/Connected By
                         </th>
+                        <th className="py-3 px-4 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
+                          Action
+                        </th>
                       </tr>
                     </thead>
                     <tbody>
                       {pages?.map((page) => (
                         <tr
-                          key={page.id}
-                          className="border-b border-gray-200 last:border-b-0 hover:bg-gray-50">
+                          key={page._id}
+                          className="border-b border-gray-200 last:border-b-0 hover:bg-gray-50"
+                        >
                           <td className="py-3 px-4 text-sm text-gray-800">
                             {page.isConnected ? (
                               <button
                                 onClick={() => setSelectedPage(page)}
-                                className="text-indigo-600 hover:underline font-semibold text-left">
+                                className="text-indigo-600 hover:underline font-semibold text-left"
+                              >
                                 {page.name}
                               </button>
                             ) : (
@@ -194,7 +223,8 @@ const PageListSuperAdminComponent: React.FC<PageData> = ({ email, onBack }) => {
                                 page.isConnected
                                   ? "bg-green-100 text-green-800"
                                   : "bg-red-100 text-red-800"
-                              }`}>
+                              }`}
+                            >
                               {page.isConnected ? "Activate" : "Not Activate"}
                             </span>
                           </td>
@@ -297,6 +327,14 @@ const PageListSuperAdminComponent: React.FC<PageData> = ({ email, onBack }) => {
                               )}
                             </span>
                           </td>
+                          <td className="py-3 px-2 text-sm space-y-2 md:space-y-0 md:space-x-2 md:flex">
+                            <button
+                              onClick={() => handleView(page)}
+                              className="flex items-center justify-center w-full md:w-auto bg-sky-100 text-sky-700 hover:bg-sky-200 px-3 py-1 text-xs font-semibold rounded-md transition-colors"
+                            >
+                              <Eye className="w-4 h-4 mr-1" /> View
+                            </button>
+                          </td>
                         </tr>
                       ))}
                     </tbody>
@@ -322,7 +360,8 @@ const PageListSuperAdminComponent: React.FC<PageData> = ({ email, onBack }) => {
               <button
                 onClick={() => paginate(currentPage - 1)}
                 disabled={currentPage === 1}
-                className="px-3 py-1 text-sm font-medium text-gray-600 bg-white border border-gray-300 rounded-l-md hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed">
+                className="px-3 py-1 text-sm font-medium text-gray-600 bg-white border border-gray-300 rounded-l-md hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed"
+              >
                 Previous
               </button>
               {Array.from({ length: totalPages }, (_, i) => i + 1)
@@ -344,7 +383,8 @@ const PageListSuperAdminComponent: React.FC<PageData> = ({ email, onBack }) => {
                   item === "ellipsis" ? (
                     <span
                       key={`ellipsis-${index}`}
-                      className="px-2 text-sm text-gray-600">
+                      className="px-2 text-sm text-gray-600"
+                    >
                       ...
                     </span>
                   ) : (
@@ -355,7 +395,8 @@ const PageListSuperAdminComponent: React.FC<PageData> = ({ email, onBack }) => {
                         currentPage === item
                           ? "bg-indigo-600 text-white border-indigo-600"
                           : "bg-white text-gray-600 border-gray-300 hover:bg-gray-50"
-                      }`}>
+                      }`}
+                    >
                       {item}
                     </button>
                   )
@@ -363,7 +404,8 @@ const PageListSuperAdminComponent: React.FC<PageData> = ({ email, onBack }) => {
               <button
                 onClick={() => paginate(currentPage + 1)}
                 disabled={currentPage === totalPages}
-                className="px-3 py-1 text-sm font-medium text-gray-600 bg-white border border-gray-300 rounded-r-md hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed">
+                className="px-3 py-1 text-sm font-medium text-gray-600 bg-white border border-gray-300 rounded-r-md hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed"
+              >
                 Next
               </button>
             </div>
@@ -373,6 +415,61 @@ const PageListSuperAdminComponent: React.FC<PageData> = ({ email, onBack }) => {
           post={viewingPost}
           onClose={() => setViewingPost(null)}
         />
+        <>
+          {isModalOpen && selectedPageForView && (
+            <div className="fixed inset-0 z-50 p-6 flex items-center justify-center bg-black bg-opacity-40 ">
+              <div className="bg-white rounded-xl shadow-xl  w-full mx-4 animate-fadeIn relative max-w-4xl max-h-[90vh] flex flex-col transition-transform duration-300 overflow-y-auto flex-grow">
+                <button
+                  onClick={handleCloseModal}
+                  className="absolute top-3 right-3 text-gray-500 hover:text-gray-700"
+                >
+                  ✕
+                </button>
+                <div className="p-6">
+                  <h3 className="text-2xl font-bold text-gray-800 mb-4">
+                    {selectedPageForView.name}
+                  </h3>
+
+                  {/* {selectedBlog?.photo && (
+                        <Image
+                          src={`${process.env.NEXT_PUBLIC_BACKEND_SERVER}/uploads/${selectedBlog?.photo}`}
+                          className="w-full rounded-md mb-4 object-cover max-h-64"
+                          width={800}
+                          height={800}
+                          alt={selectedBlog.title}
+                        />
+                      )} */}
+
+                  <div className="flex justify-between text-sm text-gray-500 mb-3">
+                    <span>By: {selectedPageForView.owner}</span>
+                    <span>
+                      Date:{" "}
+                      {new Date().toLocaleString(undefined, {
+                        dateStyle: "short",
+                        timeStyle: "short",
+                      })}
+                    </span>
+                  </div>
+
+                  <p className="text-gray-700 text-sm whitespace-pre-line">
+                    {selectedPageForView?.description?.trim()
+                      ? selectedPageForView.description
+                      : "N/A"}
+                  </p>
+
+                  <div className="mt-6 text-right">
+                    <button
+                      onClick={handleCloseModal}
+                      className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 text-sm rounded-md"
+                    >
+                      Close
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
+        </>
       </div>
     </>
   );
