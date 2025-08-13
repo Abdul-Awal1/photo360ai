@@ -303,7 +303,7 @@ const UserManagement: React.FC = () => {
                           Package Name
                         </th>
                         <th className="py-3 px-4 text-left text-xs font-semibold text-gray-600 uppercase">
-                          Used/Total Comments
+                          Remaining/Total Comments
                         </th>
                         <th className="py-3 px-4 text-left text-xs font-semibold text-gray-600 uppercase">
                           Subscription Expiry Date
@@ -563,7 +563,7 @@ const UserManagement: React.FC = () => {
                                 {selectedUser.status}
                               </span>
                             </div> */}
-                            <div className="flex items-center gap-3">
+                            {/* <div className="flex items-center gap-3">
                               <Mail className="w-5 h-5 text-indigo-500" />
                               <span className="font-medium">Total Pages:</span>
                               <span>
@@ -579,7 +579,7 @@ const UserManagement: React.FC = () => {
                               <span>
                                 {selectedUser.subscriptionPlan?.maxPages}
                               </span>
-                            </div>
+                            </div> */}
                           </div>
 
                           <div className="flex justify-end mt-6">

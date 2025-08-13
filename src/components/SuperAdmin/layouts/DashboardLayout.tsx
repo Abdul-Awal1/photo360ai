@@ -106,11 +106,11 @@ const DashboardLayout: React.FC<DashboardLayoutProps> = ({
     //   section: "reply",
     //   icon: <RiReplyLine className="w-5 h-5 mr-3" />,
     // },
-    {
-      name: "Announcements",
-      section: "announcements",
-      icon: <RiMegaphoneLine className="w-5 h-5 mr-3" />,
-    },
+    // {
+    //   name: "Announcements",
+    //   section: "announcements",
+    //   icon: <RiMegaphoneLine className="w-5 h-5 mr-3" />,
+    // },
   ];
 
   // const handleLogout = () => {

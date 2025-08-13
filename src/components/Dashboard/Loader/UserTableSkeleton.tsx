@@ -18,7 +18,13 @@ const UserTableSkeleton = () => {
               Status
             </th>
             <th className="py-3 px-4 text-left text-xs font-semibold text-gray-600 uppercase">
-              Package
+              Package Name
+            </th>
+            <th className="py-3 px-4 text-left text-xs font-semibold text-gray-600 uppercase">
+              Remaining/Total Comments
+            </th>
+            <th className="py-3 px-4 text-left text-xs font-semibold text-gray-600 uppercase">
+              Subscription Expiry Date
             </th>
             <th className="py-3 px-4 text-left text-xs font-semibold text-gray-600 uppercase">
               Actions
@@ -36,6 +42,12 @@ const UserTableSkeleton = () => {
               </td>
               <td className="py-3 px-4">
                 <div className="h-5 w-16 rounded-full bg-gray-200"></div>
+              </td>
+              <td className="py-3 px-4">
+                <div className="h-4 bg-gray-200 rounded w-20"></div>
+              </td>
+              <td className="py-3 px-4">
+                <div className="h-4 bg-gray-200 rounded w-20"></div>
               </td>
               <td className="py-3 px-4">
                 <div className="h-4 bg-gray-200 rounded w-20"></div>
