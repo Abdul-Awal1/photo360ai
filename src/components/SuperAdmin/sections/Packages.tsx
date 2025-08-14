@@ -8,6 +8,7 @@ import {
   HiOutlineXCircle,
   HiOutlineUserGroup,
   HiOutlineDeviceMobile,
+  HiX,
 } from "react-icons/hi";
 import { FaRegSadTear } from "react-icons/fa";
 import { MdOutlinePages } from "react-icons/md";
@@ -59,12 +60,22 @@ const Packages = () => {
 
   const handleChange = (e) => {
     const { name, type, value, checked } = e.target;
-    setFormData((prev) => ({
-      ...prev,
-      [name]: type === "checkbox" ? checked : value,
-    }));
-  };
 
+    if (type === "checkbox") {
+      setFormData((prev) => ({
+        ...prev,
+        [name]: checked,
+        ...(name === "packageType" && !checked ? { price: 0 } : {}), // reset price if free
+      }));
+    } else {
+      // Prevent changing price if package is free
+      if (name === "price" && !formData.packageType) return;
+      setFormData((prev) => ({
+        ...prev,
+        [name]: value,
+      }));
+    }
+  };
   const handleSubmit = async (e) => {
     e.preventDefault();
     const data = {
@@ -171,92 +182,168 @@ const Packages = () => {
     );
   };
 
+  // Pagination State and Logic
+  const [currentPage, setCurrentPage] = useState(1); // Current page number
+  const userPerPage = 6; // Number of posts to display per page
+  const totalPages = Math.ceil(packages.length / userPerPage); // Calculate total pages
+  const indexOfLastUser = currentPage * userPerPage;
+  const indexOfFirstPost = indexOfLastUser - userPerPage;
+  const currentPosts = packages.slice(indexOfFirstPost, indexOfLastUser); // Posts for the current page
+  const goToPage = (page) => {
+    if (page >= 1 && page <= totalPages) {
+      setCurrentPage(page);
+    }
+  };
+
   return (
     <div className="p-4 sm:p-6 bg-white min-h-screen rounded-lg shadow-md">
       <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4 mb-8">
         <h2 className="text-2xl font-bold text-gray-800">
           Manage Subscription Packages
         </h2>
-        <button
-          onClick={() => setOpen(true)}
-          className="w-full sm:w-auto bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2 px-4 rounded-lg shadow-md flex items-center justify-center gap-2 transition-transform hover:scale-105">
-          <HiPlus className="w-5 h-5" />
-          Create New Package
-        </button>
       </div>
-
-      <h3 className="text-xl font-bold text-gray-800 mb-5 flex items-center">
-        <HiOutlineArchive className="w-6 h-6 mr-2 text-purple-500" />
-        Existing Packages
-      </h3>
       {isLoading ? (
         <>
           <PackageSkeleton />
         </>
       ) : (
         <>
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-1  lg:grid-cols-2  xl:grid-cols-3 gap-6">
-            {packages.length > 0 ? (
-              packages.map((pkg, index) => (
-                <div
-                  key={index}
-                  className="relative p-5 bg-white border rounded-xl shadow-lg transition-transform hover:scale-[1.02] overflow-hidden">
-                  <div className="absolute top-0 left-0 right-0 h-2 bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500" />
-                  <div className="flex justify-between items-center mt-2">
-                    <p className="font-extrabold text-2xl text-gray-800">
-                      {pkg.packageName}
-                    </p>
-                    <span
-                      className={`text-xs px-3 py-1 rounded-full font-semibold ${getBadgeColor(
-                        pkg.packageName
-                      )}`}>
-                      {pkg.packageName}
-                    </span>
-                  </div>
-                  <p className="text-sm text-gray-500 mb-4">
-                    {pkg.price} / month
-                  </p>
-                  <div className="mt-2 space-y-2">
-                    <Feature
-                      label="Auto reply limit"
-                      value={pkg.noOfAutoReply}
-                    />
-                    <Feature
-                      label="Negative feedback detection"
-                      value={pkg.isNegativeFeedback}
-                      isBoolean
-                    />
-                    <Feature
-                      label="Time-limited AI response"
-                      value={`${pkg.responseTime} sec`}
-                    />
-                    <Feature
-                      label="Analytics Dashboard"
-                      value={pkg.isAnalyticsDashboard}
-                      isBoolean
-                    />
-                    <Feature label="Page Connections" value={pkg.maxPages} />
-                    <Feature label="Report" value={pkg.isReport} isBoolean />
-                    <Feature
-                      label="Multi Admin"
-                      value={pkg.isMultiAdmin}
-                      isBoolean
-                    />
-                    <Feature
-                      label="Multi Platform"
-                      value={pkg.isMultiPlatform}
-                      isBoolean
-                    />
-                    <Feature
-                      label="Package Type (Paid)"
-                      value={pkg.packageType === "paid"}
-                      isBoolean
-                    />
-                    <Feature label="Duration (in days)" value={pkg.duration} />
-                  </div>
+          <div className="flex flex-col sm:flex-row justify-between items-center mb-5 gap-4">
+            {/* Left: Title */}
+            <h3 className="text-xl font-bold text-gray-800 flex items-center">
+              <HiOutlineArchive className="w-6 h-6 mr-2 text-purple-500" />
+              Existing Packages
+            </h3>
+
+            {/* Right: Button */}
+            <button
+              onClick={() => setOpen(true)}
+              className="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2 px-4 rounded-lg shadow-md flex items-center justify-center gap-2 transition-transform hover:scale-105"
+            >
+              <HiPlus className="w-5 h-5" />
+              Create New Package
+            </button>
+          </div>
+          {packages.length > 0 ? (
+            <>
+              <div className="flex flex-col">
+                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-1  lg:grid-cols-2  xl:grid-cols-3 gap-6 auto-rows-fr">
+                  {currentPosts.map((pkg, index) => (
+                    <div
+                      key={index}
+                      className="relative p-5 bg-white border rounded-xl shadow-lg transition-transform hover:scale-[1.02] overflow-hidden"
+                    >
+                      <div className="absolute top-0 left-0 right-0 h-2 bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500" />
+                      <div className="flex justify-between items-center mt-2">
+                        <p className="font-extrabold text-2xl text-gray-800">
+                          {pkg.packageName}
+                        </p>
+                        <span
+                          className={`text-xs px-3 py-1 rounded-full font-semibold ${getBadgeColor(
+                            pkg.packageName
+                          )}`}
+                        >
+                          {pkg.packageName}
+                        </span>
+                      </div>
+                      <p className="text-sm text-gray-500 mb-4">
+                        {pkg.price} / month
+                      </p>
+                      <div className="mt-2 space-y-2">
+                        <Feature
+                          label="Auto reply limit"
+                          value={pkg.noOfAutoReply}
+                        />
+                        <Feature
+                          label="Negative feedback detection"
+                          value={pkg.isNegativeFeedback}
+                          isBoolean
+                        />
+                        <Feature
+                          label="Time-limited AI response"
+                          value={`${pkg.responseTime} sec`}
+                        />
+                        <Feature
+                          label="Analytics Dashboard"
+                          value={pkg.isAnalyticsDashboard}
+                          isBoolean
+                        />
+                        <Feature
+                          label="Page Connections"
+                          value={pkg.maxPages}
+                        />
+                        <Feature
+                          label="Report"
+                          value={pkg.isReport}
+                          isBoolean
+                        />
+                        <Feature
+                          label="Multi Admin"
+                          value={pkg.isMultiAdmin}
+                          isBoolean
+                        />
+                        <Feature
+                          label="Multi Platform"
+                          value={pkg.isMultiPlatform}
+                          isBoolean
+                        />
+                        <Feature
+                          label="Package Type (Paid)"
+                          value={pkg.packageType === "paid"}
+                          isBoolean
+                        />
+                        <Feature
+                          label="Duration (in days)"
+                          value={pkg.duration}
+                        />
+                      </div>
+                    </div>
+                  ))}
                 </div>
-              ))
-            ) : (
+                {/* Pagination Controls */}
+                <div className="flex justify-center mt-16 space-x-2 flex-wrap">
+                  <button
+                    onClick={() => goToPage(currentPage - 1)}
+                    disabled={currentPage === 1}
+                    className={`px-4 py-2 rounded-md border text-blue-600 transition-colors ${
+                      currentPage === 1
+                        ? "opacity-50 cursor-not-allowed bg-gray-200"
+                        : "hover:bg-blue-100 border-blue-400"
+                    }`}
+                  >
+                    Previous
+                  </button>
+
+                  {[...Array(totalPages)].map((_, i) => (
+                    <button
+                      key={i + 1}
+                      onClick={() => goToPage(i + 1)}
+                      className={`px-4 py-2 rounded-md border transition-colors ${
+                        currentPage === i + 1
+                          ? "bg-blue-600 text-white border-blue-600"
+                          : "text-blue-600 hover:bg-blue-100 border-blue-400"
+                      }`}
+                    >
+                      {i + 1}
+                    </button>
+                  ))}
+
+                  <button
+                    onClick={() => goToPage(currentPage + 1)}
+                    disabled={currentPage === totalPages}
+                    className={`px-4 py-2 rounded-md border text-blue-600 transition-colors ${
+                      currentPage === totalPages
+                        ? "opacity-50 cursor-not-allowed bg-gray-200"
+                        : "hover:bg-blue-100 border-blue-400"
+                    }`}
+                  >
+                    Next
+                  </button>
+                </div>
+              </div>
+            </>
+          ) : (
+            <>
               <div className="col-span-full text-center text-gray-500 p-8 bg-gray-100 rounded-xl">
                 <FaRegSadTear className="w-12 h-12 mx-auto mb-4 text-gray-400" />
                 <p className="font-semibold text-lg">No packages yet!</p>
@@ -264,23 +351,38 @@ const Packages = () => {
                   Click "Create New Package" to add one.
                 </p>
               </div>
-            )}
-          </div>
+            </>
+          )}
         </>
       )}
 
       {/* Modal */}
       {open && (
-        <div className="fixed inset-0 z-50 bg-black bg-opacity-60 flex justify-center items-start sm:items-center overflow-y-auto p-4">
-          <div className="bg-white w-full max-w-2xl rounded-2xl shadow-2xl p-6 sm:p-8 my-10">
-            <h3 className="text-2xl font-bold text-gray-800 mb-6 flex items-center">
-              <HiPlus className="w-6 h-6 mr-2 text-indigo-500" />
-              Create New Package
-            </h3>
+        <div className="fixed inset-0 z-50 bg-black bg-opacity-50 flex justify-center items-center p-4">
+          <div
+            className="bg-white w-full max-w-2xl rounded-2xl shadow-2xl border border-gray-100 
+                 flex flex-col max-h-[90vh] overflow-y-auto relative"
+          >
+            {/* Modal Header */}
+            <div className="sticky top-0 bg-white z-10 p-6 sm:p-8 border-b border-gray-200">
+              <h3 className="text-xl sm:text-2xl font-bold text-gray-800 flex items-center gap-2">
+                <HiPlus className="w-6 h-6 text-indigo-500" />
+                Create New Package
+              </h3>
+              {/* Close Button (Top Right) */}
+              <button
+                onClick={() => setOpen(false)}
+                className="absolute top-8 right-4 text-gray-400 hover:text-gray-600 transition"
+              >
+                <HiX className="w-6 h-6" />
+              </button>
+            </div>
 
-            <form className="space-y-4" onSubmit={handleSubmit}>
+            {/* Modal Content */}
+            <form className="space-y-5 p-6 sm:p-8" onSubmit={handleSubmit}>
+              {/* Package Name */}
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">
+                <label className="block text-sm font-semibold text-gray-700 mb-2">
                   Package Name
                 </label>
                 <input
@@ -290,12 +392,30 @@ const Packages = () => {
                   type="text"
                   required
                   placeholder="Gold Plan"
-                  className="w-full px-3 py-2 border border-gray-300 rounded-md"
+                  className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition"
                 />
               </div>
 
+              {/* Package Type */}
+              <div className="flex items-center justify-between bg-gray-50 p-3 rounded-lg">
+                <span className="text-sm font-semibold text-gray-700">
+                  Package Type (Paid)
+                </span>
+                <label className="relative inline-flex items-center cursor-pointer">
+                  <input
+                    type="checkbox"
+                    name="packageType"
+                    checked={formData.packageType}
+                    onChange={handleChange}
+                    className="sr-only peer"
+                  />
+                  <div className="w-12 h-6 bg-gray-200 rounded-full peer peer-checked:bg-green-600 after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:h-5 after:w-5 after:rounded-full after:transition-all peer-checked:after:translate-x-full" />
+                </label>
+              </div>
+
+              {/* Price */}
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">
+                <label className="block text-sm font-semibold text-gray-700 mb-2">
                   Price
                 </label>
                 <input
@@ -303,14 +423,22 @@ const Packages = () => {
                   value={formData.price}
                   onChange={handleChange}
                   type="number"
-                  required
+                  min="0"
+                  step="0.01"
+                  required={formData.packageType}
                   placeholder="0.00"
-                  className="w-full px-3 py-2 border border-gray-300 rounded-md"
+                  disabled={!formData.packageType}
+                  className={`w-full px-4 py-2 border border-gray-300 rounded-lg outline-none transition focus:ring-2 focus:ring-indigo-500 ${
+                    !formData.packageType
+                      ? "bg-gray-100 cursor-not-allowed"
+                      : ""
+                  }`}
                 />
               </div>
 
+              {/* Auto reply */}
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">
+                <label className="block text-sm font-semibold text-gray-700 mb-2">
                   Auto reply comments per user
                 </label>
                 <input
@@ -318,12 +446,14 @@ const Packages = () => {
                   value={formData.noOfAutoReply}
                   onChange={handleChange}
                   type="number"
-                  className="w-full px-3 py-2 border border-gray-300 rounded-md"
+                  min="0"
+                  className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none transition"
                 />
               </div>
 
+              {/* Response time */}
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">
+                <label className="block text-sm font-semibold text-gray-700 mb-2">
                   Limited AI response time (sec)
                 </label>
                 <input
@@ -331,10 +461,12 @@ const Packages = () => {
                   value={formData.responseTime}
                   onChange={handleChange}
                   type="number"
-                  className="w-full px-3 py-2 border border-gray-300 rounded-md"
+                  min="0"
+                  className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none transition"
                 />
               </div>
 
+              {/* Features */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {[
                   "isNegativeFeedback",
@@ -343,8 +475,11 @@ const Packages = () => {
                   "isMultiAdmin",
                   "isMultiPlatform",
                 ].map((key) => (
-                  <div key={key} className="flex items-center justify-between">
-                    <span className="text-sm font-medium text-gray-700 capitalize">
+                  <div
+                    key={key}
+                    className="flex items-center justify-between bg-gray-50 p-3 rounded-lg"
+                  >
+                    <span className="text-sm font-semibold text-gray-700">
                       {key.replace(/([A-Z])/g, " $1")}
                     </span>
                     <label className="relative inline-flex items-center cursor-pointer">
@@ -355,30 +490,15 @@ const Packages = () => {
                         onChange={handleChange}
                         className="sr-only peer"
                       />
-                      <div className="w-11 h-6 bg-gray-200 rounded-full peer peer-checked:bg-green-600 after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:h-5 after:w-5 after:rounded-full after:transition-all peer-checked:after:translate-x-full" />
+                      <div className="w-12 h-6 bg-gray-200 rounded-full peer peer-checked:bg-green-600 after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:h-5 after:w-5 after:rounded-full after:transition-all peer-checked:after:translate-x-full" />
                     </label>
                   </div>
                 ))}
               </div>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div className="flex items-center justify-between">
-                  <span className="text-sm font-medium text-gray-700 capitalize">
-                    Package Type (Paid)
-                  </span>
-                  <label className="relative inline-flex items-center cursor-pointer">
-                    <input
-                      type="checkbox"
-                      name="packageType"
-                      checked={formData["packageType"]}
-                      onChange={handleChange}
-                      className="sr-only peer"
-                    />
-                    <div className="w-11 h-6 bg-gray-200 rounded-full peer peer-checked:bg-green-600 after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:h-5 after:w-5 after:rounded-full after:transition-all peer-checked:after:translate-x-full" />
-                  </label>
-                </div>
-              </div>
+
+              {/* Number of Pages */}
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">
+                <label className="block text-sm font-semibold text-gray-700 mb-2">
                   Number of Pages
                 </label>
                 <input
@@ -386,12 +506,15 @@ const Packages = () => {
                   value={formData.maxPages}
                   onChange={handleChange}
                   type="number"
+                  min="0"
                   placeholder="5"
-                  className="w-full px-3 py-2 border border-gray-300 rounded-md"
+                  className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none transition"
                 />
               </div>
+
+              {/* Duration */}
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">
+                <label className="block text-sm font-semibold text-gray-700 mb-2">
                   Duration (in days)
                 </label>
                 <input
@@ -399,20 +522,25 @@ const Packages = () => {
                   value={formData.duration}
                   onChange={handleChange}
                   type="number"
+                  min="0"
                   placeholder="30"
-                  className="w-full px-3 py-2 border border-gray-300 rounded-md"
+                  className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none transition"
                 />
               </div>
-              <div className="flex flex-col sm:flex-row justify-end gap-3 pt-4">
+
+              {/* Buttons */}
+              <div className="flex flex-col sm:flex-row justify-end gap-3 pt-4 sticky bottom-0 bg-white pb-4">
                 <button
                   type="button"
                   onClick={() => setOpen(false)}
-                  className="bg-gray-200 hover:bg-gray-300 text-gray-800 font-bold py-2 px-4 rounded-lg">
+                  className="bg-gray-200 hover:bg-gray-300 text-gray-800 font-bold py-2 px-5 rounded-lg transition"
+                >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2 px-4 rounded-lg shadow-lg">
+                  className="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2 px-5 rounded-lg shadow-md transition"
+                >
                   Save Package
                 </button>
               </div>
