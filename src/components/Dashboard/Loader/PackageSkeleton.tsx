@@ -3,7 +3,7 @@ import React from "react";
 const PackageSkeleton = () => {
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6">
-      {[...Array(3)].map((_, idx) => (
+      {[...Array(6)].map((_, idx) => (
         <div
           key={idx}
           className="relative p-5 bg-white border rounded-xl shadow-lg overflow-hidden animate-pulse"
