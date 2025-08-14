@@ -15,6 +15,8 @@ import { AiOutlineClose } from "react-icons/ai";
 
 const Navbar: React.FC = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [isLoginExpire, setIsLoginExpire] = useState(false);
+  const [loginExpired, setLoginExpired] = useState(false);
 
   const handleLinkClick = () => {
     setIsMobileMenuOpen(false);
@@ -44,6 +46,50 @@ const Navbar: React.FC = () => {
       sections.forEach((section) => observer.unobserve(section));
     };
   }, [setActiveLink]);
+
+  useEffect(() => {
+    if (isLoginExpire) {
+      checkUserLoginExpire();
+    }
+  }, [isLoginExpire]);
+
+  const checkUserLoginExpire = async () => {
+    setIsLoginExpire(false);
+    const url = new URL(
+      `${process.env.NEXT_PUBLIC_BACKEND_SERVER}/api/v1/users/check-login-expire`
+    );
+
+    // url.searchParams.append("createdBy", fb_user_email);
+
+    try {
+      const response = await fetch(url.toString(), {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        credentials: "include", // correct placement
+
+        // No body in GET requests
+      });
+
+      if (!response.ok) {
+        // setIsLoading(false);
+        setLoginExpired(true);
+        throw new Error(`HTTP error! status: ${response.status}`);
+      }
+
+      const data = await response.json();
+      // console.log("postId", data?.data);
+      if (data.status === 200) {
+        setLoginExpired(false);
+      } else {
+        setLoginExpired(true);
+      }
+    } catch (error) {
+      setLoginExpired(true);
+      // console.error("Error fetching post lists by pageId:", error);
+    }
+  };
 
   return (
     <nav className="gradient-bg-hero shadow-md py-4 z-50 sticky top-0">
@@ -86,7 +132,14 @@ const Navbar: React.FC = () => {
           ))}
           <li>
             <Link
-              href="/auth/signin"
+              href={
+                loginExpired
+                  ? "/auth/signin"
+                  : `${process.env.NEXT_PUBLIC_FB_REDIRECT_URL}/dashboard`
+              }
+              onClick={() => {
+                setIsLoginExpire(true);
+              }}
               className="flex items-center gap-1 text-2xl md:text-sm lg:text-xl xl:text-lg font-semibold px-4 py-1 rounded-lg bg-white text-blue-600 hover:shadow-2xl transform hover:scale-105 transition duration-300"
             >
               Login
@@ -169,8 +222,15 @@ const Navbar: React.FC = () => {
               </li> */}
               <li className="w-full mt-4">
                 <Link
-                  href="/auth/signin"
-                  onClick={handleLinkClick}
+                  href={
+                    loginExpired
+                      ? "/auth/signin"
+                      : `${process.env.NEXT_PUBLIC_FB_REDIRECT_URL}/dashboard`
+                  }
+                  onClick={() => {
+                    handleLinkClick();
+                    setIsLoginExpire(true);
+                  }}
                   className="flex items-center justify-center gap-2 w-full bg-gradient-to-r from-blue-500 to-indigo-600 text-white py-2 px-6 rounded-full text-md font-semibold shadow-md hover:from-blue-600 hover:to-indigo-700 transition"
                 >
                   <FaSignInAlt />

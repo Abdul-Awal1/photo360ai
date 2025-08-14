@@ -26,6 +26,7 @@ const DashboardMain: React.FC = () => {
   const [isLoading2, setIsLoading2] = useState(false);
   const [userName, setUserName] = useState("");
   const [userEmail, setUserEmail] = useState("");
+  const [loginExpired, setLoginExpired] = useState(false);
   useEffect(() => {
     const tokentest = localStorage.getItem("fb_user_token");
     if (tokentest) {
@@ -77,19 +78,64 @@ const DashboardMain: React.FC = () => {
   //   exchangeCodeForToken();
   // }, [searchParams, router]);
 
+  // useEffect(() => {
+  //   // console.log("router", router);
+  //   const fb_user_code = localStorage.getItem("fb_user_code");
+  //   console.log("first time--++", fb_user_code);
+  //   if (!fb_user_code) {
+  //     // console.log("first time--", fb_user_code);
+  //     handleFBLogin();
+  //   } else {
+  //     // console.log("2nd time--", fb_user_code);
+  //     handleFBLoginWithToken();
+  //   }
+  //   //  handleFBLoginWithToken();
+  // }, [searchParams, router]);
+
   useEffect(() => {
-    // console.log("router", router);
-    const fb_user_code = localStorage.getItem("fb_user_code");
-    console.log("first time--++", fb_user_code);
-    if (!fb_user_code) {
-      // console.log("first time--", fb_user_code);
-      handleFBLogin();
-    } else {
-      // console.log("2nd time--", fb_user_code);
-      handleFBLoginWithToken();
-    }
-    //  handleFBLoginWithToken();
+    checkUserLoginExpire();
   }, [searchParams, router]);
+
+  const checkUserLoginExpire = async () => {
+    const url = new URL(
+      `${process.env.NEXT_PUBLIC_BACKEND_SERVER}/api/v1/users/check-login-expire`
+    );
+
+    // url.searchParams.append("createdBy", fb_user_email);
+
+    try {
+      const response = await fetch(url.toString(), {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        credentials: "include", // correct placement
+
+        // No body in GET requests
+      });
+
+      if (!response.ok) {
+        // setIsLoading(false);
+        setLoginExpired(true);
+        handleFBLogin();
+        throw new Error(`HTTP error! status: ${response.status}`);
+      }
+
+      const data = await response.json();
+      // console.log("postId", data?.data);
+      if (data.status === 200) {
+        handleFBLoginWithToken();
+        setLoginExpired(false);
+      } else {
+        handleFBLogin();
+        setLoginExpired(true);
+      }
+    } catch (error) {
+      handleFBLogin();
+      setLoginExpired(true);
+      // console.error("Error fetching post lists by pageId:", error);
+    }
+  };
 
   const handleFBLogin = async () => {
     setIsLoading(true);
