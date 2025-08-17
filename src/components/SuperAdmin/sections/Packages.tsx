@@ -1,5 +1,5 @@
 "use client";
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import {
   HiPlus,
   HiOutlineArchive,
@@ -9,12 +9,37 @@ import {
   HiOutlineUserGroup,
   HiOutlineDeviceMobile,
   HiX,
+  HiOutlinePencil,
+  HiOutlineDotsVertical,
+  HiOutlineInformationCircle,
+  HiSwitchHorizontal,
 } from "react-icons/hi";
 import { FaRegSadTear } from "react-icons/fa";
-import { MdOutlinePages } from "react-icons/md";
+import { MdDeleteOutline, MdOutlinePages } from "react-icons/md";
 import axios from "axios";
 import PackageSkeleton from "@/components/Dashboard/Loader/PackageSkeleton";
 
+// A simple Toast component for notifications
+const Toast = ({ message, type, onclose }) => {
+  if (!message) return null;
+  const toastColor = type === "success" ? "bg-green-500" : "bg-red-500";
+  return (
+    <div className="fixed top-5 right-5 z-[100]">
+      <div
+        className={`flex items-center p-4 text-white rounded-lg shadow-lg ${toastColor} animate-fade-in-down`}
+      >
+        <HiOutlineInformationCircle />
+        <span className="ml-3">{message}</span>
+        <button
+          onClick={onclose}
+          className="ml-4 p-1 rounded-full hover:bg-white/20 transition-colors"
+        >
+          <HiX />
+        </button>
+      </div>
+    </div>
+  );
+};
 const Packages = () => {
   const [open, setOpen] = useState(false);
   const [packages, setPackages] = useState([]);
@@ -77,6 +102,11 @@ const Packages = () => {
     }
   };
   const handleSubmit = async (e) => {
+    e.preventDefault();
+    if (editingPackage) await handleUpdatePackage(e);
+    else await handleCreatePackage(e);
+  };
+  const handleCreatePackage = async (e) => {
     e.preventDefault();
     const data = {
       ...formData,
@@ -195,6 +225,70 @@ const Packages = () => {
     }
   };
 
+  const [openMenuId, setOpenMenuId] = useState(null);
+  const [editingPackage, setEditingPackage] = useState(null);
+  const [toast, setToast] = useState({ message: "", type: "" });
+  const menuRef = useRef(null);
+  const handleOpenEditModal = (pkg) => {
+    setEditingPackage(pkg);
+    setFormData({ ...pkg, packageType: pkg.packageType === "paid" });
+    setOpen(true);
+    setOpenMenuId(null);
+  };
+
+  const handleUpdatePackage = async (e) => {
+    if (!editingPackage) return;
+
+    const data = {
+      packageName: formData.packageName,
+      price: Number(formData.price),
+      // packageType: formData.packageType ? "paid" : "free",
+      noOfAutoReply: Number(formData.noOfAutoReply),
+      responseTime: Number(formData.responseTime),
+      maxPages: Number(formData.maxPages),
+      duration: Number(formData.duration),
+      isNegativeFeedback: !!formData.isNegativeFeedback,
+      isAnalyticsDashboard: !!formData.isAnalyticsDashboard,
+      isReport: !!formData.isReport,
+      isMultiAdmin: !!formData.isMultiAdmin,
+      isMultiPlatform: !!formData.isMultiPlatform,
+    };
+
+    try {
+      const url = new URL(
+        `${process.env.NEXT_PUBLIC_BACKEND_SERVER}/api/v1/subscription-plans/update-package/${editingPackage._id}`
+      );
+
+      const response = await fetch(url.toString(), {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        credentials: "include",
+        body: JSON.stringify(data),
+      });
+
+      if (!response.ok) {
+        const errorBody = await response.text();
+        console.error("Server response:", errorBody);
+        throw new Error(`HTTP error! status: ${response.status}`);
+      }
+
+      const result = await response.json();
+      console.log("Package updated:", result);
+
+      getAllPackages();
+      setToast({
+        message: "Package updated successfully!",
+        type: "success",
+      });
+    } catch (error) {
+      console.error("Error updating package:", error);
+      setToast({ message: "Failed to update package.", type: "error" });
+    } finally {
+      setOpen(false);
+      setEditingPackage(null);
+    }
+  };
+
   return (
     <div className="p-4 sm:p-6 bg-white min-h-screen rounded-lg shadow-md">
       <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4 mb-8">
@@ -217,7 +311,9 @@ const Packages = () => {
 
             {/* Right: Button */}
             <button
-              onClick={() => setOpen(true)}
+              onClick={() => {
+                setOpen(true);
+              }}
               className="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2 px-4 rounded-lg shadow-md flex items-center justify-center gap-2 transition-transform hover:scale-105"
             >
               <HiPlus className="w-5 h-5" />
@@ -238,13 +334,53 @@ const Packages = () => {
                         <p className="font-extrabold text-2xl text-gray-800">
                           {pkg.packageName}
                         </p>
-                        <span
+                        {/* <span
                           className={`text-xs px-3 py-1 rounded-full font-semibold ${getBadgeColor(
                             pkg.packageName
                           )}`}
                         >
                           {pkg.packageName}
-                        </span>
+                        </span> */}
+                        <div
+                          className="relative"
+                          ref={openMenuId === pkg._id ? menuRef : null}
+                        >
+                          <button
+                            onClick={() =>
+                              setOpenMenuId(
+                                openMenuId === pkg._id ? null : pkg._id
+                              )
+                            }
+                            className="p-1 rounded-full hover:bg-gray-200"
+                          >
+                            <HiOutlineDotsVertical />
+                          </button>
+                          {openMenuId === pkg._id && (
+                            <div className="absolute right-0 mt-2 w-40 bg-white rounded-xl shadow-lg z-20 border border-gray-200">
+                              <button
+                                onClick={() => handleOpenEditModal(pkg)}
+                                className="flex items-center w-full px-4 py-2.5 text-sm text-gray-700 
+                                          hover:bg-blue-50 hover:text-blue-600 transition-colors duration-200
+                                          rounded-t-xl"
+                              >
+                                <HiOutlinePencil size={18} />
+                                <span className="ml-2">Edit</span>
+                              </button>
+
+                              <div className="border-t border-gray-200"></div>
+
+                              <button
+                                // onClick={() => handleStatusChange(pkg)}
+                                className="flex items-center w-full px-4 py-2.5 text-sm text-gray-700 
+                                          hover:bg-green-50 hover:text-green-600 transition-colors duration-200
+                                          rounded-b-xl"
+                              >
+                                <HiSwitchHorizontal size={18} />
+                                <span className="ml-2">Change Status</span>
+                              </button>
+                            </div>
+                          )}
+                        </div>
                       </div>
                       <p className="text-sm text-gray-500 mb-4">
                         {pkg.price} / month
@@ -401,15 +537,27 @@ const Packages = () => {
                 <span className="text-sm font-semibold text-gray-700">
                   Package Type (Paid)
                 </span>
-                <label className="relative inline-flex items-center cursor-pointer">
+                <label
+                  className={`relative inline-flex items-center ${
+                    editingPackage ? "cursor-not-allowed" : "cursor-pointer"
+                  }`}
+                >
                   <input
                     type="checkbox"
                     name="packageType"
                     checked={formData.packageType}
                     onChange={handleChange}
+                    disabled={!!editingPackage}
                     className="sr-only peer"
                   />
-                  <div className="w-12 h-6 bg-gray-200 rounded-full peer peer-checked:bg-green-600 after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:h-5 after:w-5 after:rounded-full after:transition-all peer-checked:after:translate-x-full" />
+                  <div
+                    className={`w-12 h-6 rounded-full transition-colors 
+                    ${formData.packageType ? "bg-green-600" : "bg-gray-200"} 
+                    after:content-[''] after:absolute after:top-[2px] after:left-[2px] 
+                    after:bg-white after:h-5 after:w-5 after:rounded-full after:transition-all 
+                    ${formData.packageType ? "after:translate-x-full" : ""} 
+                    ${editingPackage ? "opacity-50" : ""}`}
+                  />
                 </label>
               </div>
 
