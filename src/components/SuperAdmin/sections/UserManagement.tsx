@@ -102,6 +102,54 @@ const UserManagement: React.FC = () => {
       // console.error("Error fetching post lists by pageId:", error);
     }
   };
+
+  const [isUpdatingStatus, setIsUpdatingStatus] = useState(false);
+  const handleConfirmStatusChange = async () => {
+    if (!selectedUser) return;
+
+    setIsUpdatingStatus(true);
+
+    try {
+      const url = new URL(
+        `${process.env.NEXT_PUBLIC_BACKEND_SERVER}/api/v1/users/update-status`
+      );
+
+      const response = await fetch(url.toString(), {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        credentials: "include",
+        body: JSON.stringify({ userId: selectedUser._id }),
+      });
+
+      if (!response.ok) {
+        const errorData = await response.json();
+        throw new Error(errorData.message || "Failed to update status.");
+      }
+
+      const data = await response.json();
+
+      if (data.success) {
+        // Update local state
+        setInitialUserList((prev) =>
+          prev.map((user) =>
+            user._id === selectedUser._id
+              ? { ...user, isActive: !user.isActive }
+              : user
+          )
+        );
+        toast.success(data.message || "User status successfully updated!");
+        handleCloseModals?.();
+      } else {
+        toast.error(data.message || "Failed to update status");
+      }
+    } catch (error) {
+      console.error("Error updating user status:", error);
+      toast.error(error?.message || "An unexpected error occurred.");
+    } finally {
+      setIsUpdatingStatus(false);
+    }
+  };
+
   // Pagination State and Logic
   const [currentPage, setCurrentPage] = useState(1); // Current page number
   const userPerPage = 10; // Number of posts to display per page
@@ -215,44 +263,7 @@ const UserManagement: React.FC = () => {
     setSelectedUser(user || null);
     setIsEditModalOpen(true);
   };
-  const [isUpdatingStatus, setIsUpdatingStatus] = useState(false);
-  const handleConfirmStatusChange = async () => {
-    if (!selectedUser) return;
 
-    setIsUpdatingStatus(true);
-    const newStatus = !selectedUser.isActive;
-
-    // try {
-    //   const response = await fetch(
-    //     `${process.env.NEXT_PUBLIC_BACKEND_SERVER}/api/v1/users/status/${selectedUser._id}`,
-    //     {
-    //       method: "PATCH",
-    //       headers: { "Content-Type": "application/json" },
-    //       body: JSON.stringify({ isActive: newStatus }),
-    //     }
-    //   );
-
-    //   if (!response.ok) {
-    //     const errorData = await response.json();
-    //     throw new Error(errorData.message || "Failed to update status.");
-    //   }
-
-    //   setInitialUserList((prev) =>
-    //     prev.map((user) =>
-    //       user._id === selectedUser._id
-    //         ? { ...user, isActive: newStatus }
-    //         : user
-    //     )
-    //   );
-    //   toast.success(`User status successfully updated!`);
-    //   handleCloseModals();
-    // } catch (error) {
-    //   console.error("Error updating user status:", error);
-    //   toast.error((error as Error).message || "An unexpected error occurred.");
-    // } finally {
-    //   setIsUpdatingStatus(false);
-    // }
-  };
   const [selectedEmail, setSelectedEmail] = useState(null);
   const [selectedName, setSelectedName] = useState(null);
 
