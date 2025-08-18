@@ -1,8 +1,8 @@
 // src/app/layout.tsx
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
-import Script from "next/script"; // ✅ Import Script from next/script
-import Analytics from "@/components/Analytics"; // Import
+// import Script from "next/script"; // ✅ Import Script from next/script
+// import Analytics from "@/components/Analytics"; // Import
 import "./globals.css";
 
 const inter = Inter({ subsets: ["latin"] });
@@ -23,7 +23,7 @@ export default function RootLayout({
     <html lang="en">
       <head>
         {/* ✅ Google Analytics script */}
-        <Script
+        {/* <Script
           strategy="afterInteractive"
           src={`https://www.googletagmanager.com/gtag/js?id=G-3V97YX8G2M`}
         />
@@ -36,11 +36,11 @@ export default function RootLayout({
               page_path: window.location.pathname,
             });
           `}
-        </Script>
+        </Script> */}
       </head>
       <body className={inter.className}>
         {children}
-        <Analytics /> {/* ✅ Tracks route changes */}
+        {/* <Analytics /> ✅ Tracks route changes */}
       </body>
     </html>
   );
