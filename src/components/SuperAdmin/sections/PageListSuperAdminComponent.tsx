@@ -144,7 +144,7 @@ const PageListSuperAdminComponent: React.FC<PageData> = ({
         </button>
         <div className="flex items-center justify-between mb-6">
           <h2 className="text-2xl font-bold text-gray-800 mb-6">
-            Manage Pages for: <span className="text-indigo-600">{name}</span>
+            Manage Page for: <span className="text-indigo-600">{name}</span>
           </h2>
           <button
             onClick={handleRefresh}
@@ -170,6 +170,9 @@ const PageListSuperAdminComponent: React.FC<PageData> = ({
                           Page Name
                         </th>
                         <th className="py-3 px-4 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
+                          Connected
+                        </th>
+                        <th className="py-3 px-4 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
                           Status
                         </th>
                         {/* <th className="py-3 px-4 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
@@ -181,9 +184,7 @@ const PageListSuperAdminComponent: React.FC<PageData> = ({
                         {/* <th className="py-3 px-4 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
                 Last Sync
               </th> */}
-                        {/* <th className="py-3 px-4 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
-                              Actions
-                            </th> */}
+
                         <th className="py-3 px-4 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
                           Owner/Connected By
                         </th>
@@ -225,7 +226,19 @@ const PageListSuperAdminComponent: React.FC<PageData> = ({
                                   : "bg-red-100 text-red-800"
                               }`}
                             >
-                              {page.isConnected ? "Activate" : "Not Activate"}
+                              {page.isConnected ? "Connected" : "Not Connected"}
+                            </span>
+                          </td>
+
+                          <td className="py-3 px-4 text-sm text-gray-800">
+                            <span
+                              className={`px-2 py-1 rounded-full text-xs font-semibold ${
+                                page.isActive
+                                  ? "bg-green-100 text-green-800"
+                                  : "bg-red-100 text-red-800"
+                              }`}
+                            >
+                              {page.isActive ? "Active" : "Deactive"}
                             </span>
                           </td>
                           {/* <td className="py-3 px-4">
