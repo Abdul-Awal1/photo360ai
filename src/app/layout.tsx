@@ -1,4 +1,5 @@
 // src/app/layout.tsx
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import Script from "next/script"; // ✅ Import Script from next/script
@@ -41,7 +42,10 @@ export default function RootLayout({
       </head>
       <body className={inter.className}>
         {children}
-        <Analytics /> ✅ Tracks route changes
+        {/* ✅ Wrap Analytics in Suspense */}
+        <Suspense fallback={null}>
+          <Analytics />
+        </Suspense>
       </body>
     </html>
   );
