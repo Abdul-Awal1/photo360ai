@@ -2,7 +2,7 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import Script from "next/script"; // ✅ Import Script from next/script
-// import Analytics from "@/components/Analytics"; // Import
+import Analytics from "@/components/Analytics"; // Import
 import "./globals.css";
 
 const inter = Inter({ subsets: ["latin"] });
@@ -40,7 +40,7 @@ export default function RootLayout({
       </head>
       <body className={inter.className}>
         {children}
-        {/* <Analytics /> ✅ Tracks route changes */}
+        <Analytics /> ✅ Tracks route changes
       </body>
     </html>
   );
