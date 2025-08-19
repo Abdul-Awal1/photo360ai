@@ -145,6 +145,22 @@ const Navbar: React.FC = () => {
               Login
             </Link>
           </li>
+          <li>
+            <Link
+              // href={
+              //   loginExpired
+              //     ? "/auth/signin"
+              //     : `${process.env.NEXT_PUBLIC_FB_REDIRECT_URL}/dashboard`
+              // }
+              href={"/auth/signup"}
+              // onClick={() => {
+              //   setIsLoginExpire(true);
+              // }}
+              className="flex items-center gap-1 text-2xl md:text-sm lg:text-xl xl:text-lg font-semibold px-4 py-1 rounded-lg bg-white text-blue-600 hover:shadow-2xl transform hover:scale-105 transition duration-300"
+            >
+              Get Started
+            </Link>
+          </li>
         </ul>
 
         {/* Mobile Menu Button */}

@@ -1,9 +1,9 @@
 export default {
-  namePatternCheckChatBot: /^[a-zA-Z ,.'-]+$/i,
+  namePatternCheckChatBot:/^[a-zA-Z ,.'-]+$/,
   emailPatternCheckChatBot:
-    /^(([^<>()[\]\\.,;:\s@"]+(\.[^<>()[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/,
+   /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
   passwordPatternCheckChatBot:
-    /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@#$%^&+=!*?,!\"#$%&'()*+,\-.\/:;<=>?@[\\\]^_\\{|}~]).{8,}$/,
+    /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/,
 };
 export const APP_NAME = "Reply Master AI Bot";
 export const API_VERSION = "v1.0";

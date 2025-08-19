@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import { Metadata } from "next";
 import axios from "axios";
 import { useRouter } from "next/navigation";
-import MainSignInComponent from "@/components/Auth/SignIn/MainSignInCompopnent";
+import MainSignInComponentRM from "@/components/Auth/SignIn/MainSignInComponentRM";
 export const metadata: Metadata = {
   title: "Sign In",
   description: "This is Signin page",
@@ -12,7 +12,8 @@ export const metadata: Metadata = {
 const SignIn: React.FC = () => {
   return (
     <>
-      <MainSignInComponent />
+      {/* <MainSignInComponent /> */}
+      <MainSignInComponentRM />
     </>
   );
 };

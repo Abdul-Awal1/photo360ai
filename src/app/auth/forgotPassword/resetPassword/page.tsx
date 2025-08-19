@@ -1,11 +1,12 @@
 "use client";
-import ForgotPasswordResetPasswordComponent from "@/components/Auth/ForgotPassword/ForgotPasswordResetPasswordComponent";
+import ForgotPasswordResetPasswordComponeentRM from "@/components/Auth/ForgotPassword/ForgotPasswordResetPasswordComponeentRM";
 import React, { useEffect, useState } from "react";
 
 const page: React.FC = () => {
   return (
     <>
-      <ForgotPasswordResetPasswordComponent />
+      {/* <ForgotPasswordResetPasswordComponent /> */}
+      <ForgotPasswordResetPasswordComponeentRM />
     </>
   );
 };
