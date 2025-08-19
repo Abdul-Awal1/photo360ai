@@ -25,14 +25,14 @@ export default function RootLayout({
         {/* ✅ Google Analytics script */}
         <Script
           strategy="afterInteractive"
-          src={`https://www.googletagmanager.com/gtag/js?id=G-3V97YX8G2M`}
+          src={`https://www.googletagmanager.com/gtag/js?id=G-K7112H5WM0`}
         />
         <Script id="google-analytics" strategy="afterInteractive">
           {`
             window.dataLayer = window.dataLayer || [];
             function gtag(){dataLayer.push(arguments);}
             gtag('js', new Date());
-            gtag('config', 'G-3V97YX8G2M', {
+            gtag('config', 'G-K7112H5WM0', {
               page_path: window.location.pathname,
             });
           `}
