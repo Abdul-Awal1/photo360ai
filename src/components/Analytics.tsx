@@ -1,18 +1,22 @@
 "use client";
 
-import { usePathname } from "next/navigation";
+import { usePathname, useSearchParams } from "next/navigation";
 import { useEffect } from "react";
 
 export default function Analytics() {
   const pathname = usePathname();
+  const searchParams = useSearchParams();
 
   useEffect(() => {
+    const url = pathname + (searchParams.toString() ? `?${searchParams}` : "");
+
     if (typeof window.gtag !== "undefined") {
-      window.gtag("config", "G-3V97YX8G2M", {
-        page_path: pathname,
+      window.gtag("config", "G-K7112H5WM0", {
+        page_path: url,
       });
+      console.log("GA pageview:", url); // 👀 Debug log
     }
-  }, [pathname]);
+  }, [pathname, searchParams]);
 
   return null;
 }
