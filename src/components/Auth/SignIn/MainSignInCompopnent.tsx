@@ -1,34 +1,21 @@
-// File: src/app/login/page.tsx
-// --- NEW FILE: Login Page (created in a previous command) ---
+//src/app/login/page.tsx
+
 "use client";
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { Facebook, MessageCircle } from "lucide-react";
 import { FaFacebook, FaFacebookF } from "react-icons/fa6";
-import staticPath from "@/utils/staticPath";
-import TermsOfServicePopUpComponenet from "./TermsOfServicePopUpComponenet";
-import TermsandConditionModalComponent from "./TermsandConditionModalComponent";
-import PrivacyPolicyModalComponent from "./PrivacyPolicyModalComponent";
-import PrivacyPolicyPopUpComponenet from "./PrivacyPolicyPopUpComponenet";
 
 const MainSignInComponent: React.FC = () => {
   const [agreedToTerms, setAgreedToTerms] = useState(false);
   const [agreedToPrivacy, setAgreedToPrivacy] = useState(false);
-  const [isTermsModalOpen, setIsTermsModalOpen] = useState(false);
-  const [isPrivacyModalOpen, setIsPrivacyModalOpen] = useState(false);
+
   useEffect(() => {
     // console.log("Attempting");
     localStorage.removeItem("fb_user_code");
   }, []);
-  const handleFacebookLogin = () => {
-    // console.log(
-    //   "Attempting Facebook login...",
-    //   localStorage.getItem("fb_user_code")
-    // );
 
-    //  alert("Facebook login functionality to be implemented.");
-    //const clientId = process.env.FB_APP_ID;
-    //const clientId = 1446178920087640;
+  const handleFacebookLogin = () => {
     const clientId = process.env.NEXT_PUBLIC_FB_APP_ID;
     // console.log("clientId", process.env.NEXT_PUBLIC_FB_APP_ID);
 
@@ -112,8 +99,7 @@ const MainSignInComponent: React.FC = () => {
                     agreedToTerms && agreedToPrivacy
                       ? "bg-[#1877F2] text-white hover:bg-[#166FE5] focus:ring-[#1877F2]"
                       : "bg-gray-300 text-gray-600 cursor-not-allowed"
-                  }`}
-                >
+                  }`}>
                   <FaFacebook size={20} className="mr-3" />
                   Sign in With Facebook
                 </button>
@@ -132,8 +118,7 @@ const MainSignInComponent: React.FC = () => {
                     <button
                       // onClick={() => setIsTermsModalOpen(true)}
                       onClick={() => window.open("/terms", "_blank")}
-                      className="text-blue-600 hover:underline text-sm"
-                    >
+                      className="text-blue-600 hover:underline text-sm">
                       Read now
                     </button>
                   </div>
@@ -151,57 +136,16 @@ const MainSignInComponent: React.FC = () => {
                     <button
                       // onChange={(e) => setAgreedToPrivacy(e.target.checked)}
                       onClick={() => window.open("/privacy", "_blank")}
-                      className="text-blue-600 hover:underline text-sm"
-                    >
+                      className="text-blue-600 hover:underline text-sm">
                       Read now
                     </button>
                   </div>
                 </div>
-                {/* --- START OF CODE MODIFIED FOR SIGNUP PAGE LINK --- */}
-                {/* <p className="text-center text-sm text-gray-600 mt-8">
-                New to Reply Master AI?{" "}
-                <Link
-                  href="/auth/signup"
-                  className="font-medium text-blue-600 hover:underline"
-                >
-                  Sign up
-                </Link>
-              </p> */}
-                {/* --- END OF CODE MODIFIED FOR SIGNUP PAGE LINK --- */}
               </div>
             </div>
           </div>
         </main>
-
-        {/* <footer className="py-8 text-center">
-        <div className="container mx-auto px-4 text-sm text-gray-500">
-          <Link href="/terms-of-service" className="hover:underline mx-2">
-            Terms of Service
-          </Link>
-          <span className="opacity-50">|</span>
-          <Link href="/privacy-policy" className="hover:underline mx-2">
-            Privacy Policy
-          </Link>
-        </div>
-      </footer> */}
       </div>
-      {/* <TermsandConditionModalComponent
-        isOpen={isTermsModalOpen}
-        onClose={() => setIsTermsModalOpen(false)}
-        title="Terms of Service"
-      >
-       
-        <TermsOfServicePopUpComponenet />
-      </TermsandConditionModalComponent>
-
-      <PrivacyPolicyModalComponent
-        isOpen={isPrivacyModalOpen}
-        onClose={() => setIsPrivacyModalOpen(false)}
-        title="Privacy Policy"
-      >
-      
-        <PrivacyPolicyPopUpComponenet />
-      </PrivacyPolicyModalComponent> */}
     </>
   );
 };
