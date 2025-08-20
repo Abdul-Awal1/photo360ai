@@ -35,7 +35,7 @@ const MainSignInComponentNew: React.FC = () => {
 
   const navigateToDashBoard = () => {
     // console.log("Response data111111111111111:");
-    router.push("/dashboard");
+    router.push("/choose-platform");
   };
 
   const handlePasswordChange = (e: React.ChangeEvent<HTMLInputElement>) => {

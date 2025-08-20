@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import Blog from "@/components/Blog/Blog";
 import FacebookDataDeletion from "@/components/FacebookDataDeletion/facebookDataDeletion";
 
-const Privacy: React.FC = () => {
+const Page: React.FC = () => {
   return (
     <>
       <FacebookDataDeletion />
@@ -13,4 +13,4 @@ const Privacy: React.FC = () => {
   );
 };
 
-export default Privacy;
+export default Page;

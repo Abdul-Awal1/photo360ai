@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   // other metadata
 };
 
-const SignUp: React.FC = () => {
+const Page: React.FC = () => {
   return (
     <>
       <MainSignUpCompopnent />
@@ -16,4 +16,4 @@ const SignUp: React.FC = () => {
   );
 };
 
-export default SignUp;
+export default Page;

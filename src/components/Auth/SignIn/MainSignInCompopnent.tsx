@@ -52,8 +52,11 @@ const MainSignInComponent: React.FC = () => {
               />
             </Link>
 
-            <Link href="/" className="text-sm text-white hover:underline">
-              Back to Home
+            <Link
+              href="auth/signin"
+              className="text-sm text-white hover:underline"
+            >
+              <span className="font-bold">Back to Sign In</span>
             </Link>
           </div>
         </nav>
@@ -89,21 +92,22 @@ const MainSignInComponent: React.FC = () => {
                 </div>
 
                 <h2 className="text-2xl font-semibold text-gray-700 mb-8 text-center">
-                  Sign in to Reply Master AI
+                  Connect With
                 </h2>
 
                 <button
                   onClick={handleFacebookLogin}
-                  disabled={!(agreedToTerms && agreedToPrivacy)}
+                  // disabled={!(agreedToTerms && agreedToPrivacy)}
                   className={`w-full flex items-center justify-center py-3 px-4 rounded-lg shadow-md transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-offset-2 ${
-                    agreedToTerms && agreedToPrivacy
-                      ? "bg-[#1877F2] text-white hover:bg-[#166FE5] focus:ring-[#1877F2]"
-                      : "bg-gray-300 text-gray-600 cursor-not-allowed"
-                  }`}>
+                    // agreedToTerms && agreedToPrivacy
+                    "bg-[#1877F2] text-white hover:bg-[#166FE5] focus:ring-[#1877F2]"
+                    // : "bg-gray-300 text-gray-600 cursor-not-allowed"
+                  }`}
+                >
                   <FaFacebook size={20} className="mr-3" />
-                  Sign in With Facebook
+                  Facebook
                 </button>
-                <div className="space-y-4 text-sm text-gray-600 mb-6 mt-6">
+                {/* <div className="space-y-4 text-sm text-gray-600 mb-6 mt-6">
                   <div className="flex items-center justify-between">
                     <label className="flex items-center space-x-2 cursor-pointer">
                       <input
@@ -140,7 +144,7 @@ const MainSignInComponent: React.FC = () => {
                       Read now
                     </button>
                   </div>
-                </div>
+                </div> */}
               </div>
             </div>
           </div>

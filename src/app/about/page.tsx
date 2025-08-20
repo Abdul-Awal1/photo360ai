@@ -4,7 +4,7 @@ import axios from "axios";
 import { useRouter } from "next/navigation";
 import AboutUs from "@/components/AboutUs/AboutUs";
 
-const Privacy: React.FC = () => {
+const Page: React.FC = () => {
   // console.log("Hello");
   return (
     <>
@@ -13,4 +13,4 @@ const Privacy: React.FC = () => {
   );
 };
 
-export default Privacy;
+export default Page;

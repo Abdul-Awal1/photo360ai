@@ -10,7 +10,7 @@ import PrivacyPolicy from "@/components/PrivacyPolicy/PrivacyPolicy";
 //   // other metadata
 // };
 
-const Privacy: React.FC = () => {
+const Page: React.FC = () => {
   return (
     <>
       <PrivacyPolicy />
@@ -18,4 +18,4 @@ const Privacy: React.FC = () => {
   );
 };
 
-export default Privacy;
+export default Page;

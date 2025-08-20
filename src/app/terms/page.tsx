@@ -9,7 +9,7 @@ import TermsService from "@/components/TermsService/TermsService";
 //   // other metadata
 // };
 
-const TermsofService: React.FC = () => {
+const Page: React.FC = () => {
   return (
     <>
       <TermsService />
@@ -17,4 +17,4 @@ const TermsofService: React.FC = () => {
   );
 };
 
-export default TermsofService;
+export default Page;

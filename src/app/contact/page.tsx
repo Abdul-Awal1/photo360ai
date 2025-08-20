@@ -2,7 +2,7 @@ import React, { useEffect, useState, Suspense } from "react";
 import { Metadata } from "next";
 import ContactUs from "@/components/ContactUs/ContactUs";
 
-const Privacy: React.FC = () => {
+const Page: React.FC = () => {
   return (
     <>
       {/* <Suspense fallback={<div>Loading contact form...</div>}> */}
@@ -12,4 +12,4 @@ const Privacy: React.FC = () => {
   );
 };
 
-export default Privacy;
+export default Page;

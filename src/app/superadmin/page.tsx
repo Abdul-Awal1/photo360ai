@@ -19,7 +19,7 @@ import SystemMonitoring from "@/components/SuperAdmin/sections/SystemMonitoring"
 import UserManagement from "@/components/SuperAdmin/sections/UserManagement";
 import React, { useState } from "react";
 
-const SuperAdmin: React.FC = () => {
+const Page: React.FC = () => {
   const [activeSection, setActiveSection] = useState("overview");
 
   const renderContent = () => {
@@ -67,4 +67,4 @@ const SuperAdmin: React.FC = () => {
   );
 };
 
-export default SuperAdmin;
+export default Page;

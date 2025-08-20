@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   // other metadata
 };
 
-const Verification: React.FC = () => {
+const Page: React.FC = () => {
   return (
     <>
       <VerificationComponent />
@@ -16,4 +16,4 @@ const Verification: React.FC = () => {
   );
 };
 
-export default Verification;
+export default Page;
