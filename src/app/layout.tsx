@@ -9,9 +9,31 @@ import "./globals.css";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "Reply Master AI - Your Ultimate Facebook Page Manager",
+  title: "Reply Master AI - Your Ultimate Social Page Manager",
   description:
-    "Reply Master AI instantly replies to comments,detects negativity, and notifies admins – all in real time.",
+    "Reply Master AI instantly replies to comments, handles customer messages, detects negativity, and notifies admins – all in real time. Automate Facebook & Instagram replies, reduce workload, and increase sales 24/7.",
+  keywords: [
+    "Facebook auto reply AI tool",
+    "Instagram comment auto reply bot",
+    "WhatsApp business AI reply",
+    "AI customer support automation",
+    "Auto reply tool for small business",
+    "AI lead generation for social media",
+    "Smart chatbot for eCommerce",
+    "24/7 Facebook messenger automation",
+    "AI-powered comment management tool",
+    "Social media auto reply software",
+    "AI reply assistant for business",
+    "Facebook messenger AI bot",
+    "Instagram DM auto reply AI",
+    "AI customer engagement tool",
+    "Reply automation for online stores",
+    "Smart AI chatbot for Instagram comments",
+    "Auto response software for WhatsApp",
+    "AI social media reply platform",
+    "Customer support automation AI tool",
+    "AI-driven reply tool for Facebook comments",
+  ],
   icons: { icon: "/favicon.png" }, // Uncomment if you have a favicon
 };
 
