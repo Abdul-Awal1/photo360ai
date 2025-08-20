@@ -5,38 +5,62 @@ import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { Facebook, MessageCircle } from "lucide-react";
 import { FaFacebook, FaFacebookF } from "react-icons/fa6";
-
+import { useRouter } from "next/navigation";
 const MainSignInComponent: React.FC = () => {
+  const router = useRouter();
   const [agreedToTerms, setAgreedToTerms] = useState(false);
   const [agreedToPrivacy, setAgreedToPrivacy] = useState(false);
 
   useEffect(() => {
     // console.log("Attempting");
-    localStorage.removeItem("fb_user_code");
+    // localStorage.removeItem("fb_user_code");
   }, []);
 
-  const handleFacebookLogin = () => {
-    const clientId = process.env.NEXT_PUBLIC_FB_APP_ID;
-    // console.log("clientId", process.env.NEXT_PUBLIC_FB_APP_ID);
+  const handleFacebookLogin = async () => {
+    const url = new URL(
+      `${process.env.NEXT_PUBLIC_BACKEND_SERVER}/api/v1/users/check-login-expire`
+    );
 
-    const redirectUri = `${process.env.NEXT_PUBLIC_FB_REDIRECT_URL}/dashboard`;
+    // url.searchParams.append("createdBy", fb_user_email);
 
-    const scope = [
-      "pages_manage_metadata",
-      "pages_read_engagement",
-      "pages_manage_engagement",
-      // "pages_manage_posts",
-      // "pages_messaging",
-      "pages_read_user_content",
-      "public_profile",
-      "pages_show_list",
-      "email",
-    ].join(",");
-    // window.open(
-    //   `https://www.facebook.com/v18.0/dialog/oauth?client_id=${clientId}&redirect_uri=${redirectUri}&scope=${scope}`,
-    //   "_blank"
-    // );
-    window.location.href = `https://www.facebook.com/v23.0/dialog/oauth?client_id=${clientId}&redirect_uri=${redirectUri}&scope=${scope}&auth_type=rerequest`;
+    const response = await fetch(url.toString(), {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      credentials: "include", // correct placement
+
+      // No body in GET requests
+    });
+
+    if (response.ok) {
+      const data = await response.json();
+      // console.log("postId", data?.data);
+      if (data.status === 200) {
+        router.push("/dashboard");
+      } else {
+        const clientId = process.env.NEXT_PUBLIC_FB_APP_ID;
+        // console.log("clientId", process.env.NEXT_PUBLIC_FB_APP_ID);
+
+        const redirectUri = `${process.env.NEXT_PUBLIC_FB_REDIRECT_URL}/dashboard`;
+
+        const scope = [
+          "pages_manage_metadata",
+          "pages_read_engagement",
+          "pages_manage_engagement",
+          // "pages_manage_posts",
+          // "pages_messaging",
+          "pages_read_user_content",
+          "public_profile",
+          "pages_show_list",
+          "email",
+        ].join(",");
+
+        window.location.href = `https://www.facebook.com/v23.0/dialog/oauth?client_id=${clientId}&redirect_uri=${redirectUri}&scope=${scope}&auth_type=rerequest`;
+      }
+    } else {
+      router.push("/auth/signin");
+    }
   };
 
   return (

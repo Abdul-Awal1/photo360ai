@@ -32,7 +32,14 @@ const DashboardMain: React.FC = () => {
     if (tokentest) {
       settoken(tokentest);
     }
+    const code = searchParams.get("code");
+    if (code) {
+      handleFBLogin(code);
+    } else {
+      handleFBLoginWithToken();
+    }
   }, []);
+
   useEffect(() => {
     if (isPageSubscribed) {
       handleFBLoginWithToken();
@@ -93,7 +100,7 @@ const DashboardMain: React.FC = () => {
   // }, [searchParams, router]);
 
   useEffect(() => {
-    checkUserLoginExpire();
+    // checkUserLoginExpire();
   }, [searchParams, router]);
 
   const checkUserLoginExpire = async () => {
@@ -117,7 +124,7 @@ const DashboardMain: React.FC = () => {
       if (!response.ok) {
         // setIsLoading(false);
         setLoginExpired(true);
-        handleFBLogin();
+        // handleFBLogin();
         throw new Error(`HTTP error! status: ${response.status}`);
       }
 
@@ -127,24 +134,19 @@ const DashboardMain: React.FC = () => {
         handleFBLoginWithToken();
         setLoginExpired(false);
       } else {
-        handleFBLogin();
+        // handleFBLogin();
         setLoginExpired(true);
       }
     } catch (error) {
-      handleFBLogin();
+      // handleFBLogin();
       setLoginExpired(true);
       // console.error("Error fetching post lists by pageId:", error);
     }
   };
 
-  const handleFBLogin = async () => {
+  const handleFBLogin = async (code) => {
     setIsLoading(true);
-    const code = searchParams.get("code");
-    if (!code) {
-      localStorage.clear();
-      window.location.replace("/auth/signin");
-      return;
-    }
+
     // Get list of pages
     const res = await fetch(
       `${process.env.NEXT_PUBLIC_BACKEND_SERVER}/api/fb/login`,
@@ -160,7 +162,7 @@ const DashboardMain: React.FC = () => {
     const data = await res.json();
     if (data.success) {
       // console.log("pages---", data?.userData?.email);
-      localStorage.setItem("fb_user_code", code);
+      // localStorage.setItem("fb_user_code", code);
       localStorage.setItem("fb_user_email", data?.userData?.email);
       localStorage.setItem("fb_user_name", data?.userData?.name);
       setUserName(data?.userData?.name);
@@ -177,7 +179,7 @@ const DashboardMain: React.FC = () => {
   }, []);
   const handleFBLoginWithToken = async () => {
     setIsLoading(true);
-    const fb_user_email = localStorage.getItem("fb_user_email");
+    // const fb_user_email = localStorage.getItem("fb_user_email");
     // const fb_user_email = "biswasalisha44@gmail.com";
 
     // try {
