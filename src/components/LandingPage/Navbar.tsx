@@ -1,7 +1,12 @@
 "use client";
 import React, { useState, useEffect } from "react";
 import { HiOutlineMenu } from "react-icons/hi";
-import { FaSignInAlt, FaUserShield, FaThList } from "react-icons/fa";
+import {
+  FaSignInAlt,
+  FaUserShield,
+  FaThList,
+  FaUserPlus,
+} from "react-icons/fa";
 import SmoothScrollLink from "./SmoothScrollLink";
 import Link from "next/link";
 import {
@@ -132,14 +137,15 @@ const Navbar: React.FC = () => {
           ))}
           <li>
             <Link
-              href={
-                loginExpired
-                  ? "/auth/signin"
-                  : `${process.env.NEXT_PUBLIC_FB_REDIRECT_URL}/dashboard`
-              }
-              onClick={() => {
-                setIsLoginExpire(true);
-              }}
+              href={"/auth/signin"}
+              // href={
+              //   loginExpired
+              //     ? "/auth/signin"
+              //     : `${process.env.NEXT_PUBLIC_FB_REDIRECT_URL}/dashboard`
+              // }
+              // onClick={() => {
+              //   setIsLoginExpire(true);
+              // }}
               className="flex items-center gap-1 text-2xl md:text-sm lg:text-xl xl:text-lg font-semibold px-4 py-1 rounded-lg bg-white text-blue-600 hover:shadow-2xl transform hover:scale-105 transition duration-300"
             >
               Login
@@ -238,19 +244,38 @@ const Navbar: React.FC = () => {
               </li> */}
               <li className="w-full mt-4">
                 <Link
-                  href={
-                    loginExpired
-                      ? "/auth/signin"
-                      : `${process.env.NEXT_PUBLIC_FB_REDIRECT_URL}/dashboard`
-                  }
-                  onClick={() => {
-                    handleLinkClick();
-                    setIsLoginExpire(true);
-                  }}
+                  href={"/auth/signin"}
+                  // href={
+                  //   loginExpired
+                  //     ? "/auth/signin"
+                  //     : `${process.env.NEXT_PUBLIC_FB_REDIRECT_URL}/dashboard`
+                  // }
+                  // onClick={() => {
+                  //   handleLinkClick();
+                  //   setIsLoginExpire(true);
+                  // }}
                   className="flex items-center justify-center gap-2 w-full bg-gradient-to-r from-blue-500 to-indigo-600 text-white py-2 px-6 rounded-full text-md font-semibold shadow-md hover:from-blue-600 hover:to-indigo-700 transition"
                 >
                   <FaSignInAlt />
                   Login
+                </Link>
+              </li>
+              <li className="w-full mt-4">
+                <Link
+                  href={"/auth/signup"}
+                  // href={
+                  //   loginExpired
+                  //     ? "/auth/signin"
+                  //     : `${process.env.NEXT_PUBLIC_FB_REDIRECT_URL}/dashboard`
+                  // }
+                  // onClick={() => {
+                  //   handleLinkClick();
+                  //   setIsLoginExpire(true);
+                  // }}
+                  className="flex items-center justify-center gap-2 w-full bg-gradient-to-r from-blue-500 to-indigo-600 text-white py-2 px-6 rounded-full text-md font-semibold shadow-md hover:from-blue-600 hover:to-indigo-700 transition"
+                >
+                  <FaUserPlus />
+                  Get Started
                 </Link>
               </li>
             </ul>

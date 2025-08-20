@@ -3,21 +3,17 @@ import React, { useState } from "react";
 import dynamic from "next/dynamic";
 import constants from "@/utils/constants";
 import { useRouter } from "next/navigation";
-import staticPath from "@/utils/staticPath";
 import Link from "next/link";
 import {
-  Facebook,
-  Instagram,
-  Youtube as TiktokIcon,
   MessageCircle as WhatsAppIcon,
   Send as TelegramIcon,
-  Bot,
   EyeOff,
   Eye,
 } from "lucide-react";
 import { FaFacebookF } from "react-icons/fa6";
-
-// import staticPath from "@/utils/staticPath";
+import { toast } from "react-toastify";
+import { ToastContainer } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
 
 const PasswordChecklist = dynamic(() => import("react-password-checklist"), {
   ssr: false,
@@ -35,53 +31,7 @@ const MainSignUpCompopnent: React.FC = () => {
   const [errorEmail, setErrorEmail] = useState("");
   const [errorPassword, setErrorPassword] = useState("");
   const [errorCondition, setErrorCondition] = useState("");
-
-  // const [isFirstNameEmpty, setIsFirstNameEmpty] = useState(false);
-  // const [isLastNameEmpty, setIsLastNameEmpty] = useState(false);
-  // const [isEmailEmpty, setIsEmailEmpty] = useState(false);
-  // const [isPasswordEmpty, setIsPasswordEmpty] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
-
-  const handleChannelSelection = (channel: string) => {
-    // console.log(`Selected channel: ${channel}`);
-    if (channel === "Facebook Messenger") {
-      const clientId = 1446178920087640;
-      // console.log("clientId", clientId);
-
-      const redirectUri = staticPath.dashboard;
-      const scope = [
-        "pages_manage_metadata",
-        "pages_read_engagement",
-        "pages_manage_posts",
-        "pages_messaging",
-        "pages_read_user_content",
-        "public_profile",
-        "pages_show_list",
-      ].join(",");
-      // window.open(
-      //   `https://www.facebook.com/v18.0/dialog/oauth?client_id=${clientId}&redirect_uri=${redirectUri}&scope=${scope}`,
-      //   "_blank"
-      // );
-      window.location.href = `https://www.facebook.com/v22.0/dialog/oauth?client_id=${clientId}&redirect_uri=${redirectUri}&scope=${scope}&auth_type=rerequest`;
-
-      //alert("Proceeding with Facebook Messenger setup...");
-    } else {
-      alert(`${channel} integration is coming soon!`);
-    }
-  };
-  const channels = [
-    // { name: "Instagram", icon: <Instagram size={24} className="text-pink-500" />, description: "Supercharge your social media marketing with Instagram Automation.", enabled: false },
-    // { name: "TikTok", icon: <TiktokIcon size={24} className="text-black" />, description: "Elevate your marketing with TikTok's seamless automation.", enabled: false },
-    // { name: "WhatsApp", icon: <WhatsAppIcon size={24} className="text-green-500" />, description: "Choose the most popular mobile messaging app in the world and reach 2 billion users.", enabled: false },
-    {
-      name: "Facebook Messenger",
-      icon: <FaFacebookF size={24} className="text-blue-600" />,
-      description:
-        "Create Facebook Messenger automation to keep customers happy.",
-      enabled: true,
-    },
-    // { name: "Telegram", icon: <TelegramIcon size={24} className="text-sky-500" />, description: "Power up your business with Telegram automation.", enabled: false },
-  ];
 
   const nameAlphabetWithSpaceAndPeriodPattern =
     constants.namePatternCheckChatBot;
@@ -135,6 +85,10 @@ const MainSignUpCompopnent: React.FC = () => {
       setErrorPassword("");
     }
   };
+  const navigateToVerification = () => {
+    // console.log("Response data111111111111111:");
+    router.push("/auth/signup/verification");
+  };
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -146,90 +100,90 @@ const MainSignUpCompopnent: React.FC = () => {
     setErrorCondition("");
 
     let isValid = true;
-    console.log("helllo", firstName);
+
     if (!firstName.trim()) {
       setErrorFirstName("First name is required.");
       document.getElementById("firstName")?.focus();
       isValid = false;
+      return;
     }
     if (!lastName.trim()) {
       setErrorLastName("Last name is required.");
       document.getElementById("lastName")?.focus();
       isValid = false;
+      return;
     }
     if (!email.trim()) {
       setErrorEmail("Email is required.");
       document.getElementById("email")?.focus();
       isValid = false;
+      return;
     } else if (!emailPattern.test(email)) {
       setErrorEmail("Please enter a valid email address.");
       document.getElementById("email")?.focus();
-
       isValid = false;
+      return;
     }
     if (!password) {
       setErrorPassword("Password is required.");
       document.getElementById("password")?.focus();
-
       isValid = false;
+      return;
     } else if (!passwordPattern.test(password)) {
       setErrorPassword("Password does not meet the requirements.");
       document.getElementById("password")?.focus();
-
       isValid = false;
+      return;
     }
     if (!isTermsAndCondition) {
       setErrorCondition("You must agree to the terms.");
-      document.getElementById("lastName")?.focus();
-
       isValid = false;
-    }
-
-    if (!isValid) {
       return;
     }
 
     setIsLoading(true);
-    console.log("Form Submitted:", { firstName, lastName, email, password });
-    // Simulate API call
-    setTimeout(() => {
-      setIsLoading(false);
-      // In a real app, you would handle success differently.
-      // For this environment, we can't use alert(). We'll log to console.
-      console.log("Sign up successful!");
-    }, 2000);
-  };
 
-  // const navigateToSignIn = () => {
-  //   // 👇️ navigate to /
-  //   router.replace(staticPath.authSignIn);
-  // };
-  // const FB_APP_ID = 1452004559585377;
-  // const REDIRECT_URI = staticPath.dashboard;
-  // const navigateToSignIn = () => {
-  //   window.location.href = `https://www.facebook.com/v18.0/dialog/oauth?client_id=${FB_APP_ID}&redirect_uri=${REDIRECT_URI}&scope=pages_manage_metadata,pages_read_engagement,pages_manage_posts,pages_messaging`;
-  // };
+    const signUpData = { firstName, lastName, email, password };
 
-  const navigateToSignIn = () => {
-    //const clientId = process.env.FB_APP_ID;
-    const clientId = 1446178920087640;
-    // console.log("clientId", clientId);
+    fetch(
+      `${process.env.NEXT_PUBLIC_BACKEND_SERVER}/api/v1/users/register-user`,
+      {
+        method: "POST",
+        credentials: "include",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(signUpData),
+      }
+    )
+      .then(async (response) => {
+        // console.log("Response object:", response);
+        const data = await response.json();
+        // console.log("Response data:", data);
+        if (data.status === 200) {
+          localStorage.setItem("verificationEmail", email);
+          navigateToVerification();
+          // console.log("Response data:222222222222222222", data);
+          toast.success(data.message || "User registered successfully!");
+        } else if (data.status === 400) {
+          toast.error(data.message || "Invalid input provided.");
+        } else if (data.status === 202) {
+          toast.info(
+            data.message ||
+              "User exists but not verified. Please check your email."
+          );
+        } else if (data.status === 203) {
+          toast.error(
+            data.message || "User already exists and verified with this email."
+          );
+        } else {
+          toast.error(data.message || "Something went wrong.");
+        }
 
-    const redirectUri = staticPath.dashboard;
-    const scope = [
-      "pages_manage_metadata",
-      "pages_read_engagement",
-      "pages_manage_posts",
-      "pages_messaging",
-      "pages_read_user_content",
-      "public_profile",
-      "pages_show_list",
-    ].join(",");
-    // window.open(
-    //   `https://www.facebook.com/v18.0/dialog/oauth?client_id=${clientId}&redirect_uri=${redirectUri}&scope=${scope}`,
-    //   "_blank"
-    // );
-    window.location.href = `https://www.facebook.com/v18.0/dialog/oauth?client_id=${clientId}&redirect_uri=${redirectUri}&scope=${scope}&auth_type=rerequest`;
+        setIsLoading(false);
+      })
+      .catch((error) => {
+        setIsLoading(false);
+        toast.error(error.message || "Request failed!");
+      });
   };
 
   return (
@@ -240,7 +194,6 @@ const MainSignUpCompopnent: React.FC = () => {
             href="/"
             className="flex items-center gap-2 text-2xl md:text-sm lg:text-xl xl:text-2xl font-bold text-white transform hover:scale-105 transition duration-300"
           >
-            {/* <img src="/images/rm.png" alt="Logo" className="w-100 h-20" /> */}
             <img
               src="/Logo.svg"
               alt="Reply Master AI Logo"
@@ -275,11 +228,6 @@ const MainSignUpCompopnent: React.FC = () => {
 
             <div className="md:col-span-7 p-8 md:p-12 flex flex-col justify-center">
               <div className="md:hidden text-center mb-8">
-                {/* <Bot
-                  size={60}
-                  className="mx-auto mb-4 text-indigo-500"
-                  strokeWidth={1.5}
-                /> */}
                 <img
                   src="/Logo.svg"
                   alt="Reply Master AI Logo"
@@ -445,9 +393,10 @@ const MainSignUpCompopnent: React.FC = () => {
                         name="terms"
                         type="checkbox"
                         checked={isTermsAndCondition}
-                        onChange={(e) =>
-                          setIsTermsAndCondition(e.target.checked)
-                        }
+                        onChange={(e) => {
+                          setIsTermsAndCondition(e.target.checked);
+                          setErrorCondition("");
+                        }}
                         className={`focus:ring-indigo-500 h-4 w-4 text-indigo-600 border-gray-300 rounded ${
                           errorCondition ? "border-red-500" : ""
                         }`}
@@ -502,127 +451,9 @@ const MainSignUpCompopnent: React.FC = () => {
           </div>
         </div>
       </main>
-      {/* <footer className="py-8 text-center">
-        <div className="container mx-auto px-4 text-sm text-gray-500">
-          <Link href="/terms-of-service" className="hover:underline mx-2">
-            Terms of Service
-          </Link>
-          <span className="opacity-50">|</span>
-          <Link href="/privacy-policy" className="hover:underline mx-2">
-            Privacy Policy
-          </Link>
-        </div>
-      </footer> */}
+      <ToastContainer position="top-right" autoClose={3000} />
     </div>
   );
 };
 
 export default MainSignUpCompopnent;
-
-// components/FacebookLogin.tsx
-// const MainSignUpCompopnent: React.FC = () => {
-//   const fbLogin = () => {
-//     const clientId = process.env.FB_APP_ID;
-//     const redirectUri = staticPath.dashboard;
-//     const scope = [
-//       "pages_manage_metadata",
-//       "pages_read_engagement",
-//       "pages_manage_posts",
-//       "pages_messaging",
-//       "pages_read_user_content",
-//       "public_profile",
-//     ].join(",");
-
-//     window.location.href = `https://www.facebook.com/v18.0/dialog/oauth?client_id=${clientId}&redirect_uri=${redirectUri}&scope=${scope}`;
-//   };
-
-//   return <button onClick={fbLogin}>Login with Facebook</button>;
-// };
-
-// export default MainSignUpCompopnent;
-
-// <main className="flex-grow flex items-center justify-center p-4">
-//   <div className="w-full max-w-5xl">
-//     <div className="bg-white shadow-2xl rounded-xl md:grid md:grid-cols-12 overflow-hidden">
-//       <div className="hidden md:flex md:col-span-5 flex-col items-center justify-center p-12 gradient-bg-hero  text-white">
-//         {/* <Bot size={100} className="mb-6 opacity-75" strokeWidth={1.5} /> */}
-//         <img
-//           src="/Icon_W.svg"
-//           alt="Reply Master AI Logo"
-//           className="w-[200px] h-[100px] mb-6 opacity-75"
-//         />
-//         <h1 className="text-4xl font-bold mb-3 text-center">
-//           Where would you like to start?
-//         </h1>
-//         <p className="text-lg text-center opacity-90">
-//           Don&apos;t worry, you can connect other channels later.
-//         </p>
-//       </div>
-
-//       <div className="md:col-span-7 p-8 md:p-12 flex flex-col justify-center">
-//         <div className="md:hidden text-center mb-8">
-//           <Bot
-//             size={60}
-//             className="mx-auto mb-4 text-indigo-500"
-//             strokeWidth={1.5}
-//           />
-//           <h1 className="text-3xl font-bold mb-2 text-gray-800">
-//             Where would you like to start?
-//           </h1>
-//           <p className="text-gray-600 text-sm">
-//             Don&apos;t worry, you can connect other channels later.
-//           </p>
-//         </div>
-
-//         {/* <div className="space-y-4">
-//           {channels.map((channel) => (
-//             <button
-//               key={channel.name}
-//               onClick={() =>
-//                 channel.enabled && handleChannelSelection(channel.name)
-//               }
-//               disabled={!channel.enabled}
-//               className={`
-//                 w-full flex items-center p-4 rounded-lg border transition-all duration-300
-//                 ${
-//                   channel.enabled
-//                     ? "bg-white hover:bg-gray-50 hover:shadow-md cursor-pointer border-gray-300 focus:ring-2 focus:ring-blue-500"
-//                     : "bg-gray-100 opacity-60 cursor-not-allowed border-gray-200"
-//                 }
-//               `}
-//             >
-//               <div
-//                 className={`mr-4 p-2 rounded-full border-2 ${
-//                   channel.enabled ? "bg-white" : "bg-gray-200"
-//                 }`}
-//               >
-//                 {channel.icon}
-//               </div>
-//               <div className="text-left">
-//                 <h3
-//                   className={`font-semibold ${
-//                     channel.enabled ? "text-gray-800" : "text-gray-500"
-//                   }`}
-//                 >
-//                   {channel.name}
-//                 </h3>
-//                 <p
-//                   className={`text-sm ${
-//                     channel.enabled ? "text-gray-600" : "text-gray-400"
-//                   }`}
-//                 >
-//                   {channel.description}
-//                 </p>
-//               </div>
-//               {!channel.enabled && (
-//                 <span className="ml-auto text-xs font-semibold text-gray-400 bg-gray-200 px-2 py-1 rounded-full">
-//                   Coming Soon
-//                 </span>
-//               )}
-//             </button>
-//           ))}
-//         </div> */}
-//       </div>
-//     </div>
-//   </div>
-// </main>
