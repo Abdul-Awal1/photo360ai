@@ -3,7 +3,11 @@ import React, { useState, useEffect } from "react";
 import { HiEye, HiEyeOff } from "react-icons/hi"; // 👈 Password toggle icons
 import { FaCheckCircle, FaTimesCircle } from "react-icons/fa"; // 👈 Validation rule icons
 import Link from "next/link";
-// --- Validation Rule Item Component ---
+import { toast } from "react-toastify";
+import { ToastContainer } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
+import { useRouter } from "next/navigation";
+
 const RuleItem = ({ text, isValid }: { text: string; isValid: boolean }) => (
   <div
     className={`flex items-center text-sm transition-colors duration-300 ${
@@ -20,7 +24,7 @@ const RuleItem = ({ text, isValid }: { text: string; isValid: boolean }) => (
 );
 
 const ForgotPasswordEmailComponentRM: React.FC = () => {
-  // --- State Management ---
+  const router = useRouter();
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
   const [isPasswordVisible, setIsPasswordVisible] = useState(false);
@@ -28,8 +32,8 @@ const ForgotPasswordEmailComponentRM: React.FC = () => {
     useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
-
-  // --- Validation State ---
+  const [email, setEmail] = useState("");
+  const [code, setCode] = useState("");
   const [error, setError] = useState("");
   const [isPasswordValid, setIsPasswordValid] = useState(false);
   const [validation, setValidation] = useState({
@@ -40,6 +44,17 @@ const ForgotPasswordEmailComponentRM: React.FC = () => {
     lowercase: false,
     match: false,
   });
+
+  useEffect(() => {
+    const temp_email = localStorage.getItem("forgetPasswordEmail");
+    const temp_code = localStorage.getItem("VerifyForgotPasswordCode");
+    if (temp_email) {
+      setEmail(temp_email);
+    }
+    if (temp_code) {
+      setCode(temp_code);
+    }
+  }, []);
 
   // --- Validation Rules ---
   const rules = {
@@ -66,6 +81,12 @@ const ForgotPasswordEmailComponentRM: React.FC = () => {
     },
   };
 
+  const navigateToSignInPage = () => {
+    // console.log("Response data111111111111111:");
+    localStorage.clear();
+    router.push("/auth/signin");
+  };
+
   // --- Effect to run validation on password changes ---
   useEffect(() => {
     const newValidation = {
@@ -82,8 +103,7 @@ const ForgotPasswordEmailComponentRM: React.FC = () => {
     setIsPasswordValid(allValid);
   }, [password, confirmPassword]);
 
-  // --- Form Submission ---
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setError("");
 
@@ -93,13 +113,47 @@ const ForgotPasswordEmailComponentRM: React.FC = () => {
     }
 
     setIsLoading(true);
-    console.log("Resetting password...");
+    // console.log("Resetting password...");
+    try {
+      const response = await fetch(
+        `${process.env.NEXT_PUBLIC_BACKEND_SERVER}/api/v1/users/reset-password`,
+        {
+          method: "POST",
+          credentials: "include",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({ email, code, new_password: password }),
+        }
+      );
 
-    setTimeout(() => {
+      const data = await response.json();
+      // console.log("sendVerificationEmail response:", data);
+
+      if (data.status === 200) {
+        toast.success(data.message || "Password changed successfully!");
+        navigateToSignInPage();
+        // navigateToVerification();
+      } else if (data.status === 400) {
+        toast.error(data.message || "Invalid input provided.");
+      } else if (data.status === 404) {
+        toast.error(data.message || "No user found with this email!");
+      } else if (data.status === 505) {
+        toast.error(
+          data.message || "Password length must be 8 characters long!"
+        );
+      } else {
+        toast.error(
+          data.message ||
+            "The verification code entered is invalid. Please try again."
+        );
+      }
+    } catch (error: any) {
+      console.log("sendVerificationEmail error:", error);
+      toast.error(error.message || "Request failed!");
+    } finally {
       setIsLoading(false);
-      setIsSuccess(true);
-      console.log("Password reset successfully!");
-    }, 2000);
+    }
   };
 
   return (
@@ -111,7 +165,6 @@ const ForgotPasswordEmailComponentRM: React.FC = () => {
             href="/"
             className="flex items-center gap-2 text-2xl md:text-sm lg:text-xl xl:text-2xl font-bold text-white transform hover:scale-105 transition duration-300"
           >
-            {/* <img src="/images/rm.png" alt="Logo" className="w-100 h-20" /> */}
             <img
               src="/Logo.svg"
               alt="Reply Master AI Logo"
@@ -290,6 +343,7 @@ const ForgotPasswordEmailComponentRM: React.FC = () => {
           </div>
         </div>
       </main>
+      <ToastContainer position="top-right" autoClose={3000} />
     </div>
   );
 };

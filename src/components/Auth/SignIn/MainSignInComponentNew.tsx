@@ -2,34 +2,40 @@
 import React, { useState, useRef } from "react";
 import { EyeOff, Eye } from "lucide-react";
 import Link from "next/link";
-// --- Main Sign-In Component ---
-const MainSignInComponentRM: React.FC = () => {
-  // --- State Management ---
+import { toast } from "react-toastify";
+import { ToastContainer } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
+import { useRouter } from "next/navigation";
+
+const MainSignInComponentNew: React.FC = () => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [isPasswordHidden, setIsPasswordHidden] = useState(true);
   const [isLoading, setIsLoading] = useState(false);
+  const router = useRouter();
 
-  // --- Error State Management ---
   const [errors, setErrors] = useState({
     email: "",
     password: "",
   });
 
-  // --- Refs for Input Focusing ---
   const emailRef = useRef<HTMLInputElement>(null);
   const passwordRef = useRef<HTMLInputElement>(null);
 
   // --- Validation Pattern ---
   const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-  // --- Input Change Handlers ---
   const handleEmailChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const value = e.target.value;
     setEmail(value);
     if (errors.email) {
       setErrors((prev) => ({ ...prev, email: "" }));
     }
+  };
+
+  const navigateToDashBoard = () => {
+    // console.log("Response data111111111111111:");
+    router.push("/dashboard");
   };
 
   const handlePasswordChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -40,42 +46,68 @@ const MainSignInComponentRM: React.FC = () => {
     }
   };
 
-  // --- Form Submission Handler ---
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
     const newErrors = { email: "", password: "" };
-    let firstErrorRef: React.RefObject<HTMLInputElement> | null = null;
 
     if (!email.trim()) {
       newErrors.email = "Email is required.";
-      if (!firstErrorRef) firstErrorRef = emailRef;
+      setErrors(newErrors);
+      emailRef.current?.focus();
+      return;
     } else if (!emailPattern.test(email)) {
       newErrors.email = "Please enter a valid email address.";
-      if (!firstErrorRef) firstErrorRef = emailRef;
+      setErrors(newErrors);
+      emailRef.current?.focus();
+      return;
     }
 
     if (!password) {
       newErrors.password = "Password is required.";
-      if (!firstErrorRef) firstErrorRef = passwordRef;
-    }
-
-    setErrors(newErrors);
-
-    if (firstErrorRef) {
-      firstErrorRef.current?.focus();
+      setErrors(newErrors);
+      passwordRef.current?.focus();
       return;
     }
 
     setIsLoading(true);
-    console.log("Form Submitted:", { email, password });
+    // console.log("Form Submitted:", { email, password });
 
-    // Simulate API call for sign-in
-    setTimeout(() => {
-      setIsLoading(false);
-      console.log("Sign in successful!");
-      // Here you would typically handle routing or state changes upon successful login
-    }, 2000);
+    const signInData = { email, password };
+
+    fetch(`${process.env.NEXT_PUBLIC_BACKEND_SERVER}/api/v1/users/login-user`, {
+      method: "POST",
+      credentials: "include",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(signInData),
+    })
+      .then(async (response) => {
+        // console.log("Response object:", response);
+        const data = await response.json();
+        // console.log("Response data:", data);
+        if (data.status === 200) {
+          // localStorage.setItem("verificationEmail", email);
+          navigateToDashBoard();
+          // console.log("Response data:222222222222222222", data);
+          toast.success(data.message || "LogIn successfully!");
+        } else if (data.status === 400) {
+          toast.error(data.message || "Invalid input provided.");
+        } else if (data.status === 202) {
+          toast.info(data.message || "User exists but not verified.");
+        } else if (data.status === 404) {
+          toast.error(data.message || "User not available with this email");
+        } else if (data.status === 401) {
+          toast.error(data.message || "User is not active!");
+        } else {
+          toast.error(data.message || "Something went wrong.");
+        }
+
+        setIsLoading(false);
+      })
+      .catch((error) => {
+        setIsLoading(false);
+        toast.error(error.message || "Request failed!");
+      });
   };
 
   // --- Helper function for dynamic input styling ---
@@ -96,7 +128,6 @@ const MainSignInComponentRM: React.FC = () => {
             href="/"
             className="flex items-center gap-2 text-2xl md:text-sm lg:text-xl xl:text-2xl font-bold text-white transform hover:scale-105 transition duration-300"
           >
-            {/* <img src="/images/rm.png" alt="Logo" className="w-100 h-20" /> */}
             <img
               src="/Logo.svg"
               alt="Reply Master AI Logo"
@@ -225,8 +256,9 @@ const MainSignInComponentRM: React.FC = () => {
           </div>
         </div>
       </main>
+      <ToastContainer position="top-right" autoClose={3000} />
     </div>
   );
 };
 
-export default MainSignInComponentRM;
+export default MainSignInComponentNew;

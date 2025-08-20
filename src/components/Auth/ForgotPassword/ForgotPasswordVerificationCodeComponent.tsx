@@ -1,20 +1,27 @@
 "use client";
-import React, { useState, useRef } from "react";
+import React, { useState, useRef, useEffect } from "react";
 import Link from "next/link";
+import { toast } from "react-toastify";
+import { ToastContainer } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
+import { useRouter } from "next/navigation";
 
-// --- Forgot Password Verification Component ---
 const ForgotPasswordVerificationCodeComponent: React.FC = () => {
-  // --- State Management ---
   const [code, setCode] = useState("");
   const [isLoading, setIsLoading] = useState(false);
+  const router = useRouter();
+  const [email, setEmail] = useState("");
 
-  // --- Error State Management ---
+  useEffect(() => {
+    const temp_email = localStorage.getItem("forgetPasswordEmail");
+    if (temp_email) {
+      setEmail(temp_email);
+    }
+  }, []);
+
   const [error, setError] = useState("");
-
-  // --- Ref for Input Focusing ---
   const codeRef = useRef<HTMLInputElement>(null);
 
-  // --- Input Change Handler ---
   const handleCodeChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     // Allow only numbers and limit length to 6
     const value = e.target.value.replace(/[^0-9]/g, "").slice(0, 6);
@@ -24,8 +31,13 @@ const ForgotPasswordVerificationCodeComponent: React.FC = () => {
     }
   };
 
+  const navigateToResetPasswordPage = () => {
+    // console.log("Response data111111111111111:");
+    router.push("/auth/forgotPassword/resetPassword");
+  };
+
   // --- Form Submission Handler ---
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
     if (code.length < 6) {
@@ -35,22 +47,97 @@ const ForgotPasswordVerificationCodeComponent: React.FC = () => {
     }
 
     setIsLoading(true);
-    console.log("Verifying password reset code:", code);
+    // console.log("Verifying password reset code:", code);
 
     // Simulate API call to verify the code
-    setTimeout(() => {
+    try {
+      const response = await fetch(
+        `${process.env.NEXT_PUBLIC_BACKEND_SERVER}/api/v1/users/verify-forgot-password-code`,
+        {
+          method: "POST",
+          credentials: "include",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({ email, code }),
+        }
+      );
+
+      const data = await response.json();
+      // console.log("sendVerificationEmail response:", data);
+
+      if (data.status === 200 || data.status === 201) {
+        localStorage.setItem("VerifyForgotPasswordCode", code);
+        toast.success(
+          data.message ||
+            "Verification code matched! Ready to reset password..."
+        );
+        navigateToResetPasswordPage();
+      } else if (data.status === 400) {
+        toast.error(data.message || "Invalid input provided.");
+      } else if (data.status === 404) {
+        toast.error(data.message || "User not available with this email");
+      } else if (data.status === 504) {
+        toast.error(data.message || "Invalid verification code!");
+      } else {
+        toast.error(
+          data.message ||
+            "Something went wrong while sending verification email."
+        );
+      }
+    } catch (error: any) {
+      console.log("sendVerificationEmail error:", error);
+      toast.error(error.message || "Request failed!");
+    } finally {
       setIsLoading(false);
-      // On success, you would navigate to the new password creation screen
-      console.log("Code verified successfully!");
-      alert("Success! You can now reset your password.");
-    }, 2000);
+    }
   };
 
-  // --- Resend Code Handler ---
   const handleResendCode = () => {
-    console.log("Resending verification code for password reset...");
-    // Add logic to resend the code via API
-    alert("A new password reset code has been sent.");
+    // console.log("Resending verification code for password reset...");
+    if (email) {
+      resendVerificationEmail(email);
+    }
+  };
+
+  const resendVerificationEmail = async (email: string) => {
+    setIsLoading(true);
+
+    try {
+      const response = await fetch(
+        `${process.env.NEXT_PUBLIC_BACKEND_SERVER}/api/v1/users/forgot-password`,
+        {
+          method: "POST",
+          credentials: "include",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({ email }),
+        }
+      );
+
+      const data = await response.json();
+      // console.log("sendVerificationEmail response:", data);
+
+      if (data.status === 200 || data.status === 201) {
+        toast.success(data.message || "Verification email sent successfully!");
+        // navigateToVerification();
+      } else if (data.status === 400) {
+        toast.error(data.message || "Invalid input provided.");
+      } else if (data.status === 404) {
+        toast.error(data.message || "No user found with this email!");
+      } else {
+        toast.error(
+          data.message ||
+            "Something went wrong while sending verification email."
+        );
+      }
+    } catch (error: any) {
+      console.log("sendVerificationEmail error:", error);
+      toast.error(error.message || "Request failed!");
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   // --- Helper function for dynamic input styling ---
@@ -70,7 +157,6 @@ const ForgotPasswordVerificationCodeComponent: React.FC = () => {
             href="/"
             className="flex items-center gap-2 text-2xl md:text-sm lg:text-xl xl:text-2xl font-bold text-white transform hover:scale-105 transition duration-300"
           >
-            {/* <img src="/images/rm.png" alt="Logo" className="w-100 h-20" /> */}
             <img
               src="/Logo.svg"
               alt="Reply Master AI Logo"
@@ -160,6 +246,7 @@ const ForgotPasswordVerificationCodeComponent: React.FC = () => {
           </div>
         </div>
       </main>
+      <ToastContainer position="top-right" autoClose={3000} />
     </div>
   );
 };

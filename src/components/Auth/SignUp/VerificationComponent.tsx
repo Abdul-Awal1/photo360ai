@@ -91,6 +91,7 @@ const VerificationComponent: React.FC = () => {
 
   const navigateToSignInPage = () => {
     // console.log("Response data111111111111111:");
+    localStorage.clear();
     router.push("/auth/signin");
   };
 
