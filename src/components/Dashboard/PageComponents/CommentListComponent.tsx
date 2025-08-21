@@ -249,12 +249,12 @@ const CommentListComponent: React.FC<postData> = ({ post, onBack }) => {
   useEffect(() => {
     const fb_user_email = localStorage.getItem("fb_user_email");
 
-    if (fb_user_email) {
-      if (post) {
-        getCommentsListsByPostId(post);
-      }
-      // console.log("post Data", post);
+    // if (fb_user_email) {
+    if (post) {
+      getCommentsListsByPostId(post);
     }
+    // console.log("post Data", post);
+    // }
     //getCommentsListsByPostId(post);
   }, [post]);
 
