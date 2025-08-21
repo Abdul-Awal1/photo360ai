@@ -57,7 +57,7 @@ const PagesManagement: React.FC<PagesManagementProps> = ({
     // console.log("page-------------------------------------", page);
     try {
       const res = await fetch(
-        process.env.NEXT_PUBLIC_BACKEND_SERVER + "/api/fb/subscribe",
+        process.env.NEXT_PUBLIC_BACKEND_SERVER + "/api/v1/fb/subscribe",
         {
           method: "POST",
           headers: { "Content-Type": "application/json" },
@@ -99,7 +99,7 @@ const PagesManagement: React.FC<PagesManagementProps> = ({
     // console.log("page-------------------------------------", page);
     try {
       const res = await fetch(
-        process.env.NEXT_PUBLIC_BACKEND_SERVER + "/api/fb/disconnect-page",
+        process.env.NEXT_PUBLIC_BACKEND_SERVER + "/api/v1/fb/disconnect-page",
         {
           method: "POST",
           headers: { "Content-Type": "application/json" },

@@ -149,7 +149,7 @@ const DashboardMain: React.FC = () => {
 
     // Get list of pages
     const res = await fetch(
-      `${process.env.NEXT_PUBLIC_BACKEND_SERVER}/api/fb/login`,
+      `${process.env.NEXT_PUBLIC_BACKEND_SERVER}/api/v1/fb/login`,
       {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -184,7 +184,7 @@ const DashboardMain: React.FC = () => {
 
     // try {
     //   const res = await axios.get(
-    //     "https://da6d-182-163-114-225.ngrok-free.app/api/fb/login",
+    //     "https://da6d-182-163-114-225.ngrok-free.app/api/v1/fb/login",
     //     {
     //       withCredentials: true, // enables sending cookies with cross-origin requests
     //     }
@@ -203,7 +203,7 @@ const DashboardMain: React.FC = () => {
     //   alert("Something went wrong while connecting to the server.");
     // }
 
-    fetch(`${process.env.NEXT_PUBLIC_BACKEND_SERVER}/api/fb/pages`, {
+    fetch(`${process.env.NEXT_PUBLIC_BACKEND_SERVER}/api/v1/fb/pages`, {
       method: "POST",
       credentials: "include", // correct placement
       headers: {
@@ -285,8 +285,7 @@ const DashboardMain: React.FC = () => {
       userName={userName}
       userEmail={userEmail}
       setUserName={setUserName}
-      setUserEmail={setUserEmail}
-    >
+      setUserEmail={setUserEmail}>
       {renderContent()}
     </AdminDashboardLayout>
   );
