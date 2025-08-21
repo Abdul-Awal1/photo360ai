@@ -32,7 +32,7 @@ const SuperAdminSignIn: React.FC = () => {
           withCredentials: true,
         } // correct placement
       );
-      console.log("reload", response.data);
+      // console.log("reload", response.data);
       if (response.status === 200) {
         localStorage.setItem("user_email", response?.data?.data?.email);
         localStorage.setItem("user_name", response?.data?.data?.name);

@@ -37,7 +37,7 @@ const MainSignInComponent: React.FC = () => {
       const data = await response.json();
       // console.log("postId", data?.data);
       if (data.status === 200) {
-        console.log("data main sing in page go to dashboard direct", data);
+        // console.log("data main sing in page go to dashboard direct", data);
         localStorage.setItem("replymasterai", "true");
         router.push("/dashboard");
       } else {
@@ -107,7 +107,8 @@ const MainSignInComponent: React.FC = () => {
 
             <button
               onClick={handleLogout}
-              className="text-sm text-white hover:underline">
+              className="text-sm text-white hover:underline"
+            >
               <span className="font-bold">Logout</span>
             </button>
           </div>
@@ -154,7 +155,8 @@ const MainSignInComponent: React.FC = () => {
                     // agreedToTerms && agreedToPrivacy
                     "bg-[#1877F2] text-white hover:bg-[#166FE5] focus:ring-[#1877F2]"
                     // : "bg-gray-300 text-gray-600 cursor-not-allowed"
-                  }`}>
+                  }`}
+                >
                   <FaFacebook size={20} className="mr-3" />
                   Facebook
                 </button>

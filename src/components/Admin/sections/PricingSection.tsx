@@ -55,7 +55,7 @@ const PricingSection: React.FC = () => {
         credentials: "include", // correct placement
       });
       if (response.status === 200) {
-        console.log("reload", response.data);
+        // console.log("reload", response.data);
 
         const monthly = response.data;
         const yearly = response.data;
@@ -221,7 +221,7 @@ const PricingSection: React.FC = () => {
   };
 
   const handlePayment = async (paymentData) => {
-    console.log("paymentData", paymentData);
+    // console.log("paymentData", paymentData);
     const url = `${process.env.NEXT_PUBLIC_BACKEND_SERVER}/api/v1/users/upgrade-plan`;
     const data = {
       email: "akashnilhossain@gmail.com",
@@ -238,7 +238,7 @@ const PricingSection: React.FC = () => {
       });
 
       if (response.status === 200) {
-        console.log("reload", response.data.url);
+        // console.log("reload", response.data.url);
         if (response.data.url) {
           window.open(response.data.url, "_blank");
         }

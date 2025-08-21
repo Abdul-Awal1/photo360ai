@@ -123,7 +123,7 @@ const ContactUsModeration: React.FC = () => {
       }
 
       const data = await response.json();
-      console.log("User List", data);
+      // console.log("User List", data);
       // setInitialUserList(data?.data);
       setInitialContactList(data?.data);
       setIsLoading(false);

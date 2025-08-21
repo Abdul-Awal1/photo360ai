@@ -82,7 +82,7 @@ const VerificationComponent: React.FC = () => {
         );
       }
     } catch (error: any) {
-      console.log("sendVerificationEmail error:", error);
+      // console.log("sendVerificationEmail error:", error);
       toast.error(error.message || "Request failed!");
     } finally {
       setIsLoading(false);
@@ -138,7 +138,7 @@ const VerificationComponent: React.FC = () => {
         );
       }
     } catch (error: any) {
-      console.log("sendVerificationEmail error:", error);
+      // console.log("sendVerificationEmail error:", error);
       toast.error(error.message || "Request failed!");
     } finally {
       setIsLoading(false);

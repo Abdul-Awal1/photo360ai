@@ -92,7 +92,7 @@ const UserManagement: React.FC = () => {
       }
 
       const data = await response.json();
-      console.log("User List", data);
+      // console.log("User List", data);
       // setInitialUserList(data?.data);
       setInitialUserList(data);
       setIsLoading(false);

@@ -57,7 +57,7 @@ const OverviewDashboard: React.FC<OverviewDashboardProps> = ({
       }
     )
       .then((response) => {
-        console.log("reload", response);
+        // console.log("reload", response);
         return response.json();
       })
       .then((data) => {
@@ -66,7 +66,7 @@ const OverviewDashboard: React.FC<OverviewDashboardProps> = ({
           window.location.replace("auth/superadmin/signin");
         } else {
           setIsLoading(false);
-          console.log("reload", data.data);
+          // console.log("reload", data.data);
           setData(data.data);
         }
       })

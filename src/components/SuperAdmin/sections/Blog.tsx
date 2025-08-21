@@ -65,7 +65,7 @@ const SuperAdminBlogModeration: React.FC = () => {
       }
 
       const data = await response.json();
-      console.log("User List", data);
+      // console.log("User List", data);
       // setInitialUserList(data?.data);
       setInitialBlogList(data?.data);
       setIsLoading(false);
@@ -126,7 +126,7 @@ const SuperAdminBlogModeration: React.FC = () => {
       }
 
       const data = await response.json();
-      console.log("Status", data.data);
+      // console.log("Status", data.data);
       // setInitialUserList(data?.data);
       getBlogList();
       setIsLoading(false);
