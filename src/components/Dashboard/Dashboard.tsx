@@ -163,10 +163,10 @@ const DashboardMain: React.FC = () => {
     if (data.success) {
       // console.log("pages---", data?.userData?.email);
       // localStorage.setItem("fb_user_code", code);
-      // localStorage.setItem("email", data?.userData?.email);
-      // localStorage.setItem("name", data?.userData?.name);
-      setUserName(data?.userData?.name);
-      setUserEmail(data?.userData?.email);
+      const email = localStorage.getItem("email") || "";
+      const name = localStorage.getItem("name") || "";
+      setUserName(email);
+      setUserEmail(name);
       setPages(data.pages); // Store pages to let user choose
       setIsLoading(false);
     } else {
