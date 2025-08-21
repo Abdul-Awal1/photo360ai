@@ -1,13 +1,14 @@
+"use client";
 import React, { useEffect, useState } from "react";
-import { Metadata } from "next";
+// import { Metadata } from "next";
 import axios from "axios";
 import VerificationComponent from "@/components/Auth/SignUp/VerificationComponent";
 import MetaPixel from "@/components/common/MetaPixel"; // only if you created a component for the pixel script
-export const metadata: Metadata = {
-  title: "Signup Page",
-  description: "This is Signup page",
-  // other metadata
-};
+// export const metadata: Metadata = {
+//   title: "Signup Page",
+//   description: "This is Signup page",
+//   // other metadata
+// };
 
 const Page: React.FC = () => {
   useEffect(() => {
