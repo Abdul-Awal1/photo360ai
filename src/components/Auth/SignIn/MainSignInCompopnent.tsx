@@ -37,6 +37,8 @@ const MainSignInComponent: React.FC = () => {
       const data = await response.json();
       // console.log("postId", data?.data);
       if (data.status === 200) {
+        console.log("data main sing in page go to dashboard direct", data);
+        localStorage.setItem("replymasterai", "true");
         router.push("/dashboard");
       } else {
         const clientId = process.env.NEXT_PUBLIC_FB_APP_ID;
