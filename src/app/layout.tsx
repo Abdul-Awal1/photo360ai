@@ -72,7 +72,7 @@ export default function RootLayout({
           `}
         </Script>
       </head>
-      <MetaPixel />
+      {/* <MetaPixel /> */}
       <body className={inter.className}>
         {children}
         {/* ✅ Wrap Analytics in Suspense */}
