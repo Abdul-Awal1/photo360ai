@@ -204,7 +204,7 @@ const PricingSection: React.FC = () => {
                 ) : (
                   <Link
                     href="/auth/signin"
-                    onClick={handlePixelEvent}
+                    // onClick={handlePixelEvent}
                     className={`w-full text-center py-3 px-6 rounded-lg font-semibold transition-transform duration-300 hover:scale-105 shadow-md hover:shadow-lg text-base ${plan.buttonClass}`}>
                     {plan.buttonText}
                   </Link>

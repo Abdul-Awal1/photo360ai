@@ -200,7 +200,10 @@ const HeroSection: React.FC = () => {
           detects negative sentiment, and alerts admins — all in real time.
         </p>
         <div className="flex flex-col sm:flex-row justify-center space-y-4 sm:space-y-0 sm:space-x-4">
-          <a href="/auth/signin" onClick={handleClick} className="btn-primary">
+          <a
+            href="/auth/signin"
+            // onClick={handleClick}
+            className="btn-primary">
             Start Free Trial
           </a>
           <SmoothScrollLink href="#demo" className="btn-secondary">
