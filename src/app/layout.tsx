@@ -5,7 +5,7 @@ import { Inter } from "next/font/google";
 import Script from "next/script"; // ✅ Import Script from next/script
 import Analytics from "@/components/Analytics"; // Import
 import "./globals.css";
-
+import MetaPixel from "@/components/common/MetaPixel";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
@@ -33,6 +33,16 @@ export const metadata: Metadata = {
     "AI social media reply platform",
     "Customer support automation AI tool",
     "AI-driven reply tool for Facebook comments",
+    "AI auto reply for Facebook",
+    "Instagram auto reply chatbot",
+    "AI customer support software",
+    "Facebook messenger automation tool",
+    "Best AI chatbot for small business",
+    "AI reply bot for eCommerce",
+    "24/7 customer support automation",
+    "Auto comment reply tool for Facebook",
+    "AI lead generation chatbot",
+    "Reply automation software",
   ],
   icons: { icon: "/favicon.png" }, // Uncomment if you have a favicon
 };
@@ -68,6 +78,8 @@ export default function RootLayout({
         <Suspense fallback={null}>
           <Analytics />
         </Suspense>
+        {/* ✅ Add Meta Pixel */}
+        <MetaPixel />
       </body>
     </html>
   );
