@@ -32,11 +32,16 @@ const DashboardMain: React.FC = () => {
     if (tokentest) {
       settoken(tokentest);
     }
-    const code = searchParams.get("code");
-    if (code) {
-      handleFBLogin(code);
-    } else {
+    const replymasterai = localStorage.getItem("replymasterai") || "";
+    if (replymasterai === "true") {
       handleFBLoginWithToken();
+    } else {
+      const code = searchParams.get("code");
+      if (code) {
+        handleFBLogin(code);
+      } else {
+        router.push("/choose-platform");
+      }
     }
   }, []);
 
@@ -165,8 +170,9 @@ const DashboardMain: React.FC = () => {
       // localStorage.setItem("fb_user_code", code);
       const email = localStorage.getItem("email") || "";
       const name = localStorage.getItem("name") || "";
-      setUserName(email);
-      setUserEmail(name);
+      localStorage.setItem("replymasterai", "true");
+      setUserName(name);
+      setUserEmail(email);
       setPages(data.pages); // Store pages to let user choose
       setIsLoading(false);
     } else {
