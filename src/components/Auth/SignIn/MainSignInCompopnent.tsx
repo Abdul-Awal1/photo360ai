@@ -65,6 +65,33 @@ const MainSignInComponent: React.FC = () => {
     }
   };
 
+  const handleLogout = () => {
+    // setIsLoading(true);
+    fetch(`${process.env.NEXT_PUBLIC_BACKEND_SERVER}/api/v1/users/logout`, {
+      method: "POST",
+      credentials: "include", // correct placement
+      headers: {
+        "Content-Type": "application/json",
+      },
+      // body: JSON.stringify({ email: email }), // body must be a JSON string
+    })
+      .then((response) => {
+        if (!response.ok) {
+          // setIsLoading(false);
+          throw new Error(`HTTP error! status: ${response.status}`);
+        }
+        return response.json();
+      })
+      .then((data) => {
+        // setIsLoading(false);
+        localStorage.clear();
+        window.location.replace("/auth/signin");
+      })
+      .catch((error) => {
+        console.error("Error:", error);
+        // setIsLoading(false);
+      });
+  };
   return (
     <>
       <div className="min-h-screen bg-gray-50 flex flex-col">
@@ -78,11 +105,11 @@ const MainSignInComponent: React.FC = () => {
               />
             </Link>
 
-            <Link
-              href="auth/signin"
+            <button
+              onClick={handleLogout}
               className="text-sm text-white hover:underline">
-              <span className="font-bold">Back to Sign In</span>
-            </Link>
+              <span className="font-bold">Logout</span>
+            </button>
           </div>
         </nav>
 
