@@ -16,11 +16,11 @@ const Promotion: React.FC = () => {
   const [isLoading, setIsLoading] = useState(true);
   const [contacts, setContacts] = useState<ContactMessage[]>([]);
   useEffect(() => {
-    // const fb_user_email = localStorage.getItem("fb_user_email") || "";
-    // const fb_user_email = "das014803@gmail.com";
+    // const email = localStorage.getItem("email") || "";
+    // const email = "das014803@gmail.com";
 
-    // if (fb_user_email) {
-    //   getDashboardData(fb_user_email);
+    // if (email) {
+    //   getDashboardData(email);
     // }
     getSuperAdminPromotionalEmail();
   }, []);
@@ -106,8 +106,7 @@ const Promotion: React.FC = () => {
                         {currentPosts.map((contact) => (
                           <tr
                             key={contact._id}
-                            className="hover:bg-blue-50 transition-all duration-200"
-                          >
+                            className="hover:bg-blue-50 transition-all duration-200">
                             <td className="px-4 py-3 text-sm text-gray-700 font-medium">
                               {contact.email}
                             </td>
@@ -126,8 +125,7 @@ const Promotion: React.FC = () => {
                           currentPage === 1
                             ? "opacity-50 cursor-not-allowed bg-gray-200"
                             : "hover:bg-blue-100 border-blue-400"
-                        }`}
-                      >
+                        }`}>
                         Previous
                       </button>
 
@@ -139,8 +137,7 @@ const Promotion: React.FC = () => {
                             currentPage === i + 1
                               ? "bg-blue-600 text-white border-blue-600"
                               : "text-blue-600 hover:bg-blue-100 border-blue-400"
-                          }`}
-                        >
+                          }`}>
                           {i + 1}
                         </button>
                       ))}
@@ -152,8 +149,7 @@ const Promotion: React.FC = () => {
                           currentPage === totalPages
                             ? "opacity-50 cursor-not-allowed bg-gray-200"
                             : "hover:bg-blue-100 border-blue-400"
-                        }`}
-                      >
+                        }`}>
                         Next
                       </button>
                     </div>

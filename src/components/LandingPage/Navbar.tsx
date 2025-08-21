@@ -64,7 +64,7 @@ const Navbar: React.FC = () => {
       `${process.env.NEXT_PUBLIC_BACKEND_SERVER}/api/v1/users/check-login-expire`
     );
 
-    // url.searchParams.append("createdBy", fb_user_email);
+    // url.searchParams.append("createdBy", email);
 
     try {
       const response = await fetch(url.toString(), {
@@ -102,8 +102,7 @@ const Navbar: React.FC = () => {
         {/* Logo / Brand */}
         <SmoothScrollLink
           href="#hero"
-          className="flex items-center gap-2 text-2xl md:text-sm lg:text-xl xl:text-2xl font-bold text-white transform hover:scale-105 transition duration-300"
-        >
+          className="flex items-center gap-2 text-2xl md:text-sm lg:text-xl xl:text-2xl font-bold text-white transform hover:scale-105 transition duration-300">
           {/* <img src="/images/rm.png" alt="Logo" className="w-100 h-20" /> */}
           <img
             src="/Logo.svg"
@@ -129,8 +128,7 @@ const Navbar: React.FC = () => {
                   activeLink === id
                     ? "underline font-bold text-white"
                     : "text-white "
-                } hover:underline hover:font-bold hover:text-white`}
-              >
+                } hover:underline hover:font-bold hover:text-white`}>
                 {label}
               </SmoothScrollLink>
             </li>
@@ -146,8 +144,7 @@ const Navbar: React.FC = () => {
               // onClick={() => {
               //   setIsLoginExpire(true);
               // }}
-              className="flex items-center gap-1 text-2xl md:text-sm lg:text-xl xl:text-lg font-semibold px-4 py-1 rounded-lg bg-white text-blue-600 hover:shadow-2xl transform hover:scale-105 transition duration-300"
-            >
+              className="flex items-center gap-1 text-2xl md:text-sm lg:text-xl xl:text-lg font-semibold px-4 py-1 rounded-lg bg-white text-blue-600 hover:shadow-2xl transform hover:scale-105 transition duration-300">
               Login
             </Link>
           </li>
@@ -162,8 +159,7 @@ const Navbar: React.FC = () => {
               // onClick={() => {
               //   setIsLoginExpire(true);
               // }}
-              className="flex items-center gap-1 text-2xl md:text-sm lg:text-xl xl:text-lg font-semibold px-4 py-1 rounded-lg bg-white text-blue-600 hover:shadow-2xl transform hover:scale-105 transition duration-300"
-            >
+              className="flex items-center gap-1 text-2xl md:text-sm lg:text-xl xl:text-lg font-semibold px-4 py-1 rounded-lg bg-white text-blue-600 hover:shadow-2xl transform hover:scale-105 transition duration-300">
               Get Started
             </Link>
           </li>
@@ -173,8 +169,7 @@ const Navbar: React.FC = () => {
         <div className="md:hidden">
           <button
             className="text-white focus:outline-none"
-            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-          >
+            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}>
             <HiOutlineMenu className="w-6 h-6" />
           </button>
         </div>
@@ -184,17 +179,14 @@ const Navbar: React.FC = () => {
       {isMobileMenuOpen && (
         <div
           className="md:hidden fixed inset-0 z-50 bg-black/40 backdrop-blur-sm"
-          onClick={() => setIsMobileMenuOpen(false)}
-        >
+          onClick={() => setIsMobileMenuOpen(false)}>
           <div
             className="relative bg-white rounded-3xl shadow-xl p-6 ring-1 ring-blue-200 mx-4 mt-20 animate-slide-in-down"
-            onClick={(e) => e.stopPropagation()}
-          >
+            onClick={(e) => e.stopPropagation()}>
             <button
               onClick={() => setIsMobileMenuOpen(false)}
               className="absolute top-3 right-3 text-gray-500 hover:text-red-600 transition"
-              aria-label="Close Menu"
-            >
+              aria-label="Close Menu">
               <AiOutlineClose className="w-6 h-6" />
             </button>
 
@@ -204,8 +196,7 @@ const Navbar: React.FC = () => {
                 {/* <FaRocket className="text-blue-500" /> */}
                 <SmoothScrollLink
                   href="#how-it-works"
-                  onClick={handleLinkClick}
-                >
+                  onClick={handleLinkClick}>
                   How It Works
                 </SmoothScrollLink>
               </li>
@@ -254,8 +245,7 @@ const Navbar: React.FC = () => {
                   //   handleLinkClick();
                   //   setIsLoginExpire(true);
                   // }}
-                  className="flex items-center justify-center gap-2 w-full bg-gradient-to-r from-blue-500 to-indigo-600 text-white py-2 px-6 rounded-full text-md font-semibold shadow-md hover:from-blue-600 hover:to-indigo-700 transition"
-                >
+                  className="flex items-center justify-center gap-2 w-full bg-gradient-to-r from-blue-500 to-indigo-600 text-white py-2 px-6 rounded-full text-md font-semibold shadow-md hover:from-blue-600 hover:to-indigo-700 transition">
                   <FaSignInAlt />
                   Login
                 </Link>
@@ -272,8 +262,7 @@ const Navbar: React.FC = () => {
                   //   handleLinkClick();
                   //   setIsLoginExpire(true);
                   // }}
-                  className="flex items-center justify-center gap-2 w-full bg-gradient-to-r from-blue-500 to-indigo-600 text-white py-2 px-6 rounded-full text-md font-semibold shadow-md hover:from-blue-600 hover:to-indigo-700 transition"
-                >
+                  className="flex items-center justify-center gap-2 w-full bg-gradient-to-r from-blue-500 to-indigo-600 text-white py-2 px-6 rounded-full text-md font-semibold shadow-md hover:from-blue-600 hover:to-indigo-700 transition">
                   <FaUserPlus />
                   Get Started
                 </Link>

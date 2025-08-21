@@ -165,7 +165,7 @@ const CommentListSuperAdminComponent: React.FC<postData> = ({
   };
 
   useEffect(() => {
-    // const fb_user_email = localStorage.getItem("fb_user_email");
+    // const email = localStorage.getItem("email");
     if (isLoading2) {
       setTimeout(async () => {
         await getCommentsListsByPostId(post);
@@ -258,8 +258,8 @@ const CommentListSuperAdminComponent: React.FC<postData> = ({
 
   const getCommentsListsByPostId = async (post) => {
     setIsLoading(true);
-    const fb_user_email = localStorage.getItem("fb_user_email");
-    //  const fb_user_email = "biswasalisha44@gmail.com";
+    const email = localStorage.getItem("email");
+    //  const email = "biswasalisha44@gmail.com";
 
     // Build URL with query parameters
     const url = new URL(
@@ -267,7 +267,7 @@ const CommentListSuperAdminComponent: React.FC<postData> = ({
     );
     // url.searchParams.append("pageId", post.pageId);
     // url.searchParams.append("postId", post.postId);
-    // url.searchParams.append("createdBy", fb_user_email);
+    // url.searchParams.append("createdBy", email);
 
     try {
       const response = await fetch(url.toString(), {

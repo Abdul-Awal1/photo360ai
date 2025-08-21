@@ -21,7 +21,7 @@ const MainSignInComponent: React.FC = () => {
       `${process.env.NEXT_PUBLIC_BACKEND_SERVER}/api/v1/users/check-login-expire`
     );
 
-    // url.searchParams.append("createdBy", fb_user_email);
+    // url.searchParams.append("createdBy", email);
 
     const response = await fetch(url.toString(), {
       method: "POST",
@@ -78,8 +78,7 @@ const MainSignInComponent: React.FC = () => {
 
             <Link
               href="auth/signin"
-              className="text-sm text-white hover:underline"
-            >
+              className="text-sm text-white hover:underline">
               <span className="font-bold">Back to Sign In</span>
             </Link>
           </div>
@@ -126,8 +125,7 @@ const MainSignInComponent: React.FC = () => {
                     // agreedToTerms && agreedToPrivacy
                     "bg-[#1877F2] text-white hover:bg-[#166FE5] focus:ring-[#1877F2]"
                     // : "bg-gray-300 text-gray-600 cursor-not-allowed"
-                  }`}
-                >
+                  }`}>
                   <FaFacebook size={20} className="mr-3" />
                   Facebook
                 </button>

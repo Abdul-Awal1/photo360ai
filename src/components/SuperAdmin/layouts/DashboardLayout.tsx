@@ -127,7 +127,7 @@ const DashboardLayout: React.FC<DashboardLayoutProps> = ({
         headers: {
           "Content-Type": "application/json",
         },
-        // body: JSON.stringify({ email: fb_user_email }), // body must be a JSON string
+        // body: JSON.stringify({ email: email }), // body must be a JSON string
       }
     )
       .then((response) => {
@@ -191,8 +191,7 @@ const DashboardLayout: React.FC<DashboardLayoutProps> = ({
           className={`fixed inset-y-0 left-0 z-50 w-72 bg-slate-900 text-slate-200 p-5 flex flex-col transform transition-transform duration-300 ease-in-out
   flex-shrink-0 shadow-2xl rounded-r-xl overflow-y-auto ${
     isMobileMenuOpen ? "translate-x-0" : "-translate-x-full"
-  } md:relative md:translate-x-0 md:z-0`}
-        >
+  } md:relative md:translate-x-0 md:z-0`}>
           <div className="flex items-center justify-between mb-2">
             <div className="flex items-center">
               <RiUserSettingsLine className="w-8 h-8 text-sky-400 mr-3" />
@@ -205,8 +204,7 @@ const DashboardLayout: React.FC<DashboardLayoutProps> = ({
             </div>
             <button
               className="absolute top-2 right-2 md:hidden"
-              onClick={() => setIsMobileMenuOpen(false)}
-            >
+              onClick={() => setIsMobileMenuOpen(false)}>
               <RiCloseLine className="w-6 h-6 text-white" />
             </button>
           </div>
@@ -224,8 +222,7 @@ const DashboardLayout: React.FC<DashboardLayoutProps> = ({
                 activeSection === item.section
                   ? "bg-sky-600 text-white shadow"
                   : "hover:bg-slate-700 hover:text-white text-slate-300"
-              }`}
-              >
+              }`}>
                 {item.icon}
                 {item.name}
               </button>
@@ -235,8 +232,7 @@ const DashboardLayout: React.FC<DashboardLayoutProps> = ({
           <div className="mt-auto space-y-4">
             <button
               onClick={handleLogout}
-              className="w-full py-3 px-4 font-semibold rounded-lg flex items-center justify-center transition bg-gradient-to-r from-sky-500 to-indigo-600 text-white hover:shadow-lg hover:scale-105 mt-[20px]"
-            >
+              className="w-full py-3 px-4 font-semibold rounded-lg flex items-center justify-center transition bg-gradient-to-r from-sky-500 to-indigo-600 text-white hover:shadow-lg hover:scale-105 mt-[20px]">
               <FiLogOut className="w-5 h-5 mr-2" />
               Logout
             </button>
@@ -253,8 +249,7 @@ const DashboardLayout: React.FC<DashboardLayoutProps> = ({
             <span className="text-2xl font-bold">Abdul Awal</span>
             <button
               onClick={() => setIsMobileMenuOpen(true)}
-              className="text-gray-600 hover:text-sky-600"
-            >
+              className="text-gray-600 hover:text-sky-600">
               <RiMenuLine className="w-6 h-6" />
             </button>
           </div>

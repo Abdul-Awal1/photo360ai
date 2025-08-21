@@ -96,12 +96,12 @@ const PostListComponent: React.FC<PageData> = ({ page, onBack }) => {
   const [isLoading, setIsLoading] = useState(true);
 
   //const pagePosts = posts.filter((p) => p.pageId === page.pageId);
-  // Ensure fb_user_email is retrieved once
+  // Ensure email is retrieved once
 
-  const fb_user_email =
-    typeof window !== "undefined" ? localStorage.getItem("fb_user_email") : "";
+  const email =
+    typeof window !== "undefined" ? localStorage.getItem("email") : "";
 
-  //const fb_user_email = "biswasalisha44@gmail.com";
+  //const email = "biswasalisha44@gmail.com";
 
   // Filter posts for the current page
   const pagePosts = Array.isArray(posts)
@@ -150,14 +150,14 @@ const PostListComponent: React.FC<PageData> = ({ page, onBack }) => {
   // }
   const getPostListsByPageId = async (page) => {
     setIsLoading(true);
-    // const fb_user_email = localStorage.getItem("fb_user_email");
+    // const email = localStorage.getItem("email");
 
     // Build URL with query parameters
     const url = new URL(
       `${process.env.NEXT_PUBLIC_BACKEND_SERVER}/api/v1/posts`
     );
     url.searchParams.append("pageId", page.pageId);
-    // url.searchParams.append("createdBy", fb_user_email);
+    // url.searchParams.append("createdBy", email);
 
     try {
       const response = await fetch(url.toString(), {
@@ -194,9 +194,9 @@ const PostListComponent: React.FC<PageData> = ({ page, onBack }) => {
   };
 
   useEffect(() => {
-    // const fb_user_email = localStorage.getItem("fb_user_email");
+    // const email = localStorage.getItem("email");
 
-    // if (fb_user_email) {
+    // if (email) {
     if (page) {
       getPostListsByPageId(page);
     }
@@ -212,7 +212,7 @@ const PostListComponent: React.FC<PageData> = ({ page, onBack }) => {
     // setTimeout(() => setIsLoading2(false), 1000);
   };
   useEffect(() => {
-    // const fb_user_email = localStorage.getItem("fb_user_email");
+    // const email = localStorage.getItem("email");
     if (isLoading2) {
       getPostListsByPageId(page);
     }

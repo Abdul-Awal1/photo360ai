@@ -51,8 +51,8 @@ const PagesManagement: React.FC<PagesManagementProps> = ({
   const handleClickConnectPage = async (page) => {
     setPageIsConnect(true);
     setConnectingPageId(page?.pageId);
-    const fb_user_email = localStorage.getItem("fb_user_email");
-    //const fb_user_email = "biswasalisha44@gmail.com";
+    const email = localStorage.getItem("email");
+    //const email = "biswasalisha44@gmail.com";
 
     // console.log("page-------------------------------------", page);
     try {
@@ -63,7 +63,7 @@ const PagesManagement: React.FC<PagesManagementProps> = ({
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
             pageId: page?.pageId,
-            // email: fb_user_email,
+            // email: email,
           }),
           credentials: "include", // correct placement
         }
@@ -94,8 +94,8 @@ const PagesManagement: React.FC<PagesManagementProps> = ({
   const handleClickDisconnectPage = async (pageId, pageName) => {
     setPageIsDisConnect(true);
     setConfirmDisConnectingPage(pageId);
-    const fb_user_email = localStorage.getItem("fb_user_email");
-    // const fb_user_email = "biswasalisha44@gmail.com";
+    const email = localStorage.getItem("email");
+    // const email = "biswasalisha44@gmail.com";
     // console.log("page-------------------------------------", page);
     try {
       const res = await fetch(
@@ -105,7 +105,7 @@ const PagesManagement: React.FC<PagesManagementProps> = ({
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
             pageId: pageId,
-            // email: fb_user_email,
+            // email: email,
           }),
           credentials: "include", // correct placement
         }

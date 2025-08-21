@@ -94,7 +94,7 @@ const PageListSuperAdminComponent: React.FC<PageData> = ({
     // setTimeout(() => setIsLoading2(false), 1000);
   };
   useEffect(() => {
-    // const fb_user_email = localStorage.getItem("fb_user_email");
+    // const email = localStorage.getItem("email");
     if (isLoading2) {
       getPageListsByUserEmail(email);
     }
@@ -124,21 +124,18 @@ const PageListSuperAdminComponent: React.FC<PageData> = ({
       <div className="p-6 bg-white rounded-lg shadow-md">
         <button
           onClick={onBack}
-          className="flex items-center text-indigo-600 hover:text-indigo-800 font-semibold mb-6 group"
-        >
+          className="flex items-center text-indigo-600 hover:text-indigo-800 font-semibold mb-6 group">
           <svg
             className="w-5 h-5 mr-2 transition-transform group-hover:-translate-x-1"
             fill="none"
             stroke="currentColor"
             viewBox="0 0 24 24"
-            xmlns="http://www.w3.org/2000/svg"
-          >
+            xmlns="http://www.w3.org/2000/svg">
             <path
               strokeLinecap="round"
               strokeLinejoin="round"
               strokeWidth="2"
-              d="M10 19l-7-7m0 0l7-7m-7 7h18"
-            ></path>
+              d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
           </svg>
           Back to All Users
         </button>
@@ -148,8 +145,7 @@ const PageListSuperAdminComponent: React.FC<PageData> = ({
           </h2>
           <button
             onClick={handleRefresh}
-            className="flex items-center gap-2 bg-gray-100 hover:bg-gray-200 text-gray-700 font-medium py-1.5 px-4 rounded-md shadow-sm transition"
-          >
+            className="flex items-center gap-2 bg-gray-100 hover:bg-gray-200 text-gray-700 font-medium py-1.5 px-4 rounded-md shadow-sm transition">
             <FiRefreshCw className="h-5 w-5" />
             Refresh
           </button>
@@ -197,14 +193,12 @@ const PageListSuperAdminComponent: React.FC<PageData> = ({
                       {pages?.map((page) => (
                         <tr
                           key={page._id}
-                          className="border-b border-gray-200 last:border-b-0 hover:bg-gray-50"
-                        >
+                          className="border-b border-gray-200 last:border-b-0 hover:bg-gray-50">
                           <td className="py-3 px-4 text-sm text-gray-800">
                             {page.isConnected ? (
                               <button
                                 onClick={() => setSelectedPage(page)}
-                                className="text-indigo-600 hover:underline font-semibold text-left"
-                              >
+                                className="text-indigo-600 hover:underline font-semibold text-left">
                                 {page.name}
                               </button>
                             ) : (
@@ -224,8 +218,7 @@ const PageListSuperAdminComponent: React.FC<PageData> = ({
                                 page.isConnected
                                   ? "bg-green-100 text-green-800"
                                   : "bg-red-100 text-red-800"
-                              }`}
-                            >
+                              }`}>
                               {page.isConnected ? "Connected" : "Not Connected"}
                             </span>
                           </td>
@@ -236,8 +229,7 @@ const PageListSuperAdminComponent: React.FC<PageData> = ({
                                 page.isActive
                                   ? "bg-green-100 text-green-800"
                                   : "bg-red-100 text-red-800"
-                              }`}
-                            >
+                              }`}>
                               {page.isActive ? "Active" : "Deactive"}
                             </span>
                           </td>
@@ -343,8 +335,7 @@ const PageListSuperAdminComponent: React.FC<PageData> = ({
                           <td className="py-3 px-2 text-sm space-y-2 md:space-y-0 md:space-x-2 md:flex">
                             <button
                               onClick={() => handleView(page)}
-                              className="flex items-center justify-center w-full md:w-auto bg-sky-100 text-sky-700 hover:bg-sky-200 px-3 py-1 text-xs font-semibold rounded-md transition-colors"
-                            >
+                              className="flex items-center justify-center w-full md:w-auto bg-sky-100 text-sky-700 hover:bg-sky-200 px-3 py-1 text-xs font-semibold rounded-md transition-colors">
                               <Eye className="w-4 h-4 mr-1" /> View
                             </button>
                           </td>
@@ -373,8 +364,7 @@ const PageListSuperAdminComponent: React.FC<PageData> = ({
               <button
                 onClick={() => paginate(currentPage - 1)}
                 disabled={currentPage === 1}
-                className="px-3 py-1 text-sm font-medium text-gray-600 bg-white border border-gray-300 rounded-l-md hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed"
-              >
+                className="px-3 py-1 text-sm font-medium text-gray-600 bg-white border border-gray-300 rounded-l-md hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed">
                 Previous
               </button>
               {Array.from({ length: totalPages }, (_, i) => i + 1)
@@ -396,8 +386,7 @@ const PageListSuperAdminComponent: React.FC<PageData> = ({
                   item === "ellipsis" ? (
                     <span
                       key={`ellipsis-${index}`}
-                      className="px-2 text-sm text-gray-600"
-                    >
+                      className="px-2 text-sm text-gray-600">
                       ...
                     </span>
                   ) : (
@@ -408,8 +397,7 @@ const PageListSuperAdminComponent: React.FC<PageData> = ({
                         currentPage === item
                           ? "bg-indigo-600 text-white border-indigo-600"
                           : "bg-white text-gray-600 border-gray-300 hover:bg-gray-50"
-                      }`}
-                    >
+                      }`}>
                       {item}
                     </button>
                   )
@@ -417,8 +405,7 @@ const PageListSuperAdminComponent: React.FC<PageData> = ({
               <button
                 onClick={() => paginate(currentPage + 1)}
                 disabled={currentPage === totalPages}
-                className="px-3 py-1 text-sm font-medium text-gray-600 bg-white border border-gray-300 rounded-r-md hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed"
-              >
+                className="px-3 py-1 text-sm font-medium text-gray-600 bg-white border border-gray-300 rounded-r-md hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed">
                 Next
               </button>
             </div>
@@ -434,8 +421,7 @@ const PageListSuperAdminComponent: React.FC<PageData> = ({
               <div className="bg-white rounded-xl shadow-xl  w-full mx-4 animate-fadeIn relative max-w-4xl max-h-[90vh] flex flex-col transition-transform duration-300 overflow-y-auto flex-grow">
                 <button
                   onClick={handleCloseModal}
-                  className="absolute top-3 right-3 text-gray-500 hover:text-gray-700"
-                >
+                  className="absolute top-3 right-3 text-gray-500 hover:text-gray-700">
                   ✕
                 </button>
                 <div className="p-6">
@@ -473,8 +459,7 @@ const PageListSuperAdminComponent: React.FC<PageData> = ({
                   <div className="mt-6 text-right">
                     <button
                       onClick={handleCloseModal}
-                      className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 text-sm rounded-md"
-                    >
+                      className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 text-sm rounded-md">
                       Close
                     </button>
                   </div>

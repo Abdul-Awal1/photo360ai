@@ -108,7 +108,7 @@ const DashboardMain: React.FC = () => {
       `${process.env.NEXT_PUBLIC_BACKEND_SERVER}/api/v1/users/check-login-expire`
     );
 
-    // url.searchParams.append("createdBy", fb_user_email);
+    // url.searchParams.append("createdBy", email);
 
     try {
       const response = await fetch(url.toString(), {
@@ -163,8 +163,8 @@ const DashboardMain: React.FC = () => {
     if (data.success) {
       // console.log("pages---", data?.userData?.email);
       // localStorage.setItem("fb_user_code", code);
-      localStorage.setItem("fb_user_email", data?.userData?.email);
-      localStorage.setItem("fb_user_name", data?.userData?.name);
+      // localStorage.setItem("email", data?.userData?.email);
+      // localStorage.setItem("name", data?.userData?.name);
       setUserName(data?.userData?.name);
       setUserEmail(data?.userData?.email);
       setPages(data.pages); // Store pages to let user choose
@@ -179,8 +179,8 @@ const DashboardMain: React.FC = () => {
   }, []);
   const handleFBLoginWithToken = async () => {
     setIsLoading(true);
-    // const fb_user_email = localStorage.getItem("fb_user_email");
-    // const fb_user_email = "biswasalisha44@gmail.com";
+    // const email = localStorage.getItem("email");
+    // const email = "biswasalisha44@gmail.com";
 
     // try {
     //   const res = await axios.get(
@@ -209,7 +209,7 @@ const DashboardMain: React.FC = () => {
       headers: {
         "Content-Type": "application/json",
       },
-      // body: JSON.stringify({ email: fb_user_email }), // body must be a JSON string
+      // body: JSON.stringify({ email: email }), // body must be a JSON string
     })
       .then((response) => {
         if (!response.ok) {
@@ -237,7 +237,7 @@ const DashboardMain: React.FC = () => {
       });
   };
   useEffect(() => {
-    // const fb_user_email = localStorage.getItem("fb_user_email");
+    // const email = localStorage.getItem("email");
     if (isLoading2) {
       handleFBLoginWithToken();
     }

@@ -23,11 +23,11 @@ const DashboardOverview: React.FC<DashboardOverviewProps> = ({
   const [isLoading, setIsLoading] = useState(true);
   const [data, setData] = useState({});
   useEffect(() => {
-    // const fb_user_email = localStorage.getItem("fb_user_email") || "";
-    // const fb_user_email = "das014803@gmail.com";
+    // const email = localStorage.getItem("email") || "";
+    // const email = "das014803@gmail.com";
 
-    // if (fb_user_email) {
-    //   getDashboardData(fb_user_email);
+    // if (email) {
+    //   getDashboardData(email);
     // }
     getDashboardData();
   }, []);

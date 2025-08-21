@@ -102,7 +102,7 @@ const AdminDashboardLayout: React.FC<AdminDashboardLayoutProps> = ({
       headers: {
         "Content-Type": "application/json",
       },
-      // body: JSON.stringify({ email: fb_user_email }), // body must be a JSON string
+      // body: JSON.stringify({ email: email }), // body must be a JSON string
     })
       .then((response) => {
         if (!response.ok) {
@@ -123,13 +123,13 @@ const AdminDashboardLayout: React.FC<AdminDashboardLayoutProps> = ({
   };
 
   useEffect(() => {
-    const fb_user_email = localStorage.getItem("fb_user_email") || "";
-    const fb_user_name = localStorage.getItem("fb_user_name") || "";
+    const email = localStorage.getItem("email") || "";
+    const name = localStorage.getItem("name") || "";
     if (!userName) {
-      setUserName(fb_user_name);
+      setUserName(name);
     }
     if (!userEmail) {
-      setUserEmail(fb_user_email);
+      setUserEmail(email);
     }
   }, []);
 
@@ -217,8 +217,7 @@ const AdminDashboardLayout: React.FC<AdminDashboardLayoutProps> = ({
         <div
           className={`fixed top-0 left-0 z-30 w-[278px] sm:w-72 h-full bg-gray-900 text-white flex flex-col p-4 shadow-lg transform transition-transform duration-300 ease-in-out md:relative md:translate-x-0 ${
             isMobileMenuOpen ? "translate-x-0" : "-translate-x-full"
-          } overflow-y-auto`}
-        >
+          } overflow-y-auto`}>
           <div className="flex items-center justify-between mb-2">
             <div className="flex items-center">
               <RiUserSettingsLine className="w-8 h-8 text-indigo-400 mr-3" />
@@ -234,8 +233,7 @@ const AdminDashboardLayout: React.FC<AdminDashboardLayoutProps> = ({
             {isMobileMenuOpen && (
               <button
                 className="absolute top-2 right-2 text-gray-300 hover:text-white"
-                onClick={() => setIsMobileMenuOpen(false)}
-              >
+                onClick={() => setIsMobileMenuOpen(false)}>
                 <FiX className="w-6 h-6" />
               </button>
             )}
@@ -259,8 +257,7 @@ const AdminDashboardLayout: React.FC<AdminDashboardLayoutProps> = ({
                         : "text-gray-300 hover:bg-gray-800 hover:text-white"
                     }
                     ${item.disabled ? "opacity-50 cursor-not-allowed" : ""}`}
-                    disabled={item.disabled}
-                  >
+                    disabled={item.disabled}>
                     {item.icon}
                     {item.name}
                   </button>
@@ -271,8 +268,7 @@ const AdminDashboardLayout: React.FC<AdminDashboardLayoutProps> = ({
 
           <button
             onClick={handleLogout}
-            className="mt-4 w-full py-3 px-4 rounded-lg flex items-center justify-center bg-gradient-to-r from-sky-500 to-indigo-600 text-white hover:shadow-lg hover:scale-105 transition"
-          >
+            className="mt-4 w-full py-3 px-4 rounded-lg flex items-center justify-center bg-gradient-to-r from-sky-500 to-indigo-600 text-white hover:shadow-lg hover:scale-105 transition">
             <FiLogOut className="w-5 h-5 mr-3" />
             Logout
           </button>
@@ -389,8 +385,7 @@ const AdminDashboardLayout: React.FC<AdminDashboardLayoutProps> = ({
               </div> */}
               <button
                 className="text-gray-600 hover:text-indigo-600"
-                onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              >
+                onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}>
                 <FiMenu className="w-6 h-6" />
               </button>
             </div>

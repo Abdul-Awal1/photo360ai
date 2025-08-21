@@ -161,7 +161,7 @@ const CommentListComponent: React.FC<postData> = ({ post, onBack }) => {
   };
 
   useEffect(() => {
-    // const fb_user_email = localStorage.getItem("fb_user_email");
+    // const email = localStorage.getItem("email");
     if (isLoading2) {
       setTimeout(async () => {
         await getCommentsListsByPostId(post);
@@ -247,21 +247,21 @@ const CommentListComponent: React.FC<postData> = ({ post, onBack }) => {
   useEffect(() => {}, [positiveComments, negativeComments, comments]);
 
   useEffect(() => {
-    const fb_user_email = localStorage.getItem("fb_user_email");
+    const email = localStorage.getItem("email");
 
-    // if (fb_user_email) {
-    if (post) {
-      getCommentsListsByPostId(post);
+    if (email) {
+      if (post) {
+        getCommentsListsByPostId(post);
+      }
+      // console.log("post Data", post);
     }
-    // console.log("post Data", post);
-    // }
     //getCommentsListsByPostId(post);
   }, [post]);
 
   const getCommentsListsByPostId = async (post) => {
     setIsLoading(true);
-    const fb_user_email = localStorage.getItem("fb_user_email");
-    //  const fb_user_email = "biswasalisha44@gmail.com";
+    const email = localStorage.getItem("email");
+    //  const email = "biswasalisha44@gmail.com";
 
     // Build URL with query parameters
     const url = new URL(
@@ -269,7 +269,7 @@ const CommentListComponent: React.FC<postData> = ({ post, onBack }) => {
     );
     url.searchParams.append("pageId", post.pageId);
     url.searchParams.append("postId", post.postId);
-    // url.searchParams.append("createdBy", fb_user_email);
+    // url.searchParams.append("createdBy", email);
 
     try {
       const response = await fetch(url.toString(), {
