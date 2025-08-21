@@ -31,7 +31,7 @@ const Posts = () => {
       }
 
       const data = await response.json();
-      console.log("posts............", data.data);
+      // console.log("posts............", data.data);
       if (data.status === 410) {
         localStorage.clear();
         window.location.replace("/auth/signin");

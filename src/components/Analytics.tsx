@@ -14,7 +14,7 @@ export default function Analytics() {
       window.gtag("config", "G-K7112H5WM0", {
         page_path: url,
       });
-      console.log("GA pageview:", url); // 👀 Debug log
+      // console.log("GA pageview:", url); // 👀 Debug log
     }
   }, [pathname, searchParams]);
 

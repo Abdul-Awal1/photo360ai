@@ -61,7 +61,7 @@ const AccountManagement: React.FC = () => {
       }
     )
       .then((response) => {
-        console.log("reload", response);
+        // console.log("reload", response);
         return response.json();
       })
       .then((data) => {
@@ -160,7 +160,7 @@ const AccountManagement: React.FC = () => {
       }
     )
       .then((response) => {
-        console.log("reload", response);
+        // console.log("reload", response);
         return response.json();
       })
       .then((data) => {
@@ -208,7 +208,7 @@ const AccountManagement: React.FC = () => {
       }
     )
       .then((response) => {
-        console.log("reload", response);
+        // console.log("reload", response);
         return response.json();
       })
       .then((data) => {
@@ -217,7 +217,7 @@ const AccountManagement: React.FC = () => {
           window.location.replace("/auth/signin");
         } else {
           setIsLoading(false);
-          console.log("reload", data);
+          // console.log("reload", data);
           setAccount(data);
           setContactNumber(data?.user?.phoneNumber);
         }

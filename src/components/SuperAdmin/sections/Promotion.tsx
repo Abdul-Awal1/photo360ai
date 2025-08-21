@@ -38,7 +38,7 @@ const Promotion: React.FC = () => {
       }
     )
       .then((response) => {
-        console.log("reload", response);
+        // console.log("reload", response);
         return response.json();
       })
       .then((data) => {
@@ -47,7 +47,7 @@ const Promotion: React.FC = () => {
           window.location.replace("auth/superadmin/signin");
         } else {
           setIsLoading(false);
-          console.log("reload", data.data);
+          // console.log("reload", data.data);
           setContacts(data.data);
         }
       })
@@ -106,7 +106,8 @@ const Promotion: React.FC = () => {
                         {currentPosts.map((contact) => (
                           <tr
                             key={contact._id}
-                            className="hover:bg-blue-50 transition-all duration-200">
+                            className="hover:bg-blue-50 transition-all duration-200"
+                          >
                             <td className="px-4 py-3 text-sm text-gray-700 font-medium">
                               {contact.email}
                             </td>
@@ -125,7 +126,8 @@ const Promotion: React.FC = () => {
                           currentPage === 1
                             ? "opacity-50 cursor-not-allowed bg-gray-200"
                             : "hover:bg-blue-100 border-blue-400"
-                        }`}>
+                        }`}
+                      >
                         Previous
                       </button>
 
@@ -137,7 +139,8 @@ const Promotion: React.FC = () => {
                             currentPage === i + 1
                               ? "bg-blue-600 text-white border-blue-600"
                               : "text-blue-600 hover:bg-blue-100 border-blue-400"
-                          }`}>
+                          }`}
+                        >
                           {i + 1}
                         </button>
                       ))}
@@ -149,7 +152,8 @@ const Promotion: React.FC = () => {
                           currentPage === totalPages
                             ? "opacity-50 cursor-not-allowed bg-gray-200"
                             : "hover:bg-blue-100 border-blue-400"
-                        }`}>
+                        }`}
+                      >
                         Next
                       </button>
                     </div>

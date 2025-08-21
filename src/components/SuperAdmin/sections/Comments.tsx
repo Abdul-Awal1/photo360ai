@@ -30,7 +30,7 @@ const Comments = () => {
       }
 
       const data = await response.json();
-      console.log("comments............", data.data);
+      // console.log("comments............", data.data);
       if (data.status === 410) {
         localStorage.clear();
         window.location.replace("/auth/signin");

@@ -54,7 +54,7 @@ const Packages = () => {
     })
       .then(function (response) {
         if (response.status === 200) {
-          console.log("reload", response.data);
+          // console.log("reload", response.data);
           setPackages(response.data);
           setIsLoading(false);
         }
@@ -113,7 +113,7 @@ const Packages = () => {
         } // correct placement
       );
       if (response.status === 200) {
-        console.log("reload", response.data);
+        // console.log("reload", response.data);
         getAllPackages();
         toast.success(`Package Created Successfully!`);
       }
@@ -257,7 +257,7 @@ const Packages = () => {
       }
 
       const result = await response.json();
-      console.log("Package updated:", result);
+      // console.log("Package updated:", result);
 
       getAllPackages();
       toast.success(
