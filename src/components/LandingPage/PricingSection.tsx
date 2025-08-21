@@ -98,11 +98,17 @@ const PricingSection: React.FC = () => {
     },
   ];
 
+  const handlePixelEvent = () => {
+    if (typeof window !== "undefined" && (window as any).fbq) {
+      (window as any).fbq("trackCustom", "GetStartedClicked");
+      // 👉 Or use a standard event:
+      // (window as any).fbq("track", "Lead");
+    }
+  };
   return (
     <section
       id="pricing"
-      className="py-16 bg-gradient-to-br from-gray-50 to-blue-50 animate-on-scroll"
-    >
+      className="py-16 bg-gradient-to-br from-gray-50 to-blue-50 animate-on-scroll">
       <div className="container mx-auto px-4 text-center">
         <h2 className="text-3xl md:text-4xl font-bold text-gray-800 mb-4">
           Simple, Transparent Pricing
@@ -121,8 +127,7 @@ const PricingSection: React.FC = () => {
                 billingCycle === "monthly"
                   ? "bg-blue-600 text-white shadow"
                   : "text-gray-700 hover:bg-gray-100"
-              }`}
-            >
+              }`}>
               Monthly
             </button>
             <button
@@ -131,8 +136,7 @@ const PricingSection: React.FC = () => {
                 billingCycle === "yearly"
                   ? "bg-blue-600 text-white shadow"
                   : "text-gray-700 hover:bg-gray-100"
-              }`}
-            >
+              }`}>
               Yearly
               <span className="ml-2 bg-green-100 text-green-800 text-xs font-semibold px-2 py-0.5 rounded-full">
                 Save 20%
@@ -155,8 +159,7 @@ const PricingSection: React.FC = () => {
                 }
                 animate-on-scroll-child
               `}
-              style={{ transitionDelay: `${index * 100}ms` }}
-            >
+              style={{ transitionDelay: `${index * 100}ms` }}>
               <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-yellow-400 text-gray-800 text-xs font-bold px-4 py-1.5 rounded-full shadow-lg flex items-center">
                 <Star size={14} className="mr-1 text-yellow-600" />
                 {!plan.comingSoon ? "Free" : "Coming Soon"}
@@ -195,15 +198,14 @@ const PricingSection: React.FC = () => {
                 {plan.comingSoon ? (
                   <button
                     disabled
-                    className={`w-full text-center py-3 px-6 rounded-lg font-semibold text-base ${plan.buttonClass}`}
-                  >
+                    className={`w-full text-center py-3 px-6 rounded-lg font-semibold text-base ${plan.buttonClass}`}>
                     {plan.buttonText}
                   </button>
                 ) : (
                   <Link
                     href="/auth/signin"
-                    className={`w-full text-center py-3 px-6 rounded-lg font-semibold transition-transform duration-300 hover:scale-105 shadow-md hover:shadow-lg text-base ${plan.buttonClass}`}
-                  >
+                    onClick={handlePixelEvent}
+                    className={`w-full text-center py-3 px-6 rounded-lg font-semibold transition-transform duration-300 hover:scale-105 shadow-md hover:shadow-lg text-base ${plan.buttonClass}`}>
                     {plan.buttonText}
                   </Link>
                 )}

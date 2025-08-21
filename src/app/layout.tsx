@@ -72,6 +72,7 @@ export default function RootLayout({
           `}
         </Script>
       </head>
+      <MetaPixel />
       <body className={inter.className}>
         {children}
         {/* ✅ Wrap Analytics in Suspense */}
@@ -79,7 +80,6 @@ export default function RootLayout({
           <Analytics />
         </Suspense>
         {/* ✅ Add Meta Pixel */}
-        <MetaPixel />
       </body>
     </html>
   );

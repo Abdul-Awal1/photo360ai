@@ -95,7 +95,13 @@ const Navbar: React.FC = () => {
       // console.error("Error fetching post lists by pageId:", error);
     }
   };
-
+  const handlePixelEvent = () => {
+    if (typeof window !== "undefined" && (window as any).fbq) {
+      (window as any).fbq("trackCustom", "GetStartedClicked");
+      // 👉 Or use a standard event:
+      // (window as any).fbq("track", "Lead");
+    }
+  };
   return (
     <nav className="gradient-bg-hero shadow-md py-4 z-50 sticky top-0">
       <div className="container mx-auto flex justify-between items-center px-4">
@@ -159,6 +165,7 @@ const Navbar: React.FC = () => {
               // onClick={() => {
               //   setIsLoginExpire(true);
               // }}
+              onClick={handlePixelEvent}
               className="flex items-center gap-1 text-2xl md:text-sm lg:text-xl xl:text-lg font-semibold px-4 py-1 rounded-lg bg-white text-blue-600 hover:shadow-2xl transform hover:scale-105 transition duration-300">
               Get Started
             </Link>
@@ -262,6 +269,7 @@ const Navbar: React.FC = () => {
                   //   handleLinkClick();
                   //   setIsLoginExpire(true);
                   // }}
+                  onClick={handlePixelEvent}
                   className="flex items-center justify-center gap-2 w-full bg-gradient-to-r from-blue-500 to-indigo-600 text-white py-2 px-6 rounded-full text-md font-semibold shadow-md hover:from-blue-600 hover:to-indigo-700 transition">
                   <FaUserPlus />
                   Get Started
