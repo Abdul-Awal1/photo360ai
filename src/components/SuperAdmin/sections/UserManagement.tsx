@@ -11,6 +11,14 @@ import {
   AlertTriangle,
   Search,
   Users,
+  DollarSign,
+  Bot,
+  Timer,
+  BarChart3,
+  FileText,
+  Layers,
+  MonitorSmartphone,
+  Package,
 } from "lucide-react";
 import UserTableSkeleton from "@/components/Dashboard/Loader/UserTableSkeleton";
 import { toast } from "react-toastify";
@@ -510,14 +518,15 @@ const UserManagement: React.FC = () => {
                               </span>
                             </div>
                             <div className="flex items-center gap-3">
-                              <Mail className="w-5 h-5 text-indigo-500" />
+                              <Package className="w-5 h-5 text-indigo-500" />
                               <span className="font-medium">Package Name:</span>
                               <span>
                                 {selectedUser.subscriptionPlan?.packageName}
                               </span>
                             </div>
+
                             <div className="flex items-center gap-3">
-                              <Mail className="w-5 h-5 text-indigo-500" />
+                              <DollarSign className="w-5 h-5 text-indigo-500" />
                               <span className="font-medium">
                                 Package Price:
                               </span>
@@ -527,7 +536,7 @@ const UserManagement: React.FC = () => {
                             </div>
 
                             <div className="flex items-center gap-3">
-                              <Mail className="w-5 h-5 text-indigo-500" />
+                              <Bot className="w-5 h-5 text-indigo-500" />
                               <span className="font-medium">
                                 Number of AutoReply:
                               </span>
@@ -537,7 +546,7 @@ const UserManagement: React.FC = () => {
                             </div>
 
                             <div className="flex items-center gap-3">
-                              <Mail className="w-5 h-5 text-indigo-500" />
+                              <Timer className="w-5 h-5 text-indigo-500" />
                               <span className="font-medium">
                                 Response Time:
                               </span>
@@ -547,7 +556,7 @@ const UserManagement: React.FC = () => {
                             </div>
 
                             <div className="flex items-center gap-3">
-                              <Mail className="w-5 h-5 text-indigo-500" />
+                              <AlertTriangle className="w-5 h-5 text-indigo-500" />
                               <span className="font-medium">
                                 Negative Feedback:
                               </span>
@@ -563,7 +572,7 @@ const UserManagement: React.FC = () => {
                             </div>
 
                             <div className="flex items-center gap-3">
-                              <Mail className="w-5 h-5 text-indigo-500" />
+                              <BarChart3 className="w-5 h-5 text-indigo-500" />
                               <span className="font-medium">
                                 Analytical Dashboard:
                               </span>
@@ -579,7 +588,7 @@ const UserManagement: React.FC = () => {
                             </div>
 
                             <div className="flex items-center gap-3">
-                              <Mail className="w-5 h-5 text-indigo-500" />
+                              <FileText className="w-5 h-5 text-indigo-500" />
                               <span className="font-medium">Report:</span>
                               <span>
                                 {selectedUser.subscriptionPlan?.isReport ===
@@ -593,7 +602,7 @@ const UserManagement: React.FC = () => {
                             </div>
 
                             <div className="flex items-center gap-3">
-                              <Mail className="w-5 h-5 text-indigo-500" />
+                              <Users className="w-5 h-5 text-indigo-500" />
                               <span className="font-medium">
                                 Multiple Admin:
                               </span>
@@ -609,7 +618,7 @@ const UserManagement: React.FC = () => {
                             </div>
 
                             <div className="flex items-center gap-3">
-                              <Mail className="w-5 h-5 text-indigo-500" />
+                              <MonitorSmartphone className="w-5 h-5 text-indigo-500" />
                               <span className="font-medium">
                                 Multiple Platform:
                               </span>
@@ -625,7 +634,7 @@ const UserManagement: React.FC = () => {
                             </div>
 
                             <div className="flex items-center gap-3">
-                              <Mail className="w-5 h-5 text-indigo-500" />
+                              <Layers className="w-5 h-5 text-indigo-500" />
                               <span className="font-medium">
                                 Maximum Pages:
                               </span>
