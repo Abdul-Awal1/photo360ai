@@ -71,15 +71,17 @@ export default function RootLayout({
             });
           `}
         </Script>
+
+        {/* ✅ Add Meta Pixel */}
+        <MetaPixel />
       </head>
-      {/* <MetaPixel /> */}
+
       <body className={inter.className}>
         {children}
         {/* ✅ Wrap Analytics in Suspense */}
         <Suspense fallback={null}>
           <Analytics />
         </Suspense>
-        {/* ✅ Add Meta Pixel */}
       </body>
     </html>
   );
