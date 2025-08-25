@@ -221,7 +221,7 @@ const Pages = () => {
       {searchTerm && (
         <div className="mb-4 p-3 bg-blue-50 border border-blue-200 rounded-lg">
           <p className="text-sm text-blue-700">
-            <span className="font-medium">{filteredUsers.length}</span> user
+            <span className="font-medium">{filteredUsers.length}</span> page
             {filteredUsers.length !== 1 ? "s" : ""} found
             {filteredUsers.length > 0
               ? ` matching "${searchTerm}"`
