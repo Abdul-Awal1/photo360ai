@@ -258,7 +258,8 @@ const Blog = () => {
         <div className="container mx-auto flex justify-between items-center px-4">
           <Link
             href="/"
-            className="flex items-center gap-2 text-lg lg:text-xl xl:text-2xl font-bold text-white transform hover:scale-105 transition duration-300">
+            className="flex items-center gap-2 text-lg lg:text-xl xl:text-2xl font-bold text-white transform hover:scale-105 transition duration-300"
+          >
             {/* Reply Master AI */}
             <img
               src="/Logo.svg"
@@ -278,18 +279,21 @@ const Blog = () => {
           <div
             className={`fixed inset-0 bg-black bg-opacity-60 flex justify-center items-center z-50 p-4 transition-opacity duration-300 ${
               isModalOpen ? "opacity-100" : "opacity-0"
-            } ${isModalClosing ? "opacity-0" : ""}`}>
+            } ${isModalClosing ? "opacity-0" : ""}`}
+          >
             <div
               className={`bg-white rounded-xl shadow-2xl w-full max-w-4xl max-h-full flex flex-col transition-transform duration-300 ${
                 isModalOpen ? "scale-100" : "scale-95"
-              } ${isModalClosing ? "scale-95" : ""}`}>
+              } ${isModalClosing ? "scale-95" : ""}`}
+            >
               <div className="flex justify-between items-center p-5 border-b bg-gray-50 rounded-t-xl">
                 <h2 className="text-2xl font-bold text-gray-800">
                   Create a New Blog Post
                 </h2>
                 <button
                   onClick={handleCloseModal}
-                  className="text-gray-400 hover:text-gray-800 text-3xl transition-colors">
+                  className="text-gray-400 hover:text-gray-800 text-3xl transition-colors"
+                >
                   &times;
                 </button>
               </div>
@@ -298,14 +302,16 @@ const Blog = () => {
                 {modalError && (
                   <div
                     className="bg-red-100 border-l-4 border-red-500 text-red-700 px-4 py-3 rounded-md relative mb-6"
-                    role="alert">
+                    role="alert"
+                  >
                     {modalError}
                   </div>
                 )}
 
                 <form
                   onSubmit={handleSubmitModal}
-                  className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                  className="grid grid-cols-1 md:grid-cols-2 gap-8"
+                >
                   <div className="flex flex-col items-center justify-center p-4 border-2 border-dashed rounded-lg text-center bg-gray-50 h-full">
                     {modalImageSrc ? (
                       <div className="w-full">
@@ -326,12 +332,14 @@ const Blog = () => {
                           fill="none"
                           stroke="currentColor"
                           viewBox="0 0 24 24"
-                          xmlns="http://www.w3.org/2000/svg">
+                          xmlns="http://www.w3.org/2000/svg"
+                        >
                           <path
                             strokeLinecap="round"
                             strokeLinejoin="round"
                             strokeWidth="1.5"
-                            d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                            d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"
+                          ></path>
                         </svg>
                         <p className="font-semibold">Add a cover photo</p>
                         <p className="text-xs">(JPG/PNG, max 2MB)</p>
@@ -347,7 +355,8 @@ const Blog = () => {
                     <button
                       type="button"
                       onClick={triggerFileSelectModal}
-                      className="mt-4flex items-center gap-2 bg-gradient-to-r from-blue-500 to-indigo-600 text-white font-semibold py-3 px-6 rounded-lg hover:from-blue-600 hover:to-indigo-700 transition duration-300 shadow-md hover:shadow-lg transform hover:-translate-y-1">
+                      className="mt-4flex items-center gap-2 bg-gradient-to-r from-blue-500 to-indigo-600 text-white font-semibold py-3 px-6 rounded-lg hover:from-blue-600 hover:to-indigo-700 transition duration-300 shadow-md hover:shadow-lg transform hover:-translate-y-1"
+                    >
                       {modalImageSrc ? "Change Photo" : "Upload Photo"}
                     </button>
                   </div>
@@ -383,13 +392,15 @@ const Blog = () => {
                       required
                       onChange={(e) => setModalDescription(e.target.value)}
                       rows="6"
-                      className="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition"></textarea>
+                      className="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition"
+                    ></textarea>
                   </div>
 
                   <div className="md:col-span-2 flex justify-end pt-4">
                     <button
                       type="submit"
-                      className="flex items-center gap-2 bg-gradient-to-r from-blue-500 to-indigo-600 text-white font-semibold py-3 px-6 rounded-lg hover:from-blue-600 hover:to-indigo-700 transition duration-300 shadow-md hover:shadow-lg transform hover:-translate-y-1">
+                      className="flex items-center gap-2 bg-gradient-to-r from-blue-500 to-indigo-600 text-white font-semibold py-3 px-6 rounded-lg hover:from-blue-600 hover:to-indigo-700 transition duration-300 shadow-md hover:shadow-lg transform hover:-translate-y-1"
+                    >
                       Publish Blog
                     </button>
                   </div>
@@ -403,18 +414,21 @@ const Blog = () => {
           <div
             className={`fixed inset-0 bg-black bg-opacity-60 flex justify-center items-center z-50 p-4 transition-opacity duration-300 ${
               isReadMoreModalOpen ? "opacity-100" : "opacity-0"
-            } ${isReadMoreClosing ? "opacity-0" : ""}`}>
+            } ${isReadMoreClosing ? "opacity-0" : ""}`}
+          >
             <div
               className={`bg-white rounded-xl shadow-2xl w-full max-w-4xl max-h-[90vh] flex flex-col transition-transform duration-300 ${
                 isReadMoreModalOpen ? "scale-100" : "scale-95"
-              } ${isReadMoreClosing ? "scale-95" : ""}`}>
+              } ${isReadMoreClosing ? "scale-95" : ""}`}
+            >
               <div className="flex justify-between items-center p-5 border-b bg-gray-50 rounded-t-xl">
                 <h2 className="text-2xl font-bold text-gray-800">
                   {selectedPost.title}
                 </h2>
                 <button
                   onClick={handleCloseReadMoreModal}
-                  className="text-gray-400 hover:text-gray-800 text-3xl transition-colors">
+                  className="text-gray-400 hover:text-gray-800 text-3xl transition-colors"
+                >
                   &times;
                 </button>
               </div>
@@ -446,7 +460,8 @@ const Blog = () => {
               <div className="p-4 border-t bg-gray-50 rounded-b-xl flex justify-end">
                 <button
                   onClick={handleCloseReadMoreModal}
-                  className="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 transition duration-300 shadow-sm">
+                  className="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 transition duration-300 shadow-sm"
+                >
                   Close
                 </button>
               </div>
@@ -474,12 +489,12 @@ const Blog = () => {
                 From the Blog
               </h2>
               {/* Button to open the blog writer modal */}
-              <button
+              {/* <button
                 onClick={openModal}
                 className="flex items-center gap-2 bg-gradient-to-r from-blue-500 to-indigo-600 text-white font-semibold py-3 px-6 rounded-lg hover:from-blue-600 hover:to-indigo-700 transition duration-300 shadow-md hover:shadow-lg transform hover:-translate-y-1">
-                <PlusCircle className="w-5 h-5" /> {/* Lucide React icon */}
+                <PlusCircle className="w-5 h-5" />
                 Write a Blog
-              </button>
+              </button> */}
             </div>
             {isLoading ? (
               <>
@@ -495,7 +510,8 @@ const Blog = () => {
                       {currentPosts.map((post) => (
                         <div
                           key={post.id}
-                          className="bg-white rounded-xl shadow-lg overflow-hidden transform hover:-translate-y-2 transition-all duration-300 hover:shadow-2xl">
+                          className="bg-white rounded-xl shadow-lg overflow-hidden transform hover:-translate-y-2 transition-all duration-300 hover:shadow-2xl"
+                        >
                           <Image
                             src={`${process.env.NEXT_PUBLIC_BACKEND_SERVER}/uploads/${post.photo}`}
                             className="w-full h-48 object-cover"
@@ -518,7 +534,8 @@ const Blog = () => {
                             </div>
                             <button
                               onClick={() => handleReadMoreClick(post)}
-                              className="inline-block bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700 transition duration-300">
+                              className="inline-block bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700 transition duration-300"
+                            >
                               Read More
                             </button>
                           </div>
@@ -534,7 +551,8 @@ const Blog = () => {
                           currentPage === 1
                             ? "opacity-50 cursor-not-allowed bg-gray-200"
                             : "hover:bg-blue-100 border-blue-400"
-                        }`}>
+                        }`}
+                      >
                         Previous
                       </button>
 
@@ -546,7 +564,8 @@ const Blog = () => {
                             currentPage === i + 1
                               ? "bg-blue-600 text-white border-blue-600"
                               : "text-blue-600 hover:bg-blue-100 border-blue-400"
-                          }`}>
+                          }`}
+                        >
                           {i + 1}
                         </button>
                       ))}
@@ -558,7 +577,8 @@ const Blog = () => {
                           currentPage === totalPages
                             ? "opacity-50 cursor-not-allowed bg-gray-200"
                             : "hover:bg-blue-100 border-blue-400"
-                        }`}>
+                        }`}
+                      >
                         Next
                       </button>
                     </div>

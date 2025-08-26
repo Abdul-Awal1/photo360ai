@@ -9,6 +9,16 @@ import {
   X,
   Pencil,
   AlertTriangle,
+  Search,
+  Users,
+  DollarSign,
+  Bot,
+  Timer,
+  BarChart3,
+  FileText,
+  Layers,
+  MonitorSmartphone,
+  Package,
 } from "lucide-react";
 import UserTableSkeleton from "@/components/Dashboard/Loader/UserTableSkeleton";
 import { toast } from "react-toastify";
@@ -66,7 +76,37 @@ const UserManagement: React.FC = () => {
     setIsEditModalOpen(false);
     setSelectedUser(null);
   };
+  //serach fuction start
+  const [searchTerm, setSearchTerm] = useState("");
+  const [filteredUsers, setFilteredUsers] = useState("");
+  const handleSearch = (e) => {
+    setSearchTerm(e.target.value);
+    const search = e.target.value;
+    setFilteredUsers(
+      initialUserList.filter((user) => {
+        const term = search.toLowerCase().trim();
+        return (
+          user.name?.toLowerCase().includes(term) ||
+          user.email?.toLowerCase().includes(term)
+        );
+      })
+    );
+    setCurrentPage(1);
+  };
 
+  const handleCross = () => {
+    setSearchTerm("");
+
+    setFilteredUsers(initialUserList);
+    setCurrentPage(1);
+  };
+  //   const filteredUsers = initialUserList.filter(
+  //   (user) =>
+  //     user.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+  //     user.email.toLowerCase().includes(searchTerm.toLowerCase())
+  // );
+
+  // search function end
   useEffect(() => {
     getUserList();
   }, []);
@@ -95,6 +135,7 @@ const UserManagement: React.FC = () => {
       // console.log("User List", data);
       // setInitialUserList(data?.data);
       setInitialUserList(data);
+      setFilteredUsers(data);
       setIsLoading(false);
       setCurrentPage(1);
     } catch (error) {
@@ -153,10 +194,10 @@ const UserManagement: React.FC = () => {
   // Pagination State and Logic
   const [currentPage, setCurrentPage] = useState(1); // Current page number
   const userPerPage = 10; // Number of posts to display per page
-  const totalPages = Math.ceil(initialUserList.length / userPerPage); // Calculate total pages
+  const totalPages = Math.ceil(filteredUsers.length / userPerPage); // Calculate total pages
   const indexOfLastUser = currentPage * userPerPage;
   const indexOfFirstPost = indexOfLastUser - userPerPage;
-  const currentPosts = initialUserList.slice(indexOfFirstPost, indexOfLastUser); // Posts for the current page
+  const currentPosts = filteredUsers.slice(indexOfFirstPost, indexOfLastUser); // Posts for the current page
   // Function to navigate to a specific page
   const goToPage = (page) => {
     if (page >= 1 && page <= totalPages) {
@@ -285,9 +326,49 @@ const UserManagement: React.FC = () => {
         hideProgressBar={false}
       />
       <div className="p-6 bg-white rounded-lg shadow-md">
-        <h2 className="text-2xl font-bold text-gray-800 mb-6">
-          User Management
-        </h2>
+        <div className="flex flex-col md:flex-row md:items-center md:justify-between mb-8 gap-4">
+          <div className="flex items-center gap-3">
+            <div className="p-2 bg-indigo-100 rounded-lg">
+              <Users className="w-6 h-6 text-indigo-600" />
+            </div>
+            <h2 className="text-2xl font-bold text-gray-800">
+              User Management
+            </h2>
+          </div>
+
+          {/* Search Input */}
+          <div className="relative max-w-md w-full md:w-auto">
+            <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+              <Search className="h-5 w-5 text-gray-400" />
+            </div>
+            <input
+              type="text"
+              placeholder="Search by name or email..."
+              value={searchTerm}
+              onChange={(e) => handleSearch(e)}
+              className="block w-full pl-10 pr-4 py-2.5 border border-gray-300 rounded-lg bg-white text-sm placeholder-gray-500 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-colors shadow-sm"
+            />
+            {searchTerm && (
+              <button
+                onClick={() => handleCross()}
+                className="absolute inset-y-0 right-0 pr-3 flex items-center"
+              >
+                <X className="h-4 w-4 text-gray-400 hover:text-gray-600 transition-colors" />
+              </button>
+            )}
+          </div>
+        </div>
+        {searchTerm && (
+          <div className="mb-4 p-3 bg-blue-50 border border-blue-200 rounded-lg">
+            <p className="text-sm text-blue-700">
+              <span className="font-medium">{filteredUsers.length}</span> user
+              {filteredUsers.length !== 1 ? "s" : ""} found
+              {filteredUsers.length > 0
+                ? ` matching "${searchTerm}"`
+                : ` for "${searchTerm}"`}
+            </p>
+          </div>
+        )}
         {isLoading ? (
           <>
             <UserTableSkeleton />
@@ -295,7 +376,7 @@ const UserManagement: React.FC = () => {
         ) : (
           <>
             {" "}
-            {initialUserList.length > 0 ? (
+            {filteredUsers.length > 0 ? (
               <>
                 <div className="overflow-x-auto">
                   <table className="w-full bg-white rounded-lg shadow-sm">
@@ -437,14 +518,15 @@ const UserManagement: React.FC = () => {
                               </span>
                             </div>
                             <div className="flex items-center gap-3">
-                              <Mail className="w-5 h-5 text-indigo-500" />
+                              <Package className="w-5 h-5 text-indigo-500" />
                               <span className="font-medium">Package Name:</span>
                               <span>
                                 {selectedUser.subscriptionPlan?.packageName}
                               </span>
                             </div>
+
                             <div className="flex items-center gap-3">
-                              <Mail className="w-5 h-5 text-indigo-500" />
+                              <DollarSign className="w-5 h-5 text-indigo-500" />
                               <span className="font-medium">
                                 Package Price:
                               </span>
@@ -454,7 +536,7 @@ const UserManagement: React.FC = () => {
                             </div>
 
                             <div className="flex items-center gap-3">
-                              <Mail className="w-5 h-5 text-indigo-500" />
+                              <Bot className="w-5 h-5 text-indigo-500" />
                               <span className="font-medium">
                                 Number of AutoReply:
                               </span>
@@ -464,7 +546,7 @@ const UserManagement: React.FC = () => {
                             </div>
 
                             <div className="flex items-center gap-3">
-                              <Mail className="w-5 h-5 text-indigo-500" />
+                              <Timer className="w-5 h-5 text-indigo-500" />
                               <span className="font-medium">
                                 Response Time:
                               </span>
@@ -474,7 +556,7 @@ const UserManagement: React.FC = () => {
                             </div>
 
                             <div className="flex items-center gap-3">
-                              <Mail className="w-5 h-5 text-indigo-500" />
+                              <AlertTriangle className="w-5 h-5 text-indigo-500" />
                               <span className="font-medium">
                                 Negative Feedback:
                               </span>
@@ -490,7 +572,7 @@ const UserManagement: React.FC = () => {
                             </div>
 
                             <div className="flex items-center gap-3">
-                              <Mail className="w-5 h-5 text-indigo-500" />
+                              <BarChart3 className="w-5 h-5 text-indigo-500" />
                               <span className="font-medium">
                                 Analytical Dashboard:
                               </span>
@@ -506,7 +588,7 @@ const UserManagement: React.FC = () => {
                             </div>
 
                             <div className="flex items-center gap-3">
-                              <Mail className="w-5 h-5 text-indigo-500" />
+                              <FileText className="w-5 h-5 text-indigo-500" />
                               <span className="font-medium">Report:</span>
                               <span>
                                 {selectedUser.subscriptionPlan?.isReport ===
@@ -520,7 +602,7 @@ const UserManagement: React.FC = () => {
                             </div>
 
                             <div className="flex items-center gap-3">
-                              <Mail className="w-5 h-5 text-indigo-500" />
+                              <Users className="w-5 h-5 text-indigo-500" />
                               <span className="font-medium">
                                 Multiple Admin:
                               </span>
@@ -536,7 +618,7 @@ const UserManagement: React.FC = () => {
                             </div>
 
                             <div className="flex items-center gap-3">
-                              <Mail className="w-5 h-5 text-indigo-500" />
+                              <MonitorSmartphone className="w-5 h-5 text-indigo-500" />
                               <span className="font-medium">
                                 Multiple Platform:
                               </span>
@@ -552,7 +634,7 @@ const UserManagement: React.FC = () => {
                             </div>
 
                             <div className="flex items-center gap-3">
-                              <Mail className="w-5 h-5 text-indigo-500" />
+                              <Layers className="w-5 h-5 text-indigo-500" />
                               <span className="font-medium">
                                 Maximum Pages:
                               </span>

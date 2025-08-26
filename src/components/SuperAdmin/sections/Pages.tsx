@@ -1,6 +1,8 @@
 "use client";
 import SkeletonPagesSuperAdmin from "@/components/Dashboard/Loader/SkeletonPagesSuperAdmin";
+import { Search, Users, X } from "lucide-react";
 import React, { useEffect, useState } from "react";
+import { RiPagesLine } from "react-icons/ri";
 import { toast, ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 
@@ -36,6 +38,8 @@ const Pages = () => {
         window.location.replace("/auth/signin");
       } else {
         setPages(data.data.pageList || []);
+        setFilteredUsers(data.data.pageList || []);
+
         setIsLoading(false);
       }
     } catch (error) {
@@ -146,22 +150,88 @@ const Pages = () => {
       </div>
     </div>
   );
+  //search start
+  const [searchTerm, setSearchTerm] = useState("");
+  const [filteredUsers, setFilteredUsers] = useState([]);
+  const handleSearch = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const search = e.target.value;
+    setSearchTerm(search);
 
+    setFilteredUsers(
+      pages.filter((page) => {
+        const term = search.toLowerCase().trim();
+        return (
+          page.name?.toLowerCase().includes(term) ||
+          page.owner?.toLowerCase().includes(term)
+        );
+      })
+    );
+
+    setCurrentPage(1);
+  };
+  const handleCross = () => {
+    setSearchTerm("");
+
+    setFilteredUsers(pages);
+    setCurrentPage(1);
+  };
+  //search end
   // Pagination State
   const [currentPage, setCurrentPage] = useState(1);
   const userPerPage = 10;
-  const totalPages = Math.ceil(pages.length / userPerPage);
-  const currentPosts = pages.slice(
+  const totalPages = Math.ceil(filteredUsers.length / userPerPage);
+  const currentPosts = filteredUsers.slice(
     (currentPage - 1) * userPerPage,
     currentPage * userPerPage
   );
 
   return (
     <div className="p-6 bg-white rounded-lg shadow-md">
-      <h2 className="text-2xl font-bold text-gray-800 mb-6">Pages</h2>
+      {/* <h2 className="text-2xl font-bold text-gray-800 mb-6">Pages</h2> */}
+      <div className="flex flex-col md:flex-row md:items-center md:justify-between mb-8 gap-4">
+        <div className="flex items-center gap-3">
+          <div className="p-2 bg-indigo-100 rounded-lg">
+            <RiPagesLine className="w-6 h-6 text-indigo-600" />
+          </div>
+          <h2 className="text-2xl font-bold text-gray-800">Pages</h2>
+        </div>
+
+        {/* Search Input */}
+        <div className="relative max-w-lg w-full md:w-auto">
+          <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+            <Search className="h-5 w-5 text-gray-400" />
+          </div>
+          <input
+            type="text"
+            placeholder="Search by page name or page owner..."
+            value={searchTerm}
+            onChange={(e) => handleSearch(e)}
+            className="block w-full pl-10 pr-4 py-2.5 border border-gray-300 rounded-lg bg-white text-sm placeholder-gray-500 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-colors shadow-sm"
+          />
+          {searchTerm && (
+            <button
+              onClick={() => handleCross()}
+              className="absolute inset-y-0 right-0 pr-3 flex items-center cursor-pointer"
+            >
+              <X className="h-4 w-4 text-gray-400 hover:text-gray-600 transition-colors cursor-pointer" />
+            </button>
+          )}
+        </div>
+      </div>
+      {searchTerm && (
+        <div className="mb-4 p-3 bg-blue-50 border border-blue-200 rounded-lg">
+          <p className="text-sm text-blue-700">
+            <span className="font-medium">{filteredUsers.length}</span> page
+            {filteredUsers.length !== 1 ? "s" : ""} found
+            {filteredUsers.length > 0
+              ? ` matching "${searchTerm}"`
+              : ` for "${searchTerm}"`}
+          </p>
+        </div>
+      )}
       {isLoading ? (
         <SkeletonPagesSuperAdmin />
-      ) : pages.length > 0 ? (
+      ) : filteredUsers.length > 0 ? (
         <>
           <div className="overflow-x-auto">
             <table className="min-w-full bg-white rounded-lg overflow-hidden shadow-sm">
