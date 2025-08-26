@@ -491,7 +491,8 @@ const Blog = () => {
               {/* Button to open the blog writer modal */}
               {/* <button
                 onClick={openModal}
-                className="flex items-center gap-2 bg-gradient-to-r from-blue-500 to-indigo-600 text-white font-semibold py-3 px-6 rounded-lg hover:from-blue-600 hover:to-indigo-700 transition duration-300 shadow-md hover:shadow-lg transform hover:-translate-y-1">
+                className="flex items-center gap-2 bg-gradient-to-r from-blue-500 to-indigo-600 text-white font-semibold py-3 px-6 rounded-lg hover:from-blue-600 hover:to-indigo-700 transition duration-300 shadow-md hover:shadow-lg transform hover:-translate-y-1"
+              >
                 <PlusCircle className="w-5 h-5" />
                 Write a Blog
               </button> */}
