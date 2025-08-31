@@ -40,6 +40,10 @@ const Packages = () => {
     packageType: false,
     maxPages: "",
     duration: 0,
+    isDiscountActive: false,
+    discountPercentage: 0,
+    discountAmount: 0,
+    isDiscountActiveForMonthlyPackage: false,
   });
   useEffect(() => {
     getAllPackages();
@@ -68,21 +72,61 @@ const Packages = () => {
   const handleChange = (e) => {
     const { name, type, value, checked } = e.target;
 
-    if (type === "checkbox") {
-      setFormData((prev) => ({
-        ...prev,
-        [name]: checked,
-        ...(name === "packageType" && !checked ? { price: 0 } : {}), // reset price if free
-      }));
-    } else {
-      // Prevent changing price if package is free
-      if (name === "price" && !formData.packageType) return;
-      setFormData((prev) => ({
-        ...prev,
-        [name]: value,
-      }));
-    }
+    setFormData((prev) => {
+      if (type === "checkbox") {
+        // Reset price and discount if package type becomes free
+        if (name === "packageType" && !checked) {
+          return {
+            ...prev,
+            packageType: checked,
+            price: 0,
+            isDiscountActive: false,
+            discountPercentage: 0,
+            discountAmount: 0,
+          };
+        }
+
+        // Reset discount if checkbox turned off
+        if (name === "isDiscountActive" && !checked) {
+          return {
+            ...prev,
+            isDiscountActive: false,
+            discountPercentage: 0,
+            discountAmount: 0,
+          };
+        }
+
+        return {
+          ...prev,
+          [name]: checked,
+        };
+      } else {
+        // Prevent changing price if package is free
+        if (name === "price" && !prev.packageType) return prev;
+
+        const newState = {
+          ...prev,
+          [name]: value,
+        };
+
+        // Auto-calculate discountAmount if discount is active
+        if (
+          newState.isDiscountActive &&
+          newState.price &&
+          newState.discountPercentage
+        ) {
+          newState.discountAmount =
+            (Number(newState.price) * Number(newState.discountPercentage)) /
+            100;
+        } else {
+          newState.discountAmount = 0;
+        }
+
+        return newState;
+      }
+    });
   };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (editingPackage) await handleUpdatePackage(e);
@@ -92,13 +136,24 @@ const Packages = () => {
     e.preventDefault();
     const data = {
       ...formData,
-      noOfAutoReply: Number(formData.noOfAutoReply),
-      responseTime: Number(formData.responseTime),
-      maxPages: Number(formData.maxPages),
-      price: Number(formData.price),
-      duration: Number(formData.duration),
+      noOfAutoReply: Number(formData.noOfAutoReply) || 0,
+      responseTime: Number(formData.responseTime) || 0,
+      maxPages: Number(formData.maxPages) || 0,
+      price: Number(formData.price) || 0,
+      duration: Number(formData.duration) || 0,
       packageType: formData.packageType ? "paid" : "free",
+      isDiscountActive: formData.isDiscountActive,
+      discountPercentage: Number(formData.discountPercentage) || 0,
+      discountAmount: Number(formData.discountAmount) || 0,
+      isDiscountActiveForMonthlyPackage:
+        formData.isDiscountActiveForMonthlyPackage,
     };
+
+    if (!formData.packageType) {
+      data.isDiscountActive = false;
+      data.discountPercentage = 0;
+      data.discountAmount = 0;
+    }
     const url = `${process.env.NEXT_PUBLIC_BACKEND_SERVER}/api/v1/subscription-plans/create-package`;
 
     try {
@@ -134,6 +189,10 @@ const Packages = () => {
       packageType: false,
       maxPages: "",
       duration: 0,
+      isDiscountActive: false,
+      discountPercentage: 0,
+      discountAmount: 0,
+      isDiscountActiveForMonthlyPackage: false,
     });
     setOpen(false);
   };
@@ -502,12 +561,25 @@ const Packages = () => {
                             label="Duration (in days)"
                             value={pkg.duration}
                           />
+                          <Feature
+                            label="Discount Percentage"
+                            value={pkg?.discountPercentage}
+                          />
+                          <Feature
+                            label="Discount Amount"
+                            value={pkg?.discountAmount}
+                          />
+                          <Feature
+                            label="Discount Active"
+                            value={pkg.isDiscountActive}
+                            isBoolean
+                          />
                         </div>
                       </div>
                     ))}
                   </div>
                   {/* Pagination Controls */}
-                  <div className="flex justify-center mt-16 space-x-2 flex-wrap">
+                  {/* <div className="flex justify-center mt-16 space-x-2 flex-wrap">
                     <button
                       onClick={() => goToPage(currentPage - 1)}
                       disabled={currentPage === 1}
@@ -545,7 +617,7 @@ const Packages = () => {
                     >
                       Next
                     </button>
-                  </div>
+                  </div> */}
                 </div>
               </>
             ) : (
@@ -716,6 +788,116 @@ const Packages = () => {
                       </label>
                     </div>
                   ))}
+                </div>
+
+                {/* Discount Section */}
+                <div className="space-y-4">
+                  {/* Is Discount Active */}
+                  <div className="flex items-center justify-between bg-gray-50 p-3 rounded-lg">
+                    <span className="text-sm font-semibold text-gray-700">
+                      Discount Active
+                    </span>
+                    <label
+                      className={`relative inline-flex items-center ${
+                        !formData.packageType
+                          ? "cursor-not-allowed opacity-50"
+                          : "cursor-pointer"
+                      }`}
+                    >
+                      <input
+                        type="checkbox"
+                        name="isDiscountActive"
+                        checked={formData.isDiscountActive}
+                        onChange={handleChange}
+                        disabled={!formData.packageType}
+                        className="sr-only peer"
+                      />
+                      <div
+                        className={`w-12 h-6 rounded-full transition-colors ${
+                          formData.isDiscountActive
+                            ? "bg-green-600"
+                            : "bg-gray-200"
+                        } after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:h-5 after:w-5 after:rounded-full after:transition-all ${
+                          formData.isDiscountActive
+                            ? "after:translate-x-full"
+                            : ""
+                        } ${!formData.packageType ? "opacity-50" : ""}`}
+                      />
+                    </label>
+                  </div>
+
+                  {/* Discount Percentage */}
+                  <div>
+                    <label className="block text-sm font-semibold text-gray-700 mb-2">
+                      Discount Percentage (%)
+                    </label>
+                    <input
+                      name="discountPercentage"
+                      value={formData.discountPercentage}
+                      onChange={handleChange}
+                      type="number"
+                      min="0"
+                      max="100"
+                      placeholder="10"
+                      disabled={
+                        !formData.packageType || !formData.isDiscountActive
+                      }
+                      className={`w-full px-4 py-2 border border-gray-300 rounded-lg outline-none transition focus:ring-2 focus:ring-indigo-500 ${
+                        !formData.packageType || !formData.isDiscountActive
+                          ? "bg-gray-100 cursor-not-allowed"
+                          : ""
+                      }`}
+                    />
+                  </div>
+
+                  {/* Discount Amount */}
+                  <div>
+                    <label className="block text-sm font-semibold text-gray-700 mb-2">
+                      Discount Amount
+                    </label>
+                    <input
+                      name="discountAmount"
+                      value={formData.discountAmount}
+                      onChange={handleChange} // optional, if you want manual override
+                      type="number"
+                      min="0"
+                      placeholder="Auto-calculated"
+                      disabled
+                      className="w-full px-4 py-2 border border-gray-300 rounded-lg bg-gray-100 outline-none"
+                    />
+                  </div>
+                  {/* Final Price after Discount */}
+                  {/* <div className="mt-2 text-sm font-semibold text-gray-700">
+                    Final Price: $
+                    {Number(formData.price) - Number(formData.discountAmount)}
+                  </div> */}
+
+                  {/* Monthly Package Discount Active */}
+                  <div className="flex items-center justify-between bg-gray-50 p-3 rounded-lg">
+                    <span className="text-sm font-semibold text-gray-700">
+                      Discount Active for Monthly Package
+                    </span>
+                    <label className="relative inline-flex items-center cursor-pointer">
+                      <input
+                        type="checkbox"
+                        name="isDiscountActiveForMonthlyPackage"
+                        checked={formData.isDiscountActiveForMonthlyPackage}
+                        onChange={handleChange}
+                        className="sr-only peer"
+                      />
+                      <div
+                        className={`w-12 h-6 rounded-full transition-colors ${
+                          formData.isDiscountActiveForMonthlyPackage
+                            ? "bg-green-600"
+                            : "bg-gray-200"
+                        } after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:h-5 after:w-5 after:rounded-full after:transition-all ${
+                          formData.isDiscountActiveForMonthlyPackage
+                            ? "after:translate-x-full"
+                            : ""
+                        }`}
+                      />
+                    </label>
+                  </div>
                 </div>
 
                 {/* Number of Pages */}
