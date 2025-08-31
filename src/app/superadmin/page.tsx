@@ -15,6 +15,7 @@ import Promotion from "@/components/SuperAdmin/sections/Promotion";
 import Replies from "@/components/SuperAdmin/sections/Replies";
 import SecurityCenter from "@/components/SuperAdmin/sections/SecurityCenter";
 import SystemMonitoring from "@/components/SuperAdmin/sections/SystemMonitoring";
+import UpgradePlan from "@/components/SuperAdmin/sections/UpgradePlan";
 
 import UserManagement from "@/components/SuperAdmin/sections/UserManagement";
 import React, { useState } from "react";
@@ -52,6 +53,8 @@ const Page: React.FC = () => {
         return <Replies />;
       case "announcements":
         return <AnnouncementsSection />;
+      case "upgrade_plan":
+        return <UpgradePlan />;
       default:
         return <OverviewDashboard />;
     }
