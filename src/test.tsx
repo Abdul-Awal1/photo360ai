@@ -1,738 +1,540 @@
 "use client";
 import React, { useEffect, useState } from "react";
 import {
-  UserIcon,
-  Mail,
-  PackageSearch,
-  Activity,
-  Eye,
-  X,
-  Pencil,
-  AlertTriangle,
-  Users,
-  Search,
-} from "lucide-react";
-import UserTableSkeleton from "@/components/Dashboard/Loader/UserTableSkeleton";
-import { toast } from "react-toastify";
-import { ToastContainer } from "react-toastify";
-import PageListSuperAdminComponent from "./PageListSuperAdminComponent";
+  AreaChart,
+  Area,
+  XAxis,
+  YAxis,
+  CartesianGrid,
+  Tooltip,
+  ResponsiveContainer,
+  PieChart,
+  Pie,
+  Cell,
+  Legend,
+} from "recharts";
 
-interface User {
-  id: string;
-  name: string;
-  email: string;
-  package: string;
-  status: string;
+// --- Inlined Components to remove dependencies ---
+
+// Placeholder for the Card component
+const Card = ({ children }: { children: React.ReactNode }) => (
+  <div className="bg-gray-50 p-4 sm:p-6 rounded-xl shadow-sm">{children}</div>
+);
+
+// Placeholder for the Skeleton Loader component
+const SuperAdminDashboardSkeleton = () => (
+  <div className="space-y-8">
+    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      {[...Array(9)].map((_, i) => (
+        <div
+          key={i}
+          className="bg-white p-6 rounded-lg shadow-md animate-pulse"
+        >
+          <div className="flex justify-between items-start">
+            <div className="h-4 bg-gray-200 rounded w-3/4"></div>
+            <div className="h-8 w-8 bg-gray-200 rounded-md"></div>
+          </div>
+          <div className="h-10 bg-gray-200 rounded w-1/2 mt-4"></div>
+        </div>
+      ))}
+    </div>
+    <div className="bg-white p-6 rounded-lg shadow-md animate-pulse h-96">
+      <div className="h-6 bg-gray-200 rounded w-1/4 mb-4"></div>
+      <div className="h-72 bg-gray-200 rounded"></div>
+    </div>
+  </div>
+);
+
+// --- Inlined SVG Icons to remove react-icons dependency ---
+
+const FaUsers = () => (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    viewBox="0 0 24 24"
+    fill="currentColor"
+    className="w-8 h-8 text-sky-500 flex-shrink-0"
+  >
+    <path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z" />
+  </svg>
+);
+const FaUserCheck = () => (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    viewBox="0 0 24 24"
+    fill="currentColor"
+    className="w-8 h-8 text-sky-500 flex-shrink-0"
+  >
+    <path d="M9 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0-6c1.1 0 2 .9 2 2s-.9 2-2 2-2-.9-2-2 .9-2 2-2zm0 8c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4zm-6 4c.22-.72 3.31-2 6-2 2.7 0 5.8 1.29 6 2H3zm17.5-1.5l-2.5-2.5-1.41 1.41L18 16.09l-3.59-3.59L13 14l5 5 4.5-4.5z" />
+  </svg>
+);
+const IoDocumentsOutline = () => (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    className="w-8 h-8 text-blue-500 flex-shrink-0"
+  >
+    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+    <polyline points="14 2 14 8 20 8"></polyline>
+    <line x1="16" y1="13" x2="8" y2="13"></line>
+    <line x1="16" y1="17" x2="8" y2="17"></line>
+    <polyline points="10 9 9 9 8 9"></polyline>
+  </svg>
+);
+const IoDocumentTextOutline = () => (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    className="w-8 h-8 text-blue-500 flex-shrink-0"
+  >
+    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+    <polyline points="14 2 14 8 20 8"></polyline>
+    <line x1="16" y1="13" x2="8" y2="13"></line>
+    <line x1="16" y1="17" x2="8" y2="17"></line>
+  </svg>
+);
+const MdOutlinePageview = () => (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    viewBox="0 0 24 24"
+    fill="currentColor"
+    className="w-8 h-8 text-teal-500 flex-shrink-0"
+  >
+    <path d="M11.5 9C10.12 9 9 10.12 9 11.5s1.12 2.5 2.5 2.5 2.5-1.12 2.5-2.5S12.88 9 11.5 9zM20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm-8.5 11C9.01 15 7 12.99 7 10.5S9.01 6 11.5 6s4.5 2.01 4.5 4.5-2.01 4.5-4.5 4.5z" />
+  </svg>
+);
+const FaRegCommentDots = () => (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    viewBox="0 0 24 24"
+    fill="currentColor"
+    className="w-8 h-8 text-amber-500 flex-shrink-0"
+  >
+    <path d="M21.99 4c0-1.1-.89-2-1.99-2H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h14l4 4-.01-18zM18 14H6v-2h12v2zm-3-3H6V9h9v2zm-2-3H6V6h7v2z" />
+  </svg>
+);
+const MdOutlineMarkEmailRead = () => (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    viewBox="0 0 24 24"
+    fill="currentColor"
+    className="w-8 h-8 text-teal-500 flex-shrink-0"
+  >
+    <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2zm-4.91 5.36l-2.83 1.77c-.19.12-.43.12-.62 0l-2.83-1.77L4.4 18h15.2l-4.51-4.64z" />
+  </svg>
+);
+const FaExclamationTriangle = () => (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    viewBox="0 0 24 24"
+    fill="currentColor"
+    className="w-8 h-8 text-rose-500 flex-shrink-0"
+  >
+    <path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z" />
+  </svg>
+);
+const FaRegNewspaper = () => (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    viewBox="0 0 24 24"
+    fill="currentColor"
+    className="w-8 h-8 text-indigo-500 flex-shrink-0"
+  >
+    <path d="M22 3H2v18h20V3zM12 5c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm-4 14H4v-2h4v2zm0-3H4v-2h4v2zm0-3H4V9h4v2zm12 6h-8v-2h8v2zm0-3h-8v-2h8v2zm0-3h-8V9h8v2z" />
+  </svg>
+);
+
+// --- Main Component ---
+
+interface OverviewDashboardProps {
+  users?: any[];
+  tenants?: any[];
+  systemMetrics?: any;
+  auditLogs?: any[];
+  setActiveSection?: (section: string) => void;
 }
 
-// const initialUsers: User[] = [
-//   {
-//     id: "user1",
-//     name: "Alice Admin",
-//     email: "alice@example.com",
-//     package: "Enterprise",
-//     status: "Active",
-//   },
-//   {
-//     id: "user2",
-//     name: "Bob Editor",
-//     email: "bob@example.com",
-//     package: "Pro",
-//     status: "Active",
-//   },
-//   {
-//     id: "user3",
-//     name: "Charlie Viewer",
-//     email: "charlie@example.com",
-//     package: "Basic",
-//     status: "Inactive",
-//   },
-// ];
+const COLORS = ["#00C49F", "#FF8042", "#FFBB28", "#0088FE"];
 
-const UserManagement: React.FC = () => {
-  // const [users, setUsers] = useState<User[]>(initialUsers);
-  const [selectedUser, setSelectedUser] = useState<User | null>(null);
-  const [isViewModalOpen, setIsViewModalOpen] = useState(false);
-  const [isEditModalOpen, setIsEditModalOpen] = useState(false);
-  const [isLoading, setIsLoading] = useState(true);
-  const [initialUserList, setInitialUserList] = useState([]);
+// Dummy data for chart visualization
+const dummyCommentTrends = [
+  { day: "Mon", may: 4000, june: 2400 },
+  { day: "Tue", may: 3000, june: 1398 },
+  { day: "Wed", may: 2000, june: 9800 },
+  { day: "Thu", may: 2780, june: 3908 },
+  { day: "Fri", may: 1890, june: 4800 },
+  { day: "Sat", may: 2390, june: 3800 },
+  { day: "Sun", may: 3490, june: 4300 },
+];
 
-  const handleViewUser = (userId: string) => {
-    const user = initialUserList.find((u) => u._id === userId);
-    setSelectedUser(user || null);
-    setIsViewModalOpen(true);
-  };
-  const [searchTerm, setSearchTerm] = useState("");
-  const filteredUsers = initialUserList.filter(
-    (user) =>
-      user.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      user.email.toLowerCase().includes(searchTerm.toLowerCase())
-  );
-  const handleCloseModals = () => {
-    setIsViewModalOpen(false);
-    setIsEditModalOpen(false);
-    setSelectedUser(null);
-  };
+const dummySentimentRatio = [
+  { name: "Positive", value: 400 },
+  { name: "Negative", value: 150 },
+];
+
+const CustomTooltip = ({ active, payload, label }: any) => {
+  if (active && payload && payload.length) {
+    return (
+      <div className="p-4 bg-white/90 backdrop-blur-sm shadow-lg rounded-lg border border-gray-200">
+        <p className="label font-bold text-gray-800">{`${label}`}</p>
+        {payload.map((pld: any, index: number) => (
+          <p
+            key={index}
+            style={{ color: pld.color }}
+            className="intro"
+          >{`${pld.name}: ${pld.value}`}</p>
+        ))}
+      </div>
+    );
+  }
+  return null;
+};
+
+const OverviewDashboard: React.FC<OverviewDashboardProps> = ({
+  users,
+  tenants,
+  systemMetrics,
+  auditLogs,
+  setActiveSection,
+}) => {
+  const [isLoading, setIsLoading] = useState(false); // Set to false to show charts with dummy data
+  const [data, setData] = useState<any>({
+    // Initialize with some dummy data for other fields
+    totalUsers: 1250,
+    totalActiveUsers: 980,
+    totalPages: 50,
+    totalActivePages: 42,
+    totalPosts: 2300,
+    totalComments: 15000,
+    totalReplies: 7200,
+    totalNegativeComments: 1200,
+    totalSlangComments: 450,
+    pages: ["Homepage", "Blog", "Contact Us"],
+  });
+  const [selectedPage, setSelectedPage] = useState<string>("all");
 
   useEffect(() => {
-    getUserList();
-  }, []);
+    // The API call is kept but won't run unless isLoading is initially true
+    if (isLoading) {
+      getSuperAdminDashboardData();
+    }
+  }, [isLoading]);
 
-  const getUserList = async () => {
-    // Build URL with query parameters
-    const url = new URL(
-      `${process.env.NEXT_PUBLIC_BACKEND_SERVER}/api/v1/users`
-    );
-    try {
-      const response = await fetch(url.toString(), {
-        method: "GET",
+  const getSuperAdminDashboardData = async () => {
+    // Set loading to true when fetching starts
+    setIsLoading(true);
+    fetch(
+      `${process.env.NEXT_PUBLIC_BACKEND_SERVER}/api/v1/super-admin/overview-data`,
+      {
+        method: "POST",
+        credentials: "include",
         headers: {
           "Content-Type": "application/json",
         },
-        credentials: "include", // correct placement
-        // No body in GET requests
-      });
-
-      if (!response.ok) {
+      }
+    )
+      .then((response) => response.json())
+      .then((data) => {
+        if (data.status === 410) {
+          localStorage.clear();
+          window.location.replace("auth/superadmin/signin");
+        } else {
+          setData(data.data);
+        }
+      })
+      .catch((error) => {
+        console.error("Error fetching data:", error);
+      })
+      .finally(() => {
         setIsLoading(false);
-        throw new Error(`HTTP error! status: ${response.status}`);
-      }
-
-      const data = await response.json();
-      // console.log("User List", data);
-      // setInitialUserList(data?.data);
-      setInitialUserList(data);
-      setIsLoading(false);
-      setCurrentPage(1);
-    } catch (error) {
-      setIsLoading(false);
-      // console.error("Error fetching post lists by pageId:", error);
-    }
-  };
-
-  const [isUpdatingStatus, setIsUpdatingStatus] = useState(false);
-  const handleConfirmStatusChange = async () => {
-    if (!selectedUser) return;
-
-    setIsUpdatingStatus(true);
-
-    try {
-      const url = new URL(
-        `${process.env.NEXT_PUBLIC_BACKEND_SERVER}/api/v1/users/update-status`
-      );
-
-      const response = await fetch(url.toString(), {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        credentials: "include",
-        body: JSON.stringify({ userId: selectedUser._id }),
       });
-
-      if (!response.ok) {
-        const errorData = await response.json();
-        throw new Error(errorData.message || "Failed to update status.");
-      }
-
-      const data = await response.json();
-
-      if (data.success) {
-        // Update local state
-        setInitialUserList((prev) =>
-          prev.map((user) =>
-            user._id === selectedUser._id
-              ? { ...user, isActive: !user.isActive }
-              : user
-          )
-        );
-        toast.success(data.message || "User status successfully updated!");
-        handleCloseModals?.();
-      } else {
-        toast.error(data.message || "Failed to update status");
-      }
-    } catch (error) {
-      console.error("Error updating user status:", error);
-      toast.error(error?.message || "An unexpected error occurred.");
-    } finally {
-      setIsUpdatingStatus(false);
-    }
   };
 
-  // Pagination State and Logic
-  const [currentPage, setCurrentPage] = useState(1); // Current page number
-  const userPerPage = 10; // Number of posts to display per page
-  const totalPages = Math.ceil(filteredUsers.length / userPerPage); // Calculate total pages
-  const indexOfLastUser = currentPage * userPerPage;
-  const indexOfFirstPost = indexOfLastUser - userPerPage;
-  const currentPosts = filteredUsers.slice(indexOfFirstPost, indexOfLastUser); // Posts for the current page
-  // Function to navigate to a specific page
-  const goToPage = (page) => {
-    if (page >= 1 && page <= totalPages) {
-      setCurrentPage(page);
-    }
-  };
+  // Use dummy data for charts
+  const commentTrends = dummyCommentTrends;
+  const sentimentRatio = dummySentimentRatio;
 
-  interface StatusChangeModalProps {
-    isOpen: boolean;
-    onClose: () => void;
-    onConfirm: () => void;
-    user: { name: string; isActive: boolean } | null;
-    isLoading: boolean;
-  }
+  const pages = Array.isArray(data?.pages) ? data.pages : [];
+  const pageOptions = ["all", ...pages];
 
-  const StatusChangeModal: React.FC<StatusChangeModalProps> = ({
-    isOpen,
-    onClose,
-    onConfirm,
-    user,
-    isLoading,
-  }) => {
-    if (!isOpen || !user) return null;
+  const formatPageOption = (p: any) =>
+    typeof p === "string" || typeof p === "number"
+      ? String(p)
+      : JSON.stringify(p);
 
-    const isActivating = !user.isActive;
-    const actionText = isActivating ? "activate" : "deactivate";
-    const buttonClass = isActivating
-      ? "bg-green-600 hover:bg-green-700 focus:ring-green-500"
-      : "bg-red-600 hover:bg-red-700 focus:ring-red-500";
-    const buttonText = isActivating ? "Yes, Activate" : "Yes, Deactivate";
-
-    return (
-      <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 transition-opacity">
-        <div className="bg-white rounded-lg p-6 max-w-md w-full mx-4 shadow-xl">
-          <div className="flex justify-between items-start">
-            <h3 className="text-lg font-semibold text-gray-900 mb-4">
-              Confirm Status Change
-            </h3>
-            <button
-              onClick={onClose}
-              className="text-gray-400 hover:text-gray-600"
-            >
-              <X size={20} />
-            </button>
-          </div>
-
-          <div className="flex items-start text-gray-600 mb-6">
-            <AlertTriangle className="w-10 h-10 mr-4 text-yellow-500" />
-            <p>
-              Are you sure you want to <strong>{actionText}</strong> the account
-              for <strong>{user.name}</strong>?
-            </p>
-          </div>
-
-          <div className="flex justify-end space-x-3">
-            <button
-              onClick={onClose}
-              className="px-4 py-2 text-sm font-medium text-gray-700 bg-gray-200 rounded-md hover:bg-gray-300"
-            >
-              Cancel
-            </button>
-            <button
-              onClick={onConfirm}
-              disabled={isLoading}
-              className={`px-4 py-2 text-sm font-medium text-white rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed flex items-center ${buttonClass}`}
-            >
-              {isLoading ? (
-                <>
-                  <svg
-                    className="animate-spin -ml-1 mr-2 h-4 w-4 text-white"
-                    xmlns="http://www.w3.org/2000/svg"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                  >
-                    <circle
-                      className="opacity-25"
-                      cx="12"
-                      cy="12"
-                      r="10"
-                      stroke="currentColor"
-                      strokeWidth="4"
-                    />
-                    <path
-                      className="opacity-75"
-                      fill="currentColor"
-                      d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
-                    />
-                  </svg>
-                  Updating...
-                </>
-              ) : (
-                buttonText
-              )}
-            </button>
-          </div>
-        </div>
-      </div>
-    );
-  };
-  // --- End of Modal Component ---
-
-  const handleEditUser = (userId: string) => {
-    const user = initialUserList.find((u) => u._id === userId);
-    setSelectedUser(user || null);
-    setIsEditModalOpen(true);
-  };
-
-  const [selectedEmail, setSelectedEmail] = useState(null);
-  const [selectedName, setSelectedName] = useState(null);
-
-  if (selectedEmail) {
-    return (
-      <PageListSuperAdminComponent
-        email={selectedEmail}
-        name={selectedName}
-        onBack={() => setSelectedEmail(null)}
-      />
-    );
-  }
-
-  useEffect(() => {
-    setCurrentPage(1);
-  }, [searchTerm]);
   return (
-    <>
-      <ToastContainer
-        position="top-right"
-        autoClose={5000}
-        hideProgressBar={false}
-      />
-      <div className="p-6 bg-white rounded-lg shadow-md">
-        <div className="flex flex-col md:flex-row md:items-center md:justify-between mb-8 gap-4">
-          <div className="flex items-center gap-3">
-            <div className="p-2 bg-indigo-100 rounded-lg">
-              <Users className="w-6 h-6 text-indigo-600" />
-            </div>
-            <h2 className="text-2xl font-bold text-gray-800">
-              User Management
-            </h2>
-          </div>
-
-          {/* Search Input */}
-          <div className="relative max-w-md w-full md:w-auto">
-            <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-              <Search className="h-5 w-5 text-gray-400" />
-            </div>
-            <input
-              type="text"
-              placeholder="Search by name or email..."
-              value={searchTerm}
-              onChange={(e) => setSearchTerm(e.target.value)}
-              className="block w-full pl-10 pr-4 py-2.5 border border-gray-300 rounded-lg bg-white text-sm placeholder-gray-500 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-colors shadow-sm"
-            />
-            {searchTerm && (
-              <button
-                onClick={() => setSearchTerm("")}
-                className="absolute inset-y-0 right-0 pr-3 flex items-center"
-              >
-                <X className="h-4 w-4 text-gray-400 hover:text-gray-600 transition-colors" />
-              </button>
-            )}
-          </div>
-        </div>
-
-        {/* Search Results Info */}
-        {searchTerm && (
-          <div className="mb-4 p-3 bg-blue-50 border border-blue-200 rounded-lg">
-            <p className="text-sm text-blue-700">
-              <span className="font-medium">{filteredUsers.length}</span> user
-              {filteredUsers.length !== 1 ? "s" : ""} found
-              {filteredUsers.length > 0
-                ? ` matching "${searchTerm}"`
-                : ` for "${searchTerm}"`}
-            </p>
-          </div>
-        )}
-
-        {isLoading ? (
-          <>
-            <UserTableSkeleton />
-          </>
-        ) : (
-          <>
-            {" "}
-            {filteredUsers.length > 0 ? (
-              <>
-                <div className="overflow-x-auto">
-                  <table className="w-full bg-white rounded-lg shadow-sm">
-                    <thead className="bg-gray-100 border-b border-gray-200">
-                      <tr>
-                        <th className="py-3 px-4 text-left text-xs font-semibold text-gray-600 uppercase">
-                          Name
-                        </th>
-                        <th className="py-3 px-4 text-left text-xs font-semibold text-gray-600 uppercase">
-                          Email
-                        </th>
-                        <th className="py-3 px-4 text-left text-xs font-semibold text-gray-600 uppercase">
-                          Status
-                        </th>
-                        <th className="py-3 px-4 text-left text-xs font-semibold text-gray-600 uppercase">
-                          Package Name
-                        </th>
-                        <th className="py-3 px-4 text-left text-xs font-semibold text-gray-600 uppercase">
-                          Remaining/Total Comments
-                        </th>
-                        <th className="py-3 px-4 text-left text-xs font-semibold text-gray-600 uppercase">
-                          Subscription Expiry Date
-                        </th>
-                        <th className="py-3 px-4 text-left text-xs font-semibold text-gray-600 uppercase">
-                          Actions
-                        </th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {currentPosts.map((data) => (
-                        <tr
-                          key={data._id}
-                          className="border-b hover:bg-gray-50"
-                        >
-                          <td className="py-3 px-4 text-sm text-gray-800">
-                            <button
-                              onClick={() => {
-                                setSelectedEmail(data.email);
-                                setSelectedName(data.name);
-                              }}
-                              className="text-indigo-600 hover:underline font-semibold text-left"
-                            >
-                              {data.name}
-                            </button>
-                          </td>
-                          <td className="py-3 px-4 text-sm text-gray-800">
-                            {data.email}
-                          </td>
-                          <td className="py-3 px-4 text-sm">
-                            <span
-                              className={`px-2 py-1 rounded-full text-xs font-semibold ${
-                                data.isActive === true
-                                  ? "bg-green-100 text-green-800"
-                                  : "bg-red-100 text-red-800"
-                              }`}
-                            >
-                              {data.isActive === true ? "Active" : "Not Active"}
-                            </span>
-                          </td>
-                          <td className="py-3 px-4 text-sm text-gray-800">
-                            {data.subscriptionPlan?.packageName}
-                          </td>
-                          <td className="py-3 px-4 text-sm text-gray-800">
-                            {data.commentsPerPage}/
-                            {data.subscriptionPlan?.noOfAutoReply}
-                          </td>
-                          <td className="py-3 px-4 text-sm text-gray-800">
-                            {new Date(data.expiryDate).toLocaleDateString(
-                              "en-US",
-                              {
-                                year: "numeric",
-                                month: "short",
-                                day: "numeric",
-                              }
-                            )}
-                          </td>
-
-                          <td className="py-3 px-4 text-sm space-y-2 md:space-y-0 md:space-x-2 md:flex">
-                            <button
-                              onClick={() => handleViewUser(data._id)}
-                              className="flex items-center justify-center w-full md:w-auto bg-sky-100 text-sky-700 hover:bg-sky-200 px-3 py-1 text-xs font-semibold rounded-md transition-colors"
-                            >
-                              <Eye className="w-4 h-4 mr-1" /> View
-                            </button>
-                            <button
-                              onClick={() => handleEditUser(data._id)}
-                              className="flex items-center justify-center w-full md:w-auto bg-indigo-100 text-indigo-700 hover:bg-indigo-200 px-3 py-1 text-xs font-semibold rounded-md transition-colors"
-                            >
-                              <Pencil className="w-4 h-4 mr-1" /> Status Change
-                            </button>
-                          </td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-
-                  <>
-                    {/* View Modal */}
-
-                    {isViewModalOpen && selectedUser && (
-                      <div className="fixed inset-0 flex items-center justify-center bg-black bg-opacity-40 z-50 p-4">
-                        <div className="bg-white p-6 rounded-2xl shadow-xl w-full max-w-md relative">
-                          <button
-                            onClick={handleCloseModals}
-                            className="absolute top-3 right-3 text-gray-400 hover:text-gray-600"
-                          >
-                            <X className="w-5 h-5" />
-                          </button>
-
-                          <div className="flex items-center gap-2 mb-6 border-b pb-4">
-                            <Eye className="w-6 h-6 text-indigo-600" />
-                            <h3 className="text-xl font-semibold text-gray-800">
-                              User Information
-                            </h3>
-                          </div>
-
-                          <div className="space-y-4 text-sm text-gray-700">
-                            <div className="flex items-center gap-3">
-                              <UserIcon className="w-5 h-5 text-indigo-500" />
-                              <span className="font-medium">Name:</span>
-                              <span>{selectedUser.name}</span>
-                            </div>
-                            <div className="flex items-center gap-3">
-                              <Mail className="w-5 h-5 text-indigo-500" />
-                              <span className="font-medium">Email:</span>
-                              <span>{selectedUser.email}</span>
-                            </div>
-                            <div className="flex items-center gap-3">
-                              <PackageSearch className="w-5 h-5 text-indigo-500" />
-                              <span className="font-medium">Expiry Date:</span>
-                              <span>
-                                {new Date(
-                                  selectedUser.expiryDate
-                                ).toLocaleDateString("en-US", {
-                                  year: "numeric",
-                                  month: "short",
-                                  day: "numeric",
-                                })}
-                              </span>
-                            </div>
-                            <div className="flex items-center gap-3">
-                              <Mail className="w-5 h-5 text-indigo-500" />
-                              <span className="font-medium">Package Name:</span>
-                              <span>
-                                {selectedUser.subscriptionPlan?.packageName}
-                              </span>
-                            </div>
-                            <div className="flex items-center gap-3">
-                              <Mail className="w-5 h-5 text-indigo-500" />
-                              <span className="font-medium">
-                                Package Price:
-                              </span>
-                              <span>
-                                {selectedUser.subscriptionPlan?.price}
-                              </span>
-                            </div>
-
-                            <div className="flex items-center gap-3">
-                              <Mail className="w-5 h-5 text-indigo-500" />
-                              <span className="font-medium">
-                                Number of AutoReply:
-                              </span>
-                              <span>
-                                {selectedUser.subscriptionPlan?.noOfAutoReply}
-                              </span>
-                            </div>
-
-                            <div className="flex items-center gap-3">
-                              <Mail className="w-5 h-5 text-indigo-500" />
-                              <span className="font-medium">
-                                Response Time:
-                              </span>
-                              <span>
-                                {selectedUser.subscriptionPlan?.responseTime}
-                              </span>
-                            </div>
-
-                            <div className="flex items-center gap-3">
-                              <Mail className="w-5 h-5 text-indigo-500" />
-                              <span className="font-medium">
-                                Negative Feedback:
-                              </span>
-                              <span>
-                                {selectedUser.subscriptionPlan
-                                  ?.isNegativeFeedback === true
-                                  ? "Yes"
-                                  : selectedUser.subscriptionPlan
-                                      ?.isNegativeFeedback === false
-                                  ? "No"
-                                  : "N/A"}
-                              </span>
-                            </div>
-
-                            <div className="flex items-center gap-3">
-                              <Mail className="w-5 h-5 text-indigo-500" />
-                              <span className="font-medium">
-                                Analytical Dashboard:
-                              </span>
-                              <span>
-                                {selectedUser.subscriptionPlan
-                                  ?.isAnalyticsDashboard === true
-                                  ? "Yes"
-                                  : selectedUser.subscriptionPlan
-                                      ?.isAnalyticsDashboard === false
-                                  ? "No"
-                                  : "N/A"}
-                              </span>
-                            </div>
-
-                            <div className="flex items-center gap-3">
-                              <Mail className="w-5 h-5 text-indigo-500" />
-                              <span className="font-medium">Report:</span>
-                              <span>
-                                {selectedUser.subscriptionPlan?.isReport ===
-                                true
-                                  ? "Yes"
-                                  : selectedUser.subscriptionPlan?.isReport ===
-                                    false
-                                  ? "No"
-                                  : "N/A"}
-                              </span>
-                            </div>
-
-                            <div className="flex items-center gap-3">
-                              <Mail className="w-5 h-5 text-indigo-500" />
-                              <span className="font-medium">
-                                Multiple Admin:
-                              </span>
-                              <span>
-                                {selectedUser.subscriptionPlan?.isMultiAdmin ===
-                                true
-                                  ? "Yes"
-                                  : selectedUser.subscriptionPlan
-                                      ?.isMultiAdmin === false
-                                  ? "No"
-                                  : "N/A"}
-                              </span>
-                            </div>
-
-                            <div className="flex items-center gap-3">
-                              <Mail className="w-5 h-5 text-indigo-500" />
-                              <span className="font-medium">
-                                Multiple Platform:
-                              </span>
-                              <span>
-                                {selectedUser.subscriptionPlan
-                                  ?.isMultiPlatform === true
-                                  ? "Yes"
-                                  : selectedUser.subscriptionPlan
-                                      ?.isMultiPlatform === false
-                                  ? "No"
-                                  : "N/A"}
-                              </span>
-                            </div>
-
-                            <div className="flex items-center gap-3">
-                              <Mail className="w-5 h-5 text-indigo-500" />
-                              <span className="font-medium">
-                                Maximum Pages:
-                              </span>
-                              <span>
-                                {selectedUser.subscriptionPlan?.maxPages}
-                              </span>
-                            </div>
-
-                            {/* <div className="flex items-center gap-3">
-                              <Activity className="w-5 h-5 text-indigo-500" />
-                              <span className="font-medium">Status:</span>
-                              <span
-                                className={`px-3 py-1 rounded-full text-xs font-semibold ${
-                                  selectedUser.status === "active"
-                                    ? "bg-green-100 text-green-700"
-                                    : "bg-red-100 text-red-700"
-                                }`}
-                              >
-                                {selectedUser.status}
-                              </span>
-                            </div> */}
-                            {/* <div className="flex items-center gap-3">
-                              <Mail className="w-5 h-5 text-indigo-500" />
-                              <span className="font-medium">Total Pages:</span>
-                              <span>
-                                {selectedUser.subscriptionPlan?.maxPages}
-                              </span>
-                            </div>
-
-                            <div className="flex items-center gap-3">
-                              <Mail className="w-5 h-5 text-indigo-500" />
-                              <span className="font-medium">
-                                Total Connected Pages:
-                              </span>
-                              <span>
-                                {selectedUser.subscriptionPlan?.maxPages}
-                              </span>
-                            </div> */}
-                          </div>
-
-                          <div className="flex justify-end mt-6">
-                            <button
-                              onClick={handleCloseModals}
-                              className="bg-indigo-600 hover:bg-indigo-700 text-white font-medium px-4 py-2 rounded shadow"
-                            >
-                              Close
-                            </button>
-                          </div>
-                        </div>
-                      </div>
-                    )}
-
-                    {/* Pagination Controls */}
-                    {initialUserList.length > userPerPage && (
-                      <div className="flex justify-center mt-16 space-x-2 flex-wrap">
-                        <button
-                          onClick={() => goToPage(currentPage - 1)}
-                          disabled={currentPage === 1}
-                          className={`px-4 py-2 rounded-md border text-blue-600 transition-colors ${
-                            currentPage === 1
-                              ? "opacity-50 cursor-not-allowed bg-gray-200"
-                              : "hover:bg-blue-100 border-blue-400"
-                          }`}
-                        >
-                          Previous
-                        </button>
-
-                        {[...Array(totalPages)].map((_, i) => (
-                          <button
-                            key={i + 1}
-                            onClick={() => goToPage(i + 1)}
-                            className={`px-4 py-2 rounded-md border transition-colors ${
-                              currentPage === i + 1
-                                ? "bg-blue-600 text-white border-blue-600"
-                                : "text-blue-600 hover:bg-blue-100 border-blue-400"
-                            }`}
-                          >
-                            {i + 1}
-                          </button>
-                        ))}
-
-                        <button
-                          onClick={() => goToPage(currentPage + 1)}
-                          disabled={currentPage === totalPages}
-                          className={`px-4 py-2 rounded-md border text-blue-600 transition-colors ${
-                            currentPage === totalPages
-                              ? "opacity-50 cursor-not-allowed bg-gray-200"
-                              : "hover:bg-blue-100 border-blue-400"
-                          }`}
-                        >
-                          Next
-                        </button>
-                      </div>
-                    )}
-                  </>
-                </div>
-              </>
-            ) : (
-              <div className="text-center py-12 bg-gray-50 rounded-lg border-2 border-dashed border-gray-300">
-                <Users className="w-12 h-12 text-gray-400 mx-auto mb-4" />
-                {searchTerm ? (
-                  <div>
-                    <p className="text-gray-600 text-lg mb-2">
-                      No users found matching "{searchTerm}"
-                    </p>
-                    <p className="text-gray-500">
-                      Try adjusting your search terms
-                    </p>
-                  </div>
-                ) : (
-                  <p className="text-gray-500 text-lg">No users found.</p>
-                )}
+    <Card>
+      <h2 className="text-2xl font-bold text-gray-800 mb-6">
+        Superadmin Overview
+      </h2>
+      {isLoading ? (
+        <SuperAdminDashboardSkeleton />
+      ) : (
+        <>
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-1 lg:grid-cols-2 2xl:grid-cols-3 gap-6 mb-8 ">
+            {/* Total Users */}
+            <div className="bg-white p-6 rounded-lg shadow-md border-l-4 border-sky-500 flex flex-col justify-between transition-transform hover:scale-[1.02] overflow-hidden">
+              <div className="flex justify-between items-start gap-5">
+                <h3 className="text-base font-semibold text-gray-600 whitespace-normal break-words">
+                  Total Users
+                </h3>
+                <FaUsers />
               </div>
-            )}
-          </>
-        )}
-        {/* Edit Status Modal */}
-        <StatusChangeModal
-          isOpen={isEditModalOpen}
-          onClose={handleCloseModals}
-          onConfirm={handleConfirmStatusChange}
-          user={selectedUser}
-          isLoading={isUpdatingStatus}
-        />
-      </div>
-    </>
+              <p className="text-4xl font-bold text-gray-800 mt-4 break-words max-w-full">
+                {data?.totalUsers ?? 0}
+              </p>
+            </div>
+            {/* Active Users */}
+            <div className="bg-white p-6 rounded-lg shadow-md border-l-4 border-sky-500 flex flex-col justify-between transition-transform hover:scale-[1.02] overflow-hidden">
+              <div className="flex justify-between items-start gap-5">
+                <h3 className="text-base font-semibold text-gray-600 whitespace-normal break-words">
+                  Active Users
+                </h3>
+                <FaUserCheck />
+              </div>
+              <p className="text-4xl font-bold text-gray-800 mt-4 break-words max-w-full">
+                {data?.totalActiveUsers ?? 0}
+              </p>
+            </div>
+            {/* Total Pages */}
+            <div className="bg-white p-6 rounded-lg shadow-md border-l-4 border-blue-500 flex flex-col justify-between transition-transform hover:scale-[1.02] overflow-hidden">
+              <div className="flex justify-between items-start gap-5">
+                <h3 className="text-base font-semibold text-gray-600 whitespace-normal break-words">
+                  Total Pages
+                </h3>
+                <IoDocumentsOutline />
+              </div>
+              <p className="text-4xl font-bold text-gray-800 mt-4 break-words max-w-full">
+                {data?.totalPages ?? 0}
+              </p>
+            </div>
+            {/* Active Pages */}
+            <div className="bg-white p-6 rounded-lg shadow-md border-l-4 border-blue-500 flex flex-col justify-between transition-transform hover:scale-[1.02] overflow-hidden">
+              <div className="flex justify-between items-start gap-5">
+                <h3 className="text-base font-semibold text-gray-600 whitespace-normal break-words">
+                  Active Pages
+                </h3>
+                <IoDocumentTextOutline />
+              </div>
+              <p className="text-4xl font-bold text-gray-800 mt-4 break-words max-w-full">
+                {data?.totalActivePages ?? 0}
+              </p>
+            </div>
+            {/* Total Post */}
+            <div className="bg-white p-6 rounded-lg shadow-md border-l-4 border-teal-500 flex flex-col justify-between transition-transform hover:scale-[1.02] overflow-hidden">
+              <div className="flex justify-between items-start gap-5">
+                <h3 className="text-base font-semibold text-gray-600 whitespace-normal break-words">
+                  Total Post
+                </h3>
+                <MdOutlinePageview />
+              </div>
+              <p className="text-4xl font-bold text-gray-800 mt-4 break-words max-w-full">
+                {data?.totalPosts ?? 0}
+              </p>
+            </div>
+
+            {/* Total Comments Processed */}
+            <div className="bg-white p-6 rounded-lg shadow-md border-l-4 border-amber-500 flex flex-col justify-between transition-transform hover:scale-[1.02] overflow-hidden">
+              <div className="flex justify-between items-start gap-5">
+                <h3 className="text-base font-semibold text-gray-600 whitespace-normal break-words">
+                  Total Comments Processed
+                </h3>
+                <FaRegCommentDots />
+              </div>
+              <p className="text-4xl font-bold text-gray-800 mt-4 break-words max-w-full">
+                {data?.totalComments ?? 0}
+              </p>
+            </div>
+            {/* Total Reply */}
+            <div className="bg-white p-6 rounded-lg shadow-md border-l-4 border-teal-500 flex flex-col justify-between transition-transform hover:scale-[1.02] overflow-hidden">
+              <div className="flex justify-between items-start gap-5">
+                <h3 className="text-base font-semibold text-gray-600 whitespace-normal break-words">
+                  Total Reply
+                </h3>
+                <MdOutlineMarkEmailRead />
+              </div>
+              <p className="text-4xl font-bold text-gray-800 mt-4 break-words max-w-full">
+                {data?.totalReplies ?? 0}
+              </p>
+            </div>
+            {/* Total Detected Negative Comments */}
+            <div className="bg-white p-6 rounded-lg shadow-md border-l-4 border-rose-500 flex flex-col justify-between transition-transform hover:scale-[1.02] overflow-hidden">
+              <div className="flex justify-between items-start gap-5">
+                <h3 className="text-base font-semibold text-gray-600 whitespace-normal break-words">
+                  Total Detected Negative Comments
+                </h3>
+                <FaExclamationTriangle />
+              </div>
+              <p className="text-4xl font-bold text-gray-800 mt-4 break-words max-w-full">
+                {data?.totalNegativeComments ?? 0}
+              </p>
+            </div>
+
+            {/* Total Slang */}
+            <div className="bg-white p-6 rounded-lg shadow-md border-l-4 border-indigo-500 flex flex-col justify-between transition-transform hover:scale-[1.02] overflow-hidden">
+              <div className="flex justify-between items-start gap-5">
+                <h3 className="text-base font-semibold text-gray-600 whitespace-normal break-words">
+                  Total Detected Slang Comments
+                </h3>
+                <FaRegNewspaper />
+              </div>
+              <p className="text-4xl font-bold text-gray-800 mt-4 break-words max-w-full">
+                {data?.totalSlangComments ?? 0}
+              </p>
+            </div>
+          </div>
+
+          <div className="mb-6 flex items-center justify-between">
+            <h3 className="text-lg font-semibold text-gray-700">
+              Comments Analysis
+            </h3>
+            <select
+              value={selectedPage}
+              onChange={(e) => setSelectedPage(String(e.target.value))}
+              className="border rounded-lg px-3 py-2 text-sm focus:ring focus:ring-indigo-200"
+            >
+              {pageOptions.map((page: any, idx: number) => (
+                <option
+                  key={formatPageOption(page) + idx}
+                  value={formatPageOption(page)}
+                >
+                  {formatPageOption(page) === "all"
+                    ? "All Pages"
+                    : formatPageOption(page)}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-5 gap-8">
+            {/* Comments Trend Chart - Takes more space */}
+            <div className="lg:col-span-3 bg-white p-6 rounded-xl shadow-lg transition-shadow hover:shadow-2xl">
+              <h4 className="text-lg font-semibold text-gray-800 mb-4">
+                Monthly Comment Trends
+              </h4>
+              <ResponsiveContainer width="100%" height={350}>
+                <AreaChart
+                  data={commentTrends}
+                  margin={{ top: 10, right: 30, left: 0, bottom: 0 }}
+                >
+                  <defs>
+                    <linearGradient id="colorMay" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="5%" stopColor="#8884d8" stopOpacity={0.8} />
+                      <stop
+                        offset="95%"
+                        stopColor="#8884d8"
+                        stopOpacity={0.1}
+                      />
+                    </linearGradient>
+                    <linearGradient id="colorJune" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="5%" stopColor="#82ca9d" stopOpacity={0.8} />
+                      <stop
+                        offset="95%"
+                        stopColor="#82ca9d"
+                        stopOpacity={0.1}
+                      />
+                    </linearGradient>
+                  </defs>
+                  <XAxis dataKey="day" stroke="#6b7280" />
+                  <YAxis stroke="#6b7280" />
+                  <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
+                  <Tooltip content={<CustomTooltip />} />
+                  <Legend />
+                  <Area
+                    type="monotone"
+                    dataKey="may"
+                    stroke="#8884d8"
+                    strokeWidth={2}
+                    fill="url(#colorMay)"
+                  />
+                  <Area
+                    type="monotone"
+                    dataKey="june"
+                    stroke="#82ca9d"
+                    strokeWidth={2}
+                    fill="url(#colorJune)"
+                  />
+                </AreaChart>
+              </ResponsiveContainer>
+            </div>
+
+            {/* Sentiment Ratio Chart */}
+            <div className="lg:col-span-2 bg-white p-6 rounded-xl shadow-lg transition-shadow hover:shadow-2xl flex flex-col items-center">
+              <h4 className="text-lg font-semibold text-gray-800 mb-4">
+                Sentiment Ratio
+              </h4>
+              <ResponsiveContainer width="100%" height={350}>
+                <PieChart>
+                  <Pie
+                    data={sentimentRatio}
+                    cx="50%"
+                    cy="50%"
+                    labelLine={false}
+                    outerRadius={120}
+                    innerRadius={60}
+                    paddingAngle={5}
+                    cornerRadius={8}
+                    fill="#8884d8"
+                    dataKey="value"
+                    label={({
+                      cx,
+                      cy,
+                      midAngle,
+                      innerRadius,
+                      outerRadius,
+                      percent,
+                    }) => {
+                      const radius =
+                        innerRadius + (outerRadius - innerRadius) * 0.5;
+                      const x =
+                        cx + radius * Math.cos(-midAngle * (Math.PI / 180));
+                      const y =
+                        cy + radius * Math.sin(-midAngle * (Math.PI / 180));
+                      return (
+                        <text
+                          x={x}
+                          y={y}
+                          fill="white"
+                          textAnchor={x > cx ? "start" : "end"}
+                          dominantBaseline="central"
+                          className="font-bold"
+                        >
+                          {`${(percent * 100).toFixed(0)}%`}
+                        </text>
+                      );
+                    }}
+                  >
+                    {sentimentRatio.map((entry, index) => (
+                      <Cell
+                        key={`cell-${index}`}
+                        fill={COLORS[index % COLORS.length]}
+                        stroke={COLORS[index % COLORS.length]}
+                        className="focus:outline-none"
+                      />
+                    ))}
+                  </Pie>
+                  <Tooltip content={<CustomTooltip />} />
+                  <Legend
+                    iconType="circle"
+                    wrapperStyle={{ paddingTop: "20px" }}
+                  />
+                </PieChart>
+              </ResponsiveContainer>
+            </div>
+          </div>
+        </>
+      )}
+    </Card>
   );
 };
 
-export default UserManagement;
+export default OverviewDashboard;

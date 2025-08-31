@@ -17,6 +17,7 @@ import { MdOutlineMarkEmailRead, MdOutlinePageview } from "react-icons/md";
 import { BiSolidMessageDetail } from "react-icons/bi"; // NEW for reply icon
 import { PiNotePencilFill } from "react-icons/pi"; // NEW for post icon
 import SuperAdminDashboardSkeleton from "@/components/Dashboard/Loader/SuperAdminDashboardSkeleton";
+import CommentsAnalysis from "../Common/CommentsAnalysis";
 interface OverviewDashboardProps {
   users?: any[];
   tenants?: any[];
@@ -245,6 +246,7 @@ const OverviewDashboard: React.FC<OverviewDashboardProps> = ({
           </button>
         </div>
             </div> */}
+            {/* <CommentsAnalysis /> */}
           </>
         )}
       </>
