@@ -295,6 +295,11 @@ const Packages = () => {
       isReport: !!formData.isReport,
       isMultiAdmin: !!formData.isMultiAdmin,
       isMultiPlatform: !!formData.isMultiPlatform,
+      isDiscountActive: formData.isDiscountActive,
+      discountPercentage: Number(formData.discountPercentage) || 0,
+      discountAmount: Number(formData.discountAmount) || 0,
+      isDiscountActiveForMonthlyPackage:
+        formData.isDiscountActiveForMonthlyPackage,
     };
 
     try {
@@ -574,6 +579,11 @@ const Packages = () => {
                             value={pkg.isDiscountActive}
                             isBoolean
                           />
+                          <Feature
+                            label="Discount Active For Monthly"
+                            value={pkg.isDiscountActiveForMonthlyPackage}
+                            isBoolean
+                          />
                         </div>
                       </div>
                     ))}
@@ -644,9 +654,22 @@ const Packages = () => {
               {/* Modal Header */}
               <div className="sticky top-0 bg-white z-10 p-6 sm:p-8 border-b border-gray-200">
                 <h3 className="text-xl sm:text-2xl font-bold text-gray-800 flex items-center gap-2">
-                  <HiPlus className="w-6 h-6 text-indigo-500" />
-                  Create New Package
+                  {editingPackage ? (
+                    <>
+                      <HiOutlinePencil className="w-6 h-6 text-blue-500" />
+                      Update Package:{" "}
+                      <span className="text-indigo-600">
+                        {editingPackage.packageName}
+                      </span>
+                    </>
+                  ) : (
+                    <>
+                      <HiPlus className="w-6 h-6 text-indigo-500" />
+                      Create New Package
+                    </>
+                  )}
                 </h3>
+
                 {/* Close Button (Top Right) */}
                 <button
                   onClick={() => {
@@ -949,7 +972,7 @@ const Packages = () => {
                     type="submit"
                     className="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2 px-5 rounded-lg shadow-md transition"
                   >
-                    Save Package
+                    {editingPackage ? "Update Package" : "Save Package"}
                   </button>
                 </div>
               </form>

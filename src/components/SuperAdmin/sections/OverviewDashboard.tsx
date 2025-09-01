@@ -246,7 +246,7 @@ const OverviewDashboard: React.FC<OverviewDashboardProps> = ({
           </button>
         </div>
             </div> */}
-            {/* <CommentsAnalysis /> */}
+            <CommentsAnalysis />
           </>
         )}
       </>

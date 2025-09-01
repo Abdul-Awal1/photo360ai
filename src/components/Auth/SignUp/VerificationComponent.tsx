@@ -191,6 +191,10 @@ const VerificationComponent: React.FC = () => {
                     A 6-digit code was sent this <strong>{email} </strong> email
                     address.
                   </p>
+                  <p className="text-indigo-600">
+                    If you don’t see it in your inbox, please check your spam or
+                    junk folder
+                  </p>
                 </div>
 
                 <form onSubmit={handleSubmit} className="space-y-5" noValidate>
