@@ -44,7 +44,53 @@ export const metadata: Metadata = {
     "AI lead generation chatbot",
     "Reply automation software",
   ],
-  icons: { icon: "/favicon.png" }, // Uncomment if you have a favicon
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "16x16 32x32 48x48", type: "image/x-icon" },
+      { url: "/favicon-32x32.png", sizes: "32x32", type: "image/png" },
+      { url: "/favicon-16x16.png", sizes: "16x16", type: "image/png" },
+    ],
+    shortcut: "/favicon-32x32.png",
+    apple: "/apple-touch-icon.png",
+  },
+
+  openGraph: {
+    title: "Reply Master AI - Your Ultimate Social Page Manager",
+    description:
+      "Reply Master AI instantly replies to comments, handles customer messages, detects negativity, and notifies admins – all in real time. Automate Facebook & Instagram replies, reduce workload, and increase sales 24/7.",
+    url: "https://replymaster.ai/",
+    siteName: "Reply Master AI",
+    images: [
+      {
+        url: "https://replymaster.ai/favicon-800x600.png", // Must be an absolute URL
+        width: 800,
+        height: 600,
+      },
+      {
+        url: "https://replymaster.ai/favicon-1800x1600.png", // Must be an absolute URL
+        width: 1800,
+        height: 1600,
+        alt: "Reply Master AI - Automate Facebook & Instagram replies",
+      },
+    ],
+    type: "website",
+  },
+
+  // ✅ Twitter Card
+  twitter: {
+    card: "summary_large_image",
+    title: "Reply Master AI - Your Ultimate Social Page Manager",
+    description:
+      "Automate Facebook & Instagram replies, reduce workload, and increase sales 24/7.",
+    images: ["https://replymaster.ai/favicon-1800x1600.png"], // Same as OG image
+    // creator: "@your_twitter_handle",
+  },
+
+  // ✅ Web App Manifest for Android/PWA
+  manifest: "/manifest.json",
+  // ✅ Theme colors (PWA + mobile browsers)
+  // themeColor: "#ffffff",
+  applicationName: "Reply Master AI",
 };
 
 export default function RootLayout({
