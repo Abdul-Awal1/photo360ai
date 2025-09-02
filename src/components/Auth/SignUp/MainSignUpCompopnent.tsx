@@ -74,13 +74,25 @@ const MainSignUpCompopnent: React.FC = () => {
     }
   };
 
+  // const handlePasswordChange = (e) => {
+  //   const value = e.target.value;
+  //   setPassword(value);
+  //   if (!value) {
+  //     setErrorPassword("Password is required.");
+  //   } else if (!passwordPattern.test(value)) {
+  //     setErrorPassword("Password does not meet the requirements.");
+  //   } else {
+  //     setErrorPassword("");
+  //   }
+  // };
   const handlePasswordChange = (e) => {
     const value = e.target.value;
     setPassword(value);
+
     if (!value) {
       setErrorPassword("Password is required.");
-    } else if (!passwordPattern.test(value)) {
-      setErrorPassword("Password does not meet the requirements.");
+    } else if (value.length < 6) {
+      setErrorPassword("Password must be at least 6 characters.");
     } else {
       setErrorPassword("");
     }
@@ -90,29 +102,33 @@ const MainSignUpCompopnent: React.FC = () => {
     router.push("/auth/signup/verification");
   };
 
+  const navigateToDashBoard = () => {
+    // console.log("Response data111111111111111:");
+    router.push("/choose-platform");
+  };
   const handleSubmit = (e) => {
     e.preventDefault();
     // Reset previous errors
-    setErrorFirstName("");
-    setErrorLastName("");
+    // setErrorFirstName("");
+    // setErrorLastName("");
     setErrorEmail("");
     setErrorPassword("");
     setErrorCondition("");
 
     let isValid = true;
 
-    if (!firstName.trim()) {
-      setErrorFirstName("First name is required.");
-      document.getElementById("firstName")?.focus();
-      isValid = false;
-      return;
-    }
-    if (!lastName.trim()) {
-      setErrorLastName("Last name is required.");
-      document.getElementById("lastName")?.focus();
-      isValid = false;
-      return;
-    }
+    // if (!firstName.trim()) {
+    //   setErrorFirstName("First name is required.");
+    //   document.getElementById("firstName")?.focus();
+    //   isValid = false;
+    //   return;
+    // }
+    // if (!lastName.trim()) {
+    //   setErrorLastName("Last name is required.");
+    //   document.getElementById("lastName")?.focus();
+    //   isValid = false;
+    //   return;
+    // }
     if (!email.trim()) {
       setErrorEmail("Email is required.");
       document.getElementById("email")?.focus();
@@ -143,7 +159,7 @@ const MainSignUpCompopnent: React.FC = () => {
 
     setIsLoading(true);
 
-    const signUpData = { firstName, lastName, email, password };
+    const signUpData = { email, password };
 
     fetch(
       `${process.env.NEXT_PUBLIC_BACKEND_SERVER}/api/v1/users/register-user`,
@@ -160,7 +176,7 @@ const MainSignUpCompopnent: React.FC = () => {
         // console.log("Response data:", data);
         if (data.status === 200) {
           localStorage.setItem("verificationEmail", email);
-          navigateToVerification();
+          navigateToDashBoard();
           // console.log("Response data:222222222222222222", data);
           toast.success(data.message || "User registered successfully!");
         } else if (data.status === 400) {
@@ -204,7 +220,8 @@ const MainSignUpCompopnent: React.FC = () => {
             href="/auth/signin"
             className="text-xs sm:text-sm text-white hover:underline"
           >
-            Already have an account? Sign In
+            <span className="max-[425px]:hidden">Already have an account?</span>{" "}
+            Sign In
           </Link>
         </div>
       </nav>
@@ -219,10 +236,11 @@ const MainSignUpCompopnent: React.FC = () => {
                 className="w-32 h-32 mb-6 opacity-90"
               />
               <h1 className="text-4xl font-bold mb-3 text-center">
-                Start Your Journey
+                Supercharge your social media presence.
               </h1>
               <p className="text-lg text-center opacity-90">
-                Create an account to unlock powerful automation tools.
+                Automate replies, boost engagement, and grow your sales. Start
+                free in 30 seconds.
               </p>
             </div>
 
@@ -234,18 +252,19 @@ const MainSignUpCompopnent: React.FC = () => {
                   className="w-58 h-8"
                 />
                 <h1 className="text-3xl font-bold mb-2 text-gray-800">
-                  Start Your Journey
+                  Supercharge your social media presence.
                 </h1>
                 <p className="text-gray-600 text-sm">
                   {" "}
-                  Create an account to unlock powerful automation tools.
+                  Automate replies, boost engagement, and grow your sales. Start
+                  free in 30 seconds.
                 </p>
               </div>
 
               {/* --- SIGN UP FORM STARTS HERE --- */}
               <form onSubmit={handleSubmit} className="space-y-4" noValidate>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div>
+                  {/* <div>
                     <label
                       htmlFor="firstName"
                       className="block text-sm font-medium text-gray-700 mb-1"
@@ -296,7 +315,7 @@ const MainSignUpCompopnent: React.FC = () => {
                         {errorLastName}
                       </p>
                     )}
-                  </div>
+                  </div> */}
                 </div>
 
                 <div>
@@ -323,7 +342,7 @@ const MainSignUpCompopnent: React.FC = () => {
                     <p className="text-red-500 text-xs mt-1">{errorEmail}</p>
                   )}
                 </div>
-
+                {/* 
                 <div>
                   <label
                     htmlFor="password"
@@ -372,10 +391,10 @@ const MainSignUpCompopnent: React.FC = () => {
                         "capital",
                         "lowercase",
                       ]}
-                      minLength={8}
+                      minLength={6}
                       value={password}
                       messages={{
-                        minLength: "At least 8 characters.",
+                        minLength: "At least 6 characters.",
                         specialChar: "A special character.",
                         number: "A number.",
                         capital: "An uppercase letter.",
@@ -383,8 +402,54 @@ const MainSignUpCompopnent: React.FC = () => {
                       }}
                     />
                   </div>
-                )}
+                )} */}
+                <div>
+                  <label
+                    htmlFor="password"
+                    className="block text-sm font-medium text-gray-700 mb-1"
+                  >
+                    Password
+                  </label>
+                  <div className="relative">
+                    <input
+                      id="password"
+                      type={isPasswordHide ? "password" : "text"}
+                      value={password}
+                      onChange={handlePasswordChange}
+                      placeholder="Enter your password"
+                      className={`w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 ${
+                        errorPassword
+                          ? "border-black focus:ring-black"
+                          : "border-gray-300 focus:ring-indigo-500"
+                      }`}
+                      required
+                    />
+                    <button
+                      type="button"
+                      onClick={() => setIsPasswordHide(!isPasswordHide)}
+                      className="absolute inset-y-0 right-0 px-3 flex items-center text-gray-500 hover:text-indigo-600"
+                    >
+                      {isPasswordHide ? (
+                        <EyeOff size={20} />
+                      ) : (
+                        <Eye size={20} />
+                      )}
+                    </button>
+                  </div>
+                  {errorPassword && (
+                    <p className="text-red-500 text-xs mt-1">{errorPassword}</p>
+                  )}
+                </div>
 
+                {password.length > 0 && (
+                  <div className="text-xs text-gray-600 mt-1">
+                    <p>
+                      {password.length >= 6
+                        ? "Password length is good."
+                        : " At least 6 characters required."}
+                    </p>
+                  </div>
+                )}
                 <div>
                   <div className="flex items-start">
                     <div className="flex items-center h-5">

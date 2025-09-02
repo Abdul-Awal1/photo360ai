@@ -3,98 +3,59 @@
 import React, { useState, useEffect, useRef } from "react";
 import { Star, CheckCircle } from "lucide-react";
 import Link from "next/link";
+import axios from "axios";
 
 const UpgradePlan: React.FC = () => {
   const [billingCycle, setBillingCycle] = useState<"monthly" | "yearly">(
     "monthly"
   );
+  const [apiPackages, setApiPackages] = useState<any[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
 
-  const getPrice = (basePrice: string) => {
-    const price = parseFloat(basePrice);
-    return billingCycle === "yearly"
-      ? (price * 12 * 0.8).toFixed(0)
-      : price.toFixed(0);
-  };
-
-  const plansData = [
-    {
-      name: "Free Trial",
-      isFree: true,
-      priceLabel: "Free Trial - 14 days",
-      description: "Experience Reply Master AI for 14 days.",
-      features: [
-        "Auto-reply to comments",
-        "Negative feedback detection",
-        "Real-time notifications",
-        "Limited AI responses",
-      ],
-      buttonText: "Start Free Trial",
-      comingSoon: false,
-      bgColor: "bg-blue-600",
-      textColor: "text-white",
-      borderColor: "border-blue-700",
-      buttonClass: "bg-white text-blue-600 hover:bg-blue-50",
-    },
-    // {
-    //   name: "Starter",
-    //   isFree: false,
-    //   priceValue: "29",
-    //   description: "Perfect for small businesses and growing pages.",
-    //   features: [
-    //     "All Free Trial features",
-    //     "Unlimited AI responses",
-    //     "Basic analytics dashboard",
-    //     "Single Facebook Page",
-    //     "Email support",
-    //   ],
-    //   buttonText: "Coming Soon",
-    //   comingSoon: true,
-    //   bgColor: "bg-white",
-    //   textColor: "text-gray-800",
-    //   borderColor: "border-gray-300",
-    //   buttonClass: "bg-gray-300 text-gray-500 cursor-not-allowed",
-    // },
-    {
-      name: "Pro",
-      isFree: false,
-      priceValue: "59",
-      description: "For businesses needing advanced features.",
-      features: [
-        "All Starter features",
-        "Customizable Knowledge Base",
-        "Multi-Page Support (up to 5)",
-        "Advanced analytics & reports",
-        "Priority email support",
-      ],
-      buttonText: "Coming Soon",
-      comingSoon: true,
-      bgColor: "bg-white",
-      textColor: "text-gray-800",
-      borderColor: "border-gray-300",
-      buttonClass: "bg-gray-300 text-gray-500 cursor-not-allowed",
-    },
-    {
-      name: "Enterprise",
-      isFree: false,
-      priceValue: "99",
-      description: "Tailored solutions for large organizations.",
-      features: [
-        "All Pro features",
-        "Unlimited Pages & Admins",
-        "Dedicated account manager",
-        "Custom integrations",
-        "24/7 Phone Support",
-      ],
-      buttonText: "Coming Soon",
-      comingSoon: true,
-      bgColor: "bg-white",
-      textColor: "text-gray-800",
-      borderColor: "border-gray-300",
-      buttonClass: "bg-gray-300 text-gray-500 cursor-not-allowed",
-    },
+  const planFeatures: string[] = [
+    "Auto-reply to comments",
+    "Negative feedback detection",
+    "Real-time notifications",
+    "Limited AI responses",
   ];
 
-  // simple scroll animation just for this component
+  useEffect(() => {
+    getAllPackages();
+  }, []);
+
+  const getAllPackages = async () => {
+    try {
+      const url = `${process.env.NEXT_PUBLIC_BACKEND_SERVER}/api/v1/subscription-plans/get-all-packages`;
+      const response = await axios.post(url, {}, { withCredentials: true });
+      if (response.status === 200) {
+        setApiPackages(response.data.filter((p: any) => p.isActive)); // only active plans
+      }
+    } catch (error) {
+      console.error("Error fetching packages:", error);
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  const getPrice = (plan: any) => {
+    let price = plan.price;
+
+    if (billingCycle === "yearly") {
+      price = price * 12 * 0.8;
+    }
+
+    if (plan.isDiscountActive) {
+      if (plan.discountPercentage > 0) {
+        price = price - (price * plan.discountPercentage) / 100;
+      } else if (plan.discountAmount > 0) {
+        price = price - plan.discountAmount;
+      }
+    }
+
+    return price.toFixed(0);
+  };
+
+  // animation
   const sectionRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const el = sectionRef.current;
@@ -160,67 +121,85 @@ const UpgradePlan: React.FC = () => {
         </div>
 
         {/* Pricing Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-28 items-stretch">
-          {plansData.map((plan, index) => (
-            <div
-              key={index}
-              className={`relative flex flex-col rounded-xl shadow-xl hover:shadow-2xl transition-all duration-300 border ${plan.bgColor} ${plan.textColor} ${plan.borderColor} hover:-translate-y-2`}
-              style={{ transitionDelay: `${index * 100}ms` }}
-            >
-              <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-yellow-400 text-gray-800 text-xs font-bold px-4 py-1.5 rounded-full shadow-lg flex items-center">
-                <Star size={14} className="mr-1 text-yellow-600" />
-                {!plan.comingSoon ? "Free" : "Coming Soon"}
-              </div>
+        {isLoading ? (
+          <p className="text-gray-500">Loading plans...</p>
+        ) : (
+          <div className="flex flex-wrap justify-center gap-6 lg:gap-10">
+            {apiPackages.map((plan: any, index) => {
+              const isFree = plan.packageType === "free";
 
-              <div className="p-6 lg:p-8 flex flex-col flex-grow">
-                <h3 className="text-2xl font-bold mb-3">{plan.name}</h3>
-                <p className="mb-6 h-16 text-sm">{plan.description}</p>
+              return (
+                <div
+                  key={plan._id}
+                  className={`relative flex flex-col rounded-xl shadow-xl hover:shadow-2xl transition-all duration-300 border hover:-translate-y-2 ${
+                    isFree
+                      ? "bg-blue-600 text-white border-blue-700"
+                      : "bg-white text-gray-800 border-gray-300"
+                  }`}
+                  style={{ transitionDelay: `${index * 100}ms` }}
+                >
+                  {/* Badge */}
+                  <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-yellow-400 text-gray-800 text-xs font-bold px-4 py-1.5 rounded-full shadow-lg flex items-center">
+                    <Star size={14} className="mr-1 text-yellow-600" />
+                    Available
+                  </div>
 
-                <div className="mb-6">
-                  {plan.isFree ? (
-                    <span className="text-2xl font-bold">
-                      {plan.priceLabel}
-                    </span>
-                  ) : (
-                    <span className="text-5xl font-extrabold">
-                      ${getPrice(plan.priceValue)}
-                    </span>
-                  )}
+                  <div className="p-6 lg:p-8 flex flex-col flex-grow">
+                    {/* Plan Name */}
+                    <h3 className="text-2xl font-bold mb-3">
+                      {plan.packageName}
+                    </h3>
+
+                    {/* Description */}
+                    <p className="mb-6 h-16 text-sm">
+                      {isFree
+                        ? "Experience Reply Master AI for 14 days."
+                        : "Premium features to scale your business."}
+                    </p>
+
+                    {/* Price */}
+                    <div className="mb-6">
+                      {isFree ? (
+                        <span className="text-2xl font-bold">
+                          Free Trial - {plan.duration} days
+                        </span>
+                      ) : (
+                        <span className="text-5xl font-extrabold">
+                          ${getPrice(plan)}
+                        </span>
+                      )}
+                    </div>
+
+                    {/* Features */}
+                    <ul className="text-left space-y-3 mb-8 flex-grow text-sm">
+                      {planFeatures.map((feature, fIndex) => (
+                        <li key={fIndex} className="flex items-start">
+                          <CheckCircle
+                            size={18}
+                            className="mr-2 mt-0.5 flex-shrink-0 text-green-500"
+                          />
+                          <span>{feature}</span>
+                        </li>
+                      ))}
+                    </ul>
+
+                    {/* Button */}
+                    <Link
+                      href="/auth/signin"
+                      className={`w-full text-center py-3 px-6 rounded-lg font-semibold transition-transform duration-300 hover:scale-105 shadow-md hover:shadow-lg text-base ${
+                        isFree
+                          ? "bg-white text-blue-600 hover:bg-blue-50"
+                          : "bg-blue-600 text-white hover:bg-blue-700"
+                      }`}
+                    >
+                      {isFree ? "Start Free Trial" : "Choose Plan"}
+                    </Link>
+                  </div>
                 </div>
-
-                <ul className="text-left space-y-3 mb-8 flex-grow text-sm">
-                  {plan.features.map((feature, fIndex) => (
-                    <li key={fIndex} className="flex items-start">
-                      <CheckCircle
-                        size={18}
-                        className={`mr-2 mt-0.5 flex-shrink-0 ${
-                          plan.comingSoon ? "text-gray-300" : "text-green-500"
-                        }`}
-                      />
-                      <span>{feature}</span>
-                    </li>
-                  ))}
-                </ul>
-
-                {plan.comingSoon ? (
-                  <button
-                    disabled
-                    className={`w-full text-center py-3 px-6 rounded-lg font-semibold text-base ${plan.buttonClass}`}
-                  >
-                    {plan.buttonText}
-                  </button>
-                ) : (
-                  <Link
-                    href="/auth/signin"
-                    className={`w-full text-center py-3 px-6 rounded-lg font-semibold transition-transform duration-300 hover:scale-105 shadow-md hover:shadow-lg text-base ${plan.buttonClass}`}
-                  >
-                    {plan.buttonText}
-                  </Link>
-                )}
-              </div>
-            </div>
-          ))}
-        </div>
+              );
+            })}
+          </div>
+        )}
       </div>
     </div>
   );
