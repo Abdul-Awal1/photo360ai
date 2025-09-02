@@ -236,10 +236,11 @@ const MainSignUpCompopnent: React.FC = () => {
                 className="w-32 h-32 mb-6 opacity-90"
               />
               <h1 className="text-4xl font-bold mb-3 text-center">
-                Start Your Journey
+                Supercharge your social media presence.
               </h1>
               <p className="text-lg text-center opacity-90">
-                Create an account to unlock powerful automation tools.
+                Automate replies, boost engagement, and grow your sales. Start
+                free in 30 seconds.
               </p>
             </div>
 
@@ -251,11 +252,12 @@ const MainSignUpCompopnent: React.FC = () => {
                   className="w-58 h-8"
                 />
                 <h1 className="text-3xl font-bold mb-2 text-gray-800">
-                  Start Your Journey
+                  Supercharge your social media presence.
                 </h1>
                 <p className="text-gray-600 text-sm">
                   {" "}
-                  Create an account to unlock powerful automation tools.
+                  Automate replies, boost engagement, and grow your sales. Start
+                  free in 30 seconds.
                 </p>
               </div>
 
