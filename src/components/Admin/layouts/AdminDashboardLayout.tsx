@@ -224,7 +224,7 @@ const AdminDashboardLayout: React.FC<AdminDashboardLayoutProps> = ({
               <RiUserSettingsLine className="w-8 h-8 text-indigo-400 mr-3" />
               <div className="flex flex-col  ">
                 <span className="text-2xl font-bold  truncate max-w-60 ">
-                  {userName ?? ""}
+                  {userName ? userName : ""}
                 </span>
                 <span className="text-sm font-semibold truncate max-w-[240px] text-center border-b border-gray-700 pb-2">
                   {userEmail}
