@@ -153,8 +153,7 @@ const MainSignInComponent: React.FC = () => {
 
             <button
               onClick={handleLogout}
-              className="text-sm text-white hover:underline"
-            >
+              className="text-sm text-white hover:underline">
               <span className="font-bold">Logout</span>
             </button>
           </div>
@@ -234,17 +233,15 @@ const MainSignInComponent: React.FC = () => {
                       playsInline
                       controls
                       muted={isMuted}
-                      poster="https://placehold.co/640x360/cccccc/ffffff?text=Login+Video"
-                    >
-                      <source src="/fb_login.mp4" type="fb_login/mp4" />
+                      poster="https://placehold.co/640x360/cccccc/ffffff?text=Login+Video">
+                      <source src="/fb_login.mp4" type="video/mp4" />
                       Your browser does not support the video tag.
                     </video>
 
                     {isMuted && (
                       <button
                         onClick={handleUnmute}
-                        className="absolute bottom-4 right-4 bg-yellow-500 text-white px-4 py-2 rounded-md shadow-lg hover:bg-yellow-600 transition"
-                      >
+                        className="absolute bottom-4 right-4 bg-yellow-500 text-white px-4 py-2 rounded-md shadow-lg hover:bg-yellow-600 transition">
                         Unmute
                       </button>
                     )}
@@ -257,8 +254,7 @@ const MainSignInComponent: React.FC = () => {
                 <div className="w-full max-w-5xl flex flex-row flex-wrap justify-center items-center gap-4">
                   <button
                     onClick={handleFacebookLogin}
-                    className="flex-1 min-w-[140px] max-w-[300px] flex items-center justify-center py-3 px-4 rounded-lg shadow-md transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-offset-2 bg-[#1877F2] text-white hover:bg-[#166FE5] focus:ring-[#1877F2]"
-                  >
+                    className="flex-1 min-w-[140px] max-w-[300px] flex items-center justify-center py-3 px-4 rounded-lg shadow-md transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-offset-2 bg-[#1877F2] text-white hover:bg-[#166FE5] focus:ring-[#1877F2]">
                     <FaFacebook size={20} className="mr-3" />
                     Facebook
                   </button>
@@ -269,8 +265,7 @@ const MainSignInComponent: React.FC = () => {
                   <div className="w-full max-w-5xl flex flex-row flex-wrap justify-center items-center gap-4 mt-5">
                     <button
                       disabled
-                      className="flex-1 min-w-[160px] flex items-center justify-center py-3 px-4 rounded-lg shadow border bg-gray-100 text-gray-400 cursor-not-allowed relative group"
-                    >
+                      className="flex-1 min-w-[160px] flex items-center justify-center py-3 px-4 rounded-lg shadow border bg-gray-100 text-gray-400 cursor-not-allowed relative group">
                       <FaWhatsapp size={22} className="mr-2" /> WhatsApp
                       {/* <span className="absolute top-0 right-2 text-xs text-gray-500 group-hover:text-gray-700 ">
                         Coming Soon
@@ -279,8 +274,7 @@ const MainSignInComponent: React.FC = () => {
 
                     <button
                       disabled
-                      className="flex-1 min-w-[140px] flex items-center justify-center py-3 px-4 rounded-lg shadow border bg-gray-100 text-gray-400 cursor-not-allowed relative group"
-                    >
+                      className="flex-1 min-w-[140px] flex items-center justify-center py-3 px-4 rounded-lg shadow border bg-gray-100 text-gray-400 cursor-not-allowed relative group">
                       <FaGoogle size={22} className="mr-2" />
                       <span className="mr-6">Google</span>
                       {/* <span className="absolute top-0 right-2 text-xs text-gray-500 group-hover:text-gray-700">
@@ -290,8 +284,7 @@ const MainSignInComponent: React.FC = () => {
 
                     <button
                       disabled
-                      className="flex-1 min-w-[140px] flex items-center justify-center py-3 px-4 rounded-lg shadow border bg-gray-100 text-gray-400 cursor-not-allowed relative group"
-                    >
+                      className="flex-1 min-w-[140px] flex items-center justify-center py-3 px-4 rounded-lg shadow border bg-gray-100 text-gray-400 cursor-not-allowed relative group">
                       <FaInstagram size={22} className="mr-2" /> Instagram
                       {/* <span className="absolute top-0 right-2 text-xs text-gray-500 group-hover:text-gray-700">
                         Coming Soon
@@ -300,8 +293,7 @@ const MainSignInComponent: React.FC = () => {
 
                     <button
                       disabled
-                      className="flex-1 min-w-[140px] flex items-center justify-center py-3 px-4 rounded-lg shadow border bg-gray-100 text-gray-400 cursor-not-allowed relative group"
-                    >
+                      className="flex-1 min-w-[140px] flex items-center justify-center py-3 px-4 rounded-lg shadow border bg-gray-100 text-gray-400 cursor-not-allowed relative group">
                       <FaYoutube size={22} className="mr-2" /> YouTube
                       {/* <span className="absolute top-0 right-2 text-xs text-gray-500 group-hover:text-gray-700">
                         Coming Soon
