@@ -4,7 +4,13 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { Facebook, MessageCircle } from "lucide-react";
-import { FaFacebook, FaGoogle, FaInstagram, FaWhatsapp } from "react-icons/fa6";
+import {
+  FaFacebook,
+  FaGoogle,
+  FaInstagram,
+  FaWhatsapp,
+  FaYoutube,
+} from "react-icons/fa6";
 import { useRouter } from "next/navigation";
 const MainSignInComponent: React.FC = () => {
   const router = useRouter();
@@ -162,7 +168,15 @@ const MainSignInComponent: React.FC = () => {
                 </button>
 
                 {/* Coming soon buttons */}
-
+                <button
+                  disabled
+                  className="w-full flex items-center justify-center py-3 px-4 rounded-lg shadow border bg-gray-100 text-gray-400 cursor-not-allowed relative group mb-2 mt-2"
+                >
+                  <FaWhatsapp size={22} className="mr-2" /> WhatsApp
+                  <span className="absolute top-1 right-2 text-xs text-gray-500 group-hover:text-gray-700">
+                    Coming Soon
+                  </span>
+                </button>
                 <button
                   disabled
                   className="w-full flex items-center justify-center py-3 px-4 rounded-lg shadow border bg-gray-100 text-gray-400 cursor-not-allowed relative group mb-2 mt-2"
@@ -184,11 +198,12 @@ const MainSignInComponent: React.FC = () => {
                     Coming Soon
                   </span>
                 </button>
+
                 <button
                   disabled
                   className="w-full flex items-center justify-center py-3 px-4 rounded-lg shadow border bg-gray-100 text-gray-400 cursor-not-allowed relative group mb-2 mt-2"
                 >
-                  <FaWhatsapp size={22} className="mr-2" /> WhatsApp
+                  <FaYoutube size={22} className="mr-2" /> YouTube
                   <span className="absolute top-1 right-2 text-xs text-gray-500 group-hover:text-gray-700">
                     Coming Soon
                   </span>
