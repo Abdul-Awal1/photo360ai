@@ -419,7 +419,8 @@ const UserManagement: React.FC = () => {
                               }}
                               className="text-indigo-600 hover:underline font-semibold text-left"
                             >
-                              {data.name}
+                              {data.name ?? data.email}
+                              {/* {data.email} */}
                             </button>
                           </td>
                           <td className="py-3 px-4 text-sm text-gray-800">
