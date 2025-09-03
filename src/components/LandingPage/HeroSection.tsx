@@ -166,7 +166,8 @@ const HeroSection: React.FC = () => {
   return (
     <section
       id="hero"
-      className="gradient-bg-hero text-white py-16 md:py-24 text-center rounded-b-3xl shadow-xl relative overflow-hidden">
+      className="gradient-bg-hero text-white py-16 md:py-24 text-center rounded-b-3xl shadow-xl relative overflow-hidden"
+    >
       {/* Left Side Card - Visible on larger screens */}
       {/* <div className="hidden xl:block absolute top-1/2 left-10 2xl:left-40 animate-fade-in-left w-64">
         <img
@@ -201,10 +202,11 @@ const HeroSection: React.FC = () => {
         </p>
         <div className="flex flex-col sm:flex-row justify-center space-y-4 sm:space-y-0 sm:space-x-4">
           <a
-            href="/auth/signin"
+            href="/auth/signup"
             // onClick={handleClick}
-            className="btn-primary">
-            Start Free Trial
+            className="btn-primary"
+          >
+            Register Now
           </a>
           <SmoothScrollLink href="#demo" className="btn-secondary">
             Watch Demo
@@ -249,7 +251,8 @@ const HeroSection: React.FC = () => {
                 {/* AI's Reply */}
                 <div
                   className="mt-3 pl-2 sm:pl-3 border-l-2 border-gray-200 animate-fade-up"
-                  style={{ animationDelay: "0.5s" }}>
+                  style={{ animationDelay: "0.5s" }}
+                >
                   <div className="flex items-start space-x-2 sm:space-x-3">
                     <img
                       src="https://placehold.co/40x40/6366f1/ffffff?text=AI"
@@ -283,7 +286,8 @@ const HeroSection: React.FC = () => {
                       {/* Sophia's Reply */}
                       <div
                         className="mt-3 pl-2 sm:pl-3 border-l-2 border-gray-200 animate-fade-up"
-                        style={{ animationDelay: "1s" }}>
+                        style={{ animationDelay: "1s" }}
+                      >
                         <div className="flex items-start space-x-2 sm:space-x-3">
                           <img
                             src="https://placehold.co/40x40/f9a8d4/831843?text=SR"
@@ -356,7 +360,8 @@ const HeroSection: React.FC = () => {
                 {/* AI Reply */}
                 <div
                   className="mt-3 pl-2 sm:pl-3 border-l-2 border-gray-200 animate-fade-up"
-                  style={{ animationDelay: "2s" }}>
+                  style={{ animationDelay: "2s" }}
+                >
                   <div className="flex items-start space-x-2 sm:space-x-3">
                     <img
                       src="https://placehold.co/40x40/6366f1/ffffff?text=AI"

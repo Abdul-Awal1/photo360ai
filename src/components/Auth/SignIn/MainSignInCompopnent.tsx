@@ -4,7 +4,7 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { Facebook, MessageCircle } from "lucide-react";
-import { FaFacebook, FaFacebookF } from "react-icons/fa6";
+import { FaFacebook, FaGoogle, FaInstagram, FaWhatsapp } from "react-icons/fa6";
 import { useRouter } from "next/navigation";
 const MainSignInComponent: React.FC = () => {
   const router = useRouter();
@@ -160,6 +160,40 @@ const MainSignInComponent: React.FC = () => {
                   <FaFacebook size={20} className="mr-3" />
                   Facebook
                 </button>
+
+                {/* Coming soon buttons */}
+
+                <button
+                  disabled
+                  className="w-full flex items-center justify-center py-3 px-4 rounded-lg shadow border bg-gray-100 text-gray-400 cursor-not-allowed relative group mb-2 mt-2"
+                >
+                  <FaGoogle size={22} className="mr-2" />
+                  <span className="mr-6">Google</span>
+
+                  <span className="absolute top-1 right-2 text-xs text-gray-500 group-hover:text-gray-700">
+                    Coming Soon
+                  </span>
+                </button>
+
+                <button
+                  disabled
+                  className="w-full flex items-center justify-center py-3 px-4 rounded-lg shadow border bg-gray-100 text-gray-400 cursor-not-allowed relative group mb-2 mt-2"
+                >
+                  <FaInstagram size={22} className="mr-2" /> Instagram
+                  <span className="absolute top-1 right-2 text-xs text-gray-500 group-hover:text-gray-700">
+                    Coming Soon
+                  </span>
+                </button>
+                <button
+                  disabled
+                  className="w-full flex items-center justify-center py-3 px-4 rounded-lg shadow border bg-gray-100 text-gray-400 cursor-not-allowed relative group mb-2 mt-2"
+                >
+                  <FaWhatsapp size={22} className="mr-2" /> WhatsApp
+                  <span className="absolute top-1 right-2 text-xs text-gray-500 group-hover:text-gray-700">
+                    Coming Soon
+                  </span>
+                </button>
+
                 {/* <div className="space-y-4 text-sm text-gray-600 mb-6 mt-6">
                   <div className="flex items-center justify-between">
                     <label className="flex items-center space-x-2 cursor-pointer">
