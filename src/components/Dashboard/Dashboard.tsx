@@ -168,8 +168,11 @@ const DashboardMain: React.FC = () => {
     if (data.success) {
       // console.log("pages---", data?.userData?.email);
       // localStorage.setItem("fb_user_code", code);
+      if (data.userData?.name) {
+        localStorage.setItem("name", data.userData?.name);
+      }
       const email = localStorage.getItem("email") || "";
-      const name = localStorage.getItem("name") || "";
+      const name = localStorage.getItem("name") || data.userData?.name;
       localStorage.setItem("replymasterai", "true");
       setUserName(name);
       setUserEmail(email);
