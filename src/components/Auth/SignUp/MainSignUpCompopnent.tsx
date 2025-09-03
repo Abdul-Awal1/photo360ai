@@ -216,13 +216,13 @@ const MainSignUpCompopnent: React.FC = () => {
               className="w-36 sm:w-56 sm:h-8"
             />
           </Link>
-          <Link
+          {/* <Link
             href="/auth/signin"
             className="text-xs sm:text-sm text-white hover:underline"
           >
             <span className="max-[425px]:hidden">Already have an account?</span>{" "}
             Sign In
-          </Link>
+          </Link> */}
         </div>
       </nav>
 
@@ -511,6 +511,15 @@ const MainSignUpCompopnent: React.FC = () => {
                   </button>
                 </div>
               </form>
+              <Link
+                href="/auth/signin"
+                className="text-xs sm:text-sm text-black hover:underline mt-3"
+              >
+                <span className="max-[425px]:hidden">
+                  Already have an account?
+                </span>{" "}
+                <span className="text-indigo-600 hover:underline">Sign In</span>
+              </Link>
               {/* --- SIGN UP FORM ENDS HERE --- */}
             </div>
           </div>

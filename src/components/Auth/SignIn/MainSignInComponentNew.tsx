@@ -136,13 +136,13 @@ const MainSignInComponentNew: React.FC = () => {
               className="w-36 sm:w-56 sm:h-8"
             />
           </Link>
-          <Link
+          {/* <Link
             href="/auth/signup"
             className="text-xs sm:text-sm text-white hover:underline"
           >
             <span className="max-[425px]:hidden">Don't have an account?</span>{" "}
             Sign Up
-          </Link>
+          </Link> */}
         </div>
       </nav>
 
@@ -248,12 +248,23 @@ const MainSignInComponentNew: React.FC = () => {
                     <button
                       type="submit"
                       disabled={isLoading}
-                      className="w-full flex justify-center py-3 px-4 border border-transparent rounded-lg shadow-sm text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 disabled:bg-indigo-400 disabled:cursor-not-allowed transition-all duration-300 transform hover:scale-105"
+                      className="w-full flex justify-center py-3 px-4 border border-transparent rounded-lg shadow-sm text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 disabled:bg-indigo-400 disabled:cursor-not-allowed transition-all duration-300 transform hover:scale-105 mb-3"
                     >
                       {isLoading ? "Signing In..." : "Sign In"}
                     </button>
                   </div>
                 </form>
+                <Link
+                  href="/auth/signup"
+                  className="text-xs sm:text-sm text-black hover:underline"
+                >
+                  <span className="max-[425px]:hidden">
+                    Don't have an account?
+                  </span>{" "}
+                  <span className="text-indigo-600 hover:underline ">
+                    Sign Up{" "}
+                  </span>
+                </Link>
               </div>
             </div>
           </div>
