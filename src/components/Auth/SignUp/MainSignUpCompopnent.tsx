@@ -320,7 +320,7 @@ const MainSignUpCompopnent: React.FC = () => {
                   </div>
                   <div className="text-center mb-8">
                     <h1 className="text-3xl font-bold mb-5 text-gray-800 flex justify-center">
-                      Sign Up to your account
+                      Sign Up for an account
                     </h1>
                   </div>
                   <div>
