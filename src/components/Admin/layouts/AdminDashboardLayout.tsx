@@ -14,7 +14,11 @@ import {
   FiBell,
   FiUser,
 } from "react-icons/fi";
-import { RiUserSettingsLine } from "react-icons/ri";
+import {
+  RiCustomerService2Line,
+  RiReplyLine,
+  RiUserSettingsLine,
+} from "react-icons/ri";
 
 interface NavItem {
   name: string;
@@ -60,6 +64,11 @@ const AdminDashboardLayout: React.FC<AdminDashboardLayoutProps> = ({
       name: "Account Settings",
       section: "account-management",
       icon: <FiUser className="w-5 h-5 mr-3" />,
+    },
+    {
+      name: "Help",
+      section: "help",
+      icon: <RiCustomerService2Line className="w-5 h-5 mr-3" />,
     },
 
     // {

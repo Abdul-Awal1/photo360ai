@@ -112,6 +112,11 @@ const DashboardLayout: React.FC<DashboardLayoutProps> = ({
       section: "upgrade_plan",
       icon: <RiReplyLine className="w-5 h-5 mr-3" />,
     },
+    // {
+    //   name: "Help",
+    //   section: "help",
+    //   icon: <RiReplyLine className="w-5 h-5 mr-3" />,
+    // },
   ];
 
   // const handleLogout = () => {

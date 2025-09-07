@@ -14,6 +14,7 @@ import ActivityLogs from "../Admin/sections/ActivityLogs";
 import AnalyticsComingSoon from "../Admin/sections/AnalyticsComingSoon";
 import PricingSection from "../Admin/sections/PricingSection";
 import AccountManagement from "../Admin/sections/AccountManagement";
+import HelpAndSupport from "../Admin/sections/HelpAndSupport";
 
 const DashboardMain: React.FC = () => {
   const searchParams = useSearchParams();
@@ -268,6 +269,8 @@ const DashboardMain: React.FC = () => {
         );
       case "account-management":
         return <AccountManagement />;
+      case "help":
+        return <HelpAndSupport />;
       case "upgradeYourPlan":
         return <PricingSection />;
       case "negativeCommentDetection":
@@ -294,7 +297,19 @@ const DashboardMain: React.FC = () => {
       userName={userName}
       userEmail={userEmail}
       setUserName={setUserName}
-      setUserEmail={setUserEmail}>
+      setUserEmail={setUserEmail}
+    >
+      {activeSection === "pagesManagement" && (
+        <div className="bg-blue-100 border-l-4 border-blue-500 text-blue-700 px-4 py-3 rounded-lg relative mb-6 text-center shadow">
+          <span>If you face any problem, </span>
+          <button
+            onClick={() => setActiveSection("help")}
+            className="font-bold underline hover:text-blue-900 transition-colors"
+          >
+            click here for help.
+          </button>
+        </div>
+      )}
       {renderContent()}
     </AdminDashboardLayout>
   );

@@ -7,6 +7,7 @@ import Blog from "@/components/SuperAdmin/sections/Blog";
 import Comments from "@/components/SuperAdmin/sections/Comments";
 import ContactUs from "@/components/SuperAdmin/sections/ContactUs";
 import GlobalSettings from "@/components/SuperAdmin/sections/GlobalSettings";
+import HelpAndSupport from "@/components/SuperAdmin/sections/HelpAndSupport";
 import OverviewDashboard from "@/components/SuperAdmin/sections/OverviewDashboard";
 import Packages from "@/components/SuperAdmin/sections/Packages";
 import Pages from "@/components/SuperAdmin/sections/Pages";
@@ -55,6 +56,8 @@ const Page: React.FC = () => {
         return <AnnouncementsSection />;
       case "upgrade_plan":
         return <UpgradePlan />;
+      // case "help":
+      //   return <HelpAndSupport />;
       default:
         return <OverviewDashboard />;
     }
@@ -65,6 +68,17 @@ const Page: React.FC = () => {
       activeSection={activeSection}
       setActiveSection={setActiveSection}
     >
+      {activeSection === "users" && (
+        <div className="bg-blue-100 border-l-4 border-blue-500 text-blue-700 px-4 py-3 rounded-lg relative mb-6 text-center shadow">
+          <span>If you face any problem, </span>
+          <button
+            onClick={() => setActiveSection("help")}
+            className="font-bold underline hover:text-blue-900 transition-colors"
+          >
+            click here for help.
+          </button>
+        </div>
+      )}
       {renderContent()}
     </DashboardLayout>
   );
