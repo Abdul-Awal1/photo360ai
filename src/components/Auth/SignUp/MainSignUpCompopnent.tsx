@@ -244,7 +244,7 @@ const MainSignUpCompopnent: React.FC = () => {
               </p>
             </div>
 
-            <div className="md:col-span-7 p-8 md:p-12 flex flex-col justify-center">
+            <div className="md:col-span-7 p-8 md:p-12 flex flex-col justify-center -mt-5">
               <div className="max-w-md mx-auto w-full">
                 {/* <div className="md:hidden text-center mb-8">
                 <img
@@ -318,10 +318,14 @@ const MainSignUpCompopnent: React.FC = () => {
                     )}
                   </div> */}
                   </div>
-                  <div className="text-center mb-8">
+                  <div className="text-center mb-0">
                     <h1 className="text-3xl font-bold mb-5 text-gray-800 flex justify-center">
                       Sign Up for an account
                     </h1>
+
+                    <p className="text-gray-500 -mb-4">
+                      Join us and unlock the benefits.
+                    </p>
                   </div>
                   <div>
                     <label

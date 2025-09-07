@@ -251,7 +251,7 @@ const MainSignInComponentNew: React.FC = () => {
                     <button
                       type="submit"
                       disabled={isLoading}
-                      className="w-full flex justify-center py-3 px-4 border border-transparent rounded-lg shadow-sm text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 disabled:bg-indigo-400 disabled:cursor-not-allowed transition-all duration-300 transform hover:scale-105 mb-3"
+                      className="w-full flex justify-center py-3 px-4 border border-transparent rounded-lg shadow-sm text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 disabled:bg-indigo-400 disabled:cursor-not-allowed transition-all duration-300 transform hover:scale-105 mb-[22px]"
                     >
                       {isLoading ? "Signing In..." : "Sign In"}
                     </button>
@@ -259,7 +259,7 @@ const MainSignInComponentNew: React.FC = () => {
                 </form>
                 <Link
                   href="/auth/signup"
-                  className="text-xs sm:text-sm text-black hover:underline"
+                  className="text-xs sm:text-sm text-black hover:underline "
                 >
                   <span className="">Don't have an account?</span>{" "}
                   <span className="text-indigo-600 hover:underline ">
