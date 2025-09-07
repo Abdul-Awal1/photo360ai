@@ -68,7 +68,7 @@ const Page: React.FC = () => {
       activeSection={activeSection}
       setActiveSection={setActiveSection}
     >
-      {activeSection === "users" && (
+      {/* {activeSection === "users" && (
         <div className="bg-blue-100 border-l-4 border-blue-500 text-blue-700 px-4 py-3 rounded-lg relative mb-6 text-center shadow">
           <span>If you face any problem, </span>
           <button
@@ -78,7 +78,7 @@ const Page: React.FC = () => {
             click here for help.
           </button>
         </div>
-      )}
+      )} */}
       {renderContent()}
     </DashboardLayout>
   );
