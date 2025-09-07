@@ -515,9 +515,7 @@ const MainSignUpCompopnent: React.FC = () => {
                 href="/auth/signin"
                 className="text-xs sm:text-sm text-black hover:underline mt-3"
               >
-                <span className="max-[425px]:hidden">
-                  Already have an account?
-                </span>{" "}
+                <span className="">Already have an account?</span>{" "}
                 <span className="text-indigo-600 hover:underline">Sign In</span>
               </Link>
               {/* --- SIGN UP FORM ENDS HERE --- */}
