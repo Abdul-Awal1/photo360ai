@@ -146,7 +146,7 @@ const MainSignUpCompopnent: React.FC = () => {
       isValid = false;
       return;
     } else if (!passwordPattern.test(password)) {
-      setErrorPassword("Password does not meet the requirements.");
+      setErrorPassword("Password must be at least 6 characters.");
       document.getElementById("password")?.focus();
       isValid = false;
       return;
