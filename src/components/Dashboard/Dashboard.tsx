@@ -180,7 +180,13 @@ const DashboardMain: React.FC = () => {
       setPages(data.pages); // Store pages to let user choose
       setIsLoading(false);
     } else {
-      alert("Failed to fetch pages.");
+      if (data.status === 407) {
+        router.push("/choose-platform");
+      } else {
+        localStorage.clear();
+        router.push("/auth/signin");
+      }
+      // alert("Failed to fetch pages.");
       setIsLoading(false);
     }
   };
@@ -297,15 +303,13 @@ const DashboardMain: React.FC = () => {
       userName={userName}
       userEmail={userEmail}
       setUserName={setUserName}
-      setUserEmail={setUserEmail}
-    >
+      setUserEmail={setUserEmail}>
       {activeSection === "pagesManagement" && (
         <div className="bg-blue-100 border-l-4 border-blue-500 text-blue-700 px-4 py-3 rounded-lg relative mb-6 text-center shadow">
           <span>If you face any problem, </span>
           <button
             onClick={() => setActiveSection("help")}
-            className="font-bold underline hover:text-blue-900 transition-colors"
-          >
+            className="font-bold underline hover:text-blue-900 transition-colors">
             click here for help.
           </button>
         </div>
