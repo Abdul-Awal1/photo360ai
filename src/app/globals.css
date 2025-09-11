@@ -367,3 +367,23 @@ video:fullscreen {
             animation: none;
             box-shadow: 0 2px 4px -1px rgba(0, 0, 0, 0.1), 0 1px 2px -1px rgba(0, 0, 0, 0.06);
         }
+
+            /* ++ NEW GLOW ANIMATION FOR A MORE EYE-CATCHING ORB ++ */
+        @keyframes pulse-glow {
+            0%, 100% {
+                transform: scale(1);
+                box-shadow: 0 0 25px rgba(255, 255, 255, 0.2), 0 0 40px rgba(250, 204, 21, 0.2);
+            }
+            50% {
+                transform: scale(1.05);
+                box-shadow: 0 0 40px rgba(255, 255, 255, 0.4), 0 0 60px rgba(250, 204, 21, 0.4);
+            }
+        }
+           /* ++ NEW ANIMATION FOR TRUST ORB ++ */
+        /* @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .trust-orb-spinner {
+            animation: spin 20s linear infinite;
+        } */

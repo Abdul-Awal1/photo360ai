@@ -146,7 +146,7 @@ const MainSignUpCompopnent: React.FC = () => {
       isValid = false;
       return;
     } else if (!passwordPattern.test(password)) {
-      setErrorPassword("Password does not meet the requirements.");
+      setErrorPassword("Password must be at least 6 characters.");
       document.getElementById("password")?.focus();
       isValid = false;
       return;
@@ -320,7 +320,7 @@ const MainSignUpCompopnent: React.FC = () => {
                   </div>
                   <div className="text-center mb-0">
                     <h1 className="text-3xl font-bold mb-5 text-gray-800 flex justify-center">
-                      Sign Up for an account
+                      Sign Up at Reply Master AI
                     </h1>
 
                     <p className="text-gray-500 -mb-4">
