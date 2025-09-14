@@ -43,14 +43,13 @@ const TryDemo = () => {
       title: "2. Refresh The Page",
       description:
         "After commenting, simply refresh the page to trigger the AI.",
-      imageUrl: "https://placehold.co/600x400/EBF5FB/2E86C1?text=Hit+Refresh",
+      imageUrl: "/refresh.png",
     },
     {
       title: "3. See The Magic Reply",
       description:
         "Our AI analyzes the comment and posts an instant, relevant reply.",
-      imageUrl:
-        "https://placehold.co/600x400/FEF9E7/F39C12?text=Automated+AI+Reply",
+      imageUrl: "/comment.png",
     },
   ];
 

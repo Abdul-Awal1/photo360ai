@@ -307,7 +307,7 @@ const DashboardMain: React.FC = () => {
     >
       {activeSection === "pagesManagement" && (
         <div className="bg-blue-100 border-l-4 border-blue-500 text-blue-700 px-4 py-3 rounded-lg relative mb-6 text-center shadow">
-          <span>If you don't see your page here, </span>
+          <span>If you don't see your page here then, </span>
           <button
             onClick={() => setActiveSection("help")}
             className="font-bold underline hover:text-blue-900 transition-colors"
