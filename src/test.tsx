@@ -137,7 +137,7 @@ const UpgradePlan: React.FC = () => {
             </p>
           </div>
           {/* --- Right Column: Calculator --- */}
-          {/* <div className="lg:col-span-1 mx-auto xl:w-full ">
+          <div className="lg:col-span-1 mx-auto xl:w-full ">
             <div className="bg-white p-6 rounded-xl shadow-lg border border-gray-200">
               <h3 className="text-2xl font-bold text-gray-800 mb-4 text-center md:text-left">
                 Estimate Your Cost
@@ -234,7 +234,7 @@ const UpgradePlan: React.FC = () => {
                 </div>
               </div>
             </div>
-          </div> */}
+          </div>
         </div>
 
         <div className="text-center">
