@@ -172,7 +172,7 @@ const MainSignInComponentNew: React.FC = () => {
               <div className="max-w-md mx-auto w-full">
                 <div className="text-center mb-8">
                   <h1 className="text-3xl font-bold mb-2 text-gray-800">
-                    Sign in to your account
+                    Log in to your account
                   </h1>
                   <p className="text-gray-500">Let's get you back to work!</p>
                 </div>
@@ -253,7 +253,7 @@ const MainSignInComponentNew: React.FC = () => {
                       disabled={isLoading}
                       className="w-full flex justify-center py-3 px-4 border border-transparent rounded-lg shadow-sm text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 disabled:bg-indigo-400 disabled:cursor-not-allowed transition-all duration-300 transform hover:scale-105 mb-[22px]"
                     >
-                      {isLoading ? "Signing In..." : "Sign In"}
+                      {isLoading ? "Loging In..." : "Log In"}
                     </button>
                   </div>
                 </form>
@@ -263,7 +263,7 @@ const MainSignInComponentNew: React.FC = () => {
                 >
                   <span className="">Don't have an account?</span>{" "}
                   <span className="text-indigo-600 hover:underline ">
-                    Sign Up{" "}
+                    Create Now{" "}
                   </span>
                 </Link>
               </div>

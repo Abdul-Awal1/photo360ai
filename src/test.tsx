@@ -1,154 +1,371 @@
-<main className="flex-grow flex items-center justify-center p-4">
-  <div className="w-full max-w-5xl">
-    <div className="bg-white shadow-2xl rounded-xl overflow-hidden">
-      <div className="p-8 md:p-12 flex flex-col items-center text-center">
-        <h1 className="text-3xl lg:text-4xl font-extrabold text-gray-800 mb-4">
-          Connect Your Facebook Page
-        </h1>
-        <p className="text-base lg:text-lg text-gray-600 max-w-3xl">
-          Get started in under 60 seconds.
-        </p>
-        <p className="mb-8 ">
-          We're using Facebook's official API to securely connect your page.
-        </p>
-        {/* --- TrustBuildingSection Inlined --- */}
-        <div className="w-full max-w-4xl mb-8">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-left text-gray-700">
-            <div className="flex items-start">
-              {/* CheckIcon Inlined */}
-              <div className="text-green-500 w-6 h-6 mr-3 flex-shrink-0">
-                <div className="w-full h-full rounded-full border-2 border-current flex items-center justify-center">
-                  <div className="w-2 h-3 border-b-2 border-r-2 border-current transform rotate-45 -translate-y-px"></div>
-                </div>
-              </div>
-              <div>
-                <p className="font-semibold mb-1">What we need</p>
-                <p className="text-sm">
-                  Access to your business pages to read and reply to comments.
-                </p>
-              </div>
-            </div>
-            <div className="flex items-start">
-              {/* XIcon Inlined */}
-              <div className="text-red-500 w-6 h-6 mr-3 flex-shrink-0">
-                <div className="w-full h-full rounded-full border-2 border-current flex items-center justify-center relative">
-                  <div className="absolute w-3 h-[2px] bg-current transform rotate-45"></div>
-                  <div className="absolute w-3 h-[2px] bg-current transform -rotate-45"></div>
-                </div>
-              </div>
-              <div>
-                <p className="font-semibold mb-1">What we don't do</p>
-                <p className="text-sm">
-                  We will never post on your personal timeline or access your
-                  private information.
-                </p>
-              </div>
-            </div>
-            <div className="flex items-start">
-              {/* LockIcon Inlined */}
-              <div className="text-blue-500 w-8 h-8 mr-3 flex-shrink-0">
-                <div className="w-full h-full rounded-full border-2 border-current flex items-center justify-end flex-col p-1 pb-1.5">
-                  <div className="w-3 h-2 border-2 border-current rounded-t-full border-b-0 -mb-px"></div>
-                  <div className="w-4 h-3 bg-current rounded-sm"></div>
-                </div>
-              </div>
-              <div>
-                <p className="font-semibold mb-1">Peace of mind</p>
-                <p className="text-sm">
-                  You can revoke access to our app at any time directly from
-                  your Facebook settings.
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div className="lg:flex gap-10   ">
-          <div className="w-full max-w-4xl mb-6">
-            <div className="relative aspect-video">
-              <video
-                ref={videoRef}
-                className="w-full h-full object-cover rounded-xl [&:fullscreen]:object-contain"
-                playsInline
-                controls
-                muted={isMuted}
-                poster="https://placehold.co/640x360/cccccc/ffffff?text=Login+Video"
-              >
-                <source src="/fb_login.mp4" type="video/mp4" />
-                Your browser does not support the video tag.
-              </video>
+"use client";
 
-              {isMuted && (
-                <button
-                  onClick={handleUnmute}
-                  className="absolute bottom-4 right-4 bg-yellow-500 text-white px-4 py-2 rounded-md shadow-lg hover:bg-yellow-600 transition"
-                >
-                  Unmute
-                </button>
-              )}
-            </div>
-          </div>
-          <div>
-            <h2 className="text-3xl font-bold   mb-4 text-center gradient-bg-hero bg-clip-text text-transparent animate-gradient">
-              Connect With
+import React, { useState, useEffect, useRef } from "react";
+import { Star, CheckCircle } from "lucide-react";
+import Link from "next/link";
+import axios from "axios";
+
+const UpgradePlan: React.FC = () => {
+  const [billingCycle, setBillingCycle] = useState<"monthly" | "yearly">(
+    "monthly"
+  );
+  const [apiPackages, setApiPackages] = useState<any[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
+
+  const planFeatures: string[] = [
+    "Auto-reply to comments",
+    "Negative feedback detection",
+    "Real-time notifications",
+    "Limited AI responses",
+  ];
+
+  useEffect(() => {
+    getAllPackages();
+  }, []);
+
+  const getAllPackages = async () => {
+    try {
+      const url = `${process.env.NEXT_PUBLIC_BACKEND_SERVER}/api/v1/subscription-plans/get-all-packages`;
+      const response = await axios.post(url, {}, { withCredentials: true });
+      if (response.status === 200) {
+        setApiPackages(response.data.filter((p: any) => p.isActive)); // only active plans
+      }
+    } catch (error) {
+      console.error("Error fetching packages:", error);
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  const getPrice = (plan: any) => {
+    let price = plan.price;
+
+    if (billingCycle === "yearly") {
+      price = price * 12 * 0.8;
+    }
+
+    if (plan.isDiscountActive) {
+      if (plan.discountPercentage > 0) {
+        price = price - (price * plan.discountPercentage) / 100;
+      } else if (plan.discountAmount > 0) {
+        price = price - plan.discountAmount;
+      }
+    }
+
+    return price.toFixed(0);
+  };
+
+  // animation
+  const sectionRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            el.classList.add("opacity-100", "translate-y-0");
+          }
+        });
+      },
+      { threshold: 0.2 }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  const [comments, setComments] = useState<number>(500);
+  const handleCommentsChange = (value: number) => {
+    if (value < 0) {
+      setComments(0);
+    } else {
+      setComments(value);
+    }
+  };
+  const calculateCost = () => {
+    let expectedCost = 0;
+    if (comments <= 0) {
+      expectedCost = 0;
+    } else if (comments <= 500) {
+      expectedCost = 0.1;
+    } else {
+      expectedCost = 0.1 + (comments - 500) * 0.0002;
+    }
+
+    const serviceCharge = comments * 0.0002;
+    const totalCost = expectedCost + serviceCharge;
+
+    let businessType = "N/A";
+    if (comments > 0 && comments <= 500) {
+      businessType = "Small Shop";
+    } else if (comments > 500 && comments <= 2000) {
+      businessType = "Medium Business";
+    } else if (comments > 2000 && comments <= 10000) {
+      businessType = "Large Business";
+    } else if (comments > 10000) {
+      businessType = "Enterprise";
+    }
+
+    return {
+      businessType,
+      expectedCost: expectedCost.toFixed(2),
+      serviceCharge: serviceCharge.toFixed(4),
+      totalCost: totalCost.toFixed(2),
+    };
+  };
+
+  const { businessType, expectedCost, serviceCharge, totalCost } =
+    calculateCost();
+
+  return (
+    <div
+      ref={sectionRef}
+      className="py-16 px-4 transition-all duration-700 opacity-0 translate-y-10"
+      style={{
+        background: "linear-gradient(135deg, #f0f9ff, #e0f2fe)",
+      }}
+    >
+      <div className="container mx-auto">
+        <div className="grid xl:grid-cols-3 gap-10 mb-12">
+          <div className="xl:col-span-2 text-center xl:mt-52">
+            <h2 className="text-3xl md:text-4xl font-bold text-gray-800 mb-4">
+              Simple, Transparent Pricing
             </h2>
-            <div className=" w-full max-w-5xl flex flex-row flex-wrap justify-center items-center gap-4">
+            <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+              Choose the plan that's right for your business and start
+              automating your Facebook engagement today.
+            </p>
+          </div>
+          {/* --- Right Column: Calculator --- */}
+          {/* <div className="lg:col-span-1 mx-auto xl:w-full ">
+            <div className="bg-white p-6 rounded-xl shadow-lg border border-gray-200">
+              <h3 className="text-2xl font-bold text-gray-800 mb-4 text-center md:text-left">
+                Estimate Your Cost
+              </h3>
+              <div className="space-y-4">
+                <div>
+                  <label
+                    htmlFor="comments"
+                    className="block text-sm font-medium text-gray-700 mb-1"
+                  >
+                    Comments per Month
+                  </label>
+                  <input
+                    type="number"
+                    id="comments"
+                    value={comments}
+                    onChange={(e) =>
+                      handleCommentsChange(parseInt(e.target.value, 10) || 0)
+                    }
+                    className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm"
+                    placeholder="e.g., 500"
+                  />
+                  <input
+                    type="range"
+                    min="0"
+                    max="50000"
+                    step="100"
+                    value={comments}
+                    onChange={(e) =>
+                      handleCommentsChange(parseInt(e.target.value, 10))
+                    }
+                    className="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer mt-4 accent-blue-600"
+                  />
+                </div>
+
+                <div className="overflow-x-auto pt-4">
+                  <table className="w-full text-sm text-left text-gray-600">
+                    <tbody>
+                      <tr className="border-b">
+                        <th
+                          scope="row"
+                          className="px-4 py-3 font-medium text-gray-900 whitespace-nowrap"
+                        >
+                          Business Type
+                        </th>
+                        <td className="px-4 py-3 text-right">{businessType}</td>
+                      </tr>
+                      <tr className="border-b">
+                        <th
+                          scope="row"
+                          className="px-4 py-3 font-medium text-gray-900 whitespace-nowrap"
+                        >
+                          Comments/Month
+                        </th>
+                        <td className="px-4 py-3 text-right">
+                          {comments.toLocaleString()}
+                        </td>
+                      </tr>
+                      <tr className="border-b">
+                        <th
+                          scope="row"
+                          className="px-4 py-3 font-medium text-gray-900 whitespace-nowrap"
+                        >
+                          Expected Cost (USD)
+                        </th>
+                        <td className="px-4 py-3 text-right">
+                          ${expectedCost}
+                        </td>
+                      </tr>
+                      <tr className="border-b">
+                        <th
+                          scope="row"
+                          className="px-4 py-3 font-medium text-gray-900 whitespace-nowrap"
+                        >
+                          Service Charge (USD)
+                        </th>
+                        <td className="px-4 py-3 text-right">
+                          ${serviceCharge}
+                        </td>
+                      </tr>
+                      <tr className="bg-blue-50">
+                        <th
+                          scope="row"
+                          className="px-4 py-4 font-bold text-gray-900 whitespace-nowrap text-base"
+                        >
+                          Total Estimated Cost
+                        </th>
+                        <td className="px-4 py-4 text-right font-bold text-gray-900 text-base">
+                          ${totalCost}
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div> */}
+        </div>
+
+        <div className="text-center">
+          {/* Toggle Buttons */}
+          <div className="flex justify-center mb-10">
+            <div className="bg-white rounded-full p-1 flex space-x-1 shadow-md border border-gray-200">
               <button
-                onClick={handleFacebookLogin}
-                className=" ping-button flex-1 min-w-[140px] max-w-[350px] flex items-center justify-center py-3 px-4 rounded-lg shadow-md transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-offset-2 bg-[#1877F2] text-white hover:bg-[#166FE5] focus:ring-[#1877F2]"
+                onClick={() => setBillingCycle("monthly")}
+                className={`px-6 py-2 rounded-full font-semibold text-sm md:text-base transition-colors duration-300 ${
+                  billingCycle === "monthly"
+                    ? "bg-blue-600 text-white shadow"
+                    : "text-gray-700 hover:bg-gray-100"
+                }`}
               >
-                <FaFacebook size={20} className="mr-3" />
-                Facebook
+                Monthly
+              </button>
+              <button
+                onClick={() => setBillingCycle("yearly")}
+                className={`px-6 py-2 rounded-full font-semibold text-sm md:text-base flex items-center transition-colors duration-300 ${
+                  billingCycle === "yearly"
+                    ? "bg-blue-600 text-white shadow"
+                    : "text-gray-700 hover:bg-gray-100"
+                }`}
+              >
+                Yearly
+                <span className="ml-2 bg-green-100 text-green-800 text-xs font-semibold px-2 py-0.5 rounded-full">
+                  Save 20%
+                </span>
               </button>
             </div>
-
-            <div className="mt-4 text-center text-gray-400 text-sm">
-              More platforms coming soon
-              <div className="w-full max-w-5xl flex flex-row flex-wrap justify-center items-center gap-4 mt-5">
-                <button
-                  disabled
-                  className="flex-1 min-w-[160px] flex items-center justify-center py-3 px-4 rounded-lg shadow border bg-gray-100 text-gray-400 cursor-not-allowed relative group"
-                >
-                  <FaWhatsapp size={22} className="mr-2" /> WhatsApp
-                  {/* <span className="absolute top-0 right-2 text-xs text-gray-500 group-hover:text-gray-700 ">
-                        Coming Soon
-                      </span> */}
-                </button>
-
-                <button
-                  disabled
-                  className="flex-1 min-w-[140px] flex items-center justify-center py-3 px-4 rounded-lg shadow border bg-gray-100 text-gray-400 cursor-not-allowed relative group"
-                >
-                  <FaGoogle size={22} className="mr-2" />
-                  <span className="mr-6">Google</span>
-                  {/* <span className="absolute top-0 right-2 text-xs text-gray-500 group-hover:text-gray-700">
-                        Coming Soon
-                      </span> */}
-                </button>
-
-                <button
-                  disabled
-                  className="flex-1 min-w-[140px] flex items-center justify-center py-3 px-4 rounded-lg shadow border bg-gray-100 text-gray-400 cursor-not-allowed relative group"
-                >
-                  <FaInstagram size={22} className="mr-2" /> Instagram
-                  {/* <span className="absolute top-0 right-2 text-xs text-gray-500 group-hover:text-gray-700">
-                        Coming Soon
-                      </span> */}
-                </button>
-
-                <button
-                  disabled
-                  className="flex-1 min-w-[140px] flex items-center justify-center py-3 px-4 rounded-lg shadow border bg-gray-100 text-gray-400 cursor-not-allowed relative group"
-                >
-                  <FaYoutube size={22} className="mr-2" /> YouTube
-                  {/* <span className="absolute top-0 right-2 text-xs text-gray-500 group-hover:text-gray-700">
-                        Coming Soon
-                      </span> */}
-                </button>
-              </div>
-            </div>
           </div>
+
+          {/* Pricing Cards */}
+          {isLoading ? (
+            <p className="text-gray-500">Loading plans...</p>
+          ) : (
+            <div className="flex flex-wrap justify-center gap-6 lg:gap-8">
+              {apiPackages.map((plan: any, index) => {
+                const isFree = plan.packageType === "free";
+
+                return (
+                  <div
+                    key={plan._id}
+                    className={`relative flex flex-col rounded-xl shadow-xl hover:shadow-2xl transition-all duration-300 border hover:-translate-y-2 w-full sm:w-auto sm:max-w-xs ${
+                      isFree
+                        ? "bg-blue-600 text-white border-blue-700"
+                        : "bg-white text-gray-800 border-gray-300"
+                    }`}
+                    style={{ transitionDelay: `${index * 100}ms` }}
+                  >
+                    {/* Badge */}
+                    <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-yellow-400 text-gray-800 text-xs font-bold px-4 py-1.5 rounded-full shadow-lg flex items-center">
+                      <Star size={14} className="mr-1 text-yellow-600" />
+                      Available
+                    </div>
+
+                    <div className="p-6 lg:p-8 flex flex-col flex-grow">
+                      {/* Plan Name */}
+                      <h3 className="text-2xl font-bold mb-3">
+                        {plan.packageName}
+                      </h3>
+
+                      {/* Description */}
+                      <p
+                        className={`mb-6 h-12 text-sm ${
+                          isFree ? "text-blue-100" : "text-gray-600"
+                        }`}
+                      >
+                        {isFree
+                          ? "Experience Reply Master AI for 14 days."
+                          : "Premium features to scale your business."}
+                      </p>
+
+                      {/* Price */}
+                      <div className="mb-6">
+                        {isFree ? (
+                          <span className="text-2xl font-bold">
+                            Free Trial - {plan.duration} days
+                          </span>
+                        ) : (
+                          <span className="text-5xl font-extrabold">
+                            ${getPrice(plan)}
+                          </span>
+                        )}
+                        {!isFree && (
+                          <span
+                            className={`text-sm ${
+                              isFree ? "text-blue-200" : "text-gray-500"
+                            }`}
+                          >
+                            /{billingCycle === "monthly" ? "mo" : "yr"}
+                          </span>
+                        )}
+                      </div>
+
+                      {/* Features */}
+                      <ul className="text-left space-y-3 mb-8 flex-grow text-sm">
+                        {planFeatures.map((feature, fIndex) => (
+                          <li key={fIndex} className="flex items-start">
+                            <CheckCircle
+                              size={18}
+                              className={`mr-2 mt-0.5 flex-shrink-0 ${
+                                isFree ? "text-green-300" : "text-green-500"
+                              }`}
+                            />
+                            <span>{feature}</span>
+                          </li>
+                        ))}
+                      </ul>
+
+                      {/* Button */}
+                      <a
+                        href="/choose-payment-type"
+                        className={`w-full mt-auto text-center py-3 px-6 rounded-lg font-semibold transition-transform duration-300 hover:scale-105 shadow-md hover:shadow-lg text-base ${
+                          isFree
+                            ? "bg-white text-blue-600 hover:bg-blue-50"
+                            : "bg-white text-gray-800 border-gray-300"
+                        }`}
+                      >
+                        {isFree ? "Start Free Trial" : "Choose Plan"}
+                      </a>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          )}
         </div>
       </div>
     </div>
-  </div>
-</main>;
+  );
+};
+
+export default UpgradePlan;

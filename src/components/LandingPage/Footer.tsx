@@ -16,7 +16,7 @@ import "react-toastify/dist/ReactToastify.css";
 // Dummy data for social links and payment methods
 const socialLinks = [
   {
-    href: "https://www.facebook.com/profile.php?id=61578871918010",
+    href: "https://www.facebook.com/replymasteraitool",
     icon: <FaFacebookF size={16} />,
   },
   { href: "https://x.com/MasterRepl93275", icon: <SiX size={16} /> },

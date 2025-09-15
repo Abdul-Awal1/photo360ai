@@ -217,9 +217,16 @@ const HeroSection: React.FC = () => {
           >
             Register Now
           </a>
-          <SmoothScrollLink href="#demo" className="btn-secondary">
-            Watch Demo
-          </SmoothScrollLink>
+          {/* <SmoothScrollLink href="#demo" className="btn-secondary"> */}
+
+          <a
+            href="/try-demo"
+            // onClick={handleClick}
+            className="btn-secondary"
+          >
+            Try Demo
+          </a>
+          {/* </SmoothScrollLink> */}
         </div>
         <p className="mt-4 text-sm opacity-80">
           No credit card required. Cancel anytime.
