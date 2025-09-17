@@ -5,6 +5,8 @@ import SkeletonTable from "@/components/Dashboard/Loader/SkeletonTable";
 import PostViewSuperAdminModal from "./PostViewSuperAdminModal";
 import PostListSuperAdminComponent from "./PostListSuperAdminComponent";
 import { Eye } from "lucide-react";
+import AdditionalInfoPost from "@/components/Dashboard/Common/AdditionalInfoPost";
+import AdditionalInfoPageModal from "@/components/Dashboard/Common/AdditionalInfoPage";
 
 interface PageData {
   email: String;
@@ -28,6 +30,7 @@ const PageListSuperAdminComponent: React.FC<PageData> = ({
   const [isLoading, setIsLoading] = useState(true);
   const [isLoading2, setIsLoading2] = useState(false);
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [isInfoModalOpen, setIsInfoModalOpen] = useState(false);
   // Filter posts for the current page
   // const pagePosts = Array.isArray(posts)
   //   ? posts.filter((p) => p.pageId === page?.pageId)
@@ -119,6 +122,10 @@ const PageListSuperAdminComponent: React.FC<PageData> = ({
     setSelectedPageForView(page);
     setIsModalOpen(true);
   };
+
+  // const handleOpenAdditionalInfo = () => {
+  //   setIsInfoModalOpen(true);
+  // };
   return (
     <>
       <div className="p-6 bg-white rounded-lg shadow-md">
@@ -154,6 +161,19 @@ const PageListSuperAdminComponent: React.FC<PageData> = ({
             Refresh
           </button>
         </div>
+        {/* <div className="mb-6 text-right">
+          <button
+            onClick={() => handleOpenAdditionalInfo()}
+            className="bg-indigo-600 text-white font-semibold py-2 px-4 rounded-md hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition duration-200 ease-in-out"
+          >
+            Provide Additional Page Information
+          </button>
+          <p className="text-xs text-gray-500 mt-2">
+            Give some additional information about your business or manage this
+            post where you can hide this information from the facebook or the
+            user. which will reply with using the reply master ai like this.
+          </p>
+        </div> */}
         <div className="overflow-x-auto">
           {isLoading ? (
             <>
@@ -483,6 +503,12 @@ const PageListSuperAdminComponent: React.FC<PageData> = ({
             </div>
           )}
         </>
+        {/* {isInfoModalOpen && (
+          <AdditionalInfoPageModal
+            onClose={() => setIsInfoModalOpen(false)}
+            // post={post}
+          />
+        )} */}
       </div>
     </>
   );
