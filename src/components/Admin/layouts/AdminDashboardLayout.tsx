@@ -66,7 +66,7 @@ const AdminDashboardLayout: React.FC<AdminDashboardLayoutProps> = ({
       icon: <FiUser className="w-5 h-5 mr-3" />,
     },
     {
-      name: "Help",
+      name: "Help & Support",
       section: "help",
       icon: <RiCustomerService2Line className="w-5 h-5 mr-3" />,
     },

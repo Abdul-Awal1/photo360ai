@@ -39,7 +39,7 @@ const HelpAndSupport: React.FC = () => {
                 <img
                   src="1.png"
                   alt="Connect your Facebook Page screen"
-                  className="mt-3 rounded-lg border border-gray-300 shadow-md w-full max-w-3xl mx-auto relative transition-transform duration-300 ease-in-out hover:scale-150 hover:z-10 cursor-zoom-in"
+                  className="mt-3 rounded-lg border border-gray-300 shadow-md w-full max-w-3xl mx-auto relative "
                 />
               </li>
               <li>
@@ -48,7 +48,7 @@ const HelpAndSupport: React.FC = () => {
                 <img
                   src="2.png"
                   alt="Choose pages to give access to"
-                  className="mt-3 rounded-lg border border-gray-300 shadow-md w-full max-w-3xl mx-auto relative transition-transform duration-300 ease-in-out hover:scale-150 hover:z-10 cursor-zoom-in"
+                  className="mt-3 rounded-lg border border-gray-300 shadow-md w-full max-w-3xl mx-auto relative "
                 />
               </li>
               <li>
@@ -58,7 +58,7 @@ const HelpAndSupport: React.FC = () => {
                 <img
                   src="3.png"
                   alt="Review and save permissions"
-                  className="mt-3 rounded-lg border border-gray-300 shadow-md w-full max-w-3xl mx-auto relative transition-transform duration-300 ease-in-out hover:scale-150 hover:z-10 cursor-zoom-in"
+                  className="mt-3 rounded-lg border border-gray-300 shadow-md w-full max-w-3xl mx-auto relative "
                 />
               </li>
             </ol>
@@ -77,7 +77,7 @@ const HelpAndSupport: React.FC = () => {
             <img
               src="4.png"
               alt="No pages found screen"
-              className="mt-2 rounded-lg border border-gray-300 shadow-md w-full max-w-lg mx-auto relative transition-transform duration-300 ease-in-out hover:scale-150 hover:z-10 cursor-zoom-in"
+              className="mt-2 rounded-lg border border-gray-300 shadow-md w-full max-w-lg mx-auto relative "
             />
           </div>
 
@@ -98,7 +98,7 @@ const HelpAndSupport: React.FC = () => {
                 <img
                   src="5.png"
                   alt="Navigate to Facebook page and professional dashboard"
-                  className="mt-3 rounded-lg border border-gray-300 shadow-md w-full max-w-3xl mx-auto relative transition-transform duration-300 ease-in-out hover:scale-150 hover:z-10 cursor-zoom-in"
+                  className="mt-3 rounded-lg border border-gray-300 shadow-md w-full max-w-3xl mx-auto relative "
                 />
               </li>
               <li>
@@ -107,7 +107,7 @@ const HelpAndSupport: React.FC = () => {
                 <img
                   src="6.png"
                   alt="Professional Dashboard view with Page Access highlighted"
-                  className="mt-3 rounded-lg border border-gray-300 shadow-md w-full max-w-3xl mx-auto relative transition-transform duration-300 ease-in-out hover:scale-150 hover:z-10 cursor-zoom-in"
+                  className="mt-3 rounded-lg border border-gray-300 shadow-md w-full max-w-3xl mx-auto relative "
                 />
               </li>
               <li>
@@ -120,7 +120,7 @@ const HelpAndSupport: React.FC = () => {
                 <img
                   src="7.png"
                   alt="Page Access screen showing admin"
-                  className="mt-3 rounded-lg border border-gray-300 shadow-md w-full max-w-3xl mx-auto relative transition-transform duration-300 ease-in-out hover:scale-150 hover:z-10 cursor-zoom-in"
+                  className="mt-3 rounded-lg border border-gray-300 shadow-md w-full max-w-3xl mx-auto relative "
                 />
               </li>
               <li>
