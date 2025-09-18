@@ -5,10 +5,11 @@ import axios from "axios";
 import { toast } from "react-toastify";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
-
+import { useParams } from "next/navigation";
 const ChoosePaymentType: React.FC = () => {
   const sectionRef = useRef<HTMLDivElement | null>(null);
-
+  const params = useParams();
+  const id = params.id; // 👉 "6889edd75772d4cad0ec675f"
   // Dummy plan data
   const [plan, setPlan] = useState({
     packageName: "Premium",
@@ -60,8 +61,7 @@ const ChoosePaymentType: React.FC = () => {
   return (
     <div
       ref={sectionRef}
-      className="min-h-screen flex items-center justify-center p-4 transition-opacity duration-500 opacity-0 gradient-bg-hero"
-    >
+      className="min-h-screen flex items-center justify-center p-4 transition-opacity duration-500 opacity-0 gradient-bg-hero">
       <div className="w-full max-w-2xl">
         <div className="bg-white bg-opacity-10 backdrop-blur-lg rounded-2xl shadow-2xl p-8 text-white border border-white border-opacity-20">
           {/* Title */}
@@ -74,7 +74,7 @@ const ChoosePaymentType: React.FC = () => {
 
           {/* Selected Plan */}
           <div className="bg-white bg-opacity-20 p-6 mb-8 text-center rounded-xl max-w-md mx-auto text-white">
-            <p className="text-lg">You have selected the</p>
+            <p className="text-lg">You have selected the{id}</p>
             <p className="text-4xl font-bold my-2">{plan.packageName} Plan</p>
             <p className="text-2xl font-light">
               <span className="font-bold">${plan.price}</span> /{" "}
@@ -91,8 +91,7 @@ const ChoosePaymentType: React.FC = () => {
                     viewBox="0 0 24 24"
                     strokeWidth={2}
                     stroke="currentColor"
-                    className="w-5 h-5 text-green-400 flex-shrink-0 mt-1"
-                  >
+                    className="w-5 h-5 text-green-400 flex-shrink-0 mt-1">
                     <path
                       strokeLinecap="round"
                       strokeLinejoin="round"
@@ -126,9 +125,8 @@ const ChoosePaymentType: React.FC = () => {
 
             {/* SSLCommerz Button */}
             <button
-              onClick={() => handlePaymentSSL(packageId)}
-              className="group bg-white text-gray-800 rounded-lg p-6 text-center transition-all duration-300 hover:bg-gray-100 hover:shadow-2xl hover:-translate-y-1 transform"
-            >
+              onClick={() => handlePaymentSSL(id)}
+              className="group bg-white text-gray-800 rounded-lg p-6 text-center transition-all duration-300 hover:bg-gray-100 hover:shadow-2xl hover:-translate-y-1 transform">
               <img
                 src="/sslbig.png"
                 alt="SSLCommerz"

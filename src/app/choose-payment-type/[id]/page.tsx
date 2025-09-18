@@ -7,7 +7,7 @@ import ChoosePaymentType from "@/components/Payment/ChoosePaymentType";
 const Page: React.FC = () => {
   return (
     <>
-      <ChoosePaymentType />{" "}
+      <ChoosePaymentType />
     </>
   );
 };
