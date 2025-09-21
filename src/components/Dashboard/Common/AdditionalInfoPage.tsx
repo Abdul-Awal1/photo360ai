@@ -115,7 +115,7 @@ const AdditionalInfoPageModal: React.FC<pageData> = ({ onBack, page }) => {
 
       // return;
       const res = await fetch(
-        `${process.env.NEXT_PUBLIC_BACKEND_SERVER}/api/v1/pages/add-additional-info`,
+        `${process.env.NEXT_PUBLIC_BACKEND_SERVER}/api/v1/pages/add-page-additional-info`,
         {
           method: "POST",
           headers: { "Content-Type": "application/json" },
