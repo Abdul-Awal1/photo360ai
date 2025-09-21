@@ -1,5 +1,6 @@
 "use client";
 
+import BulkEmailTable from "@/BulkEmailTable";
 import DashboardLayout from "@/components/SuperAdmin/layouts/DashboardLayout";
 import AuditLogsSection from "@/components/SuperAdmin/sections/ AuditLogsSection";
 import AnnouncementsSection from "@/components/SuperAdmin/sections/AnnouncementsSection";
@@ -41,6 +42,7 @@ const Page: React.FC = () => {
       //   return <GlobalSettings />;
       case "promotion":
         return <Promotion />;
+      // return <BulkEmailTable />;
       // case "audit-logs":
       //   return <Pages />;
       case "pages":
@@ -51,8 +53,8 @@ const Page: React.FC = () => {
         return <Comments />;
       case "reply":
         return <Replies />;
-      case "announcements":
-        return <AnnouncementsSection />;
+      // case "announcements":
+      //   return <AnnouncementsSection />;
       case "upgrade_plan":
         return <UpgradePlan />;
       default:
