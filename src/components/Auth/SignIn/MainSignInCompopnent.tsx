@@ -57,7 +57,7 @@ const MainSignInComponent: React.FC = () => {
           "pages_read_engagement",
           "pages_manage_engagement",
           // "pages_manage_posts",
-          "pages_messaging",
+          // "pages_messaging",
           "pages_read_user_content",
           "public_profile",
           "pages_show_list",
