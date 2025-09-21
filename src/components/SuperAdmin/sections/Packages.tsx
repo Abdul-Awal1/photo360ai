@@ -551,7 +551,7 @@ const Packages = () => {
                       <input
                         type="range"
                         min="0"
-                        max="50000"
+                        max={Number.MAX_SAFE_INTEGER}
                         step="100"
                         value={comments}
                         onChange={(e) =>
