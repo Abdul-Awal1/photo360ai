@@ -4,7 +4,9 @@ import { ShieldCheck, Mail, Lock, LogIn, Eye, EyeOff } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import axios from "axios";
-
+import { toast } from "react-toastify";
+import { ToastContainer } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
 const SuperAdminSignIn: React.FC = () => {
   const router = useRouter();
 
@@ -30,16 +32,38 @@ const SuperAdminSignIn: React.FC = () => {
             "Content-Type": "application/json",
           },
           withCredentials: true,
-        } // correct placement
+        }
       );
+      const { status, data } = response;
       // console.log("reload", response.data);
+
       if (response.status === 200) {
         localStorage.setItem("user_email", response?.data?.data?.email);
         localStorage.setItem("user_name", response?.data?.data?.name);
         router.push("/superadmin");
       }
-    } catch (error) {
-      console.error("Error fetching post lists by pageId:", error);
+    } catch (error: any) {
+      if (error.response) {
+        const { status, data } = error.response;
+
+        if (status === 400) {
+          toast.error(data.message || "Invalid input provided.");
+        } else if (status === 401) {
+          toast.error(data.message || "Invalid credentials.");
+        } else if (status === 403) {
+          toast.error(data.message || "Account is deactivated.");
+        } else if (status === 404) {
+          toast.error(data.message || "User not found.");
+        } else {
+          toast.error(data.message || "Something went wrong.");
+        }
+      } else if (error.request) {
+        toast.error("No response from server. Please try again later.");
+      } else {
+        toast.error("Error: " + error.message);
+      }
+    } finally {
+      setIsLoading(false);
     }
   };
 
@@ -231,6 +255,7 @@ const SuperAdminSignIn: React.FC = () => {
           </div>
         </div>
       </main>
+      <ToastContainer position="top-right" autoClose={3000} />
     </div>
   );
 };

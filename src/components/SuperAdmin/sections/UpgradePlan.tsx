@@ -74,14 +74,56 @@ const UpgradePlan: React.FC = () => {
     return () => observer.disconnect();
   }, []);
 
+  const [comments, setComments] = useState<number>(500);
+  const handleCommentsChange = (value: number) => {
+    if (value < 0) {
+      setComments(0);
+    } else {
+      setComments(value);
+    }
+  };
+  const calculateCost = () => {
+    let expectedCost = 0;
+    if (comments <= 0) {
+      expectedCost = 0;
+    } else if (comments <= 500) {
+      expectedCost = 0.1;
+    } else {
+      expectedCost = 0.1 + (comments - 500) * 0.0002;
+    }
+
+    const serviceCharge = comments * 0.0002;
+    const totalCost = expectedCost + serviceCharge;
+
+    let businessType = "N/A";
+    if (comments > 0 && comments <= 500) {
+      businessType = "Small Shop";
+    } else if (comments > 500 && comments <= 2000) {
+      businessType = "Medium Business";
+    } else if (comments > 2000 && comments <= 10000) {
+      businessType = "Large Business";
+    } else if (comments > 10000) {
+      businessType = "Enterprise";
+    }
+
+    return {
+      businessType,
+      expectedCost: expectedCost.toFixed(2),
+      serviceCharge: serviceCharge.toFixed(4),
+      totalCost: totalCost.toFixed(2),
+    };
+  };
+
+  const { businessType, expectedCost, serviceCharge, totalCost } =
+    calculateCost();
+
   return (
     <div
       ref={sectionRef}
       className="py-16 px-4 transition-all duration-700 opacity-0 translate-y-10"
       style={{
         background: "linear-gradient(135deg, #f0f9ff, #e0f2fe)",
-      }}
-    >
+      }}>
       <div className="container mx-auto text-center">
         <h2 className="text-3xl md:text-4xl font-bold text-gray-800 mb-4">
           Simple, Transparent Pricing
@@ -100,8 +142,7 @@ const UpgradePlan: React.FC = () => {
                 billingCycle === "monthly"
                   ? "bg-blue-600 text-white shadow"
                   : "text-gray-700 hover:bg-gray-100"
-              }`}
-            >
+              }`}>
               Monthly
             </button>
             <button
@@ -110,8 +151,7 @@ const UpgradePlan: React.FC = () => {
                 billingCycle === "yearly"
                   ? "bg-blue-600 text-white shadow"
                   : "text-gray-700 hover:bg-gray-100"
-              }`}
-            >
+              }`}>
               Yearly
               <span className="ml-2 bg-green-100 text-green-800 text-xs font-semibold px-2 py-0.5 rounded-full">
                 Save 20%
@@ -136,8 +176,7 @@ const UpgradePlan: React.FC = () => {
                       ? "bg-blue-600 text-white border-blue-700"
                       : "bg-white text-gray-800 border-gray-300"
                   }`}
-                  style={{ transitionDelay: `${index * 100}ms` }}
-                >
+                  style={{ transitionDelay: `${index * 100}ms` }}>
                   {/* Badge */}
                   <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-yellow-400 text-gray-800 text-xs font-bold px-4 py-1.5 rounded-full shadow-lg flex items-center">
                     <Star size={14} className="mr-1 text-yellow-600" />
@@ -173,25 +212,27 @@ const UpgradePlan: React.FC = () => {
                     {/* Features */}
                     <ul className="text-left space-y-3 mb-8 flex-grow text-sm">
                       {planFeatures.map((feature, fIndex) => (
-                        <li key={fIndex} className="flex items-start">
-                          <CheckCircle
-                            size={18}
-                            className="mr-2 mt-0.5 flex-shrink-0 text-green-500"
-                          />
-                          <span>{feature}</span>
-                        </li>
+                        <>
+                          {" "}
+                          <li key={fIndex} className="flex items-start">
+                            <CheckCircle
+                              size={18}
+                              className="mr-2 mt-0.5 flex-shrink-0 text-green-500"
+                            />
+                            <span>{feature}</span>
+                          </li>
+                        </>
                       ))}
                     </ul>
 
                     {/* Button */}
                     <Link
-                      href="/auth/signin"
+                      href={`/choose-payment-type/` + plan._id}
                       className={`w-full text-center py-3 px-6 rounded-lg font-semibold transition-transform duration-300 hover:scale-105 shadow-md hover:shadow-lg text-base ${
                         isFree
                           ? "bg-white text-blue-600 hover:bg-blue-50"
                           : "bg-blue-600 text-white hover:bg-blue-700"
-                      }`}
-                    >
+                      }`}>
                       {isFree ? "Start Free Trial" : "Choose Plan"}
                     </Link>
                   </div>

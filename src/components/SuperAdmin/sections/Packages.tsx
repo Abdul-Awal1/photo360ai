@@ -406,6 +406,70 @@ const Packages = () => {
     }
   };
 
+  // ----------------Calculation start ----------------
+  const [openCostPopup, setOpenCostPopup] = useState(false);
+  const [comments, setComments] = useState<number>(500);
+
+  const handleCommentsChange = (value: number) => {
+    if (value < 0) {
+      setComments(0);
+    } else {
+      setComments(value);
+    }
+  };
+
+  const calculateCost = () => {
+    let expectedCost = 0;
+    if (comments <= 0) {
+      expectedCost = 0;
+    } else if (comments <= 500) {
+      expectedCost = 0.1;
+    } else {
+      expectedCost = 0.1 + (comments - 500) * 0.0002;
+    }
+
+    // base service charge (already in your code)
+    const baseServiceCharge = comments * 0.0002;
+
+    // extra charges based on expectedCost
+    const developmentCost = expectedCost * 0.1;
+    const administrativeCost = expectedCost * 0.1;
+    const serviceCharge = expectedCost * 0.1; // 10% service charge (not per comment)
+
+    // final total cost = expected + all charges
+    const totalCost =
+      expectedCost + developmentCost + administrativeCost + serviceCharge;
+
+    let businessType = "N/A";
+    if (comments > 0 && comments <= 500) {
+      businessType = "Small Shop";
+    } else if (comments > 500 && comments <= 2000) {
+      businessType = "Medium Business";
+    } else if (comments > 2000 && comments <= 10000) {
+      businessType = "Large Business";
+    } else if (comments > 10000) {
+      businessType = "Enterprise";
+    }
+
+    return {
+      businessType,
+      expectedCost: expectedCost.toFixed(2),
+      developmentCost: developmentCost.toFixed(2),
+      administrativeCost: administrativeCost.toFixed(2),
+      serviceCharge: serviceCharge.toFixed(2),
+      totalCost: totalCost.toFixed(2),
+    };
+  };
+
+  const {
+    businessType,
+    expectedCost,
+    developmentCost,
+    administrativeCost,
+    serviceCharge,
+    totalCost,
+  } = calculateCost();
+  // ------------------Calculation End-----------------
   return (
     <>
       <div className="p-4 sm:p-6 bg-white min-h-screen rounded-lg shadow-md">
@@ -426,20 +490,144 @@ const Packages = () => {
                 <HiOutlineArchive className="w-6 h-6 mr-2 text-purple-500" />
                 Existing Packages
               </h3>
-
-              {/* Right: Button */}
-              <button
-                onClick={() => {
-                  setOpen(true);
-                  setEditingPackage(null);
-                  setFormData(initialFormData);
-                }}
-                className="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2 px-4 rounded-lg shadow-md flex items-center justify-center gap-2 transition-transform hover:scale-105"
-              >
-                <HiPlus className="w-5 h-5" />
-                Create New Package
-              </button>
+              <div className="flex gap-3">
+                <button
+                  onClick={() => setOpenCostPopup(true)}
+                  className="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2 px-4 rounded-lg shadow-md flex items-center justify-center gap-2 transition-transform hover:scale-105"
+                >
+                  Calculate Cost
+                </button>
+                {/* Right: Button */}
+                <button
+                  onClick={() => {
+                    setOpen(true);
+                    setEditingPackage(null);
+                    setFormData(initialFormData);
+                  }}
+                  className="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2 px-4 rounded-lg shadow-md flex items-center justify-center gap-2 transition-transform hover:scale-105"
+                >
+                  <HiPlus className="w-5 h-5" />
+                  Create New Package
+                </button>
+              </div>
             </div>
+            {openCostPopup && (
+              <div className="fixed inset-0 z-50 bg-black bg-opacity-50 flex justify-center items-center p-4">
+                <div className="bg-white w-full max-w-xl rounded-2xl shadow-2xl border border-gray-100 flex flex-col max-h-[90vh] overflow-y-auto relative p-6">
+                  {/* Header */}
+                  <div className="flex justify-between items-center border-b pb-3 mb-4">
+                    <h3 className="text-xl font-bold text-gray-800 flex items-center gap-2">
+                      Estimate Your Cost
+                    </h3>
+                    <button
+                      onClick={() => setOpenCostPopup(false)}
+                      className="text-gray-400 hover:text-gray-600 transition"
+                    >
+                      <HiX className="w-6 h-6" />
+                    </button>
+                  </div>
+
+                  {/* Popup Content */}
+                  <div className="space-y-4">
+                    <div>
+                      <label
+                        htmlFor="comments"
+                        className="block text-sm font-medium text-gray-700 mb-1"
+                      >
+                        Comments per Month
+                      </label>
+                      <input
+                        type="number"
+                        id="comments"
+                        value={comments}
+                        onChange={(e) =>
+                          handleCommentsChange(
+                            parseInt(e.target.value, 10) || 0
+                          )
+                        }
+                        className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm"
+                        placeholder="e.g., 500"
+                      />
+                      <input
+                        type="range"
+                        min="0"
+                        max="50000"
+                        step="100"
+                        value={comments}
+                        onChange={(e) =>
+                          handleCommentsChange(parseInt(e.target.value, 10))
+                        }
+                        className="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer mt-4 accent-blue-600"
+                      />
+                    </div>
+
+                    {/* Cost Table */}
+                    <div className="overflow-x-auto pt-4">
+                      <table className="w-full text-sm text-left text-gray-600">
+                        <tbody>
+                          <tr className="border-b">
+                            <th className="px-4 py-3 font-medium text-gray-900 whitespace-nowrap">
+                              Business Type
+                            </th>
+                            <td className="px-4 py-3 text-right">
+                              {businessType}
+                            </td>
+                          </tr>
+                          <tr className="border-b">
+                            <th className="px-4 py-3 font-medium text-gray-900 whitespace-nowrap">
+                              Comments/Month
+                            </th>
+                            <td className="px-4 py-3 text-right">
+                              {comments.toLocaleString()}
+                            </td>
+                          </tr>
+                          <tr className="border-b">
+                            <th className="px-4 py-3 font-medium text-gray-900 whitespace-nowrap">
+                              Expected Cost (USD)
+                            </th>
+                            <td className="px-4 py-3 text-right">
+                              ${expectedCost}
+                            </td>
+                          </tr>
+                          <tr className="border-b">
+                            <th className="px-4 py-3 font-medium text-gray-900 whitespace-nowrap">
+                              Development Cost (10%)
+                            </th>
+                            <td className="px-4 py-3 text-right">
+                              ${developmentCost}
+                            </td>
+                          </tr>
+                          <tr className="border-b">
+                            <th className="px-4 py-3 font-medium text-gray-900 whitespace-nowrap">
+                              Administrative Cost (10%)
+                            </th>
+                            <td className="px-4 py-3 text-right">
+                              ${administrativeCost}
+                            </td>
+                          </tr>
+                          <tr className="border-b">
+                            <th className="px-4 py-3 font-medium text-gray-900 whitespace-nowrap">
+                              Service Charge (10%)
+                            </th>
+                            <td className="px-4 py-3 text-right">
+                              ${serviceCharge}
+                            </td>
+                          </tr>
+                          <tr className="bg-blue-50">
+                            <th className="px-4 py-4 font-bold text-gray-900 whitespace-nowrap text-base">
+                              Total Estimated Cost
+                            </th>
+                            <td className="px-4 py-4 text-right font-bold text-gray-900 text-base">
+                              ${totalCost}
+                            </td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )}
             {packages.length > 0 ? (
               <>
                 <div className="flex flex-col">

@@ -163,6 +163,15 @@ const HeroSection: React.FC = () => {
       window.location.href = "/auth/signin";
     }, 150);
   };
+  // Moved companies here for the new trust orb
+  const companies = [
+    "TechCrunch",
+    "Forbes",
+    "Entrepreneur",
+    "Inc.",
+    "Fast Co.",
+    "Wired",
+  ];
   return (
     <section
       id="hero"
@@ -208,17 +217,64 @@ const HeroSection: React.FC = () => {
           >
             Register Now
           </a>
-          <SmoothScrollLink href="#demo" className="btn-secondary">
-            Watch Demo
-          </SmoothScrollLink>
+          {/* <SmoothScrollLink href="#demo" className="btn-secondary"> */}
+
+          <a
+            href="/try-demo"
+            // onClick={handleClick}
+            className="btn-secondary"
+          >
+            Try Demo
+          </a>
+          {/* </SmoothScrollLink> */}
         </div>
         <p className="mt-4 text-sm opacity-80">
           No credit card required. Cancel anytime.
         </p>
-
+        {/* ++ EDITED TRUST ORB ELEMENT - Made more prominent ++ */}
+        {/* <div className="absolute top-1/2 -translate-y-1/2 left-4 md:left-10 lg:left-24 w-48 h-48 md:w-56 md:h-56 hidden md:block">
+          <div className="relative w-full h-full">
+            <div
+              className="absolute inset-0 bg-white bg-opacity-10 rounded-full border-2 border-yellow-300 border-opacity-50 flex items-center justify-center"
+              style={{ animation: `pulse-glow 5s infinite ease-in-out` }}
+            >
+              <div className="text-center">
+                <p
+                  className="font-extrabold text-xl text-yellow-300"
+                  style={{
+                    textShadow: "0px 0px 10px rgba(250, 204, 21, 0.5)",
+                  }}
+                >
+                  Trusted By
+                </p>
+                <p className="font-semibold text-base opacity-90">500+ Pages</p>
+              </div>
+            </div>
+            <div className="absolute inset-0 trust-orb-spinner">
+              {companies.map((name, index) => {
+                const angle = index * (360 / companies.length);
+                const logoStyle = {
+                  transform: `rotate(${angle}deg) translate(110px) rotate(-${angle}deg)`, // 110px is radius for md size
+                };
+                return (
+                  <div
+                    key={name}
+                    className="absolute top-1/2 left-1/2 -mt-5 -ml-5 w-10 h-10 flex items-center justify-center"
+                    style={logoStyle}
+                  >
+                    <div className="bg-white bg-opacity-25 text-white text-xs font-bold rounded-full w-12 h-12 flex items-center justify-center text-center p-1 backdrop-blur-sm shadow-lg hover:bg-opacity-40 transition-all duration-300">
+                      {name}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </div> */}
         {/* The responsive comment box */}
         <div className="mt-12 text-left max-w-3xl mx-auto bg-white rounded-xl p-2 sm:p-4 md:p-6 shadow-lg text-gray-800 space-y-4 sm:space-y-6 float-up-down">
           {/* Olivia's Comment */}
+
           <div className="animate-fade-up" style={{ animationDelay: "0s" }}>
             <div className="flex items-start space-x-2 sm:space-x-3">
               <img

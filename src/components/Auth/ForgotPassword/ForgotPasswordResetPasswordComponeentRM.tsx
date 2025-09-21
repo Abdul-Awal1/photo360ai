@@ -38,10 +38,10 @@ const ForgotPasswordEmailComponentRM: React.FC = () => {
   const [isPasswordValid, setIsPasswordValid] = useState(false);
   const [validation, setValidation] = useState({
     minLength: false,
-    specialChar: false,
-    number: false,
-    capital: false,
-    lowercase: false,
+    // specialChar: false,
+    // number: false,
+    // capital: false,
+    // lowercase: false,
     match: false,
   });
 
@@ -59,22 +59,22 @@ const ForgotPasswordEmailComponentRM: React.FC = () => {
   // --- Validation Rules ---
   const rules = {
     minLength: {
-      text: "At least 8 characters",
-      test: (v: string) => v.length >= 8,
+      text: "At least 6 characters",
+      test: (v: string) => v.length >= 6,
     },
-    specialChar: {
-      text: "A special character (!@#$...)",
-      test: (v: string) => /[!@#$%^&*(),.?":{}|<>]/.test(v),
-    },
-    number: { text: "A number (0-9)", test: (v: string) => /\d/.test(v) },
-    capital: {
-      text: "An uppercase letter (A-Z)",
-      test: (v: string) => /[A-Z]/.test(v),
-    },
-    lowercase: {
-      text: "A lowercase letter (a-z)",
-      test: (v: string) => /[a-z]/.test(v),
-    },
+    // specialChar: {
+    //   text: "A special character (!@#$...)",
+    //   test: (v: string) => /[!@#$%^&*(),.?":{}|<>]/.test(v),
+    // },
+    // number: { text: "A number (0-9)", test: (v: string) => /\d/.test(v) },
+    // capital: {
+    //   text: "An uppercase letter (A-Z)",
+    //   test: (v: string) => /[A-Z]/.test(v),
+    // },
+    // lowercase: {
+    //   text: "A lowercase letter (a-z)",
+    //   test: (v: string) => /[a-z]/.test(v),
+    // },
     match: {
       text: "Passwords match",
       test: (v: string, v2: string) => v === v2 && v !== "",
@@ -91,10 +91,10 @@ const ForgotPasswordEmailComponentRM: React.FC = () => {
   useEffect(() => {
     const newValidation = {
       minLength: rules.minLength.test(password),
-      specialChar: rules.specialChar.test(password),
-      number: rules.number.test(password),
-      capital: rules.capital.test(password),
-      lowercase: rules.lowercase.test(password),
+      // specialChar: rules.specialChar.test(password),
+      // number: rules.number.test(password),
+      // capital: rules.capital.test(password),
+      // lowercase: rules.lowercase.test(password),
       match: rules.match.test(password, confirmPassword),
     };
     setValidation(newValidation);
@@ -247,8 +247,23 @@ const ForgotPasswordEmailComponentRM: React.FC = () => {
                             {isPasswordVisible ? <HiEyeOff /> : <HiEye />}
                           </button>
                         </div>
-
                         {password.length > 0 && (
+                          <div
+                            className={`text-sm font-semibold mt-1 ${
+                              password.length >= 6
+                                ? "text-green-500"
+                                : "text-red-500"
+                            }`}
+                          >
+                            <p>
+                              {password.length >= 6
+                                ? "Password length is good."
+                                : "At least 6 characters required."}
+                            </p>
+                          </div>
+                        )}
+
+                        {/* {password.length > 0 && (
                           <div className="mt-3 space-y-1.5 pl-1">
                             <RuleItem
                               text={rules.minLength.text}
@@ -271,7 +286,7 @@ const ForgotPasswordEmailComponentRM: React.FC = () => {
                               isValid={validation.lowercase}
                             />
                           </div>
-                        )}
+                        )} */}
                       </div>
 
                       {/* Confirm Password */}

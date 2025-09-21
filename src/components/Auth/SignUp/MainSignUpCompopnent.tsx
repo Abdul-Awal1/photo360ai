@@ -74,29 +74,29 @@ const MainSignUpCompopnent: React.FC = () => {
     }
   };
 
-  // const handlePasswordChange = (e) => {
-  //   const value = e.target.value;
-  //   setPassword(value);
-  //   if (!value) {
-  //     setErrorPassword("Password is required.");
-  //   } else if (!passwordPattern.test(value)) {
-  //     setErrorPassword("Password does not meet the requirements.");
-  //   } else {
-  //     setErrorPassword("");
-  //   }
-  // };
   const handlePasswordChange = (e) => {
     const value = e.target.value;
     setPassword(value);
-
     if (!value) {
       setErrorPassword("Password is required.");
-    } else if (value.length < 6) {
-      setErrorPassword("Password must be at least 6 characters.");
+    } else if (!passwordPattern.test(value)) {
+      setErrorPassword("Password must meet all the requirements.");
     } else {
       setErrorPassword("");
     }
   };
+  // const handlePasswordChange = (e) => {
+  //   const value = e.target.value;
+  //   setPassword(value);
+
+  //   if (!value) {
+  //     setErrorPassword("Password is required.");
+  //   } else if (value.length < 6) {
+  //     setErrorPassword("Password must be at least 6 characters.");
+  //   } else {
+  //     setErrorPassword("");
+  //   }
+  // };
   const navigateToVerification = () => {
     // console.log("Response data111111111111111:");
     router.push("/auth/signup/verification");
@@ -146,7 +146,7 @@ const MainSignUpCompopnent: React.FC = () => {
       isValid = false;
       return;
     } else if (!passwordPattern.test(password)) {
-      setErrorPassword("Password does not meet the requirements.");
+      setErrorPassword("Password must meet all the requirements.");
       document.getElementById("password")?.focus();
       isValid = false;
       return;
@@ -226,8 +226,8 @@ const MainSignUpCompopnent: React.FC = () => {
         </div>
       </nav>
 
-      <main className="flex-grow flex items-center justify-center p-4">
-        <div className="w-full max-w-5xl">
+      <main className="flex-grow flex items-center justify-center p-4 sm:p-6 lg:p-8">
+        <div className="w-full max-w-6xl mx-auto">
           <div className="bg-white shadow-2xl rounded-xl md:grid md:grid-cols-12 overflow-hidden">
             <div className="hidden md:flex md:col-span-5 flex-col items-center justify-center p-12 gradient-bg-hero text-white">
               <img
@@ -244,8 +244,9 @@ const MainSignUpCompopnent: React.FC = () => {
               </p>
             </div>
 
-            <div className="md:col-span-7 p-8 md:p-12 flex flex-col justify-center">
-              <div className="md:hidden text-center mb-8">
+            <div className="md:col-span-7 p-8 md:p-12 flex flex-col justify-center -mt-5">
+              <div className="max-w-md mx-auto w-full">
+                {/* <div className="md:hidden text-center mb-8">
                 <img
                   src="/Logo.svg"
                   alt="Reply Master AI Logo"
@@ -259,12 +260,12 @@ const MainSignUpCompopnent: React.FC = () => {
                   Automate replies, boost engagement, and grow your sales. Start
                   free in 30 seconds.
                 </p>
-              </div>
+              </div> */}
 
-              {/* --- SIGN UP FORM STARTS HERE --- */}
-              <form onSubmit={handleSubmit} className="space-y-4" noValidate>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  {/* <div>
+                {/* --- SIGN UP FORM STARTS HERE --- */}
+                <form onSubmit={handleSubmit} className="space-y-4" noValidate>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    {/* <div>
                     <label
                       htmlFor="firstName"
                       className="block text-sm font-medium text-gray-700 mb-1"
@@ -316,211 +317,224 @@ const MainSignUpCompopnent: React.FC = () => {
                       </p>
                     )}
                   </div> */}
-                </div>
-
-                <div>
-                  <label
-                    htmlFor="email"
-                    className="block text-sm font-medium text-gray-700 mb-1"
-                  >
-                    Email Address
-                  </label>
-                  <input
-                    id="email"
-                    type="email"
-                    value={email}
-                    onChange={handleEmailChange}
-                    placeholder="you@example.com"
-                    className={`w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 ${
-                      errorEmail
-                        ? "border-black focus:ring-black"
-                        : "border-gray-300 focus:ring-indigo-500"
-                    }`}
-                    required
-                  />
-                  {errorEmail && (
-                    <p className="text-red-500 text-xs mt-1">{errorEmail}</p>
-                  )}
-                </div>
-                {/* 
-                <div>
-                  <label
-                    htmlFor="password"
-                    className="block text-sm font-medium text-gray-700 mb-1"
-                  >
-                    Password
-                  </label>
-                  <div className="relative">
-                    <input
-                      id="password"
-                      type={isPasswordHide ? "password" : "text"}
-                      value={password}
-                      onChange={handlePasswordChange}
-                      placeholder="Enter your password"
-                      className={`w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 ${
-                        errorPassword
-                          ? "border-black focus:ring-black"
-                          : "border-gray-300 focus:ring-indigo-500"
-                      }`}
-                      required
-                    />
-                    <button
-                      type="button"
-                      onClick={() => setIsPasswordHide(!isPasswordHide)}
-                      className="absolute inset-y-0 right-0 px-3 flex items-center text-gray-500 hover:text-indigo-600"
-                    >
-                      {isPasswordHide ? (
-                        <EyeOff size={20} />
-                      ) : (
-                        <Eye size={20} />
-                      )}
-                    </button>
                   </div>
-                  {errorPassword && (
-                    <p className="text-red-500 text-xs mt-1">{errorPassword}</p>
-                  )}
-                </div>
+                  <div className="text-center mb-0">
+                    <h1 className="text-3xl font-bold mb-5 text-gray-800 flex justify-center">
+                      Create an Account
+                    </h1>
 
-                {password.length > 0 && (
-                  <div className="text-xs text-gray-600">
-                    <PasswordChecklist
-                      rules={[
-                        "minLength",
-                        "specialChar",
-                        "number",
-                        "capital",
-                        "lowercase",
-                      ]}
-                      minLength={6}
-                      value={password}
-                      messages={{
-                        minLength: "At least 6 characters.",
-                        specialChar: "A special character.",
-                        number: "A number.",
-                        capital: "An uppercase letter.",
-                        lowercase: "A lowercase letter.",
-                      }}
-                    />
-                  </div>
-                )} */}
-                <div>
-                  <label
-                    htmlFor="password"
-                    className="block text-sm font-medium text-gray-700 mb-1"
-                  >
-                    Password
-                  </label>
-                  <div className="relative">
-                    <input
-                      id="password"
-                      type={isPasswordHide ? "password" : "text"}
-                      value={password}
-                      onChange={handlePasswordChange}
-                      placeholder="Enter your password"
-                      className={`w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 ${
-                        errorPassword
-                          ? "border-black focus:ring-black"
-                          : "border-gray-300 focus:ring-indigo-500"
-                      }`}
-                      required
-                    />
-                    <button
-                      type="button"
-                      onClick={() => setIsPasswordHide(!isPasswordHide)}
-                      className="absolute inset-y-0 right-0 px-3 flex items-center text-gray-500 hover:text-indigo-600"
-                    >
-                      {isPasswordHide ? (
-                        <EyeOff size={20} />
-                      ) : (
-                        <Eye size={20} />
-                      )}
-                    </button>
-                  </div>
-                  {errorPassword && (
-                    <p className="text-red-500 text-xs mt-1">{errorPassword}</p>
-                  )}
-                </div>
-
-                {password.length > 0 && (
-                  <div className="text-xs text-gray-600 mt-1">
-                    <p>
-                      {password.length >= 6
-                        ? "Password length is good."
-                        : " At least 6 characters required."}
+                    <p className="text-gray-500 -mb-4">
+                      Join us and unlock the benefits.
                     </p>
                   </div>
-                )}
-                <div>
-                  <div className="flex items-start">
-                    <div className="flex items-center h-5">
+                  <div>
+                    <label
+                      htmlFor="email"
+                      className="block text-sm font-medium text-gray-700 mb-1"
+                    >
+                      Email Address
+                    </label>
+                    <input
+                      id="email"
+                      type="email"
+                      value={email}
+                      onChange={handleEmailChange}
+                      placeholder="you@example.com"
+                      className={`w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 ${
+                        errorEmail
+                          ? "border-black focus:ring-black"
+                          : "border-gray-300 focus:ring-indigo-500"
+                      }`}
+                      required
+                    />
+                    {errorEmail && (
+                      <p className="text-red-500 text-xs mt-1">{errorEmail}</p>
+                    )}
+                  </div>
+
+                  <div>
+                    <label
+                      htmlFor="password"
+                      className="block text-sm font-medium text-gray-700 mb-1"
+                    >
+                      Password
+                    </label>
+                    <div className="relative">
                       <input
-                        id="terms"
-                        name="terms"
-                        type="checkbox"
-                        checked={isTermsAndCondition}
-                        onChange={(e) => {
-                          setIsTermsAndCondition(e.target.checked);
-                          setErrorCondition("");
-                        }}
-                        className={`focus:ring-indigo-500 h-4 w-4 text-indigo-600 border-gray-300 rounded ${
-                          errorCondition ? "border-red-500" : ""
+                        id="password"
+                        type={isPasswordHide ? "password" : "text"}
+                        value={password}
+                        onChange={handlePasswordChange}
+                        placeholder="Create password"
+                        className={`w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 ${
+                          errorPassword
+                            ? "border-black focus:ring-black"
+                            : "border-gray-300 focus:ring-indigo-500"
                         }`}
+                        required
+                      />
+                      <button
+                        type="button"
+                        onClick={() => setIsPasswordHide(!isPasswordHide)}
+                        className="absolute inset-y-0 right-0 px-3 flex items-center text-gray-500 hover:text-indigo-600"
+                      >
+                        {isPasswordHide ? (
+                          <EyeOff size={20} />
+                        ) : (
+                          <Eye size={20} />
+                        )}
+                      </button>
+                    </div>
+                    {errorPassword && (
+                      <p className="text-red-500 text-xs mt-1">
+                        {errorPassword}
+                      </p>
+                    )}
+                  </div>
+
+                  {password.length > 0 && (
+                    <div className="text-xs text-gray-600">
+                      <PasswordChecklist
+                        rules={[
+                          "minLength",
+                          "specialChar",
+                          "number",
+                          "capital",
+                          "lowercase",
+                        ]}
+                        minLength={6}
+                        value={password}
+                        messages={{
+                          minLength: "At least 6 characters.",
+                          specialChar: "A special character.",
+                          number: "A number.",
+                          capital: "An uppercase letter.",
+                          lowercase: "A lowercase letter.",
+                        }}
                       />
                     </div>
-
-                    <div className="ml-3 text-sm">
-                      <label
-                        htmlFor="terms"
-                        className="font-medium text-gray-700"
-                      >
-                        I agree to the{" "}
-                        <a
-                          href="/terms"
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="text-indigo-600 hover:underline"
-                        >
-                          Terms
-                        </a>{" "}
-                        and{" "}
-                        <a
-                          href="/privacy"
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="text-indigo-600 hover:underline"
-                        >
-                          Privacy Policy
-                        </a>
-                      </label>
-                    </div>
-                  </div>
-                  {errorCondition && (
-                    <p className="text-red-500 text-xs mt-1">
-                      {errorCondition}
-                    </p>
                   )}
-                </div>
+                  {/* <div>
+                    <label
+                      htmlFor="password"
+                      className="block text-sm font-medium text-gray-700 mb-1"
+                    >
+                      Password
+                    </label>
+                    <div className="relative">
+                      <input
+                        id="password"
+                        type={isPasswordHide ? "password" : "text"}
+                        value={password}
+                        onChange={handlePasswordChange}
+                        placeholder="Create password"
+                        className={`w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 ${
+                          errorPassword
+                            ? "border-black focus:ring-black"
+                            : "border-gray-300 focus:ring-indigo-500"
+                        }`}
+                        required
+                      />
+                      <button
+                        type="button"
+                        onClick={() => setIsPasswordHide(!isPasswordHide)}
+                        className="absolute inset-y-0 right-0 px-3 flex items-center text-gray-500 hover:text-indigo-600"
+                      >
+                        {isPasswordHide ? (
+                          <EyeOff size={20} />
+                        ) : (
+                          <Eye size={20} />
+                        )}
+                      </button>
+                    </div>
+                    {errorPassword && (
+                      <p className="text-red-500 text-xs mt-1">
+                        {errorPassword}
+                      </p>
+                    )}
+                  </div>
 
-                <div>
-                  <button
-                    type="submit"
-                    disabled={isLoading}
-                    className="w-full flex justify-center py-3 px-4 border border-transparent rounded-lg shadow-sm text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 disabled:bg-indigo-400 disabled:cursor-not-allowed"
-                  >
-                    {isLoading ? "Creating Account..." : "Sign Up"}
-                  </button>
-                </div>
-              </form>
-              <Link
-                href="/auth/signin"
-                className="text-xs sm:text-sm text-black hover:underline mt-3"
-              >
-                <span className="max-[425px]:hidden">
-                  Already have an account?
-                </span>{" "}
-                <span className="text-indigo-600 hover:underline">Sign In</span>
-              </Link>
-              {/* --- SIGN UP FORM ENDS HERE --- */}
+                  {password.length > 0 && (
+                    <div className="text-xs text-gray-600 mt-1">
+                      <p>
+                        {password.length >= 6
+                          ? "Password length is good."
+                          : " At least 6 characters required."}
+                      </p>
+                    </div>
+                  )} */}
+                  <div>
+                    <div className="flex items-start ">
+                      <div className="flex items-center h-5">
+                        <input
+                          id="terms"
+                          name="terms"
+                          type="checkbox"
+                          checked={isTermsAndCondition}
+                          onChange={(e) => {
+                            setIsTermsAndCondition(e.target.checked);
+                            setErrorCondition("");
+                          }}
+                          className={`focus:ring-indigo-500 h-4 w-4 text-indigo-600 border-gray-300 rounded ${
+                            errorCondition ? "border-red-500" : ""
+                          }`}
+                        />
+                      </div>
+
+                      <div className="ml-3 text-sm">
+                        <label
+                          htmlFor="terms"
+                          className="font-medium text-gray-700"
+                        >
+                          I agree to the{" "}
+                          <a
+                            href="/terms"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="text-indigo-600 hover:underline"
+                          >
+                            Terms
+                          </a>{" "}
+                          and{" "}
+                          <a
+                            href="/privacy"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="text-indigo-600 hover:underline"
+                          >
+                            Privacy Policy
+                          </a>
+                        </label>
+                      </div>
+                    </div>
+                    {errorCondition && (
+                      <p className="text-red-500 text-xs mt-1">
+                        {errorCondition}
+                      </p>
+                    )}
+                  </div>
+
+                  <div>
+                    <button
+                      type="submit"
+                      disabled={isLoading}
+                      className="w-full flex justify-center py-3 px-4 border border-transparent rounded-lg shadow-sm text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 disabled:bg-indigo-400 disabled:cursor-not-allowed mb-2"
+                    >
+                      {isLoading ? "Creating Account..." : "Create Account"}
+                    </button>
+                  </div>
+                </form>
+                <Link
+                  href="/auth/signin"
+                  className="text-xs sm:text-sm text-black hover:underline mt-3"
+                >
+                  <span className="">Already have an account?</span>{" "}
+                  <span className="text-indigo-600 hover:underline">
+                    Log In
+                  </span>
+                </Link>
+                {/* --- SIGN UP FORM ENDS HERE --- */}
+              </div>
             </div>
           </div>
         </div>

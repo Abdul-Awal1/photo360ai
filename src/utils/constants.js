@@ -2,9 +2,9 @@ export default {
   namePatternCheckChatBot:/^[a-zA-Z ,.'-]+$/,
   emailPatternCheckChatBot:
    /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
-  // passwordPatternCheckChatBot:
-  //   /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*#?&])[A-Za-z\d@$!%*#?&]{8,}$/,
-    passwordPatternCheckChatBot: /^.{6,}$/,
+  passwordPatternCheckChatBot:
+    /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*#?&])[A-Za-z\d@$!%*#?&]{6,}$/,
+    // passwordPatternCheckChatBot: /^.{6,}$/,
 
 };
 export const APP_NAME = "Reply Master AI Bot";

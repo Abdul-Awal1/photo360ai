@@ -101,6 +101,10 @@ export default function RootLayout({
   return (
     <html lang="en">
       <head>
+        <meta
+          name="facebook-domain-verification"
+          content="l5hlksh8it0cu1fnyn69qut08he1b2"
+        />
         {/* ✅ Google Analytics script */}
         <Script
           strategy="afterInteractive"
