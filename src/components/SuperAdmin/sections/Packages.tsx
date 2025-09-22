@@ -408,7 +408,9 @@ const Packages = () => {
 
   // ----------------Calculation start ----------------
   const [openCostPopup, setOpenCostPopup] = useState(false);
-  const [comments, setComments] = useState<number>(500);
+  const [comments, setComments] = useState<number>(5000); // default monthly comments
+  const [planType, setPlanType] = useState("monthly");
+  const [packagePrice, setPackagePrice] = useState(13); // default monthly price
 
   const handleCommentsChange = (value: number) => {
     if (value < 0) {
@@ -418,27 +420,53 @@ const Packages = () => {
     }
   };
 
-  const calculateCost = () => {
-    let expectedCost = 0;
-    if (comments <= 0) {
-      expectedCost = 0;
-    } else if (comments <= 500) {
-      expectedCost = 0.1;
+  const handlePriceChange = (value: number) => {
+    if (value < 0) {
+      setPackagePrice(0);
     } else {
-      expectedCost = 0.1 + (comments - 500) * 0.0002;
+      setPackagePrice(value);
+    }
+  };
+
+  // ✅ New function for switching plan type
+  const handlePlanTypeChange = (type: "monthly" | "yearly") => {
+    if (type === "yearly" && planType === "monthly") {
+      // Switching from monthly → yearly
+      setComments((prev) => prev * 12);
+      setPackagePrice((prev) => prev * 12);
+    } else if (type === "monthly" && planType === "yearly") {
+      // Switching from yearly → monthly
+      setComments((prev) => Math.floor(prev / 12));
+      setPackagePrice((prev) => Math.floor(prev / 12));
     }
 
-    // base service charge (already in your code)
-    const baseServiceCharge = comments * 0.0002;
+    setPlanType(type);
+  };
+
+  const calculateCost = () => {
+    const perCommentCost = 0.000589;
+    let expectedCost = comments * perCommentCost;
 
     // extra charges based on expectedCost
     const developmentCost = expectedCost * 0.1;
     const administrativeCost = expectedCost * 0.1;
-    const serviceCharge = expectedCost * 0.1; // 10% service charge (not per comment)
+    const serviceCharge = expectedCost * 0.1;
 
     // final total cost = expected + all charges
-    const totalCost =
+    let totalCost =
       expectedCost + developmentCost + administrativeCost + serviceCharge;
+
+    let discount = 0;
+
+    // Apply a 10% discount if the plan is yearly
+    if (planType === "yearly") {
+      discount = totalCost * 0.1;
+      totalCost -= discount;
+    }
+
+    // Profit and Profit Margin calculations
+    const profit = packagePrice - totalCost;
+    const profitMargin = (profit / packagePrice) * 100;
 
     let businessType = "N/A";
     if (comments > 0 && comments <= 500) {
@@ -453,21 +481,30 @@ const Packages = () => {
 
     return {
       businessType,
+      comments,
       expectedCost: expectedCost.toFixed(2),
       developmentCost: developmentCost.toFixed(2),
       administrativeCost: administrativeCost.toFixed(2),
       serviceCharge: serviceCharge.toFixed(2),
+      perCommentCost: perCommentCost.toFixed(6),
       totalCost: totalCost.toFixed(2),
+      discount: discount.toFixed(2),
+      profit: profit.toFixed(2),
+      profitMargin: profitMargin.toFixed(2),
     };
   };
 
   const {
+    perCommentCost,
     businessType,
     expectedCost,
     developmentCost,
     administrativeCost,
     serviceCharge,
     totalCost,
+    discount,
+    profit,
+    profitMargin,
   } = calculateCost();
   // ------------------Calculation End-----------------
   return (
@@ -529,12 +566,42 @@ const Packages = () => {
 
                   {/* Popup Content */}
                   <div className="space-y-4">
+                    {/* Plan Type Selection */}
                     <div>
+                      <label className="block text-sm font-medium text-gray-700 mb-2">
+                        Select Plan Type
+                      </label>
+                      <div className="flex gap-4">
+                        <button
+                          onClick={() => handlePlanTypeChange("monthly")}
+                          className={`px-4 py-2 rounded-md transition-colors ${
+                            planType === "monthly"
+                              ? "bg-blue-600 text-white"
+                              : "bg-gray-200 text-gray-700"
+                          }`}
+                        >
+                          Monthly
+                        </button>
+                        <button
+                          onClick={() => handlePlanTypeChange("yearly")}
+                          className={`px-4 py-2 rounded-md transition-colors ${
+                            planType === "yearly"
+                              ? "bg-blue-600 text-white"
+                              : "bg-gray-200 text-gray-700"
+                          }`}
+                        >
+                          Yearly (10% Off)
+                        </button>
+                      </div>
+                    </div>
+
+                    {/* Comments Input and Slider */}
+                    <div className="mt-4">
                       <label
                         htmlFor="comments"
                         className="block text-sm font-medium text-gray-700 mb-1"
                       >
-                        Comments per Month
+                        Comments per {planType === "monthly" ? "Month" : "Year"}
                       </label>
                       <input
                         type="number"
@@ -551,13 +618,33 @@ const Packages = () => {
                       <input
                         type="range"
                         min="0"
-                        max={Number.MAX_SAFE_INTEGER}
-                        step="100"
+                        max={planType === "monthly" ? 100000 : 1000000}
+                        step={planType === "monthly" ? 1000 : 10000}
                         value={comments}
                         onChange={(e) =>
                           handleCommentsChange(parseInt(e.target.value, 10))
                         }
                         className="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer mt-4 accent-blue-600"
+                      />
+                    </div>
+
+                    {/* Package Price Input */}
+                    <div className="mt-4">
+                      <label
+                        htmlFor="packagePrice"
+                        className="block text-sm font-medium text-gray-700 mb-1"
+                      >
+                        Package Price ($)
+                      </label>
+                      <input
+                        type="number"
+                        id="packagePrice"
+                        value={packagePrice}
+                        onChange={(e) =>
+                          handlePriceChange(parseFloat(e.target.value) || 0)
+                        }
+                        className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm"
+                        placeholder="e.g., 13.00"
                       />
                     </div>
 
@@ -575,7 +662,7 @@ const Packages = () => {
                           </tr>
                           <tr className="border-b">
                             <th className="px-4 py-3 font-medium text-gray-900 whitespace-nowrap">
-                              Comments/Month
+                              Comments
                             </th>
                             <td className="px-4 py-3 text-right">
                               {comments.toLocaleString()}
@@ -583,7 +670,15 @@ const Packages = () => {
                           </tr>
                           <tr className="border-b">
                             <th className="px-4 py-3 font-medium text-gray-900 whitespace-nowrap">
-                              Expected Cost (USD)
+                              Per Comment Cost
+                            </th>
+                            <td className="px-4 py-3 text-right">
+                              ${perCommentCost}
+                            </td>
+                          </tr>
+                          <tr className="border-b">
+                            <th className="px-4 py-3 font-medium text-gray-900 whitespace-nowrap">
+                              Expected Cost
                             </th>
                             <td className="px-4 py-3 text-right">
                               ${expectedCost}
@@ -613,12 +708,38 @@ const Packages = () => {
                               ${serviceCharge}
                             </td>
                           </tr>
-                          <tr className="bg-blue-50">
-                            <th className="px-4 py-4 font-bold text-gray-900 whitespace-nowrap text-base">
+                          {planType === "yearly" && (
+                            <tr className="border-b">
+                              <th className="px-4 py-3 font-medium text-gray-900 whitespace-nowrap text-green-600">
+                                Discount (10%)
+                              </th>
+                              <td className="px-4 py-3 text-right text-green-600">
+                                -${discount}
+                              </td>
+                            </tr>
+                          )}
+                          <tr className="border-b">
+                            <th className="px-4 py-3 font-bold text-gray-900 whitespace-nowrap text-base">
                               Total Estimated Cost
                             </th>
-                            <td className="px-4 py-4 text-right font-bold text-gray-900 text-base">
+                            <td className="px-4 py-3 text-right font-bold text-gray-900 text-base">
                               ${totalCost}
+                            </td>
+                          </tr>
+                          <tr className="border-b bg-green-50">
+                            <th className="px-4 py-3 font-bold text-gray-900 whitespace-nowrap">
+                              Profit
+                            </th>
+                            <td className="px-4 py-3 text-right font-bold text-gray-900">
+                              ${profit}
+                            </td>
+                          </tr>
+                          <tr className="bg-green-100">
+                            <th className="px-4 py-4 font-bold text-gray-900 whitespace-nowrap">
+                              Profit Margin
+                            </th>
+                            <td className="px-4 py-4 text-right font-bold text-gray-900">
+                              {profitMargin}%
                             </td>
                           </tr>
                         </tbody>

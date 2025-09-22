@@ -41,7 +41,7 @@ const UpgradePlan: React.FC = () => {
     let price = plan.price;
 
     if (billingCycle === "yearly") {
-      price = price * 12 * 0.8;
+      price = price * 12 * 0.9;
     }
 
     if (plan.isDiscountActive) {
@@ -123,7 +123,8 @@ const UpgradePlan: React.FC = () => {
       className="py-16 px-4 transition-all duration-700 opacity-0 translate-y-10"
       style={{
         background: "linear-gradient(135deg, #f0f9ff, #e0f2fe)",
-      }}>
+      }}
+    >
       <div className="container mx-auto text-center">
         <h2 className="text-3xl md:text-4xl font-bold text-gray-800 mb-4">
           Simple, Transparent Pricing
@@ -142,7 +143,8 @@ const UpgradePlan: React.FC = () => {
                 billingCycle === "monthly"
                   ? "bg-blue-600 text-white shadow"
                   : "text-gray-700 hover:bg-gray-100"
-              }`}>
+              }`}
+            >
               Monthly
             </button>
             <button
@@ -151,10 +153,11 @@ const UpgradePlan: React.FC = () => {
                 billingCycle === "yearly"
                   ? "bg-blue-600 text-white shadow"
                   : "text-gray-700 hover:bg-gray-100"
-              }`}>
+              }`}
+            >
               Yearly
               <span className="ml-2 bg-green-100 text-green-800 text-xs font-semibold px-2 py-0.5 rounded-full">
-                Save 20%
+                Save 10%
               </span>
             </button>
           </div>
@@ -176,7 +179,8 @@ const UpgradePlan: React.FC = () => {
                       ? "bg-blue-600 text-white border-blue-700"
                       : "bg-white text-gray-800 border-gray-300"
                   }`}
-                  style={{ transitionDelay: `${index * 100}ms` }}>
+                  style={{ transitionDelay: `${index * 100}ms` }}
+                >
                   {/* Badge */}
                   <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-yellow-400 text-gray-800 text-xs font-bold px-4 py-1.5 rounded-full shadow-lg flex items-center">
                     <Star size={14} className="mr-1 text-yellow-600" />
@@ -232,7 +236,8 @@ const UpgradePlan: React.FC = () => {
                         isFree
                           ? "bg-white text-blue-600 hover:bg-blue-50"
                           : "bg-blue-600 text-white hover:bg-blue-700"
-                      }`}>
+                      }`}
+                    >
                       {isFree ? "Start Free Trial" : "Choose Plan"}
                     </Link>
                   </div>
