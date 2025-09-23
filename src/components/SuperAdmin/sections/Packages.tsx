@@ -21,11 +21,17 @@ import PackageSkeleton from "@/components/Dashboard/Loader/PackageSkeleton";
 import { toast } from "react-toastify";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
+import { FiMoreVertical } from "react-icons/fi";
 
 const Packages = () => {
   const [open, setOpen] = useState(false);
   const [packages, setPackages] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
+  const [yearlyDiscount, setYearlyDiscount] = useState<any[]>([]);
+  const [newDiscount, setNewDiscount] = useState<number | "">(0);
+  const [discountId, setDiscountId] = useState<string>("");
+  const [showMenu, setShowMenu] = useState(false);
+  const [showPopup, setShowPopup] = useState(false);
 
   const [formData, setFormData] = useState({
     packageName: "",
@@ -47,6 +53,7 @@ const Packages = () => {
   });
   useEffect(() => {
     getAllPackages();
+    getAllDiscounts();
   }, []);
   const getAllPackages = async () => {
     const url = `${process.env.NEXT_PUBLIC_BACKEND_SERVER}/api/v1/subscription-plans/get-all-packages`;
@@ -340,6 +347,8 @@ const Packages = () => {
 
   // hide drop down menu when click out side start
   const menuRef = useRef(null);
+  const menuRef1 = useRef(null);
+
   // const menuRef1 = useRef(null);
 
   useEffect(() => {
@@ -347,9 +356,9 @@ const Packages = () => {
       if (menuRef.current && !menuRef.current.contains(event.target)) {
         setOpenMenuId(null);
       }
-      // if (menuRef1.current && !menuRef1.current.contains(event.target)) {
-      //   setIsLanguageDropdownActive(false);
-      // }
+      if (menuRef1.current && !menuRef1.current.contains(event.target)) {
+        setShowMenu(false);
+      }
     };
 
     document.addEventListener("mousedown", handleClickOutside);
@@ -428,7 +437,7 @@ const Packages = () => {
     }
   };
 
-  // ✅ New function for switching plan type
+  // ✅=New function for switching plan type
   const handlePlanTypeChange = (type: "monthly" | "yearly") => {
     if (type === "yearly" && planType === "monthly") {
       // Switching from monthly → yearly
@@ -507,6 +516,57 @@ const Packages = () => {
     profitMargin,
   } = calculateCost();
   // ------------------Calculation End-----------------
+
+  const getAllDiscounts = async () => {
+    try {
+      const url = `${process.env.NEXT_PUBLIC_BACKEND_SERVER}/api/v1/discount/get-discount`;
+      const response = await fetch(url, {
+        method: "GET",
+        headers: { "Content-Type": "application/json" },
+        credentials: "include",
+      });
+
+      const data = await response.json();
+
+      if (data?.data?.length > 0) {
+        // take first active discount
+        const active = data.data.find((d: any) => d.isActive);
+        if (active) {
+          setYearlyDiscount(active.discount);
+          setDiscountId(active._id);
+        }
+      }
+    } catch (err) {
+      console.error("Error fetching discount:", err);
+    }
+  };
+  // update discount API
+  const updateDiscount = async () => {
+    try {
+      const url = `${process.env.NEXT_PUBLIC_BACKEND_SERVER}/api/v1/discount/update-discount`;
+      const response = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        credentials: "include",
+        body: JSON.stringify({
+          discountId,
+          discount: newDiscount,
+        }),
+      });
+
+      const data = await response.json();
+      if (response.ok) {
+        setYearlyDiscount(data.data.discount);
+        setShowPopup(false);
+        toast.success("Discount updated successfully!");
+      } else {
+        toast.error(data.message || "Failed to update discount ");
+      }
+    } catch (err) {
+      console.error("Error updating discount:", err);
+      toast.error("Something went wrong! Please try again.");
+    }
+  };
   return (
     <>
       <div className="p-4 sm:p-6 bg-white min-h-screen rounded-lg shadow-md">
@@ -528,6 +588,44 @@ const Packages = () => {
                 Existing Packages
               </h3>
               <div className="flex gap-3">
+                {/* Yearly Discount Button with 3-dot */}
+                <div className="relative">
+                  <button className="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2 px-4 rounded-lg shadow-md flex items-center justify-center gap-2 transition-transform hover:scale-105">
+                    Yearly Discount {yearlyDiscount}%
+                    <FiMoreVertical
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        setShowMenu((prev) => !prev);
+                      }}
+                      className="ml-2 cursor-pointer"
+                    />
+                  </button>
+
+                  {/* Dropdown */}
+                  {showMenu && (
+                    <div
+                      ref={menuRef1}
+                      className="absolute right-0 mt-2 w-40 bg-white border rounded-lg shadow-md z-10"
+                    >
+                      <button
+                        onClick={() => {
+                          setShowPopup(true);
+                          setNewDiscount(yearlyDiscount);
+                          setShowMenu(false);
+                        }}
+                        className="block w-full text-left px-4 py-2 text-gray-700 hover:bg-gray-100"
+                      >
+                        Update Discount
+                      </button>
+                    </div>
+                  )}
+                </div>
+                {/* <button
+                  // onClick={() => setOpenCostPopup(true)}
+                  className="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2 px-4 rounded-lg shadow-md flex items-center justify-center gap-2 transition-transform hover:scale-105"
+                >
+                  Yearly Discount {yearlyDiscount}%
+                </button> */}
                 <button
                   onClick={() => setOpenCostPopup(true)}
                   className="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2 px-4 rounded-lg shadow-md flex items-center justify-center gap-2 transition-transform hover:scale-105"
@@ -547,6 +645,39 @@ const Packages = () => {
                   Create New Package
                 </button>
               </div>
+              {/* Popup Modal */}
+              {showPopup && (
+                <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-20">
+                  <div className="bg-white p-6 rounded-lg shadow-lg w-96">
+                    <h2 className="text-lg font-bold mb-4">Update Discount</h2>
+                    <p className="mb-2">Current Discount : {yearlyDiscount}%</p>
+                    <input
+                      type="number"
+                      value={newDiscount}
+                      onChange={(e) =>
+                        setNewDiscount(Number(e.target.value) || "")
+                      }
+                      className="border rounded-lg p-2 w-full mb-4"
+                      min={0}
+                      max={100}
+                    />
+                    <div className="flex justify-end gap-2">
+                      <button
+                        onClick={() => setShowPopup(false)}
+                        className="px-4 py-2 rounded bg-gray-300 hover:bg-gray-400"
+                      >
+                        Cancel
+                      </button>
+                      <button
+                        onClick={updateDiscount}
+                        className="px-4 py-2 rounded bg-indigo-600 text-white hover:bg-indigo-700"
+                      >
+                        Update
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              )}
             </div>
             {openCostPopup && (
               <div className="fixed inset-0 z-50 bg-black bg-opacity-50 flex justify-center items-center p-4">
@@ -875,7 +1006,7 @@ const Packages = () => {
                             label="Duration (in days)"
                             value={pkg.duration}
                           />
-                          <Feature
+                          {/* <Feature
                             label="Discount Percentage"
                             value={pkg?.discountPercentage}
                           />
@@ -892,13 +1023,13 @@ const Packages = () => {
                             label="Discount Active For Monthly"
                             value={pkg.isDiscountActiveForMonthlyPackage}
                             isBoolean
-                          />
+                          /> */}
                         </div>
                       </div>
                     ))}
                   </div>
                   {/* Pagination Controls */}
-                  {/* <div className="flex justify-center mt-16 space-x-2 flex-wrap">
+                  <div className="flex justify-center mt-16 space-x-2 flex-wrap">
                     <button
                       onClick={() => goToPage(currentPage - 1)}
                       disabled={currentPage === 1}
@@ -936,7 +1067,7 @@ const Packages = () => {
                     >
                       Next
                     </button>
-                  </div> */}
+                  </div>
                 </div>
               </>
             ) : (
@@ -1123,8 +1254,7 @@ const Packages = () => {
                 </div>
 
                 {/* Discount Section */}
-                <div className="space-y-4">
-                  {/* Is Discount Active */}
+                {/* <div className="space-y-4">
                   <div className="flex items-center justify-between bg-gray-50 p-3 rounded-lg">
                     <span className="text-sm font-semibold text-gray-700">
                       Discount Active
@@ -1158,7 +1288,6 @@ const Packages = () => {
                     </label>
                   </div>
 
-                  {/* Discount Percentage */}
                   <div>
                     <label className="block text-sm font-semibold text-gray-700 mb-2">
                       Discount Percentage (%)
@@ -1182,7 +1311,6 @@ const Packages = () => {
                     />
                   </div>
 
-                  {/* Discount Amount */}
                   <div>
                     <label className="block text-sm font-semibold text-gray-700 mb-2">
                       Discount Amount
@@ -1198,13 +1326,7 @@ const Packages = () => {
                       className="w-full px-4 py-2 border border-gray-300 rounded-lg bg-gray-100 outline-none"
                     />
                   </div>
-                  {/* Final Price after Discount */}
-                  {/* <div className="mt-2 text-sm font-semibold text-gray-700">
-                    Final Price: $
-                    {Number(formData.price) - Number(formData.discountAmount)}
-                  </div> */}
 
-                  {/* Monthly Package Discount Active */}
                   <div className="flex items-center justify-between bg-gray-50 p-3 rounded-lg">
                     <span className="text-sm font-semibold text-gray-700">
                       Discount Active for Monthly Package
@@ -1230,7 +1352,7 @@ const Packages = () => {
                       />
                     </label>
                   </div>
-                </div>
+                </div> */}
 
                 {/* Number of Pages */}
                 <div>
