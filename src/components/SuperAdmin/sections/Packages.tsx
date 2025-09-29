@@ -587,10 +587,10 @@ const Packages = () => {
                 <HiOutlineArchive className="w-6 h-6 mr-2 text-purple-500" />
                 Existing Packages
               </h3>
-              <div className="flex gap-3">
+              <div className="flex flex-wrap items-center justify-start gap-3 md:justify-end">
                 {/* Yearly Discount Button with 3-dot */}
-                <div className="relative">
-                  <button className="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2 px-4 rounded-lg shadow-md flex items-center justify-center gap-2 transition-transform hover:scale-105">
+                <div className="relative w-full sm:w-auto">
+                  <button className="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2 px-4 rounded-lg shadow-md w-full flex items-center justify-center gap-2 transition-transform hover:scale-105">
                     Yearly Discount {yearlyDiscount}%
                     <FiMoreVertical
                       onClick={(e) => {
@@ -620,26 +620,23 @@ const Packages = () => {
                     </div>
                   )}
                 </div>
-                {/* <button
-                  // onClick={() => setOpenCostPopup(true)}
-                  className="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2 px-4 rounded-lg shadow-md flex items-center justify-center gap-2 transition-transform hover:scale-105"
-                >
-                  Yearly Discount {yearlyDiscount}%
-                </button> */}
+
+                {/* Calculate Cost Button */}
                 <button
                   onClick={() => setOpenCostPopup(true)}
-                  className="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2 px-4 rounded-lg shadow-md flex items-center justify-center gap-2 transition-transform hover:scale-105"
+                  className="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2 px-4 rounded-lg shadow-md w-full sm:w-auto flex items-center justify-center gap-2 transition-transform hover:scale-105"
                 >
                   Calculate Cost
                 </button>
-                {/* Right: Button */}
+
+                {/* Create New Package Button */}
                 <button
                   onClick={() => {
                     setOpen(true);
                     setEditingPackage(null);
                     setFormData(initialFormData);
                   }}
-                  className="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2 px-4 rounded-lg shadow-md flex items-center justify-center gap-2 transition-transform hover:scale-105"
+                  className="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2 px-4 rounded-lg shadow-md w-full sm:w-auto flex items-center justify-center gap-2 transition-transform hover:scale-105"
                 >
                   <HiPlus className="w-5 h-5" />
                   Create New Package

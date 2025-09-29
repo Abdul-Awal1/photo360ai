@@ -1,7 +1,8 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import { FiLogOut } from "react-icons/fi";
+import { FaInstagram, FaWhatsapp } from "react-icons/fa";
+import { FiInbox, FiLogOut } from "react-icons/fi";
 import {
   RiDashboardLine,
   RiUserSettingsLine,
@@ -22,6 +23,7 @@ import {
   RiFileListLine,
   RiMessage2Line,
   RiReplyLine,
+  RiVipCrownFill,
 } from "react-icons/ri";
 
 interface DashboardLayoutProps {
@@ -110,13 +112,29 @@ const DashboardLayout: React.FC<DashboardLayoutProps> = ({
     {
       name: "Upgrade Plan",
       section: "upgrade_plan",
-      icon: <RiReplyLine className="w-5 h-5 mr-3" />,
+      icon: <RiVipCrownFill className="w-5 h-5 mr-3" />,
     },
-    // {
-    //   name: "Help",
-    //   section: "help",
-    //   icon: <RiReplyLine className="w-5 h-5 mr-3" />,
-    // },
+    {
+      name: "Inbox Automation",
+      section: "inbox_automation",
+      icon: <FiInbox className="w-5 h-5 mr-3" />,
+    },
+
+    {
+      name: "Whatsapp Automation",
+      section: "whatsapp_automation",
+      icon: <FaWhatsapp className="w-5 h-5 mr-3" />,
+    },
+    {
+      name: "Instagram Post Automation",
+      section: "instagram_post_automation",
+      icon: <FaInstagram className="w-5 h-5 mr-3" />,
+    },
+    {
+      name: "Instagram Inbox Automation",
+      section: "instagram_inbox_automation",
+      icon: <FaInstagram className="w-5 h-5 mr-3" />,
+    },
   ];
 
   // const handleLogout = () => {
@@ -256,7 +274,7 @@ const DashboardLayout: React.FC<DashboardLayoutProps> = ({
         <main className="flex-1 p-6 md:p-8 overflow-y-auto">
           {/* Mobile Topbar */}
           <div className="md:hidden flex items-center justify-between mb-4">
-            <span className="text-2xl font-bold">Abdul Awal</span>
+            <span className="text-2xl font-bold">{userName}</span>
             <button
               onClick={() => setIsMobileMenuOpen(true)}
               className="text-gray-600 hover:text-sky-600"
