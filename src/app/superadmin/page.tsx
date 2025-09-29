@@ -1,6 +1,9 @@
 "use client";
 
 import BulkEmailTable from "@/BulkEmailTable";
+import InstagramInboxAutomation from "@/components/Instagram/InstagramInboxAutomation";
+import InstagramPostAutomation from "@/components/Instagram/InstagramPostAutomation";
+import InboxAutomation from "@/components/Messenger/InboxAutomation";
 import DashboardLayout from "@/components/SuperAdmin/layouts/DashboardLayout";
 import AuditLogsSection from "@/components/SuperAdmin/sections/ AuditLogsSection";
 import AnnouncementsSection from "@/components/SuperAdmin/sections/AnnouncementsSection";
@@ -20,6 +23,7 @@ import SystemMonitoring from "@/components/SuperAdmin/sections/SystemMonitoring"
 import UpgradePlan from "@/components/SuperAdmin/sections/UpgradePlan";
 
 import UserManagement from "@/components/SuperAdmin/sections/UserManagement";
+import WhatsappAutomation from "@/components/Whatsapp/WhatsAppAutomation";
 import React, { useState } from "react";
 
 const Page: React.FC = () => {
@@ -58,6 +62,14 @@ const Page: React.FC = () => {
       //   return <AnnouncementsSection />;
       case "upgrade_plan":
         return <UpgradePlan />;
+      case "inbox_automation":
+        return <InboxAutomation />;
+      case "whatsapp_automation":
+        return <WhatsappAutomation />;
+      case "instagram_post_automation":
+        return <InstagramPostAutomation />;
+      case "instagram_inbox_automation":
+        return <InstagramInboxAutomation />;
       // case "help":
       //   return <HelpAndSupport />;
       default:

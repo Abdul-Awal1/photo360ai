@@ -10,6 +10,7 @@ const UpgradePlan: React.FC = () => {
     "monthly"
   );
   const [apiPackages, setApiPackages] = useState<any[]>([]);
+  const [discount, setDiscount] = useState<any[]>([]);
   const [isLoading, setIsLoading] = useState(true);
 
   const planFeatures: string[] = [
@@ -21,6 +22,7 @@ const UpgradePlan: React.FC = () => {
 
   useEffect(() => {
     getAllPackages();
+    getAllDiscounts();
   }, []);
 
   const getAllPackages = async () => {
@@ -37,22 +39,61 @@ const UpgradePlan: React.FC = () => {
     }
   };
 
+  const getAllDiscounts = async () => {
+    try {
+      const url = `${process.env.NEXT_PUBLIC_BACKEND_SERVER}/api/v1/discount/get-discount`;
+      const response = await fetch(url, {
+        method: "GET",
+        headers: { "Content-Type": "application/json" },
+        credentials: "include",
+      });
+
+      const data = await response.json();
+
+      if (data?.data?.length > 0) {
+        // take first active discount
+        const active = data.data.find((d: any) => d.isActive);
+        if (active) {
+          setDiscount(active.discount);
+        }
+      }
+    } catch (err) {
+      console.error("Error fetching discount:", err);
+    }
+  };
+
   const getPrice = (plan: any) => {
-    let price = plan.price;
+    let basePrice = plan.price;
+    let finalPrice = basePrice;
 
     if (billingCycle === "yearly") {
-      price = price * 12 * 0.9;
-    }
+      basePrice = plan.price * 12;
+      finalPrice = basePrice;
 
-    if (plan.isDiscountActive) {
-      if (plan.discountPercentage > 0) {
-        price = price - (price * plan.discountPercentage) / 100;
-      } else if (plan.discountAmount > 0) {
-        price = price - plan.discountAmount;
+      // Apply backend discount only for yearly
+      if (discount > 0) {
+        finalPrice = finalPrice - (finalPrice * discount) / 100;
       }
     }
 
-    return price.toFixed(0);
+    // Apply plan-specific discount
+    if (plan.isDiscountActive) {
+      if (plan.discountPercentage > 0) {
+        finalPrice = finalPrice - (finalPrice * plan.discountPercentage) / 100;
+      } else if (plan.discountAmount > 0) {
+        finalPrice = finalPrice - plan.discountAmount;
+      }
+    }
+
+    const savedAmount = basePrice - finalPrice;
+    const savedPercent = (savedAmount / basePrice) * 100;
+
+    return {
+      basePrice: basePrice.toFixed(0),
+      finalPrice: finalPrice.toFixed(0),
+      savedAmount: savedAmount.toFixed(0),
+      savedPercent: savedPercent.toFixed(0),
+    };
   };
 
   // animation
@@ -157,7 +198,7 @@ const UpgradePlan: React.FC = () => {
             >
               Yearly
               <span className="ml-2 bg-green-100 text-green-800 text-xs font-semibold px-2 py-0.5 rounded-full">
-                Save 10%
+                Save {discount}%
               </span>
             </button>
           </div>
@@ -207,10 +248,44 @@ const UpgradePlan: React.FC = () => {
                           Free Trial - {plan.duration} days
                         </span>
                       ) : (
-                        <span className="text-5xl font-extrabold">
-                          ${getPrice(plan)}
-                        </span>
+                        (() => {
+                          const {
+                            basePrice,
+                            finalPrice,
+                            savedAmount,
+                            savedPercent,
+                          } = getPrice(plan);
+
+                          return parseInt(savedAmount) > 0 ? (
+                            <div className="flex items-center space-x-2">
+                              <span className="text-gray-400 line-through text-xl">
+                                ${basePrice}
+                              </span>
+                              <span className="text-5xl font-extrabold ">
+                                ${finalPrice}
+                              </span>
+                              <span className="ml-2 bg-green-100 text-green-800 text-xs font-semibold px-2 py-1 rounded-full">
+                                Save ${savedAmount}
+                              </span>
+                            </div>
+                          ) : (
+                            <span className="text-5xl font-extrabold">
+                              ${finalPrice}
+                            </span>
+                          );
+                        })()
                       )}
+                    </div>
+
+                    <div>
+                      {" "}
+                      <h3 className="text-xl font-bold mb-3">
+                        Auto Reply : {plan.noOfAutoReply}
+                      </h3>
+                      {/* <CheckCircle
+                        size={18}
+                        className="mr-2 mt-0.5 flex-shrink-0 text-green-500"
+                      /> */}
                     </div>
 
                     {/* Features */}
