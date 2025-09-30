@@ -149,34 +149,9 @@ const AdminDashboardLayout: React.FC<AdminDashboardLayoutProps> = ({
   // ];
   const baseNavItems = [
     {
-      name: "Overview",
+      name: "Dashboard",
       section: "dashboardOverview",
       icon: <FiHome className="w-5 h-5 mr-3" />,
-    },
-    {
-      name: "Packages",
-      section: "packages",
-      icon: <FiFileText className="w-5 h-5 mr-3" />,
-    },
-    {
-      name: "User Management",
-      section: "users",
-      icon: <RiUserSettingsLine className="w-5 h-5 mr-3" />,
-    },
-    {
-      name: "Blog",
-      section: "blog",
-      icon: <RiArticleLine className="w-5 h-5 mr-3" />,
-    },
-    {
-      name: "Contact Us",
-      section: "contactus",
-      icon: <RiPhoneLine className="w-5 h-5 mr-3" />,
-    },
-    {
-      name: "Promotion",
-      section: "promotion",
-      icon: <RiGiftLine className="w-5 h-5 mr-3" />,
     },
     {
       name: "Pages",
@@ -184,14 +159,15 @@ const AdminDashboardLayout: React.FC<AdminDashboardLayoutProps> = ({
       icon: <FiFileText className="w-5 h-5 mr-3" />,
     },
     {
-      name: "Posts",
-      section: "posts",
-      icon: <RiFileListLine className="w-5 h-5 mr-3" />,
+      name: "Account Settings",
+      section: "account-management",
+      icon: <FiUser className="w-5 h-5 mr-3" />,
     },
+
     {
-      name: "Upgrade Plan",
-      section: "upgradeYourPlan",
-      icon: <RiVipCrownFill className="w-5 h-5 mr-3" />,
+      name: "Help & Support",
+      section: "help",
+      icon: <RiCustomerService2Line className="w-5 h-5 mr-3" />,
     },
   ];
 
