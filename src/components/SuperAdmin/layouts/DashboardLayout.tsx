@@ -228,7 +228,10 @@ const DashboardLayout: React.FC<DashboardLayoutProps> = ({
     },
   ];
 
-  const navItems = isDev ? [...baseNavItems, ...devNavItems] : baseNavItems;
+  const navItems = [
+    ...baseNavItems,
+    ...(isDev ? devNavItems : []), // Only include devNavItems in dev mode
+  ];
   const handleLogout = () => {
     setIsLoading(true);
     fetch(
