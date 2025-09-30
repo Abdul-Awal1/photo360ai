@@ -88,6 +88,7 @@ const MainSignInComponentNew: React.FC = () => {
         if (data.status === 200) {
           // localStorage.setItem("verificationEmail", email);
           localStorage.setItem("email", data?.email);
+          localStorage.setItem("isDev", data?.isDev);
           if (data?.name) {
             localStorage.setItem("name", data?.name);
           }
@@ -131,8 +132,7 @@ const MainSignInComponentNew: React.FC = () => {
         <div className="container mx-auto flex justify-between items-center px-4">
           <Link
             href="/"
-            className="flex items-center gap-2 text-2xl md:text-sm lg:text-xl xl:text-2xl font-bold text-white transform hover:scale-105 transition duration-300"
-          >
+            className="flex items-center gap-2 text-2xl md:text-sm lg:text-xl xl:text-2xl font-bold text-white transform hover:scale-105 transition duration-300">
             <img
               src="/Logo.svg"
               alt="Reply Master AI Logo"
@@ -181,8 +181,7 @@ const MainSignInComponentNew: React.FC = () => {
                   <div>
                     <label
                       htmlFor="email"
-                      className="block text-sm font-medium text-gray-700 mb-1.5"
-                    >
+                      className="block text-sm font-medium text-gray-700 mb-1.5">
                       Email Address
                     </label>
                     <input
@@ -206,14 +205,12 @@ const MainSignInComponentNew: React.FC = () => {
                     <div className="flex justify-between items-center">
                       <label
                         htmlFor="password"
-                        className="block text-sm font-medium text-gray-700 mb-1.5"
-                      >
+                        className="block text-sm font-medium text-gray-700 mb-1.5">
                         Password
                       </label>
                       <a
                         href="/auth/forgotPassword/emailVerification"
-                        className="text-xs text-indigo-600 hover:underline"
-                      >
+                        className="text-xs text-indigo-600 hover:underline">
                         Forgot password?
                       </a>
                     </div>
@@ -231,8 +228,7 @@ const MainSignInComponentNew: React.FC = () => {
                       <button
                         type="button"
                         onClick={() => setIsPasswordHidden(!isPasswordHidden)}
-                        className="absolute inset-y-0 right-0 px-3 flex items-center text-gray-500 hover:text-indigo-600 transition-colors"
-                      >
+                        className="absolute inset-y-0 right-0 px-3 flex items-center text-gray-500 hover:text-indigo-600 transition-colors">
                         {isPasswordHidden ? (
                           <EyeOff size={20} />
                         ) : (
@@ -251,16 +247,14 @@ const MainSignInComponentNew: React.FC = () => {
                     <button
                       type="submit"
                       disabled={isLoading}
-                      className="w-full flex justify-center py-3 px-4 border border-transparent rounded-lg shadow-sm text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 disabled:bg-indigo-400 disabled:cursor-not-allowed transition-all duration-300 transform hover:scale-105 mb-[22px]"
-                    >
+                      className="w-full flex justify-center py-3 px-4 border border-transparent rounded-lg shadow-sm text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 disabled:bg-indigo-400 disabled:cursor-not-allowed transition-all duration-300 transform hover:scale-105 mb-[22px]">
                       {isLoading ? "Loging In..." : "Log In"}
                     </button>
                   </div>
                 </form>
                 <Link
                   href="/auth/signup"
-                  className="text-xs sm:text-sm text-black hover:underline "
-                >
+                  className="text-xs sm:text-sm text-black hover:underline ">
                   <span className="">Don't have an account?</span>{" "}
                   <span className="text-indigo-600 hover:underline ">
                     Create Now{" "}
