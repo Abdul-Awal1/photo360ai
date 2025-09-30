@@ -44,8 +44,8 @@ const DashboardLayout: React.FC<DashboardLayoutProps> = ({
   const [isDev, setIsDev] = useState(false);
 
   useEffect(() => {
-    const devMode = localStorage.getItem("isDev") === "true";
-    setIsDev(devMode);
+    // const devMode = localStorage.getItem("isDev") === "true";
+    // setIsDev(devMode);
 
     const user_email = localStorage.getItem("user_email") || "";
     const user_name = localStorage.getItem("user_name") || "";
@@ -56,111 +56,10 @@ const DashboardLayout: React.FC<DashboardLayoutProps> = ({
       setUserEmail(user_email);
     }
   }, []);
-  // const navItems = [
-  //   {
-  //     name: "Overview",
-  //     section: "overview",
-  //     icon: <RiDashboardLine className="w-5 h-5 mr-3" />,
-  //   },
-  //   {
-  //     name: "Packages",
-  //     section: "packages",
-  //     icon: <RiBankCardLine className="w-5 h-5 mr-3" />,
-  //   },
-  //   {
-  //     name: "User Management",
-  //     section: "users",
-  //     icon: <RiUserSettingsLine className="w-5 h-5 mr-3" />,
-  //   },
-  //   {
-  //     name: "Blog",
-  //     section: "blog",
-  //     icon: <RiArticleLine className="w-5 h-5 mr-3" />,
-  //   },
-  //   ,
-  //   // {
-  //   //   name: "System Monitoring",
-  //   //   section: "monitoring",
-  //   //   icon: <RiComputerLine className="w-5 h-5 mr-3" />,
-  //   // },
-
-  //   {
-  //     name: "Contact Us",
-  //     section: "contactus",
-  //     icon: <RiPhoneLine className="w-5 h-5 mr-3" />,
-  //   },
-  //   {
-  //     name: "Promotion",
-  //     section: "promotion",
-  //     icon: <RiGiftLine className="w-5 h-5 mr-3" />,
-  //   },
-  //   // {
-  //   //   name: "Audit Logs",
-  //   //   section: "audit-logs",
-  //   //   icon: <RiFileList3Line className="w-5 h-5 mr-3" />,
-  //   // },
-  //   // {
-  //   //   name: "Security Center",
-  //   //   section: "security",
-  //   //   icon: <RiShieldUserLine className="w-5 h-5 mr-3" />,
-  //   // },
-  //   {
-  //     name: "Pages",
-  //     section: "pages",
-  //     icon: <RiPagesLine className="w-5 h-5 mr-3" />,
-  //   },
-  //   {
-  //     name: "Posts",
-  //     section: "posts",
-  //     icon: <RiFileListLine className="w-5 h-5 mr-3" />,
-  //   },
-  //   // {
-  //   //   name: "Comments",
-  //   //   section: "comments",
-  //   //   icon: <RiMessage2Line className="w-5 h-5 mr-3" />,
-  //   // },
-
-  //   // {
-  //   //   name: "Announcements",
-  //   //   section: "announcements",
-  //   //   icon: <RiMegaphoneLine className="w-5 h-5 mr-3" />,
-  //   // },
-  //   {
-  //     name: "Upgrade Plan",
-  //     section: "upgrade_plan",
-  //     icon: <RiVipCrownFill className="w-5 h-5 mr-3" />,
-  //   },
-  //   {
-  //     name: "Inbox Automation",
-  //     section: "inbox_automation",
-  //     icon: <FiInbox className="w-5 h-5 mr-3" />,
-  //   },
-
-  //   {
-  //     name: "Whatsapp Automation",
-  //     section: "whatsapp_automation",
-  //     icon: <FaWhatsapp className="w-5 h-5 mr-3" />,
-  //   },
-  //   {
-  //     name: "Instagram Post Automation",
-  //     section: "instagram_post_automation",
-  //     icon: <FaInstagram className="w-5 h-5 mr-3" />,
-  //   },
-  //   {
-  //     name: "Instagram Inbox Automation",
-  //     section: "instagram_inbox_automation",
-  //     icon: <FaInstagram className="w-5 h-5 mr-3" />,
-  //   },
-  // ];
-
-  // const handleLogout = () => {
-  //   window.location.href = "/auth/superadmin/signin";
-  // };
-
-  const baseNavItems = [
+  const navItems = [
     {
       name: "Overview",
-      section: "dashboardOverview",
+      section: "overview",
       icon: <RiDashboardLine className="w-5 h-5 mr-3" />,
     },
     {
@@ -178,6 +77,13 @@ const DashboardLayout: React.FC<DashboardLayoutProps> = ({
       section: "blog",
       icon: <RiArticleLine className="w-5 h-5 mr-3" />,
     },
+    ,
+    // {
+    //   name: "System Monitoring",
+    //   section: "monitoring",
+    //   icon: <RiComputerLine className="w-5 h-5 mr-3" />,
+    // },
+
     {
       name: "Contact Us",
       section: "contactus",
@@ -188,9 +94,19 @@ const DashboardLayout: React.FC<DashboardLayoutProps> = ({
       section: "promotion",
       icon: <RiGiftLine className="w-5 h-5 mr-3" />,
     },
+    // {
+    //   name: "Audit Logs",
+    //   section: "audit-logs",
+    //   icon: <RiFileList3Line className="w-5 h-5 mr-3" />,
+    // },
+    // {
+    //   name: "Security Center",
+    //   section: "security",
+    //   icon: <RiShieldUserLine className="w-5 h-5 mr-3" />,
+    // },
     {
       name: "Pages",
-      section: "pagesManagement",
+      section: "pages",
       icon: <RiPagesLine className="w-5 h-5 mr-3" />,
     },
     {
@@ -198,19 +114,28 @@ const DashboardLayout: React.FC<DashboardLayoutProps> = ({
       section: "posts",
       icon: <RiFileListLine className="w-5 h-5 mr-3" />,
     },
+    // {
+    //   name: "Comments",
+    //   section: "comments",
+    //   icon: <RiMessage2Line className="w-5 h-5 mr-3" />,
+    // },
+
+    // {
+    //   name: "Announcements",
+    //   section: "announcements",
+    //   icon: <RiMegaphoneLine className="w-5 h-5 mr-3" />,
+    // },
     {
       name: "Upgrade Plan",
-      section: "upgradeYourPlan",
+      section: "upgrade_plan",
       icon: <RiVipCrownFill className="w-5 h-5 mr-3" />,
     },
-  ];
-
-  const devNavItems = [
     {
       name: "Inbox Automation",
       section: "inbox_automation",
       icon: <FiInbox className="w-5 h-5 mr-3" />,
     },
+
     {
       name: "Whatsapp Automation",
       section: "whatsapp_automation",
@@ -228,10 +153,85 @@ const DashboardLayout: React.FC<DashboardLayoutProps> = ({
     },
   ];
 
-  const navItems = [
-    ...baseNavItems,
-    ...(isDev ? devNavItems : []), // Only include devNavItems in dev mode
-  ];
+  // const handleLogout = () => {
+  //   window.location.href = "/auth/superadmin/signin";
+  // };
+
+  // const baseNavItems = [
+  //   {
+  //     name: "Overview",
+  //     section: "dashboardOverview",
+  //     icon: <RiDashboardLine className="w-5 h-5 mr-3" />,
+  //   },
+  //   {
+  //     name: "Packages",
+  //     section: "packages",
+  //     icon: <RiBankCardLine className="w-5 h-5 mr-3" />,
+  //   },
+  //   {
+  //     name: "User Management",
+  //     section: "users",
+  //     icon: <RiUserSettingsLine className="w-5 h-5 mr-3" />,
+  //   },
+  //   {
+  //     name: "Blog",
+  //     section: "blog",
+  //     icon: <RiArticleLine className="w-5 h-5 mr-3" />,
+  //   },
+  //   {
+  //     name: "Contact Us",
+  //     section: "contactus",
+  //     icon: <RiPhoneLine className="w-5 h-5 mr-3" />,
+  //   },
+  //   {
+  //     name: "Promotion",
+  //     section: "promotion",
+  //     icon: <RiGiftLine className="w-5 h-5 mr-3" />,
+  //   },
+  //   {
+  //     name: "Pages",
+  //     section: "pagesManagement",
+  //     icon: <RiPagesLine className="w-5 h-5 mr-3" />,
+  //   },
+  //   {
+  //     name: "Posts",
+  //     section: "posts",
+  //     icon: <RiFileListLine className="w-5 h-5 mr-3" />,
+  //   },
+  //   {
+  //     name: "Upgrade Plan",
+  //     section: "upgradeYourPlan",
+  //     icon: <RiVipCrownFill className="w-5 h-5 mr-3" />,
+  //   },
+  // ];
+
+  // const devNavItems = [
+  //   {
+  //     name: "Inbox Automation",
+  //     section: "inbox_automation",
+  //     icon: <FiInbox className="w-5 h-5 mr-3" />,
+  //   },
+  //   {
+  //     name: "Whatsapp Automation",
+  //     section: "whatsapp_automation",
+  //     icon: <FaWhatsapp className="w-5 h-5 mr-3" />,
+  //   },
+  //   {
+  //     name: "Instagram Post Automation",
+  //     section: "instagram_post_automation",
+  //     icon: <FaInstagram className="w-5 h-5 mr-3" />,
+  //   },
+  //   {
+  //     name: "Instagram Inbox Automation",
+  //     section: "instagram_inbox_automation",
+  //     icon: <FaInstagram className="w-5 h-5 mr-3" />,
+  //   },
+  // ];
+
+  // const navItems = [
+  //   ...baseNavItems,
+  //   ...(isDev ? devNavItems : []), // Only include devNavItems in dev mode
+  // ];
   const handleLogout = () => {
     setIsLoading(true);
     fetch(
