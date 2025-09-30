@@ -13,12 +13,14 @@ import {
   FiMenu,
   FiBell,
   FiUser,
+  FiInbox,
 } from "react-icons/fi";
 import {
   RiCustomerService2Line,
   RiReplyLine,
   RiUserSettingsLine,
 } from "react-icons/ri";
+import { FaInstagram, FaWhatsapp } from "react-icons/fa";
 
 interface NavItem {
   name: string;
@@ -64,6 +66,27 @@ const AdminDashboardLayout: React.FC<AdminDashboardLayoutProps> = ({
       name: "Account Settings",
       section: "account-management",
       icon: <FiUser className="w-5 h-5 mr-3" />,
+    },
+    {
+      name: "Inbox Automation",
+      section: "inbox_automation",
+      icon: <FiInbox className="w-5 h-5 mr-3" />,
+    },
+
+    {
+      name: "Whatsapp Automation",
+      section: "whatsapp_automation",
+      icon: <FaWhatsapp className="w-5 h-5 mr-3" />,
+    },
+    {
+      name: "Instagram Post Automation",
+      section: "instagram_post_automation",
+      icon: <FaInstagram className="w-5 h-5 mr-3" />,
+    },
+    {
+      name: "Instagram Inbox Automation",
+      section: "instagram_inbox_automation",
+      icon: <FaInstagram className="w-5 h-5 mr-3" />,
     },
     {
       name: "Help & Support",

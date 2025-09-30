@@ -4,6 +4,9 @@ import React, { useState, useEffect, useRef } from "react";
 import { Star, CheckCircle } from "lucide-react";
 import Link from "next/link";
 import axios from "axios";
+import { RiFileListLine, RiPagesLine, RiVipCrownFill } from "react-icons/ri";
+import { FiInbox } from "react-icons/fi";
+import { FaInstagram, FaWhatsapp } from "react-icons/fa";
 
 const UpgradePlan: React.FC = () => {
   const [billingCycle, setBillingCycle] = useState<"monthly" | "yearly">(
@@ -116,6 +119,106 @@ const UpgradePlan: React.FC = () => {
 
   const { businessType, expectedCost, serviceCharge, totalCost } =
     calculateCost();
+
+  // -------------------- Navbar Items Starts ------------
+  const navItems = [
+    {
+      name: "Overview",
+      section: "overview",
+      icon: <RiDashboardLine className="w-5 h-5 mr-3" />,
+    },
+    {
+      name: "Packages",
+      section: "packages",
+      icon: <RiBankCardLine className="w-5 h-5 mr-3" />,
+    },
+    {
+      name: "User Management",
+      section: "users",
+      icon: <RiUserSettingsLine className="w-5 h-5 mr-3" />,
+    },
+    {
+      name: "Blog",
+      section: "blog",
+      icon: <RiArticleLine className="w-5 h-5 mr-3" />,
+    },
+    ,
+    // {
+    //   name: "System Monitoring",
+    //   section: "monitoring",
+    //   icon: <RiComputerLine className="w-5 h-5 mr-3" />,
+    // },
+
+    {
+      name: "Contact Us",
+      section: "contactus",
+      icon: <RiPhoneLine className="w-5 h-5 mr-3" />,
+    },
+    {
+      name: "Promotion",
+      section: "promotion",
+      icon: <RiGiftLine className="w-5 h-5 mr-3" />,
+    },
+    // {
+    //   name: "Audit Logs",
+    //   section: "audit-logs",
+    //   icon: <RiFileList3Line className="w-5 h-5 mr-3" />,
+    // },
+    // {
+    //   name: "Security Center",
+    //   section: "security",
+    //   icon: <RiShieldUserLine className="w-5 h-5 mr-3" />,
+    // },
+    {
+      name: "Pages",
+      section: "pages",
+      icon: <RiPagesLine className="w-5 h-5 mr-3" />,
+    },
+    {
+      name: "Posts",
+      section: "posts",
+      icon: <RiFileListLine className="w-5 h-5 mr-3" />,
+    },
+    // {
+    //   name: "Comments",
+    //   section: "comments",
+    //   icon: <RiMessage2Line className="w-5 h-5 mr-3" />,
+    // },
+
+    // {
+    //   name: "Announcements",
+    //   section: "announcements",
+    //   icon: <RiMegaphoneLine className="w-5 h-5 mr-3" />,
+    // },
+    {
+      name: "Upgrade Plan",
+      section: "upgrade_plan",
+      icon: <RiVipCrownFill className="w-5 h-5 mr-3" />,
+    },
+    {
+      name: "Inbox Automation",
+      section: "inbox_automation",
+      icon: <FiInbox className="w-5 h-5 mr-3" />,
+    },
+
+    {
+      name: "Whatsapp Automation",
+      section: "whatsapp_automation",
+      icon: <FaWhatsapp className="w-5 h-5 mr-3" />,
+    },
+    {
+      name: "Instagram Post Automation",
+      section: "instagram_post_automation",
+      icon: <FaInstagram className="w-5 h-5 mr-3" />,
+    },
+    {
+      name: "Instagram Inbox Automation",
+      section: "instagram_inbox_automation",
+      icon: <FaInstagram className="w-5 h-5 mr-3" />,
+    },
+  ];
+
+  //--------------------- Navbar Items Ends -------------
 
   return (
     <div

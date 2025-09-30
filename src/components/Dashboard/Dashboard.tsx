@@ -8,13 +8,16 @@ import AdminDashboardLayout from "@/components/Admin/layouts/AdminDashboardLayou
 import PagesManagement from "@/components/Admin/sections/PagesManagement";
 import CommentManagement from "@/components/Admin/sections/CommentManagement";
 import NegativeCommentDetection from "../Admin/sections/NegativeCommentDetection";
-import InboxAutomation from "../Admin/sections/InboxAutomation";
 import AISettings from "../Admin/sections/AISettings";
 import ActivityLogs from "../Admin/sections/ActivityLogs";
 import AnalyticsComingSoon from "../Admin/sections/AnalyticsComingSoon";
 import PricingSection from "../Admin/sections/PricingSection";
 import AccountManagement from "../Admin/sections/AccountManagement";
 import HelpAndSupport from "../Admin/sections/HelpAndSupport";
+import InboxAutomation from "../Messenger/InboxAutomation";
+import WhatsappAutomation from "../Whatsapp/WhatsAppAutomation";
+import InstagramPostAutomation from "../Instagram/InstagramPostAutomation";
+import InstagramInboxAutomation from "../Instagram/InstagramInboxAutomation";
 
 const DashboardMain: React.FC = () => {
   const searchParams = useSearchParams();
@@ -28,6 +31,8 @@ const DashboardMain: React.FC = () => {
   const [userName, setUserName] = useState("");
   const [userEmail, setUserEmail] = useState("");
   const [loginExpired, setLoginExpired] = useState(false);
+  const isDev =
+    typeof window !== "undefined" && localStorage.getItem("isDev") === "true";
   useEffect(() => {
     const tokentest = localStorage.getItem("fb_user_token");
     if (tokentest) {
@@ -281,14 +286,22 @@ const DashboardMain: React.FC = () => {
         return <PricingSection />;
       case "negativeCommentDetection":
         return <NegativeCommentDetection />;
-      case "inboxAutomation":
-        return <InboxAutomation />;
+      // case "inboxAutomation":
+      //   return <InboxAutomation />;
       case "aiSettings":
         return <AISettings />;
       case "activityLogs":
         return <ActivityLogs />;
       case "analyticsComingSoon":
         return <AnalyticsComingSoon />;
+      case "inbox_automation":
+        return isDev ? <InboxAutomation /> : <DashboardOverview />;
+      case "whatsapp_automation":
+        return isDev ? <WhatsappAutomation /> : <DashboardOverview />;
+      case "instagram_post_automation":
+        return isDev ? <InstagramPostAutomation /> : <DashboardOverview />;
+      case "instagram_inbox_automation":
+        return isDev ? <InstagramInboxAutomation /> : <DashboardOverview />;
 
       default:
         return <DashboardOverview />; // Fallback
