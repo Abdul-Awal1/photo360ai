@@ -16,9 +16,17 @@ import {
   FiInbox,
 } from "react-icons/fi";
 import {
+  RiArticleLine,
+  RiBankCardLine,
   RiCustomerService2Line,
+  RiDashboardLine,
+  RiFileListLine,
+  RiGiftLine,
+  RiPagesLine,
+  RiPhoneLine,
   RiReplyLine,
   RiUserSettingsLine,
+  RiVipCrownFill,
 } from "react-icons/ri";
 import { FaInstagram, FaWhatsapp } from "react-icons/fa";
 
@@ -50,12 +58,125 @@ const AdminDashboardLayout: React.FC<AdminDashboardLayoutProps> = ({
 }) => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
+  const [isDev, setIsDev] = useState(false);
 
-  const navItems: NavItem[] = [
+  useEffect(() => {
+    const devMode = localStorage.getItem("isDev") === "true";
+    setIsDev(devMode);
+
+    const email = localStorage.getItem("email") || "";
+    const name = localStorage.getItem("name") || "";
+    if (!userName) {
+      setUserName(name);
+    }
+    if (!userEmail) {
+      setUserEmail(email);
+    }
+  }, []);
+  // const navItems: NavItem[] = [
+  //   {
+  //     name: "Dashboard",
+  //     section: "dashboardOverview",
+  //     icon: <FiHome className="w-5 h-5 mr-3" />,
+  //   },
+  //   {
+  //     name: "Pages",
+  //     section: "pagesManagement",
+  //     icon: <FiFileText className="w-5 h-5 mr-3" />,
+  //   },
+  //   {
+  //     name: "Account Settings",
+  //     section: "account-management",
+  //     icon: <FiUser className="w-5 h-5 mr-3" />,
+  //   },
+  //   {
+  //     name: "Inbox Automation",
+  //     section: "inbox_automation",
+  //     icon: <FiInbox className="w-5 h-5 mr-3" />,
+  //   },
+
+  //   {
+  //     name: "Whatsapp Automation",
+  //     section: "whatsapp_automation",
+  //     icon: <FaWhatsapp className="w-5 h-5 mr-3" />,
+  //   },
+  //   {
+  //     name: "Instagram Post Automation",
+  //     section: "instagram_post_automation",
+  //     icon: <FaInstagram className="w-5 h-5 mr-3" />,
+  //   },
+  //   {
+  //     name: "Instagram Inbox Automation",
+  //     section: "instagram_inbox_automation",
+  //     icon: <FaInstagram className="w-5 h-5 mr-3" />,
+  //   },
+  //   {
+  //     name: "Help & Support",
+  //     section: "help",
+  //     icon: <RiCustomerService2Line className="w-5 h-5 mr-3" />,
+  //   },
+
+  //   // {
+  //   //   name: "Upgrade your plan",
+  //   //   section: "upgradeYourPlan",
+  //   //   icon: <FiMessageSquare className="w-5 h-5 mr-3" />,
+  //   // },
+  //   // {
+  //   //   name: "Negative Comment Detection (Coming Soon)",
+  //   //   section: "negativeCommentDetection",
+  //   //   icon: <FiAlertTriangle className="w-5 h-5 mr-3" />,
+  //   // },
+  //   // {
+  //   //   name: "Inbox Automation (Coming Soon)",
+  //   //   section: "inboxAutomation",
+  //   //   icon: <FiMessageSquare className="w-5 h-5 mr-3" />,
+  //   // },
+  //   // {
+  //   //   name: "AI Settings (Coming Soon)",
+  //   //   section: "aiSettings",
+  //   //   icon: <FiSettings className="w-5 h-5 mr-3" />,
+  //   // },
+  //   // {
+  //   //   name: "Activity Logs (Coming Soon)",
+  //   //   section: "activityLogs",
+  //   //   icon: <FiActivity className="w-5 h-5 mr-3" />,
+  //   // },
+  //   // {
+  //   //   name: "Analytics (Coming Soon)",
+  //   //   section: "analyticsComingSoon",
+  //   //   icon: <FiPieChart className="w-5 h-5 mr-3" />,
+  //   // },
+  // ];
+  const baseNavItems = [
     {
-      name: "Dashboard",
+      name: "Overview",
       section: "dashboardOverview",
       icon: <FiHome className="w-5 h-5 mr-3" />,
+    },
+    {
+      name: "Packages",
+      section: "packages",
+      icon: <FiFileText className="w-5 h-5 mr-3" />,
+    },
+    {
+      name: "User Management",
+      section: "users",
+      icon: <RiUserSettingsLine className="w-5 h-5 mr-3" />,
+    },
+    {
+      name: "Blog",
+      section: "blog",
+      icon: <RiArticleLine className="w-5 h-5 mr-3" />,
+    },
+    {
+      name: "Contact Us",
+      section: "contactus",
+      icon: <RiPhoneLine className="w-5 h-5 mr-3" />,
+    },
+    {
+      name: "Promotion",
+      section: "promotion",
+      icon: <RiGiftLine className="w-5 h-5 mr-3" />,
     },
     {
       name: "Pages",
@@ -63,16 +184,23 @@ const AdminDashboardLayout: React.FC<AdminDashboardLayoutProps> = ({
       icon: <FiFileText className="w-5 h-5 mr-3" />,
     },
     {
-      name: "Account Settings",
-      section: "account-management",
-      icon: <FiUser className="w-5 h-5 mr-3" />,
+      name: "Posts",
+      section: "posts",
+      icon: <RiFileListLine className="w-5 h-5 mr-3" />,
     },
+    {
+      name: "Upgrade Plan",
+      section: "upgradeYourPlan",
+      icon: <RiVipCrownFill className="w-5 h-5 mr-3" />,
+    },
+  ];
+
+  const devNavItems = [
     {
       name: "Inbox Automation",
       section: "inbox_automation",
       icon: <FiInbox className="w-5 h-5 mr-3" />,
     },
-
     {
       name: "Whatsapp Automation",
       section: "whatsapp_automation",
@@ -88,44 +216,12 @@ const AdminDashboardLayout: React.FC<AdminDashboardLayoutProps> = ({
       section: "instagram_inbox_automation",
       icon: <FaInstagram className="w-5 h-5 mr-3" />,
     },
-    {
-      name: "Help & Support",
-      section: "help",
-      icon: <RiCustomerService2Line className="w-5 h-5 mr-3" />,
-    },
-
-    // {
-    //   name: "Upgrade your plan",
-    //   section: "upgradeYourPlan",
-    //   icon: <FiMessageSquare className="w-5 h-5 mr-3" />,
-    // },
-    // {
-    //   name: "Negative Comment Detection (Coming Soon)",
-    //   section: "negativeCommentDetection",
-    //   icon: <FiAlertTriangle className="w-5 h-5 mr-3" />,
-    // },
-    // {
-    //   name: "Inbox Automation (Coming Soon)",
-    //   section: "inboxAutomation",
-    //   icon: <FiMessageSquare className="w-5 h-5 mr-3" />,
-    // },
-    // {
-    //   name: "AI Settings (Coming Soon)",
-    //   section: "aiSettings",
-    //   icon: <FiSettings className="w-5 h-5 mr-3" />,
-    // },
-    // {
-    //   name: "Activity Logs (Coming Soon)",
-    //   section: "activityLogs",
-    //   icon: <FiActivity className="w-5 h-5 mr-3" />,
-    // },
-    // {
-    //   name: "Analytics (Coming Soon)",
-    //   section: "analyticsComingSoon",
-    //   icon: <FiPieChart className="w-5 h-5 mr-3" />,
-    // },
   ];
 
+  const navItems = [
+    ...baseNavItems,
+    ...(isDev ? devNavItems : []), // Only include devNavItems in dev mode
+  ];
   const handleLogout = () => {
     setIsLoading(true);
     fetch(`${process.env.NEXT_PUBLIC_BACKEND_SERVER}/api/v1/users/logout`, {
@@ -153,17 +249,6 @@ const AdminDashboardLayout: React.FC<AdminDashboardLayoutProps> = ({
         setIsLoading(false);
       });
   };
-
-  useEffect(() => {
-    const email = localStorage.getItem("email") || "";
-    const name = localStorage.getItem("name") || "";
-    if (!userName) {
-      setUserName(name);
-    }
-    if (!userEmail) {
-      setUserEmail(email);
-    }
-  }, []);
 
   const [showNotifications, setShowNotifications] = useState(false);
   const [showMessages, setShowMessages] = useState(false);
