@@ -79,7 +79,7 @@ const InboxAutomation: React.FC = () => {
         const res = await fetch(
           process.env.NEXT_PUBLIC_BACKEND_SERVER + "/api/v1/fb/pages",
           {
-            method: "GET",
+            method: "POST",
             headers: { "Content-Type": "application/json" },
             credentials: "include",
           }
