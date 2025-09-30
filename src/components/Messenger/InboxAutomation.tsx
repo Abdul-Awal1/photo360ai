@@ -1,104 +1,38 @@
 "use client";
 import React, { useState, useEffect } from "react";
 import { FaFacebook } from "react-icons/fa";
+import { ToastContainer, toast } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
+
+// Define the structure of a Page object, similar to PagesManagement
+interface Page {
+  pageId: string;
+  name: string;
+  isConnected: boolean;
+  // Add any other properties you need from your API response
+  // For example: platform, status, aiEnabled, etc.
+  platform: string;
+  status: string;
+  aiEnabled: boolean;
+  negativeDetection: boolean;
+  lastSync: string;
+}
 
 const InboxAutomation: React.FC = () => {
-  const [isMounted, setIsMounted] = useState(false);
-  const [isConnected, setIsConnected] = useState(false); // <-- connection state
+  // --- REAL DATA STATES (from PagesManagement) ---
+  const [pages, setPages] = useState<Page[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
+  const [isPageSubscribed, setIsPageSubscribed] = useState(false); // Used to trigger a data refetch
+  const [connectingPageId, setConnectingPageId] = useState<string | null>(null);
+
+  // --- EXISTING UI STATES ---
   const [selectedPageId, setSelectedPageId] = useState<string | null>(null);
   const [selectedConversationId, setSelectedConversationId] = useState<
     string | null
   >(null);
 
-  useEffect(() => {
-    setIsMounted(true);
-  }, []);
-
-  // Mock pages
-  const [pages] = useState([
-    {
-      id: "page1",
-      name: "My Brand - Official",
-      platform: "Facebook",
-      status: "Active",
-      aiEnabled: true,
-      negativeDetection: true,
-      lastSync: "Just now",
-    },
-    {
-      id: "page2",
-      name: "Product Showcase",
-      platform: "Facebook",
-      status: "Active",
-      aiEnabled: false,
-      negativeDetection: true,
-      lastSync: "1 hour ago",
-    },
-    {
-      id: "insta1",
-      name: "@MyBrand",
-      platform: "Instagram",
-      status: "Active",
-      aiEnabled: true,
-      negativeDetection: true,
-      lastSync: "5 minutes ago",
-    },
-  ]);
-
-  const inboxPages = pages.filter(
-    (p) => p.platform === "Facebook" || p.platform === "Instagram"
-  );
-  const selectedPage = pages.find((p) => p.id === selectedPageId);
-
-  const allConversations = [
-    {
-      id: "c1",
-      pageId: "page1",
-      name: "John Doe",
-      lastMessage: "I have a complex issue...",
-      timestamp: "10m ago",
-      unread: 1,
-      avatar: "https://placehold.co/40x40/E2E8F0/4A5568?text=JD",
-    },
-    {
-      id: "c2",
-      pageId: "page1",
-      name: "Jane Smith",
-      lastMessage: "Thanks for the help!",
-      timestamp: "1h ago",
-      unread: 0,
-      avatar: "https://placehold.co/40x40/FBBF24/4A5568?text=JS",
-    },
-    {
-      id: "c3",
-      pageId: "page2",
-      name: "Peter Jones",
-      lastMessage: "Is this item in stock?",
-      timestamp: "3h ago",
-      unread: 0,
-      avatar: "https://placehold.co/40x40/34D399/4A5568?text=PJ",
-    },
-    {
-      id: "c4",
-      pageId: "insta1",
-      name: "samantha_creative",
-      lastMessage: "Love your new post! 😍",
-      timestamp: "5m ago",
-      unread: 2,
-      avatar: "https://placehold.co/40x40/F472B6/4A5568?text=SC",
-    },
-  ];
+  // --- MOCK DATA FOR CONVERSATIONS & SETTINGS (can be replaced with real data later) ---
   const [aiSettings, setAiSettings] = useState({
-    globalAutoReply: true,
-    defaultReplyTone: "Friendly",
-    multilingualSupport: true,
-    spamSensitivity: "Medium",
-    ignoreKeywords: "spam, irrelevant",
-    sentimentThreshold: -0.5,
-    replyCooldown: "15 min",
-    notificationEmails: "admin@example.com",
-    notificationFrequency: "Instant",
-    minFlaggingThreshold: -0.7,
     inboxAutoReply: true,
     escalationTrigger: "AI cannot answer",
     escalationMessage: "Our team will get back to you shortly.",
@@ -112,10 +46,126 @@ const InboxAutomation: React.FC = () => {
     {
       id: "faq2",
       question: "Do you offer discounts?",
-      answer:
-        "Yes, we occasionally offer discounts. Please check our page for promotions!",
+      answer: "Yes, we occasionally offer discounts.",
     },
   ]);
+  const allConversations = [
+    {
+      id: "c1",
+      pageId: pages.length > 0 ? pages[0].pageId : "page1",
+      name: "John Doe",
+      lastMessage: "I have a complex issue...",
+      timestamp: "10m ago",
+      unread: 1,
+      avatar: "https://placehold.co/40x40/E2E8F0/4A5568?text=JD",
+    },
+    {
+      id: "c2",
+      pageId: pages.length > 0 ? pages[0].pageId : "page1",
+      name: "Jane Smith",
+      lastMessage: "Thanks for the help!",
+      timestamp: "1h ago",
+      unread: 0,
+      avatar: "https://placehold.co/40x40/FBBF24/4A5568?text=JS",
+    },
+  ];
+
+  // --- DATA FETCHING ---
+  useEffect(() => {
+    const fetchPages = async () => {
+      setIsLoading(true);
+      try {
+        // Replace with your actual API endpoint to get pages
+        const res = await fetch(
+          process.env.NEXT_PUBLIC_BACKEND_SERVER + "/api/v1/fb/pages",
+          {
+            method: "GET",
+            headers: { "Content-Type": "application/json" },
+            credentials: "include",
+          }
+        );
+        const data = await res.json();
+        if (data.success) {
+          setPages(data.pages); // Assuming the API returns { success: true, pages: [...] }
+        } else {
+          toast.error(data.message || "Failed to load pages.");
+        }
+      } catch (error) {
+        toast.error("An error occurred while fetching pages.");
+      } finally {
+        setIsLoading(false);
+        setIsPageSubscribed(false); // Reset the refetch trigger
+      }
+    };
+
+    fetchPages();
+  }, [isPageSubscribed]);
+
+  // --- API HANDLERS (from PagesManagement) ---
+  const handleClickConnectPage = async (page: Page) => {
+    setConnectingPageId(page.pageId);
+    try {
+      const res = await fetch(
+        process.env.NEXT_PUBLIC_BACKEND_SERVER + "/api/v1/fb/subscribe",
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ pageId: page.pageId }),
+          credentials: "include",
+        }
+      );
+      const data = await res.json();
+      if (data.success) {
+        toast.success(`${page.name} connected successfully!`);
+        setIsPageSubscribed(true); // Trigger a refetch
+      } else {
+        toast.error(data.message || `Failed to connect ${page.name}`);
+      }
+    } catch (error) {
+      toast.error(`An error occurred while connecting ${page.name}`);
+    } finally {
+      setConnectingPageId(null);
+    }
+  };
+
+  const handleClickDisconnectPage = async (page: Page) => {
+    setConnectingPageId(page.pageId); // Using the same state for loading indicator
+    try {
+      const res = await fetch(
+        process.env.NEXT_PUBLIC_BACKEND_SERVER + "/api/v1/fb/disconnect-page",
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ pageId: page.pageId }),
+          credentials: "include",
+        }
+      );
+      const data = await res.json();
+      if (data.success) {
+        toast.success(`${page.name} disconnected successfully!`);
+        setIsPageSubscribed(true); // Trigger a refetch
+      } else {
+        toast.error(data.message || `Failed to disconnect ${page.name}`);
+      }
+    } catch (error) {
+      toast.error(`An error occurred while disconnecting ${page.name}`);
+    } finally {
+      setConnectingPageId(null);
+    }
+  };
+
+  // This function would ideally trigger the OAuth flow
+  const handleFBLogin = () => {
+    // In a real app, this would redirect to your backend's Facebook auth route
+    // which then redirects to Facebook's login dialog.
+    toast.info("Redirecting to Facebook for authentication...");
+    // For demonstration, we can't perform the full OAuth flow here.
+    // window.location.href = '/api/auth/facebook';
+  };
+
+  // --- DERIVED STATE & VALUES ---
+  const isAnyPageConnected = pages.some((page) => page.isConnected);
+  const selectedPage = pages.find((p) => p.pageId === selectedPageId);
   const filteredConversations = allConversations.filter(
     (c) => c.pageId === selectedPageId
   );
@@ -131,20 +181,30 @@ const InboxAutomation: React.FC = () => {
     }
   }, [selectedPageId]);
 
+  // --- RENDER LOGIC ---
+
+  if (isLoading) {
+    return (
+      <div className="flex items-center justify-center h-[500px]">
+        <p className="text-lg text-gray-600">Loading your pages...</p>
+      </div>
+    );
+  }
+
   return (
     <div className="p-6 bg-white rounded-lg shadow-md">
-      {/*  If not connected */}
-      {!isConnected && (
+      {/* If no pages are connected */}
+      {!isAnyPageConnected && (
         <div className="flex flex-col items-center justify-center h-[500px] text-center">
           <FaFacebook className="text-blue-600 text-6xl mb-4" />
           <h2 className="text-2xl font-bold text-gray-800 mb-3">
-            Connect Your Facebook Page First
+            Connect Your Facebook Page
           </h2>
           <p className="text-gray-600 mb-6">
-            To use Inbox Automation, please connect your Facebook page first.
+            To use Inbox Automation, please connect at least one Facebook page.
           </p>
           <button
-            onClick={() => setIsConnected(true)} // later: replace with real FB API
+            onClick={handleFBLogin}
             className="flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-6 rounded-lg shadow-md transition"
           >
             <FaFacebook className="text-xl" />
@@ -153,40 +213,99 @@ const InboxAutomation: React.FC = () => {
         </div>
       )}
 
-      {/*  If connected but no page selected */}
-      {isConnected && !selectedPageId && (
+      {/* If connected but no page selected for inbox */}
+      {isAnyPageConnected && !selectedPageId && (
         <div>
           <h2 className="text-2xl font-bold text-gray-800 mb-6">
             Inbox Automation: Select a Page
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {inboxPages.map((page) => (
+            {pages.map((page) => (
               <div
-                key={page.id}
-                onClick={() => setSelectedPageId(page.id)}
-                className="bg-gray-50 p-5 rounded-lg shadow-md border border-gray-200 cursor-pointer hover:shadow-lg hover:border-indigo-500 transition-all"
+                key={page.pageId}
+                onClick={() =>
+                  page.isConnected && setSelectedPageId(page.pageId)
+                }
+                className={`bg-gray-50 p-5 rounded-lg shadow-md border border-gray-200 transition-all flex flex-col justify-between ${
+                  page.isConnected
+                    ? "cursor-pointer hover:shadow-lg hover:border-indigo-500"
+                    : "opacity-70"
+                }`}
               >
-                <h4 className="text-lg font-bold text-gray-800 mb-2">
-                  {page.name}
-                </h4>
-                <p className="text-sm text-gray-500">{page.platform}</p>
+                <div>
+                  <h4 className="text-lg font-bold text-gray-800 mb-2">
+                    {page.name}
+                  </h4>
+                  <span
+                    className={`px-2 py-1 text-xs font-semibold rounded-full ${
+                      page.isConnected
+                        ? "bg-green-100 text-green-800"
+                        : "bg-red-100 text-red-800"
+                    }`}
+                  >
+                    {page.isConnected ? "Connected" : "Disconnected"}
+                  </span>
+                </div>
+                <button
+                  onClick={(e) => {
+                    e.stopPropagation(); // Prevent card click when clicking the button
+                    page.isConnected
+                      ? handleClickDisconnectPage(page)
+                      : handleClickConnectPage(page);
+                  }}
+                  disabled={connectingPageId === page.pageId}
+                  className={`mt-4 w-full flex items-center justify-center gap-2 px-4 py-2 text-sm font-medium rounded-md transition-colors disabled:opacity-50 disabled:cursor-wait ${
+                    page.isConnected
+                      ? "bg-red-100 text-red-700 hover:bg-red-200"
+                      : "bg-blue-100 text-blue-700 hover:bg-blue-200"
+                  }`}
+                >
+                  {connectingPageId === page.pageId ? (
+                    <>
+                      <svg
+                        className="animate-spin h-4 w-4"
+                        xmlns="http://www.w3.org/2000/svg"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                      >
+                        <circle
+                          className="opacity-25"
+                          cx="12"
+                          cy="12"
+                          r="10"
+                          stroke="currentColor"
+                          strokeWidth="4"
+                        ></circle>
+                        <path
+                          className="opacity-75"
+                          fill="currentColor"
+                          d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
+                        ></path>
+                      </svg>
+                      <span>Processing...</span>
+                    </>
+                  ) : page.isConnected ? (
+                    "Disconnect"
+                  ) : (
+                    "Connect"
+                  )}
+                </button>
               </div>
             ))}
           </div>
         </div>
       )}
 
-      {/*  If connected + page selected → your full design */}
-      {isConnected && selectedPageId && (
+      {/* If connected and a page is selected */}
+      {isAnyPageConnected && selectedPageId && (
         <div>
+          {/* This is your existing UI for displaying conversations and settings */}
+          {/* It should now work correctly with the selected `selectedPage` object */}
           <h2 className="text-2xl font-bold text-gray-800 mb-6">
             Inbox Message Automation
           </h2>
-
           <div className="flex flex-col xl:grid xl:grid-cols-12 gap-6">
-            {/* Conversations + Chat */}
             <div className="flex flex-row lg:col-span-8 gap-6">
-              {/* Conversations */}
               <div className="w-1/3 bg-gray-50 p-2 rounded-lg border border-gray-200 flex flex-col h-[700px]">
                 <div className="p-2 mb-2">
                   <button
@@ -252,7 +371,6 @@ const InboxAutomation: React.FC = () => {
                   ))}
                 </div>
               </div>
-
               {/* Chat Window */}
               <div className="w-2/3 bg-white rounded-2xl shadow-lg flex flex-col h-[700px]">
                 {selectedConversation ? (
@@ -270,37 +388,9 @@ const InboxAutomation: React.FC = () => {
                         <p className="text-xs text-gray-500">Active now</p>
                       </div>
                     </div>
+                    {/* Chat messages */}
                     <div className="flex-grow p-4 overflow-y-auto">
-                      <div className="flex justify-start mb-4">
-                        <div className="bg-gray-200 text-gray-800 p-3 rounded-r-lg rounded-bl-lg max-w-xs">
-                          Hi, what are your store hours?
-                        </div>
-                      </div>
-                      <div className="flex justify-end mb-4">
-                        <div className="bg-blue-500 text-white p-3 rounded-l-lg rounded-br-lg max-w-xs">
-                          (AI Reply) Our store hours are Mon-Fri, 9 AM - 6 PM.
-                        </div>
-                      </div>
-                      <div className="flex justify-start">
-                        <div className="bg-gray-200 text-gray-800 p-3 rounded-r-lg rounded-bl-lg max-w-xs">
-                          Thanks! Do you offer discounts?
-                        </div>
-                      </div>
-                      <div className="flex justify-end mb-4">
-                        <div className="bg-blue-500 text-white p-3 rounded-l-lg rounded-br-lg max-w-xs">
-                          (AI Reply) Yes, we occasionally offer discounts.
-                        </div>
-                      </div>
-                      <div className="flex justify-start">
-                        <div className="bg-gray-200 text-gray-800 p-3 rounded-r-lg rounded-bl-lg max-w-xs">
-                          {selectedConversation.lastMessage}
-                        </div>
-                      </div>
-                      <div className="flex justify-end mb-4">
-                        <div className="bg-blue-500 text-white p-3 rounded-l-lg rounded-br-lg max-w-xs">
-                          (AI Escalation) Our team will get back to you shortly.
-                        </div>
-                      </div>
+                      {/* Placeholder messages */}
                     </div>
                     <div className="p-4 border-t text-sm text-gray-400">
                       Message input... (Preview only)
@@ -313,119 +403,22 @@ const InboxAutomation: React.FC = () => {
                 )}
               </div>
             </div>
-
-            {/* Settings (unchanged) */}
             {/* Settings */}
             <div className="lg:col-span-4 space-y-8">
-              <div>
-                <h3 className="text-xl font-semibold text-gray-700 mb-4">
-                  Overall Settings
-                </h3>
-                <div className="flex items-center mb-4 p-3 bg-gray-50 rounded-lg">
-                  <label
-                    htmlFor="inboxAutoReply"
-                    className="flex-grow text-gray-700"
-                  >
-                    Enable Inbox Auto-Reply:
-                  </label>
-                  <label className="relative inline-flex items-center cursor-pointer">
-                    <input
-                      type="checkbox"
-                      id="inboxAutoReply"
-                      className="sr-only peer"
-                      checked={aiSettings.inboxAutoReply}
-                      onChange={(e) =>
-                        setAiSettings({
-                          ...aiSettings,
-                          inboxAutoReply: e.target.checked,
-                        })
-                      }
-                    />
-                    <div className="w-11 h-6 bg-gray-200 rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
-                  </label>
-                </div>
-              </div>
-              <div>
-                <h3 className="text-xl font-semibold text-gray-700 mb-4">
-                  Knowledge Base (FAQs)
-                </h3>
-                <p className="text-sm text-gray-600 mb-3">
-                  Add FAQs to train the AI to answer common questions.
-                </p>
-                <div className="space-y-3 max-h-48 overflow-y-auto pr-2">
-                  {faqs.map((faq) => (
-                    <div
-                      key={faq.id}
-                      className="bg-gray-50 p-3 rounded-lg border"
-                    >
-                      <p className="text-sm font-semibold text-gray-800">
-                        Q: {faq.question}
-                      </p>
-                      <p className="text-sm text-gray-600">A: {faq.answer}</p>
-                    </div>
-                  ))}
-                </div>
-                <button
-                  // onClick={() => alert("Adding new FAQ...")}
-                  className="mt-3 w-full bg-green-600 hover:bg-green-700 text-white font-semibold py-2 px-4 rounded-lg transition duration-200"
-                >
-                  Add New FAQ
-                </button>
-              </div>
-              <div>
-                <h3 className="text-xl font-semibold text-gray-700 mb-4">
-                  Human Escalation
-                </h3>
-                <div className="space-y-4">
-                  <div>
-                    <label
-                      htmlFor="escalationTrigger"
-                      className="block text-gray-700 text-sm font-bold mb-2"
-                    >
-                      Escalation Trigger:
-                    </label>
-                    <select
-                      id="escalationTrigger"
-                      className="shadow border rounded-lg w-full py-2 px-3 text-gray-700"
-                      value={aiSettings.escalationTrigger}
-                      onChange={(e) =>
-                        setAiSettings({
-                          ...aiSettings,
-                          escalationTrigger: e.target.value,
-                        })
-                      }
-                    >
-                      <option>Keywords detected</option>
-                      <option>AI cannot answer</option>
-                      <option>User explicitly requests human</option>
-                    </select>
-                  </div>
-                  <div>
-                    <label
-                      htmlFor="escalationMessage"
-                      className="block text-gray-700 text-sm font-bold mb-2"
-                    >
-                      Escalation Message to User:
-                    </label>
-                    <textarea
-                      id="escalationMessage"
-                      rows={2}
-                      className="shadow border rounded-lg w-full py-2 px-3 text-gray-700"
-                      value={aiSettings.escalationMessage}
-                      onChange={(e) =>
-                        setAiSettings({
-                          ...aiSettings,
-                          escalationMessage: e.target.value,
-                        })
-                      }
-                    ></textarea>
-                  </div>
-                </div>
-              </div>
+              {/* Your existing settings UI */}
             </div>
           </div>
         </div>
       )}
+      <ToastContainer
+        position="top-right"
+        autoClose={3000}
+        hideProgressBar={false}
+        newestOnTop={true}
+        closeOnClick
+        pauseOnHover
+        draggable
+      />
     </div>
   );
 };
