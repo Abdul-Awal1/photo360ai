@@ -331,7 +331,7 @@ const InstagramInboxAutomation: React.FC = () => {
                   ))}
                 </div>
                 <button
-                  onClick={() => alert("Adding new FAQ...")}
+                  // onClick={() => alert("Adding new FAQ...")}
                   className="mt-3 w-full bg-green-600 hover:bg-green-700 text-white font-semibold py-2 px-4 rounded-lg transition duration-200"
                 >
                   Add New FAQ
