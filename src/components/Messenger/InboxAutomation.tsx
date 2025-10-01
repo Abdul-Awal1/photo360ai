@@ -22,7 +22,8 @@ const InboxAutomation: React.FC<InboxAutomationProps> = ({ pages }) => {
   const [isLoading, setIsLoading] = useState(true);
   const [isPageSubscribed, setIsPageSubscribed] = useState(false); // Used to trigger a data refetch
   const [connectingPageId, setConnectingPageId] = useState<string | null>(null);
-
+  const [conversations, setConversations] = useState<any[]>([]);
+  const [loadingConversations, setLoadingConversations] = useState(false);
   // --- EXISTING UI STATES ---
   const [selectedPageId, setSelectedPageId] = useState<string | null>(null);
   const [selectedConversationId, setSelectedConversationId] = useState<
@@ -67,7 +68,34 @@ const InboxAutomation: React.FC<InboxAutomationProps> = ({ pages }) => {
       avatar: "https://placehold.co/40x40/FBBF24/4A5568?text=JS",
     },
   ];
+  useEffect(() => {
+    const fetchConversations = async () => {
+      if (!selectedPageId) return;
+      setLoadingConversations(true);
+      try {
+        const res = await fetch(
+          process.env.NEXT_PUBLIC_BACKEND_SERVER +
+            `/api/v1/messenger/conversations?pageId=${selectedPageId}`,
+          {
+            method: "GET",
+            credentials: "include",
+          }
+        );
+        const data = await res.json();
+        if (data.status === 200) {
+          setConversations(data.conversations);
+        } else {
+          toast.error(data.message || "Failed to load conversations.");
+        }
+      } catch (err) {
+        toast.error("Error fetching conversations.");
+      } finally {
+        setLoadingConversations(false);
+      }
+    };
 
+    fetchConversations();
+  }, [selectedPageId]);
   // --- DATA FETCHING ---
   useEffect(() => {
     // fetchPages();
@@ -163,11 +191,11 @@ const InboxAutomation: React.FC<InboxAutomationProps> = ({ pages }) => {
   // --- DERIVED STATE & VALUES ---
   const isAnyPageConnected = pages.some((page) => page.isConnected);
   const selectedPage = pages.find((p) => p.pageId === selectedPageId);
-  const filteredConversations = allConversations.filter(
-    (c) => c.pageId === selectedPageId
+  const filteredConversations = conversations.filter(
+    (c) => c.pageId === selectedPageId // ✅ already matches backend filter
   );
-  const selectedConversation = allConversations.find(
-    (c) => c.id === selectedConversationId
+  const selectedConversation = conversations.find(
+    (c) => c.senderId === selectedConversationId
   );
 
   useEffect(() => {
@@ -202,7 +230,8 @@ const InboxAutomation: React.FC<InboxAutomationProps> = ({ pages }) => {
           </p>
           <button
             onClick={handleFBLogin}
-            className="flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-6 rounded-lg shadow-md transition">
+            className="flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-6 rounded-lg shadow-md transition"
+          >
             <FaFacebook className="text-xl" />
             Connect with Facebook
           </button>
@@ -225,7 +254,8 @@ const InboxAutomation: React.FC<InboxAutomationProps> = ({ pages }) => {
                       page.isConnected
                         ? "cursor-pointer hover:shadow-lg hover:border-indigo-500"
                         : "opacity-70"
-                    }`}>
+                    }`}
+                  >
                     <div>
                       <h4 className="text-lg font-bold text-gray-800 mb-2">
                         {page.name}
@@ -235,7 +265,8 @@ const InboxAutomation: React.FC<InboxAutomationProps> = ({ pages }) => {
                           page.isConnected
                             ? "bg-green-100 text-green-800"
                             : "bg-red-100 text-red-800"
-                        }`}>
+                        }`}
+                      >
                         {page.isConnected ? "Connected" : "Disconnected"}
                       </span>
                     </div>
@@ -251,25 +282,29 @@ const InboxAutomation: React.FC<InboxAutomationProps> = ({ pages }) => {
                         page.isConnected
                           ? "bg-red-100 text-red-700 hover:bg-red-200"
                           : "bg-blue-100 text-blue-700 hover:bg-blue-200"
-                      }`}>
+                      }`}
+                    >
                       {connectingPageId === page.pageId ? (
                         <>
                           <svg
                             className="animate-spin h-4 w-4"
                             xmlns="http://www.w3.org/2000/svg"
                             fill="none"
-                            viewBox="0 0 24 24">
+                            viewBox="0 0 24 24"
+                          >
                             <circle
                               className="opacity-25"
                               cx="12"
                               cy="12"
                               r="10"
                               stroke="currentColor"
-                              strokeWidth="4"></circle>
+                              strokeWidth="4"
+                            ></circle>
                             <path
                               className="opacity-75"
                               fill="currentColor"
-                              d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                              d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
+                            ></path>
                           </svg>
                           <span>Processing...</span>
                         </>
@@ -301,17 +336,20 @@ const InboxAutomation: React.FC<InboxAutomationProps> = ({ pages }) => {
                 <div className="p-2 mb-2">
                   <button
                     onClick={() => setSelectedPageId(null)}
-                    className="flex items-center text-sm text-indigo-600 hover:text-indigo-800 font-semibold mb-3">
+                    className="flex items-center text-sm text-indigo-600 hover:text-indigo-800 font-semibold mb-3"
+                  >
                     <svg
                       className="w-4 h-4 mr-1"
                       fill="none"
                       stroke="currentColor"
-                      viewBox="0 0 24 24">
+                      viewBox="0 0 24 24"
+                    >
                       <path
                         strokeLinecap="round"
                         strokeLinejoin="round"
                         strokeWidth="2"
-                        d="M15 19l-7-7 7-7"></path>
+                        d="M15 19l-7-7 7-7"
+                      ></path>
                     </svg>
                     Back to Pages
                   </button>
@@ -320,42 +358,52 @@ const InboxAutomation: React.FC<InboxAutomationProps> = ({ pages }) => {
                   </h3>
                 </div>
                 <div className="flex-grow overflow-y-auto">
-                  {filteredConversations.map((convo) => (
-                    <div
-                      key={convo.id}
-                      onClick={() => setSelectedConversationId(convo.id)}
-                      className={`p-3 mb-1 rounded-lg cursor-pointer flex items-start space-x-3 ${
-                        selectedConversationId === convo.id
-                          ? "bg-indigo-100"
-                          : "hover:bg-gray-200"
-                      }`}>
-                      <img
-                        src={convo.avatar}
-                        alt={convo.name}
-                        className="w-10 h-10 rounded-full"
-                      />
-                      <div className="flex-grow overflow-hidden">
-                        <div className="flex justify-between items-center">
-                          <p className="font-semibold text-sm truncate">
-                            {convo.name}
-                          </p>
-                          <p className="text-xs text-gray-500">
-                            {convo.timestamp}
-                          </p>
-                        </div>
-                        <div className="flex justify-between items-start">
-                          <p className="text-xs text-gray-600 truncate">
-                            {convo.lastMessage}
-                          </p>
-                          {convo.unread > 0 && (
-                            <span className="bg-indigo-600 text-white text-xs font-bold rounded-full h-5 w-5 flex items-center justify-center">
-                              {convo.unread}
-                            </span>
-                          )}
+                  {loadingConversations ? (
+                    <p className="text-center text-gray-500">
+                      Loading conversations...
+                    </p>
+                  ) : filteredConversations.length > 0 ? (
+                    filteredConversations.map((convo) => (
+                      <div
+                        key={convo.senderId}
+                        onClick={() =>
+                          setSelectedConversationId(convo.senderId)
+                        }
+                        className={`p-3 mb-1 rounded-lg cursor-pointer flex items-start space-x-3 ${
+                          selectedConversationId === convo.senderId
+                            ? "bg-indigo-100"
+                            : "hover:bg-gray-200"
+                        }`}
+                      >
+                        <img
+                          src={convo.avatar}
+                          alt={convo.senderName}
+                          className="w-10 h-10 rounded-full"
+                        />
+                        <div className="flex-grow overflow-hidden">
+                          <div className="flex justify-between items-center">
+                            <p className="font-semibold text-sm truncate">
+                              {convo.senderName}
+                            </p>
+                            <p className="text-xs text-gray-500">
+                              {new Date(
+                                convo.lastMessageTime
+                              ).toLocaleTimeString()}
+                            </p>
+                          </div>
+                          <div className="flex justify-between items-start">
+                            <p className="text-xs text-gray-600 truncate">
+                              {convo.lastMessage}
+                            </p>
+                          </div>
                         </div>
                       </div>
-                    </div>
-                  ))}
+                    ))
+                  ) : (
+                    <p className="text-center text-gray-400">
+                      No conversations yet
+                    </p>
+                  )}
                 </div>
               </div>
               {/* Chat Window */}
@@ -420,7 +468,8 @@ const InboxAutomation: React.FC<InboxAutomationProps> = ({ pages }) => {
                 <div className="flex items-center mb-4 p-3 bg-gray-50 rounded-lg">
                   <label
                     htmlFor="inboxAutoReply"
-                    className="flex-grow text-gray-700">
+                    className="flex-grow text-gray-700"
+                  >
                     Enable Inbox Auto-Reply:
                   </label>
                   <label className="relative inline-flex items-center cursor-pointer">
@@ -451,7 +500,8 @@ const InboxAutomation: React.FC<InboxAutomationProps> = ({ pages }) => {
                   {faqs.map((faq) => (
                     <div
                       key={faq.id}
-                      className="bg-gray-50 p-3 rounded-lg border">
+                      className="bg-gray-50 p-3 rounded-lg border"
+                    >
                       <p className="text-sm font-semibold text-gray-800">
                         Q: {faq.question}
                       </p>
@@ -461,7 +511,8 @@ const InboxAutomation: React.FC<InboxAutomationProps> = ({ pages }) => {
                 </div>
                 <button
                   // onClick={() => alert("Adding new FAQ...")}
-                  className="mt-3 w-full bg-green-600 hover:bg-green-700 text-white font-semibold py-2 px-4 rounded-lg transition duration-200">
+                  className="mt-3 w-full bg-green-600 hover:bg-green-700 text-white font-semibold py-2 px-4 rounded-lg transition duration-200"
+                >
                   Add New FAQ
                 </button>
               </div>
@@ -473,7 +524,8 @@ const InboxAutomation: React.FC<InboxAutomationProps> = ({ pages }) => {
                   <div>
                     <label
                       htmlFor="escalationTrigger"
-                      className="block text-gray-700 text-sm font-bold mb-2">
+                      className="block text-gray-700 text-sm font-bold mb-2"
+                    >
                       Escalation Trigger:
                     </label>
                     <select
@@ -485,7 +537,8 @@ const InboxAutomation: React.FC<InboxAutomationProps> = ({ pages }) => {
                           ...aiSettings,
                           escalationTrigger: e.target.value,
                         })
-                      }>
+                      }
+                    >
                       <option>Keywords detected</option>
                       <option>AI cannot answer</option>
                       <option>User explicitly requests human</option>
@@ -494,7 +547,8 @@ const InboxAutomation: React.FC<InboxAutomationProps> = ({ pages }) => {
                   <div>
                     <label
                       htmlFor="escalationMessage"
-                      className="block text-gray-700 text-sm font-bold mb-2">
+                      className="block text-gray-700 text-sm font-bold mb-2"
+                    >
                       Escalation Message to User:
                     </label>
                     <textarea
@@ -507,7 +561,8 @@ const InboxAutomation: React.FC<InboxAutomationProps> = ({ pages }) => {
                           ...aiSettings,
                           escalationMessage: e.target.value,
                         })
-                      }></textarea>
+                      }
+                    ></textarea>
                   </div>
                 </div>
               </div>

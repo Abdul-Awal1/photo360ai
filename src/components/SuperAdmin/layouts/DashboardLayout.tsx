@@ -130,11 +130,11 @@ const DashboardLayout: React.FC<DashboardLayoutProps> = ({
       section: "upgrade_plan",
       icon: <RiVipCrownFill className="w-5 h-5 mr-3" />,
     },
-    {
-      name: "Inbox Automation",
-      section: "inbox_automation",
-      icon: <FiInbox className="w-5 h-5 mr-3" />,
-    },
+    // {
+    //   name: "Inbox Automation",
+    //   section: "inbox_automation",
+    //   icon: <FiInbox className="w-5 h-5 mr-3" />,
+    // },
 
     {
       name: "Whatsapp Automation",
