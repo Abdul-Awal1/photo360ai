@@ -13,10 +13,12 @@ interface Page {
   photo?: string;
   isOwner?: boolean;
 }
-
-const InboxAutomation: React.FC = () => {
+interface InboxAutomationProps {
+  pages?: Page[];
+}
+const InboxAutomation: React.FC<InboxAutomationProps> = ({ pages }) => {
   // --- REAL DATA STATES (from PagesManagement) ---
-  const [pages, setPages] = useState<Page[]>([]);
+  // const [pages, setPages] = useState<Page[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [isPageSubscribed, setIsPageSubscribed] = useState(false); // Used to trigger a data refetch
   const [connectingPageId, setConnectingPageId] = useState<string | null>(null);
@@ -68,7 +70,7 @@ const InboxAutomation: React.FC = () => {
 
   // --- DATA FETCHING ---
   useEffect(() => {
-    fetchPages();
+    // fetchPages();
   }, []);
   const fetchPages = async () => {
     setIsLoading(true);
@@ -84,7 +86,7 @@ const InboxAutomation: React.FC = () => {
       );
       const data = await res.json();
       if (data.status === 200) {
-        setPages(data.pages); // Assuming the API returns { success: true, pages: [...] }
+        // setPages(data.pages); // Assuming the API returns { success: true, pages: [...] }
       } else {
         toast.error(data.message || "Failed to load pages.");
       }
