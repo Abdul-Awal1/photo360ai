@@ -441,15 +441,25 @@ const InboxAutomation: React.FC<InboxAutomationProps> = ({ pages }) => {
                   <>
                     <>
                       <div className="p-4 border-b flex items-center">
-                        <img
-                          src={avatar}
-                          alt="User"
-                          className="w-10 h-10 rounded-full mr-3"
-                        />
-                        <div>
-                          <p className="font-semibold">{name}</p>
-                          <p className="text-xs text-gray-500">Active now</p>
-                        </div>
+                        {avatar && name ? (
+                          <>
+                            <img
+                              src={avatar}
+                              alt="User"
+                              className="w-10 h-10 rounded-full mr-3"
+                            />
+                            <div>
+                              <p className="font-semibold">{name}</p>
+                              <p className="text-xs text-gray-500">
+                                Active now
+                              </p>
+                            </div>
+                          </>
+                        ) : (
+                          <p className="text-gray-400 italic">
+                            No user selected
+                          </p>
+                        )}
                       </div>
                       <div className="flex-grow p-4 overflow-y-auto">
                         {selectedConversations.map((msg) => {
