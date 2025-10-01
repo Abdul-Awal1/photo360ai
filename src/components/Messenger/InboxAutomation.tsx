@@ -48,26 +48,26 @@ const InboxAutomation: React.FC<InboxAutomationProps> = ({ pages }) => {
       answer: "Yes, we occasionally offer discounts.",
     },
   ]);
-  const allConversations = [
-    {
-      id: "c1",
-      pageId: pages.length > 0 ? pages[0].pageId : "page1",
-      name: "John Doe",
-      lastMessage: "I have a complex issue...",
-      timestamp: "10m ago",
-      unread: 1,
-      avatar: "https://placehold.co/40x40/E2E8F0/4A5568?text=JD",
-    },
-    {
-      id: "c2",
-      pageId: pages.length > 0 ? pages[0].pageId : "page1",
-      name: "Jane Smith",
-      lastMessage: "Thanks for the help!",
-      timestamp: "1h ago",
-      unread: 0,
-      avatar: "https://placehold.co/40x40/FBBF24/4A5568?text=JS",
-    },
-  ];
+  // const allConversations = [
+  //   {
+  //     id: "c1",
+  //     pageId: pages.length > 0 ? pages[0].pageId : "page1",
+  //     name: "John Doe",
+  //     lastMessage: "I have a complex issue...",
+  //     timestamp: "10m ago",
+  //     unread: 1,
+  //     avatar: "https://placehold.co/40x40/E2E8F0/4A5568?text=JD",
+  //   },
+  //   {
+  //     id: "c2",
+  //     pageId: pages.length > 0 ? pages[0].pageId : "page1",
+  //     name: "Jane Smith",
+  //     lastMessage: "Thanks for the help!",
+  //     timestamp: "1h ago",
+  //     unread: 0,
+  //     avatar: "https://placehold.co/40x40/FBBF24/4A5568?text=JS",
+  //   },
+  // ];
   useEffect(() => {
     const fetchConversations = async () => {
       if (!selectedPageId) return;
@@ -189,22 +189,21 @@ const InboxAutomation: React.FC<InboxAutomationProps> = ({ pages }) => {
   };
 
   // --- DERIVED STATE & VALUES ---
-  const isAnyPageConnected = pages.some((page) => page.isConnected);
   const selectedPage = pages.find((p) => p.pageId === selectedPageId);
-  const filteredConversations = conversations.filter(
-    (c) => c.pageId === selectedPageId // ✅ already matches backend filter
-  );
+  // const filteredConversations = conversations.filter(
+  //   (c) => c.pageId === selectedPageId // ✅ already matches backend filter
+  // );
   const selectedConversation = conversations.find(
     (c) => c.senderId === selectedConversationId
   );
 
-  useEffect(() => {
-    if (selectedPageId && filteredConversations.length > 0) {
-      setSelectedConversationId(filteredConversations[0].id);
-    } else {
-      setSelectedConversationId(null);
-    }
-  }, [selectedPageId]);
+  // useEffect(() => {
+  //   if (selectedPageId && filteredConversations.length > 0) {
+  //     setSelectedConversationId(filteredConversations[0].id);
+  //   } else {
+  //     setSelectedConversationId(null);
+  //   }
+  // }, [selectedPageId]);
 
   // --- RENDER LOGIC ---
 
@@ -362,8 +361,8 @@ const InboxAutomation: React.FC<InboxAutomationProps> = ({ pages }) => {
                     <p className="text-center text-gray-500">
                       Loading conversations...
                     </p>
-                  ) : filteredConversations.length > 0 ? (
-                    filteredConversations.map((convo) => (
+                  ) : conversations.length > 0 ? (
+                    conversations.map((convo) => (
                       <div
                         key={convo.senderId}
                         onClick={() =>
