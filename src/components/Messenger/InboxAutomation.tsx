@@ -23,6 +23,10 @@ const InboxAutomation: React.FC<InboxAutomationProps> = ({ pages }) => {
   const [isPageSubscribed, setIsPageSubscribed] = useState(false); // Used to trigger a data refetch
   const [connectingPageId, setConnectingPageId] = useState<string | null>(null);
   const [conversations, setConversations] = useState<any[]>([]);
+  const [selectedConversations, setSelectedConversations] = useState<any[]>([]);
+  const [avatar, setAvatar] = useState<string | Blob>(String);
+  const [name, setName] = useState<string | null>(null);
+
   const [loadingConversations, setLoadingConversations] = useState(false);
   // --- EXISTING UI STATES ---
   const [selectedPageId, setSelectedPageId] = useState<string | null>(null);
@@ -68,33 +72,57 @@ const InboxAutomation: React.FC<InboxAutomationProps> = ({ pages }) => {
   //     avatar: "https://placehold.co/40x40/FBBF24/4A5568?text=JS",
   //   },
   // ];
-  useEffect(() => {
-    const fetchConversations = async () => {
-      if (!selectedPageId) return;
-      setLoadingConversations(true);
-      try {
-        const res = await fetch(
-          process.env.NEXT_PUBLIC_BACKEND_SERVER +
-            `/api/v1/messenger/conversations?pageId=${selectedPageId}`,
-          {
-            method: "GET",
-            credentials: "include",
-          }
-        );
-        const data = await res.json();
-        if (data.status === 200) {
-          setConversations(data.conversations);
-        } else {
-          toast.error(data.message || "Failed to load conversations.");
+  const fetchConversationsUserList = async () => {
+    if (!selectedPageId) return;
+    setLoadingConversations(true);
+    try {
+      const res = await fetch(
+        process.env.NEXT_PUBLIC_BACKEND_SERVER +
+          `/api/v1/messenger/conversations?pageId=${selectedPageId}`,
+        {
+          method: "GET",
+          credentials: "include",
         }
-      } catch (err) {
-        toast.error("Error fetching conversations.");
-      } finally {
-        setLoadingConversations(false);
+      );
+      const data = await res.json();
+      if (data.status === 200) {
+        setConversations(data.conversations);
+      } else {
+        toast.error(data.message || "Failed to load conversations.");
       }
-    };
+    } catch (err) {
+      toast.error("Error fetching conversations.");
+    } finally {
+      setLoadingConversations(false);
+    }
+  };
 
-    fetchConversations();
+  const fetchConversationsByUser = async (userId) => {
+    if (!selectedPageId) return;
+    setLoadingConversations(true);
+    try {
+      const res = await fetch(
+        process.env.NEXT_PUBLIC_BACKEND_SERVER +
+          `/api/v1/messenger/messages?pageId=${selectedPageId}&userId=${userId}`,
+        {
+          method: "GET",
+          credentials: "include",
+        }
+      );
+      const data = await res.json();
+      if (data.status === 200) {
+        setSelectedConversations(data.messages);
+      } else {
+        toast.error(data.message || "Failed to load conversations.");
+      }
+    } catch (err) {
+      toast.error("Error fetching conversations.");
+    } finally {
+      setLoadingConversations(false);
+    }
+  };
+  useEffect(() => {
+    fetchConversationsUserList();
   }, [selectedPageId]);
   // --- DATA FETCHING ---
   useEffect(() => {
@@ -193,9 +221,9 @@ const InboxAutomation: React.FC<InboxAutomationProps> = ({ pages }) => {
   // const filteredConversations = conversations.filter(
   //   (c) => c.pageId === selectedPageId // ✅ already matches backend filter
   // );
-  const selectedConversation = conversations.find(
-    (c) => c.senderId === selectedConversationId
-  );
+  // const selectedConversation = conversations.find(
+  //   (c) => c.senderId === selectedConversationId
+  // );
 
   // useEffect(() => {
   //   if (selectedPageId && filteredConversations.length > 0) {
@@ -365,9 +393,11 @@ const InboxAutomation: React.FC<InboxAutomationProps> = ({ pages }) => {
                     conversations.map((convo) => (
                       <div
                         key={convo.senderId}
-                        onClick={() =>
-                          setSelectedConversationId(convo.senderId)
-                        }
+                        onClick={() => {
+                          setSelectedConversationId(convo.senderId);
+                          setAvatar(convo.avatar);
+                          setName(convo.senderName);
+                        }}
                         className={`p-3 mb-1 rounded-lg cursor-pointer flex items-start space-x-3 ${
                           selectedConversationId === convo.senderId
                             ? "bg-indigo-100"
@@ -407,45 +437,58 @@ const InboxAutomation: React.FC<InboxAutomationProps> = ({ pages }) => {
               </div>
               {/* Chat Window */}
               <div className="w-2/3 bg-white rounded-2xl shadow-lg flex flex-col h-[700px]">
-                {selectedConversation ? (
+                {selectedConversations ? (
                   <>
                     <>
                       <div className="p-4 border-b flex items-center">
                         <img
-                          src={selectedConversation.avatar}
+                          src={avatar}
                           alt="User"
                           className="w-10 h-10 rounded-full mr-3"
                         />
                         <div>
-                          <p className="font-semibold">
-                            {selectedConversation.name}
-                          </p>
+                          <p className="font-semibold">{name}</p>
                           <p className="text-xs text-gray-500">Active now</p>
                         </div>
                       </div>
                       <div className="flex-grow p-4 overflow-y-auto">
-                        <div className="flex justify-start mb-4">
-                          <div className="bg-gray-200 text-gray-800 p-3 rounded-r-lg rounded-bl-lg max-w-xs">
-                            Hi, do you offer product discounts?
-                          </div>
-                        </div>
-                        <div className="flex justify-end mb-4">
-                          <div className="bg-blue-500 text-white p-3 rounded-l-lg rounded-br-lg max-w-xs">
-                            (AI Reply) Yes, we occasionally offer discounts.
-                          </div>
-                        </div>
-                        <div className="flex justify-start">
-                          <div className="bg-gray-200 text-gray-800 p-3 rounded-r-lg rounded-bl-lg max-w-xs">
-                            {selectedConversation.lastMessage}
-                          </div>
-                        </div>
-                        <div className="flex justify-end mb-4">
-                          <div className="bg-blue-500 text-white p-3 rounded-l-lg rounded-br-lg max-w-xs">
-                            (AI Escalation) Our team will get back to you
-                            shortly.
-                          </div>
-                        </div>
+                        {selectedConversations.map((msg) => {
+                          const isFromPage = msg.isFromPage; // true if AI/Page, false if user
+                          const alignment = isFromPage
+                            ? "justify-end"
+                            : "justify-start";
+                          const bgColor = isFromPage
+                            ? "bg-blue-500 text-white"
+                            : "bg-gray-200 text-gray-800";
+                          const borderRadius = isFromPage
+                            ? "rounded-l-lg rounded-br-lg"
+                            : "rounded-r-lg rounded-bl-lg";
+
+                          return (
+                            <div
+                              key={msg.id}
+                              className={`flex ${alignment} mb-4`}
+                            >
+                              <div
+                                className={`${bgColor} p-3 ${borderRadius} max-w-xs`}
+                              >
+                                {msg.text ? (
+                                  msg.text
+                                ) : msg.photos?.length ? (
+                                  <img
+                                    src={msg.photos[0]}
+                                    alt="sent media"
+                                    className="rounded-md"
+                                  />
+                                ) : (
+                                  "(No content)"
+                                )}
+                              </div>
+                            </div>
+                          );
+                        })}
                       </div>
+
                       <div className="p-4 border-t text-sm text-gray-400">
                         Message input... (Preview only)
                       </div>
