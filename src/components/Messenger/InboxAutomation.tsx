@@ -208,79 +208,83 @@ const InboxAutomation: React.FC<InboxAutomationProps> = ({ pages }) => {
           </button>
         </div>
       ) : (
-        <div>
-          <h2 className="text-2xl font-bold text-gray-800 mb-6">
-            Inbox Automation: Select a Page
-          </h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {pages.map((page) => (
-              <div
-                key={page.pageId}
-                onClick={() =>
-                  page.isConnected && setSelectedPageId(page.pageId)
-                }
-                className={`bg-gray-50 p-5 rounded-lg shadow-md border border-gray-200 transition-all flex flex-col justify-between ${
-                  page.isConnected
-                    ? "cursor-pointer hover:shadow-lg hover:border-indigo-500"
-                    : "opacity-70"
-                }`}>
-                <div>
-                  <h4 className="text-lg font-bold text-gray-800 mb-2">
-                    {page.name}
-                  </h4>
-                  <span
-                    className={`px-2 py-1 text-xs font-semibold rounded-full ${
+        <>
+          {!selectedPageId && (
+            <div>
+              <h2 className="text-2xl font-bold text-gray-800 mb-6">
+                Inbox Automation: Select a Page
+              </h2>
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {pages.map((page) => (
+                  <div
+                    key={page.pageId}
+                    onClick={() =>
+                      page.isConnected && setSelectedPageId(page.pageId)
+                    }
+                    className={`bg-gray-50 p-5 rounded-lg shadow-md border border-gray-200 transition-all flex flex-col justify-between ${
                       page.isConnected
-                        ? "bg-green-100 text-green-800"
-                        : "bg-red-100 text-red-800"
+                        ? "cursor-pointer hover:shadow-lg hover:border-indigo-500"
+                        : "opacity-70"
                     }`}>
-                    {page.isConnected ? "Connected" : "Disconnected"}
-                  </span>
-                </div>
-                <button
-                  onClick={(e) => {
-                    e.stopPropagation(); // Prevent card click when clicking the button
-                    page.isConnected
-                      ? handleClickDisconnectPage(page)
-                      : handleClickConnectPage(page);
-                  }}
-                  disabled={connectingPageId === page.pageId}
-                  className={`mt-4 w-full flex items-center justify-center gap-2 px-4 py-2 text-sm font-medium rounded-md transition-colors disabled:opacity-50 disabled:cursor-wait ${
-                    page.isConnected
-                      ? "bg-red-100 text-red-700 hover:bg-red-200"
-                      : "bg-blue-100 text-blue-700 hover:bg-blue-200"
-                  }`}>
-                  {connectingPageId === page.pageId ? (
-                    <>
-                      <svg
-                        className="animate-spin h-4 w-4"
-                        xmlns="http://www.w3.org/2000/svg"
-                        fill="none"
-                        viewBox="0 0 24 24">
-                        <circle
-                          className="opacity-25"
-                          cx="12"
-                          cy="12"
-                          r="10"
-                          stroke="currentColor"
-                          strokeWidth="4"></circle>
-                        <path
-                          className="opacity-75"
-                          fill="currentColor"
-                          d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-                      </svg>
-                      <span>Processing...</span>
-                    </>
-                  ) : page.isConnected ? (
-                    "Disconnect"
-                  ) : (
-                    "Connect"
-                  )}
-                </button>
+                    <div>
+                      <h4 className="text-lg font-bold text-gray-800 mb-2">
+                        {page.name}
+                      </h4>
+                      <span
+                        className={`px-2 py-1 text-xs font-semibold rounded-full ${
+                          page.isConnected
+                            ? "bg-green-100 text-green-800"
+                            : "bg-red-100 text-red-800"
+                        }`}>
+                        {page.isConnected ? "Connected" : "Disconnected"}
+                      </span>
+                    </div>
+                    <button
+                      onClick={(e) => {
+                        e.stopPropagation(); // Prevent card click when clicking the button
+                        page.isConnected
+                          ? handleClickDisconnectPage(page)
+                          : handleClickConnectPage(page);
+                      }}
+                      disabled={connectingPageId === page.pageId}
+                      className={`mt-4 w-full flex items-center justify-center gap-2 px-4 py-2 text-sm font-medium rounded-md transition-colors disabled:opacity-50 disabled:cursor-wait ${
+                        page.isConnected
+                          ? "bg-red-100 text-red-700 hover:bg-red-200"
+                          : "bg-blue-100 text-blue-700 hover:bg-blue-200"
+                      }`}>
+                      {connectingPageId === page.pageId ? (
+                        <>
+                          <svg
+                            className="animate-spin h-4 w-4"
+                            xmlns="http://www.w3.org/2000/svg"
+                            fill="none"
+                            viewBox="0 0 24 24">
+                            <circle
+                              className="opacity-25"
+                              cx="12"
+                              cy="12"
+                              r="10"
+                              stroke="currentColor"
+                              strokeWidth="4"></circle>
+                            <path
+                              className="opacity-75"
+                              fill="currentColor"
+                              d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                          </svg>
+                          <span>Processing...</span>
+                        </>
+                      ) : page.isConnected ? (
+                        "Disconnect"
+                      ) : (
+                        "Connect"
+                      )}
+                    </button>
+                  </div>
+                ))}
               </div>
-            ))}
-          </div>
-        </div>
+            </div>
+          )}
+        </>
       )}
 
       {/* If connected and a page is selected */}
@@ -358,26 +362,47 @@ const InboxAutomation: React.FC<InboxAutomationProps> = ({ pages }) => {
               <div className="w-2/3 bg-white rounded-2xl shadow-lg flex flex-col h-[700px]">
                 {selectedConversation ? (
                   <>
-                    <div className="p-4 border-b flex items-center">
-                      <img
-                        src={selectedConversation.avatar}
-                        alt="User"
-                        className="w-10 h-10 rounded-full mr-3"
-                      />
-                      <div>
-                        <p className="font-semibold">
-                          {selectedConversation.name}
-                        </p>
-                        <p className="text-xs text-gray-500">Active now</p>
+                    <>
+                      <div className="p-4 border-b flex items-center">
+                        <img
+                          src={selectedConversation.avatar}
+                          alt="User"
+                          className="w-10 h-10 rounded-full mr-3"
+                        />
+                        <div>
+                          <p className="font-semibold">
+                            {selectedConversation.name}
+                          </p>
+                          <p className="text-xs text-gray-500">Active now</p>
+                        </div>
                       </div>
-                    </div>
-                    {/* Chat messages */}
-                    <div className="flex-grow p-4 overflow-y-auto">
-                      {/* Placeholder messages */}
-                    </div>
-                    <div className="p-4 border-t text-sm text-gray-400">
-                      Message input... (Preview only)
-                    </div>
+                      <div className="flex-grow p-4 overflow-y-auto">
+                        <div className="flex justify-start mb-4">
+                          <div className="bg-gray-200 text-gray-800 p-3 rounded-r-lg rounded-bl-lg max-w-xs">
+                            Hi, do you offer product discounts?
+                          </div>
+                        </div>
+                        <div className="flex justify-end mb-4">
+                          <div className="bg-blue-500 text-white p-3 rounded-l-lg rounded-br-lg max-w-xs">
+                            (AI Reply) Yes, we occasionally offer discounts.
+                          </div>
+                        </div>
+                        <div className="flex justify-start">
+                          <div className="bg-gray-200 text-gray-800 p-3 rounded-r-lg rounded-bl-lg max-w-xs">
+                            {selectedConversation.lastMessage}
+                          </div>
+                        </div>
+                        <div className="flex justify-end mb-4">
+                          <div className="bg-blue-500 text-white p-3 rounded-l-lg rounded-br-lg max-w-xs">
+                            (AI Escalation) Our team will get back to you
+                            shortly.
+                          </div>
+                        </div>
+                      </div>
+                      <div className="p-4 border-t text-sm text-gray-400">
+                        Message input... (Preview only)
+                      </div>
+                    </>
                   </>
                 ) : (
                   <div className="flex items-center justify-center h-full text-gray-500">
@@ -388,7 +413,104 @@ const InboxAutomation: React.FC<InboxAutomationProps> = ({ pages }) => {
             </div>
             {/* Settings */}
             <div className="lg:col-span-4 space-y-8">
-              {/* Your existing settings UI */}
+              <div>
+                <h3 className="text-xl font-semibold text-gray-700 mb-4">
+                  Overall Settings
+                </h3>
+                <div className="flex items-center mb-4 p-3 bg-gray-50 rounded-lg">
+                  <label
+                    htmlFor="inboxAutoReply"
+                    className="flex-grow text-gray-700">
+                    Enable Inbox Auto-Reply:
+                  </label>
+                  <label className="relative inline-flex items-center cursor-pointer">
+                    <input
+                      type="checkbox"
+                      id="inboxAutoReply"
+                      className="sr-only peer"
+                      checked={aiSettings.inboxAutoReply}
+                      onChange={(e) =>
+                        setAiSettings({
+                          ...aiSettings,
+                          inboxAutoReply: e.target.checked,
+                        })
+                      }
+                    />
+                    <div className="w-11 h-6 bg-gray-200 rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
+                  </label>
+                </div>
+              </div>
+              <div>
+                <h3 className="text-xl font-semibold text-gray-700 mb-4">
+                  Knowledge Base (FAQs)
+                </h3>
+                <p className="text-sm text-gray-600 mb-3">
+                  Add FAQs to train the AI to answer common questions.
+                </p>
+                <div className="space-y-3 max-h-48 overflow-y-auto pr-2">
+                  {faqs.map((faq) => (
+                    <div
+                      key={faq.id}
+                      className="bg-gray-50 p-3 rounded-lg border">
+                      <p className="text-sm font-semibold text-gray-800">
+                        Q: {faq.question}
+                      </p>
+                      <p className="text-sm text-gray-600">A: {faq.answer}</p>
+                    </div>
+                  ))}
+                </div>
+                <button
+                  // onClick={() => alert("Adding new FAQ...")}
+                  className="mt-3 w-full bg-green-600 hover:bg-green-700 text-white font-semibold py-2 px-4 rounded-lg transition duration-200">
+                  Add New FAQ
+                </button>
+              </div>
+              <div>
+                <h3 className="text-xl font-semibold text-gray-700 mb-4">
+                  Human Escalation
+                </h3>
+                <div className="space-y-4">
+                  <div>
+                    <label
+                      htmlFor="escalationTrigger"
+                      className="block text-gray-700 text-sm font-bold mb-2">
+                      Escalation Trigger:
+                    </label>
+                    <select
+                      id="escalationTrigger"
+                      className="shadow border rounded-lg w-full py-2 px-3 text-gray-700"
+                      value={aiSettings.escalationTrigger}
+                      onChange={(e) =>
+                        setAiSettings({
+                          ...aiSettings,
+                          escalationTrigger: e.target.value,
+                        })
+                      }>
+                      <option>Keywords detected</option>
+                      <option>AI cannot answer</option>
+                      <option>User explicitly requests human</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label
+                      htmlFor="escalationMessage"
+                      className="block text-gray-700 text-sm font-bold mb-2">
+                      Escalation Message to User:
+                    </label>
+                    <textarea
+                      id="escalationMessage"
+                      rows={2}
+                      className="shadow border rounded-lg w-full py-2 px-3 text-gray-700"
+                      value={aiSettings.escalationMessage}
+                      onChange={(e) =>
+                        setAiSettings({
+                          ...aiSettings,
+                          escalationMessage: e.target.value,
+                        })
+                      }></textarea>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </div>
