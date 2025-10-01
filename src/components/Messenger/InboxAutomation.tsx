@@ -6,16 +6,12 @@ import "react-toastify/dist/ReactToastify.css";
 
 // Define the structure of a Page object, similar to PagesManagement
 interface Page {
+  _id: string;
   pageId: string;
   name: string;
   isConnected: boolean;
-  // Add any other properties you need from your API response
-  // For example: platform, status, aiEnabled, etc.
-  platform: string;
-  status: string;
-  aiEnabled: boolean;
-  negativeDetection: boolean;
-  lastSync: string;
+  photo?: string;
+  isOwner?: boolean;
 }
 
 const InboxAutomation: React.FC = () => {
