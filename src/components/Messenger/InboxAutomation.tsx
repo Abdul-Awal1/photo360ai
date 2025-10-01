@@ -83,7 +83,7 @@ const InboxAutomation: React.FC = () => {
         }
       );
       const data = await res.json();
-      if (data.success) {
+      if (data.status === 200) {
         setPages(data.pages); // Assuming the API returns { success: true, pages: [...] }
       } else {
         toast.error(data.message || "Failed to load pages.");
