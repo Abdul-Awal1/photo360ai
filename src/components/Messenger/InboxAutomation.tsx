@@ -68,35 +68,33 @@ const InboxAutomation: React.FC = () => {
 
   // --- DATA FETCHING ---
   useEffect(() => {
-    const fetchPages = async () => {
-      setIsLoading(true);
-      try {
-        // Replace with your actual API endpoint to get pages
-        const res = await fetch(
-          process.env.NEXT_PUBLIC_BACKEND_SERVER + "/api/v1/fb/pages",
-          {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            credentials: "include",
-          }
-        );
-        const data = await res.json();
-        if (data.success) {
-          setPages(data.pages); // Assuming the API returns { success: true, pages: [...] }
-        } else {
-          toast.error(data.message || "Failed to load pages.");
-        }
-      } catch (error) {
-        toast.error("An error occurred while fetching pages.");
-      } finally {
-        setIsLoading(false);
-        setIsPageSubscribed(false); // Reset the refetch trigger
-      }
-    };
-
     fetchPages();
-  }, [isPageSubscribed]);
-
+  }, []);
+  const fetchPages = async () => {
+    setIsLoading(true);
+    try {
+      // Replace with your actual API endpoint to get pages
+      const res = await fetch(
+        process.env.NEXT_PUBLIC_BACKEND_SERVER + "/api/v1/fb/pages",
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          credentials: "include",
+        }
+      );
+      const data = await res.json();
+      if (data.success) {
+        setPages(data.pages); // Assuming the API returns { success: true, pages: [...] }
+      } else {
+        toast.error(data.message || "Failed to load pages.");
+      }
+    } catch (error) {
+      toast.error("An error occurred while fetching pages.");
+    } finally {
+      setIsLoading(false);
+      setIsPageSubscribed(false); // Reset the refetch trigger
+    }
+  };
   // --- API HANDLERS (from PagesManagement) ---
   const handleClickConnectPage = async (page: Page) => {
     setConnectingPageId(page.pageId);
@@ -190,7 +188,7 @@ const InboxAutomation: React.FC = () => {
   return (
     <div className="p-6 bg-white rounded-lg shadow-md">
       {/* If no pages are connected */}
-      {!isAnyPageConnected && (
+      {!pages || pages.length < 1 ? (
         <div className="flex flex-col items-center justify-center h-[500px] text-center">
           <FaFacebook className="text-blue-600 text-6xl mb-4" />
           <h2 className="text-2xl font-bold text-gray-800 mb-3">
@@ -201,16 +199,12 @@ const InboxAutomation: React.FC = () => {
           </p>
           <button
             onClick={handleFBLogin}
-            className="flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-6 rounded-lg shadow-md transition"
-          >
+            className="flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-6 rounded-lg shadow-md transition">
             <FaFacebook className="text-xl" />
             Connect with Facebook
           </button>
         </div>
-      )}
-
-      {/* If connected but no page selected for inbox */}
-      {isAnyPageConnected && !selectedPageId && (
+      ) : (
         <div>
           <h2 className="text-2xl font-bold text-gray-800 mb-6">
             Inbox Automation: Select a Page
@@ -226,8 +220,7 @@ const InboxAutomation: React.FC = () => {
                   page.isConnected
                     ? "cursor-pointer hover:shadow-lg hover:border-indigo-500"
                     : "opacity-70"
-                }`}
-              >
+                }`}>
                 <div>
                   <h4 className="text-lg font-bold text-gray-800 mb-2">
                     {page.name}
@@ -237,8 +230,7 @@ const InboxAutomation: React.FC = () => {
                       page.isConnected
                         ? "bg-green-100 text-green-800"
                         : "bg-red-100 text-red-800"
-                    }`}
-                  >
+                    }`}>
                     {page.isConnected ? "Connected" : "Disconnected"}
                   </span>
                 </div>
@@ -254,29 +246,25 @@ const InboxAutomation: React.FC = () => {
                     page.isConnected
                       ? "bg-red-100 text-red-700 hover:bg-red-200"
                       : "bg-blue-100 text-blue-700 hover:bg-blue-200"
-                  }`}
-                >
+                  }`}>
                   {connectingPageId === page.pageId ? (
                     <>
                       <svg
                         className="animate-spin h-4 w-4"
                         xmlns="http://www.w3.org/2000/svg"
                         fill="none"
-                        viewBox="0 0 24 24"
-                      >
+                        viewBox="0 0 24 24">
                         <circle
                           className="opacity-25"
                           cx="12"
                           cy="12"
                           r="10"
                           stroke="currentColor"
-                          strokeWidth="4"
-                        ></circle>
+                          strokeWidth="4"></circle>
                         <path
                           className="opacity-75"
                           fill="currentColor"
-                          d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
-                        ></path>
+                          d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
                       </svg>
                       <span>Processing...</span>
                     </>
@@ -293,7 +281,7 @@ const InboxAutomation: React.FC = () => {
       )}
 
       {/* If connected and a page is selected */}
-      {isAnyPageConnected && selectedPageId && (
+      {selectedPageId && (
         <div>
           {/* This is your existing UI for displaying conversations and settings */}
           {/* It should now work correctly with the selected `selectedPage` object */}
@@ -306,20 +294,17 @@ const InboxAutomation: React.FC = () => {
                 <div className="p-2 mb-2">
                   <button
                     onClick={() => setSelectedPageId(null)}
-                    className="flex items-center text-sm text-indigo-600 hover:text-indigo-800 font-semibold mb-3"
-                  >
+                    className="flex items-center text-sm text-indigo-600 hover:text-indigo-800 font-semibold mb-3">
                     <svg
                       className="w-4 h-4 mr-1"
                       fill="none"
                       stroke="currentColor"
-                      viewBox="0 0 24 24"
-                    >
+                      viewBox="0 0 24 24">
                       <path
                         strokeLinecap="round"
                         strokeLinejoin="round"
                         strokeWidth="2"
-                        d="M15 19l-7-7 7-7"
-                      ></path>
+                        d="M15 19l-7-7 7-7"></path>
                     </svg>
                     Back to Pages
                   </button>
@@ -336,8 +321,7 @@ const InboxAutomation: React.FC = () => {
                         selectedConversationId === convo.id
                           ? "bg-indigo-100"
                           : "hover:bg-gray-200"
-                      }`}
-                    >
+                      }`}>
                       <img
                         src={convo.avatar}
                         alt={convo.name}
