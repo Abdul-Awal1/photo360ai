@@ -71,6 +71,7 @@ const InboxAutomation: React.FC<InboxAutomationProps> = ({ pages }) => {
   // --- DATA FETCHING ---
   useEffect(() => {
     // fetchPages();
+    setIsLoading(false);
   }, []);
   const fetchPages = async () => {
     setIsLoading(true);
