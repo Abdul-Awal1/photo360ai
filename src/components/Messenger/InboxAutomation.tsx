@@ -579,13 +579,13 @@ const InboxAutomation: React.FC<InboxAutomationProps> = ({ pages }) => {
                         type="checkbox"
                         id="inboxAutoReply"
                         className="sr-only peer"
-                        checked={aiSettings.inboxAutoReply}
-                        onChange={(e) =>
-                          setAiSettings({
-                            ...aiSettings,
-                            inboxAutoReply: e.target.checked,
-                          })
-                        }
+                        // checked={aiSettings.inboxAutoReply}
+                        // onChange={(e) =>
+                        //   setAiSettings({
+                        //     ...aiSettings,
+                        //     inboxAutoReply: e.target.checked,
+                        //   })
+                        // }
                       />
                       <div className="w-11 h-6 bg-gray-200 rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
                     </label>
@@ -601,26 +601,26 @@ const InboxAutomation: React.FC<InboxAutomationProps> = ({ pages }) => {
                         type="number"
                         min="0"
                         className="shadow border rounded-lg w-2/3 py-2 px-3 text-gray-700"
-                        value={aiSettings.replyCooldownValue}
-                        onChange={(e) =>
-                          setAiSettings({
-                            ...aiSettings,
-                            replyCooldownValue: Math.max(
-                              0,
-                              parseInt(e.target.value, 10)
-                            ),
-                          })
-                        }
+                        // value={aiSettings.replyCooldownValue}
+                        // onChange={(e) =>
+                        //   setAiSettings({
+                        //     ...aiSettings,
+                        //     replyCooldownValue: Math.max(
+                        //       0,
+                        //       parseInt(e.target.value, 10)
+                        //     ),
+                        //   })
+                        // }
                       />
                       <select
                         className="shadow border rounded-lg w-1/3 py-2 px-3 text-gray-700"
-                        value={aiSettings.replyCooldownUnit}
-                        onChange={(e) =>
-                          setAiSettings({
-                            ...aiSettings,
-                            replyCooldownUnit: e.target.value,
-                          })
-                        }
+                        // value={aiSettings.replyCooldownUnit}
+                        // onChange={(e) =>
+                        //   setAiSettings({
+                        //     ...aiSettings,
+                        //     replyCooldownUnit: e.target.value,
+                        //   })
+                        // }
                       >
                         <option>seconds</option>
                         <option>minutes</option>
@@ -646,16 +646,16 @@ const InboxAutomation: React.FC<InboxAutomationProps> = ({ pages }) => {
                       min="1"
                       max="20"
                       className="shadow border rounded-lg w-full py-2 px-3 text-gray-700"
-                      value={aiSettings.maxAiReplies}
-                      onChange={(e) =>
-                        setAiSettings({
-                          ...aiSettings,
-                          maxAiReplies: Math.max(
-                            1,
-                            parseInt(e.target.value, 10)
-                          ),
-                        })
-                      }
+                      // value={aiSettings.maxAiReplies}
+                      // onChange={(e) =>
+                      //   setAiSettings({
+                      //     ...aiSettings,
+                      //     maxAiReplies: Math.max(
+                      //       1,
+                      //       parseInt(e.target.value, 10)
+                      //     ),
+                      //   })
+                      // }
                     />
                     <p className="text-xs text-gray-500 mt-1">
                       Set a limit on consecutive AI replies before handover.
@@ -681,13 +681,13 @@ const InboxAutomation: React.FC<InboxAutomationProps> = ({ pages }) => {
                     <select
                       id="escalationTrigger"
                       className="shadow border rounded-lg w-full py-2 px-3 text-gray-700"
-                      value={aiSettings.escalationTrigger}
-                      onChange={(e) =>
-                        setAiSettings({
-                          ...aiSettings,
-                          escalationTrigger: e.target.value,
-                        })
-                      }
+                      // value={aiSettings.escalationTrigger}
+                      // onChange={(e) =>
+                      //   setAiSettings({
+                      //     ...aiSettings,
+                      //     escalationTrigger: e.target.value,
+                      //   })
+                      // }
                     >
                       <option value={"KEYWORDS_DETECTED"}>
                         Keywords detected
@@ -718,13 +718,13 @@ const InboxAutomation: React.FC<InboxAutomationProps> = ({ pages }) => {
                           type="checkbox"
                           id="humanEscalationKeywordsEnabled"
                           className="sr-only peer"
-                          checked={aiSettings.humanEscalationKeywordsEnabled}
-                          onChange={(e) =>
-                            setAiSettings({
-                              ...aiSettings,
-                              humanEscalationKeywordsEnabled: e.target.checked,
-                            })
-                          }
+                          // checked={aiSettings.humanEscalationKeywordsEnabled}
+                          // onChange={(e) =>
+                          //   setAiSettings({
+                          //     ...aiSettings,
+                          //     humanEscalationKeywordsEnabled: e.target.checked,
+                          //   })
+                          // }
                         />
                         <div className="w-11 h-6 bg-gray-200 rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
                       </label>
@@ -739,14 +739,14 @@ const InboxAutomation: React.FC<InboxAutomationProps> = ({ pages }) => {
                       id="humanEscalationKeywords"
                       rows="2"
                       className="shadow border rounded-lg w-full py-2 px-3 text-gray-700"
-                      value={aiSettings.humanEscalationKeywords}
-                      onChange={(e) =>
-                        setAiSettings({
-                          ...aiSettings,
-                          humanEscalationKeywords: e.target.value,
-                        })
-                      }
-                      disabled={!aiSettings.humanEscalationKeywordsEnabled}
+                      // value={aiSettings.humanEscalationKeywords}
+                      // onChange={(e) =>
+                      //   setAiSettings({
+                      //     ...aiSettings,
+                      //     humanEscalationKeywords: e.target.value,
+                      //   })
+                      // }
+                      // disabled={!aiSettings.humanEscalationKeywordsEnabled}
                     ></textarea>
                     <p className="text-xs text-gray-500 mt-1">
                       Messages containing these words trigger a human handover
@@ -766,13 +766,13 @@ const InboxAutomation: React.FC<InboxAutomationProps> = ({ pages }) => {
                       id="escalationMessage"
                       rows="2"
                       className="shadow border rounded-lg w-full py-2 px-3 text-gray-700"
-                      value={aiSettings.escalationMessage}
-                      onChange={(e) =>
-                        setAiSettings({
-                          ...aiSettings,
-                          escalationMessage: e.target.value,
-                        })
-                      }
+                      // value={aiSettings.escalationMessage}
+                      // onChange={(e) =>
+                      //   setAiSettings({
+                      //     ...aiSettings,
+                      //     escalationMessage: e.target.value,
+                      //   })
+                      // }
                     ></textarea>
                     <p className="text-xs text-gray-500 mt-1">
                       This message is sent to the user when the conversation is
@@ -782,7 +782,7 @@ const InboxAutomation: React.FC<InboxAutomationProps> = ({ pages }) => {
                 </div>
                 <div className="mt-4 flex justify-end ">
                   <button
-                    onClick={saveAiSettings}
+                    // onClick={saveAiSettings}
                     className="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-6 rounded-lg shadow transition duration-200"
                   >
                     Save
