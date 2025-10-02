@@ -35,7 +35,15 @@ const InstagramInboxAutomation: React.FC = () => {
       lastSync: "1 hour ago",
     },
   ]);
-
+  const [aiSettings, setAiSettings] = useState({
+    replyCooldownValue: 5,
+    replyCooldownUnit: "minutes",
+    maxAiReplies: 5,
+    humanEscalationKeywordsEnabled: true,
+    humanEscalationKeywords: "urgent, help, manager, complaint",
+    escalationTrigger: "AI cannot answer",
+    escalationMessage: "Our team will get back to you shortly.",
+  });
   const inboxPages = pages.filter((p) => p.platform === "Instagram");
   const selectedPage = pages.find((p) => p.id === selectedPageId);
 
@@ -69,11 +77,11 @@ const InstagramInboxAutomation: React.FC = () => {
     },
   ];
 
-  const [aiSettings, setAiSettings] = useState({
-    inboxAutoReply: true,
-    escalationTrigger: "AI cannot answer",
-    escalationMessage: "Our team will get back to you shortly.",
-  });
+  // const [aiSettings, setAiSettings] = useState({
+  //   inboxAutoReply: true,
+  //   escalationTrigger: "AI cannot answer",
+  //   escalationMessage: "Our team will get back to you shortly.",
+  // });
 
   const [faqs, setFaqs] = useState([
     {
@@ -163,7 +171,7 @@ const InstagramInboxAutomation: React.FC = () => {
             {/* Conversations + Chat */}
             <div className="flex flex-row lg:col-span-8 gap-6 mb-5 xl:mb-0 ">
               {/* Conversations */}
-              <div className="w-1/3 bg-gray-50 p-2 rounded-lg border border-gray-200 flex flex-col h-[700px]">
+              <div className="w-1/3 bg-gray-50 p-2 rounded-lg border border-gray-200 flex flex-col h-[870px]">
                 <div className="p-2 mb-2">
                   <button
                     onClick={() => setSelectedPageId(null)}
@@ -230,7 +238,7 @@ const InstagramInboxAutomation: React.FC = () => {
               </div>
 
               {/* Chat Window */}
-              <div className="w-2/3 bg-white rounded-2xl shadow-lg flex flex-col h-[700px]">
+              <div className="w-2/3 bg-white rounded-2xl shadow-lg flex flex-col h-[870px]">
                 {selectedConversation ? (
                   <>
                     <div className="p-4 border-b flex items-center">
@@ -281,7 +289,7 @@ const InstagramInboxAutomation: React.FC = () => {
             </div>
 
             {/* Settings */}
-            <div className="lg:col-span-4 space-y-8">
+            {/* <div className="lg:col-span-4 space-y-8">
               <div>
                 <h3 className="text-xl font-semibold text-gray-700 mb-4">
                   Overall Settings
@@ -387,6 +395,262 @@ const InstagramInboxAutomation: React.FC = () => {
                   </div>
                 </div>
               </div>
+            </div> */}
+            {/* Settings Column */}
+            <div className="lg:col-span-4 space-y-8">
+              {/* 1. Overall Automation & Rate Limiting */}
+              <div>
+                <h3 className="text-xl font-semibold text-gray-700 mb-4">
+                  Automation & Rate Limiting
+                </h3>
+                <div className="p-4 bg-gray-50 rounded-lg border space-y-4">
+                  {/* 1. Enable/Disable Inbox Auto-Reply */}
+                  <div className="flex items-center">
+                    <label
+                      htmlFor="inboxAutoReply"
+                      className="flex-grow text-gray-700 font-medium"
+                    >
+                      Enable Inbox Auto-Reply:
+                    </label>
+                    <label className="relative inline-flex items-center cursor-pointer">
+                      <input
+                        type="checkbox"
+                        id="inboxAutoReply"
+                        className="sr-only peer"
+                        checked={aiSettings.inboxAutoReply}
+                        onChange={(e) =>
+                          setAiSettings({
+                            ...aiSettings,
+                            inboxAutoReply: e.target.checked,
+                          })
+                        }
+                      />
+                      <div className="w-11 h-6 bg-gray-200 rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
+                    </label>
+                  </div>
+
+                  {/* 2. Reply Cooldown (Time interval of message reply) */}
+                  <div>
+                    <label className="block text-gray-700 text-sm font-bold mb-2">
+                      Minimum Reply Cooldown:
+                    </label>
+                    <div className="flex space-x-2">
+                      <input
+                        type="number"
+                        min="0"
+                        className="shadow border rounded-lg w-2/3 py-2 px-3 text-gray-700"
+                        value={aiSettings.replyCooldownValue}
+                        onChange={(e) =>
+                          setAiSettings({
+                            ...aiSettings,
+                            replyCooldownValue: Math.max(
+                              0,
+                              parseInt(e.target.value, 10)
+                            ),
+                          })
+                        }
+                      />
+                      <select
+                        className="shadow border rounded-lg w-1/3 py-2 px-3 text-gray-700"
+                        value={aiSettings.replyCooldownUnit}
+                        onChange={(e) =>
+                          setAiSettings({
+                            ...aiSettings,
+                            replyCooldownUnit: e.target.value,
+                          })
+                        }
+                      >
+                        <option>seconds</option>
+                        <option>minutes</option>
+                        <option>hours</option>
+                      </select>
+                    </div>
+                    <p className="text-xs text-gray-500 mt-1">
+                      AI will wait this long before sending a second reply.
+                    </p>
+                  </div>
+
+                  {/* 3. Total AI message reply count */}
+                  <div>
+                    <label
+                      htmlFor="maxAiReplies"
+                      className="block text-gray-700 text-sm font-bold mb-2"
+                    >
+                      Max AI Replies per Conversation:
+                    </label>
+                    <input
+                      id="maxAiReplies"
+                      type="number"
+                      min="1"
+                      max="20"
+                      className="shadow border rounded-lg w-full py-2 px-3 text-gray-700"
+                      value={aiSettings.maxAiReplies}
+                      onChange={(e) =>
+                        setAiSettings({
+                          ...aiSettings,
+                          maxAiReplies: Math.max(
+                            1,
+                            parseInt(e.target.value, 10)
+                          ),
+                        })
+                      }
+                    />
+                    <p className="text-xs text-gray-500 mt-1">
+                      Set a limit on consecutive AI replies before handover.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              {/* 4, 5, 6. Human Escalation Settings */}
+              <div>
+                <h3 className="text-xl font-semibold text-gray-700 mb-4">
+                  Human Escalation
+                </h3>
+                <div className="p-4 bg-gray-50 rounded-lg border space-y-4">
+                  {/* 4. Escalation Trigger */}
+                  <div>
+                    <label
+                      htmlFor="escalationTrigger"
+                      className="block text-gray-700 text-sm font-bold mb-2"
+                    >
+                      Escalation Trigger:
+                    </label>
+                    <select
+                      id="escalationTrigger"
+                      className="shadow border rounded-lg w-full py-2 px-3 text-gray-700"
+                      value={aiSettings.escalationTrigger}
+                      onChange={(e) =>
+                        setAiSettings({
+                          ...aiSettings,
+                          escalationTrigger: e.target.value,
+                        })
+                      }
+                    >
+                      <option>Keywords detected</option>
+                      <option>AI cannot answer</option>
+                      <option>Max replies reached</option>
+                      <option>User explicitly requests human</option>
+                    </select>
+                  </div>
+
+                  {/* 6. Keyword Detection Toggle and Input */}
+                  <div>
+                    <div className="flex items-center mb-2">
+                      <label
+                        htmlFor="humanEscalationKeywordsEnabled"
+                        className="flex-grow text-gray-700 font-medium"
+                      >
+                        Enable Keyword Detection:
+                      </label>
+                      <label className="relative inline-flex items-center cursor-pointer">
+                        <input
+                          type="checkbox"
+                          id="humanEscalationKeywordsEnabled"
+                          className="sr-only peer"
+                          checked={aiSettings.humanEscalationKeywordsEnabled}
+                          onChange={(e) =>
+                            setAiSettings({
+                              ...aiSettings,
+                              humanEscalationKeywordsEnabled: e.target.checked,
+                            })
+                          }
+                        />
+                        <div className="w-11 h-6 bg-gray-200 rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
+                      </label>
+                    </div>
+                    <label
+                      htmlFor="humanEscalationKeywords"
+                      className="block text-gray-700 text-sm font-bold mb-2"
+                    >
+                      Escalation Keywords (comma-separated):
+                    </label>
+                    <textarea
+                      id="humanEscalationKeywords"
+                      rows="2"
+                      className="shadow border rounded-lg w-full py-2 px-3 text-gray-700"
+                      value={aiSettings.humanEscalationKeywords}
+                      onChange={(e) =>
+                        setAiSettings({
+                          ...aiSettings,
+                          humanEscalationKeywords: e.target.value,
+                        })
+                      }
+                      disabled={!aiSettings.humanEscalationKeywordsEnabled}
+                    ></textarea>
+                    <p className="text-xs text-gray-500 mt-1">
+                      Messages containing these words trigger a human handover
+                      and notification.
+                    </p>
+                  </div>
+
+                  {/* 5. Closing Message (Fallback) */}
+                  <div>
+                    <label
+                      htmlFor="escalationMessage"
+                      className="block text-gray-700 text-sm font-bold mb-2"
+                    >
+                      AI Closing Message (when escalating/failing to answer):
+                    </label>
+                    <textarea
+                      id="escalationMessage"
+                      rows="2"
+                      className="shadow border rounded-lg w-full py-2 px-3 text-gray-700"
+                      value={aiSettings.escalationMessage}
+                      onChange={(e) =>
+                        setAiSettings({
+                          ...aiSettings,
+                          escalationMessage: e.target.value,
+                        })
+                      }
+                    ></textarea>
+                    <p className="text-xs text-gray-500 mt-1">
+                      This message is sent to the user when the conversation is
+                      handed over to a human agent.
+                    </p>
+                  </div>
+                  <div className="flex justify-end ">
+                    <button
+                      onClick={() => {
+                        console.log("AI Settings Saved ✅", aiSettings);
+                      }}
+                      className="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-6 rounded-lg shadow transition duration-200"
+                    >
+                      Save
+                    </button>
+                  </div>
+                </div>
+                .
+              </div>
+
+              {/* Knowledge Base */}
+              {/* <div>
+                <h3 className="text-xl font-semibold text-gray-700 mb-4">
+                  Knowledge Base (FAQs)
+                </h3>
+                <p className="text-sm text-gray-600 mb-3">
+                  Add FAQs to train the AI to answer common questions.
+                </p>
+                <div className="space-y-3 max-h-48 overflow-y-auto pr-2">
+                  {faqs.map((faq) => (
+                    <div
+                      key={faq.id}
+                      className="bg-gray-50 p-3 rounded-lg border"
+                    >
+                      <p className="text-sm font-semibold text-gray-800">
+                        Q: {faq.question}
+                      </p>
+                      <p className="text-sm text-gray-600">A: {faq.answer}</p>
+                    </div>
+                  ))}
+                </div>
+                <button
+                  onClick={() => alert("Adding new FAQ...")}
+                  className="mt-3 w-full bg-green-600 hover:bg-green-700 text-white font-semibold py-2 px-4 rounded-lg transition duration-200"
+                >
+                  Add New FAQ
+                </button>
+              </div> */}
             </div>
           </div>
         </div>
