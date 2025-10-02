@@ -36,6 +36,7 @@ const InstagramInboxAutomation: React.FC = () => {
     },
   ]);
   const [aiSettings, setAiSettings] = useState({
+    inboxAutoReply: true,
     replyCooldownValue: 5,
     replyCooldownUnit: "minutes",
     maxAiReplies: 5,
@@ -609,18 +610,17 @@ const InstagramInboxAutomation: React.FC = () => {
                       handed over to a human agent.
                     </p>
                   </div>
-                  <div className="flex justify-end ">
-                    <button
-                      onClick={() => {
-                        console.log("AI Settings Saved ✅", aiSettings);
-                      }}
-                      className="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-6 rounded-lg shadow transition duration-200"
-                    >
-                      Save
-                    </button>
-                  </div>
                 </div>
-                .
+                <div className="mt-4 flex justify-end ">
+                  <button
+                    onClick={() => {
+                      console.log("AI Settings Saved ✅", aiSettings);
+                    }}
+                    className="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-6 rounded-lg shadow transition duration-200"
+                  >
+                    Save
+                  </button>
+                </div>
               </div>
 
               {/* Knowledge Base */}
