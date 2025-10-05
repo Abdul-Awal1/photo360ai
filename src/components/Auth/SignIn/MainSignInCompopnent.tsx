@@ -92,14 +92,14 @@ const MainSignInComponent: React.FC = () => {
             "pages_messaging",
             "whatsapp_business_messaging",
             "whatsapp_business_management",
-            // "instagram_basic",
-            // "instagram_manage_comments",
-            // "instagram_manage_messages",
-            // "instagram_content_publish",
-            "instagram_business_basic",
-            "instagram_business_content_publish",
-            "instagram_business_manage_messages",
-            "instagram_business_manage_comments",
+            "instagram_basic",
+            "instagram_manage_comments",
+            "instagram_manage_messages",
+            "instagram_content_publish",
+            // "instagram_business_basic",
+            // "instagram_business_content_publish",
+            // "instagram_business_manage_messages",
+            // "instagram_business_manage_comments",
           ].join(",");
         }
 
