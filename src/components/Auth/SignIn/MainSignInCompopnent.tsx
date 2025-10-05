@@ -17,7 +17,12 @@ const MainSignInComponent: React.FC = () => {
   const [agreedToTerms, setAgreedToTerms] = useState(false);
   const [agreedToPrivacy, setAgreedToPrivacy] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
+  const [isDev, setIsDev] = useState(false);
   useEffect(() => {
+    const isDevTemp = localStorage.getItem("isDev") || false;
+    if (isDevTemp === "true") {
+      setIsDev(true);
+    }
     // console.log("Attempting");
     // localStorage.removeItem("fb_user_code");
   }, []);
@@ -87,10 +92,14 @@ const MainSignInComponent: React.FC = () => {
             "pages_messaging",
             "whatsapp_business_messaging",
             "whatsapp_business_management",
-            "instagram_basic",
-            "instagram_manage_comments",
-            "instagram_manage_messages",
-            "instagram_content_publish",
+            // "instagram_basic",
+            // "instagram_manage_comments",
+            // "instagram_manage_messages",
+            // "instagram_content_publish",
+            "instagram_business_basic",
+            "instagram_business_content_publish",
+            "instagram_business_manage_messages",
+            "instagram_business_manage_comments",
           ].join(",");
         }
 
@@ -166,6 +175,71 @@ const MainSignInComponent: React.FC = () => {
     if (video) {
       video.muted = true;
       setIsMuted(true);
+    }
+  };
+
+  const handleInstagramLogin = async () => {
+    const url = new URL(
+      `${process.env.NEXT_PUBLIC_BACKEND_SERVER}/api/v1/users/check-login-expire`
+    );
+
+    // url.searchParams.append("createdBy", email);
+
+    const response = await fetch(url.toString(), {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      credentials: "include", // correct placement
+
+      // No body in GET requests
+    });
+
+    if (response.ok) {
+      const data = await response.json();
+      // console.log("postId", data?.data);
+      if (data.status === 200) {
+        // console.log("data main sing in page go to dashboard direct", data);
+        localStorage.setItem("replymasterai", "true");
+        router.push("/dashboard");
+      } else {
+        const clientId = process.env.NEXT_PUBLIC_FB_APP_ID;
+        // console.log("clientId", process.env.NEXT_PUBLIC_FB_APP_ID);
+
+        const redirectUri = `${process.env.NEXT_PUBLIC_FB_REDIRECT_URL}/dashboard`;
+        let scope = [
+          "email",
+          "pages_manage_metadata",
+          "pages_read_engagement",
+          "pages_manage_engagement",
+          "pages_read_user_content",
+          "public_profile",
+          "pages_show_list",
+        ].join(",");
+        const isDev = localStorage.getItem("isDev");
+        if (isDev === "true") {
+          scope = [
+            "email",
+            "pages_manage_metadata",
+            "pages_read_engagement",
+            "pages_manage_engagement",
+            "pages_read_user_content",
+            "public_profile",
+            "pages_show_list",
+            "ads_management",
+            "business_management",
+            "pages_messaging",
+            "instagram_business_basic",
+            "instagram_business_content_publish",
+            "instagram_business_manage_messages",
+            "instagram_business_manage_comments",
+          ].join(",");
+        }
+
+        window.location.href = `https://www.facebook.com/v23.0/dialog/oauth?client_id=${clientId}&redirect_uri=${redirectUri}&scope=${scope}&auth_type=rerequest`;
+      }
+    } else {
+      router.push("/auth/signin");
     }
   };
   return (
@@ -324,9 +398,11 @@ const MainSignInComponent: React.FC = () => {
                         Coming Soon
                       </span> */}
                     </button>
-
                     <button
-                      disabled
+                      onClick={() => {
+                        if (isDev) handleInstagramLogin();
+                      }}
+                      disabled={!isDev}
                       className="flex-1 w-full flex items-center justify-center py-3 px-4 rounded-lg shadow border bg-gray-100 text-gray-400 cursor-not-allowed relative group">
                       <FaInstagram size={22} className="mr-2" /> Instagram
                       {/* <span className="absolute top-0 right-2 text-xs text-gray-500 group-hover:text-gray-700">
