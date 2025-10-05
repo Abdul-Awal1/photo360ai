@@ -229,10 +229,10 @@ const MainSignInComponent: React.FC = () => {
             "ads_management",
             "business_management",
             "pages_messaging",
-            "instagram_business_basic",
-            "instagram_business_content_publish",
-            "instagram_business_manage_messages",
-            "instagram_business_manage_comments",
+            "instagram_basic",
+            "instagram_manage_comments",
+            "instagram_manage_messages",
+            "instagram_content_publish",
           ].join(",");
         }
 
