@@ -279,7 +279,7 @@ const InboxAutomation: React.FC<InboxAutomationProps> = ({ pages }) => {
       return;
     }
     const payload = {
-      id: selectedPageId,
+      pageId: selectedPageId,
       isMessangerAutoReplyEnable: aiSettings?.isMessangerAutoReplyEnable,
       messangerAutoReplyDelay: aiSettings?.messangerAutoReplyDelay, // in minutes/seconds as per your backend
       messangerAutoReplyMaxLimit: aiSettings?.messangerAutoReplyMaxLimit,
