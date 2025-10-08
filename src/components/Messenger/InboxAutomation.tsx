@@ -118,14 +118,19 @@ const InboxAutomation: React.FC<InboxAutomationProps> = ({ pages }) => {
   };
   useEffect(() => {
     fetchConversationsUserList();
+    getInboxSettingsData();
   }, [selectedPageId]);
   // --- DATA FETCHING ---
   useEffect(() => {
     // fetchPages();
-    getInboxSettingsData();
+
     setIsLoading(false);
   }, []);
   const getInboxSettingsData = async () => {
+    if (!selectedPageId) {
+      // toast.error("Please select a page first!");
+      return;
+    }
     setIsLoading(true);
     try {
       // Replace with your actual API endpoint to get pages
