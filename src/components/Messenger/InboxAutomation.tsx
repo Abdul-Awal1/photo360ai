@@ -136,7 +136,7 @@ const InboxAutomation: React.FC<InboxAutomationProps> = ({ pages }) => {
       // Replace with your actual API endpoint to get pages
       const res = await fetch(
         process.env.NEXT_PUBLIC_BACKEND_SERVER +
-          "api/v1/pages/get-page-info-for-messenger-inbox",
+          "/api/v1/pages/get-page-info-for-messenger-inbox",
         {
           method: "POST",
           headers: { "Content-Type": "application/json" },
