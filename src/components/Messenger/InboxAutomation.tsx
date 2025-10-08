@@ -33,7 +33,7 @@ const InboxAutomation: React.FC<InboxAutomationProps> = ({ pages }) => {
   const [selectedConversationId, setSelectedConversationId] = useState<
     string | null
   >(null);
-
+  const [aiSettings, setAiSettings] = useState({});
   const [faqs, setFaqs] = useState([
     {
       id: "faq1",
@@ -122,8 +122,38 @@ const InboxAutomation: React.FC<InboxAutomationProps> = ({ pages }) => {
   // --- DATA FETCHING ---
   useEffect(() => {
     // fetchPages();
+    getInboxSettingsData();
     setIsLoading(false);
   }, []);
+  const getInboxSettingsData = async () => {
+    setIsLoading(true);
+    try {
+      // Replace with your actual API endpoint to get pages
+      const res = await fetch(
+        process.env.NEXT_PUBLIC_BACKEND_SERVER +
+          "api/v1/pages/get-page-info-for-messenger-inbox",
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          credentials: "include",
+          body: JSON.stringify({ id: selectedPageId }),
+        }
+      );
+      const data = await res.json();
+      if (data.status === 200) {
+        console.log("Find the ID ", data);
+        // setPages(data.pages); // Assuming the API returns { success: true, pages: [...] }
+        setAiSettings(data.data);
+      } else {
+        toast.error(data.message || "Failed to load pages.");
+      }
+    } catch (error) {
+      toast.error("An error occurred while fetching pages.");
+    } finally {
+      setIsLoading(false);
+      setIsPageSubscribed(false); // Reset the refetch trigger
+    }
+  };
   const fetchPages = async () => {
     setIsLoading(true);
     try {
@@ -238,33 +268,24 @@ const InboxAutomation: React.FC<InboxAutomationProps> = ({ pages }) => {
     );
   }
 
-  // const [aiSettings, setAiSettings] = useState({
-  //   inboxAutoReply: true,
-  //   replyCooldownValue: 5,
-  //   replyCooldownUnit: "minutes",
-  //   maxAiReplies: 10,
-  //   humanEscalationKeywordsEnabled: true,
-  //   humanEscalationKeywords: "urgent, help, manager, complaint",
-  //   escalationTrigger: "AI_CANNOT_ANSWER",
-  //   escalationMessage: "Our team will get back to you shortly.",
-  // });
   const saveAiSettings = async () => {
     if (!selectedPageId) {
       toast.error("Please select a page first!");
       return;
     }
-    // const payload = {
-    //   page_id: selectedPageId,
-    //   isMessangerAutoReplyEnable: aiSettings.inboxAutoReply,
-    //   messangerAutoReplyDelay: aiSettings.replyCooldownValue, // in minutes/seconds as per your backend
-    //   messangerAutoReplyMaxLimit: aiSettings.maxAiReplies,
-    //   triger: aiSettings.escalationTrigger,
-    //   isMessangerKeywordsDetectEnable:
-    //     aiSettings.humanEscalationKeywordsEnabled,
-    //   isMessangerKeywords: aiSettings.humanEscalationKeywords,
-    //   aiClosingMessage: aiSettings.escalationMessage,
-    // };
-
+    const payload = {
+      id: selectedPageId,
+      isMessangerAutoReplyEnable: aiSettings.isMessangerAutoReplyEnable,
+      messangerAutoReplyDelay: aiSettings.messangerAutoReplyDelay, // in minutes/seconds as per your backend
+      messangerAutoReplyMaxLimit: aiSettings.messangerAutoReplyMaxLimit,
+      triger: aiSettings.triger,
+      isMessangerKeywordsDetectEnable:
+        aiSettings.isMessangerKeywordsDetectEnable,
+      isMessangerKeywords: aiSettings.isMessangerKeywords,
+      aiClosingMessage: aiSettings.aiClosingMessage,
+    };
+    console.log("PayLoad 1111111111", payload);
+    return;
     try {
       const res = await fetch(
         process.env.NEXT_PUBLIC_BACKEND_SERVER +
@@ -289,6 +310,7 @@ const InboxAutomation: React.FC<InboxAutomationProps> = ({ pages }) => {
       console.error(error);
     }
   };
+
   return (
     <div className="p-6 bg-white rounded-lg shadow-md">
       {/* If no pages are connected */}
@@ -303,7 +325,8 @@ const InboxAutomation: React.FC<InboxAutomationProps> = ({ pages }) => {
           </p>
           <button
             onClick={handleFBLogin}
-            className="flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-6 rounded-lg shadow-md transition">
+            className="flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-6 rounded-lg shadow-md transition"
+          >
             <FaFacebook className="text-xl" />
             Connect with Facebook
           </button>
@@ -326,7 +349,8 @@ const InboxAutomation: React.FC<InboxAutomationProps> = ({ pages }) => {
                       page.isConnected
                         ? "cursor-pointer hover:shadow-lg hover:border-indigo-500"
                         : "opacity-70"
-                    }`}>
+                    }`}
+                  >
                     <div>
                       <h4 className="text-lg font-bold text-gray-800 mb-2">
                         {page.name}
@@ -336,7 +360,8 @@ const InboxAutomation: React.FC<InboxAutomationProps> = ({ pages }) => {
                           page.isConnected
                             ? "bg-green-100 text-green-800"
                             : "bg-red-100 text-red-800"
-                        }`}>
+                        }`}
+                      >
                         {page.isConnected ? "Connected" : "Disconnected"}
                       </span>
                     </div>
@@ -352,25 +377,29 @@ const InboxAutomation: React.FC<InboxAutomationProps> = ({ pages }) => {
                         page.isConnected
                           ? "bg-red-100 text-red-700 hover:bg-red-200"
                           : "bg-blue-100 text-blue-700 hover:bg-blue-200"
-                      }`}>
+                      }`}
+                    >
                       {connectingPageId === page.pageId ? (
                         <>
                           <svg
                             className="animate-spin h-4 w-4"
                             xmlns="http://www.w3.org/2000/svg"
                             fill="none"
-                            viewBox="0 0 24 24">
+                            viewBox="0 0 24 24"
+                          >
                             <circle
                               className="opacity-25"
                               cx="12"
                               cy="12"
                               r="10"
                               stroke="currentColor"
-                              strokeWidth="4"></circle>
+                              strokeWidth="4"
+                            ></circle>
                             <path
                               className="opacity-75"
                               fill="currentColor"
-                              d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                              d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
+                            ></path>
                           </svg>
                           <span>Processing...</span>
                         </>
@@ -402,17 +431,20 @@ const InboxAutomation: React.FC<InboxAutomationProps> = ({ pages }) => {
                 <div className="p-2 mb-2">
                   <button
                     onClick={() => setSelectedPageId(null)}
-                    className="flex items-center text-sm text-indigo-600 hover:text-indigo-800 font-semibold mb-3">
+                    className="flex items-center text-sm text-indigo-600 hover:text-indigo-800 font-semibold mb-3"
+                  >
                     <svg
                       className="w-4 h-4 mr-1"
                       fill="none"
                       stroke="currentColor"
-                      viewBox="0 0 24 24">
+                      viewBox="0 0 24 24"
+                    >
                       <path
                         strokeLinecap="round"
                         strokeLinejoin="round"
                         strokeWidth="2"
-                        d="M15 19l-7-7 7-7"></path>
+                        d="M15 19l-7-7 7-7"
+                      ></path>
                     </svg>
                     Back to Pages
                   </button>
@@ -439,7 +471,8 @@ const InboxAutomation: React.FC<InboxAutomationProps> = ({ pages }) => {
                           selectedConversationId === convo.senderId
                             ? "bg-indigo-100"
                             : "hover:bg-gray-200"
-                        }`}>
+                        }`}
+                      >
                         <img
                           src={convo.avatar}
                           alt={convo.senderName}
@@ -513,9 +546,11 @@ const InboxAutomation: React.FC<InboxAutomationProps> = ({ pages }) => {
                           return (
                             <div
                               key={msg.id}
-                              className={`flex ${alignment} mb-4`}>
+                              className={`flex ${alignment} mb-4`}
+                            >
                               <div
-                                className={`${bgColor} p-3 ${borderRadius} max-w-xs`}>
+                                className={`${bgColor} p-3 ${borderRadius} max-w-xs`}
+                              >
                                 {msg.text ? (
                                   msg.text
                                 ) : msg.photos?.length ? (
@@ -556,22 +591,23 @@ const InboxAutomation: React.FC<InboxAutomationProps> = ({ pages }) => {
                   {/* 1. Enable/Disable Inbox Auto-Reply */}
                   <div className="flex items-center">
                     <label
-                      htmlFor="inboxAutoReply"
-                      className="flex-grow text-gray-700 font-medium">
+                      htmlFor="isMessangerAutoReplyEnable"
+                      className="flex-grow text-gray-700 font-medium"
+                    >
                       Enable Inbox Auto-Reply:
                     </label>
                     <label className="relative inline-flex items-center cursor-pointer">
                       <input
                         type="checkbox"
-                        id="inboxAutoReply"
+                        id="isMessangerAutoReplyEnable"
                         className="sr-only peer"
-                        // checked={aiSettings.inboxAutoReply}
-                        // onChange={(e) =>
-                        //   setAiSettings({
-                        //     ...aiSettings,
-                        //     inboxAutoReply: e.target.checked,
-                        //   })
-                        // }
+                        checked={aiSettings?.isMessangerAutoReplyEnable}
+                        onChange={(e) =>
+                          setAiSettings({
+                            ...aiSettings,
+                            isMessangerAutoReplyEnable: e.target.checked,
+                          })
+                        }
                       />
                       <div className="w-11 h-6 bg-gray-200 rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
                     </label>
@@ -587,26 +623,26 @@ const InboxAutomation: React.FC<InboxAutomationProps> = ({ pages }) => {
                         type="number"
                         min="0"
                         className="shadow border rounded-lg w-2/3 py-2 px-3 text-gray-700"
-                        // value={aiSettings.replyCooldownValue}
-                        // onChange={(e) =>
-                        //   setAiSettings({
-                        //     ...aiSettings,
-                        //     replyCooldownValue: Math.max(
-                        //       0,
-                        //       parseInt(e.target.value, 10)
-                        //     ),
-                        //   })
-                        // }
+                        value={aiSettings?.messangerAutoReplyDelay}
+                        onChange={(e) =>
+                          setAiSettings({
+                            ...aiSettings,
+                            messangerAutoReplyDelay: Math.max(
+                              0,
+                              parseInt(e.target.value, 10)
+                            ),
+                          })
+                        }
                       />
                       <select
                         className="shadow border rounded-lg w-1/3 py-2 px-3 text-gray-700"
-                        // value={aiSettings.replyCooldownUnit}
-                        // onChange={(e) =>
-                        //   setAiSettings({
-                        //     ...aiSettings,
-                        //     replyCooldownUnit: e.target.value,
-                        //   })
-                        // }
+                        value={aiSettings?.messangerAutoReplyDelay}
+                        onChange={(e) =>
+                          setAiSettings({
+                            ...aiSettings,
+                            messangerAutoReplyDelay: e.target.value,
+                          })
+                        }
                       >
                         <option>seconds</option>
                         <option>minutes</option>
@@ -621,26 +657,27 @@ const InboxAutomation: React.FC<InboxAutomationProps> = ({ pages }) => {
                   {/* 3. Total AI message reply count */}
                   <div>
                     <label
-                      htmlFor="maxAiReplies"
-                      className="block text-gray-700 text-sm font-bold mb-2">
+                      htmlFor="messangerAutoReplyMaxLimit"
+                      className="block text-gray-700 text-sm font-bold mb-2"
+                    >
                       Max AI Replies per Conversation:
                     </label>
                     <input
-                      id="maxAiReplies"
+                      id="messangerAutoReplyMaxLimit"
                       type="number"
                       min="1"
                       max="20"
                       className="shadow border rounded-lg w-full py-2 px-3 text-gray-700"
-                      // value={aiSettings.maxAiReplies}
-                      // onChange={(e) =>
-                      //   setAiSettings({
-                      //     ...aiSettings,
-                      //     maxAiReplies: Math.max(
-                      //       1,
-                      //       parseInt(e.target.value, 10)
-                      //     ),
-                      //   })
-                      // }
+                      value={aiSettings?.messangerAutoReplyMaxLimit}
+                      onChange={(e) =>
+                        setAiSettings({
+                          ...aiSettings,
+                          messangerAutoReplyMaxLimit: Math.max(
+                            1,
+                            parseInt(e.target.value, 10)
+                          ),
+                        })
+                      }
                     />
                     <p className="text-xs text-gray-500 mt-1">
                       Set a limit on consecutive AI replies before handover.
@@ -658,20 +695,21 @@ const InboxAutomation: React.FC<InboxAutomationProps> = ({ pages }) => {
                   {/* 4. Escalation Trigger */}
                   <div>
                     <label
-                      htmlFor="escalationTrigger"
-                      className="block text-gray-700 text-sm font-bold mb-2">
+                      htmlFor="triger"
+                      className="block text-gray-700 text-sm font-bold mb-2"
+                    >
                       Escalation Trigger:
                     </label>
                     <select
-                      id="escalationTrigger"
+                      id="triger"
                       className="shadow border rounded-lg w-full py-2 px-3 text-gray-700"
-                      // value={aiSettings.escalationTrigger}
-                      // onChange={(e) =>
-                      //   setAiSettings({
-                      //     ...aiSettings,
-                      //     escalationTrigger: e.target.value,
-                      //   })
-                      // }
+                      value={aiSettings?.triger}
+                      onChange={(e) =>
+                        setAiSettings({
+                          ...aiSettings,
+                          triger: e.target.value,
+                        })
+                      }
                     >
                       <option value={"KEYWORDS_DETECTED"}>
                         Keywords detected
@@ -692,43 +730,45 @@ const InboxAutomation: React.FC<InboxAutomationProps> = ({ pages }) => {
                   <div>
                     <div className="flex items-center mb-2">
                       <label
-                        htmlFor="humanEscalationKeywordsEnabled"
-                        className="flex-grow text-gray-700 font-medium">
+                        htmlFor="isMessangerKeywordsDetectEnable"
+                        className="flex-grow text-gray-700 font-medium"
+                      >
                         Enable Keyword Detection:
                       </label>
                       <label className="relative inline-flex items-center cursor-pointer">
                         <input
                           type="checkbox"
-                          id="humanEscalationKeywordsEnabled"
+                          id="isMessangerKeywordsDetectEnable"
                           className="sr-only peer"
-                          // checked={aiSettings.humanEscalationKeywordsEnabled}
-                          // onChange={(e) =>
-                          //   setAiSettings({
-                          //     ...aiSettings,
-                          //     humanEscalationKeywordsEnabled: e.target.checked,
-                          //   })
-                          // }
+                          checked={aiSettings?.isMessangerKeywordsDetectEnable}
+                          onChange={(e) =>
+                            setAiSettings({
+                              ...aiSettings,
+                              isMessangerKeywordsDetectEnable: e.target.checked,
+                            })
+                          }
                         />
                         <div className="w-11 h-6 bg-gray-200 rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
                       </label>
                     </div>
                     <label
-                      htmlFor="humanEscalationKeywords"
-                      className="block text-gray-700 text-sm font-bold mb-2">
+                      htmlFor="isMessangerKeywords"
+                      className="block text-gray-700 text-sm font-bold mb-2"
+                    >
                       Escalation Keywords (comma-separated):
                     </label>
                     <textarea
-                      id="humanEscalationKeywords"
+                      id="isMessangerKeywords"
                       rows="2"
                       className="shadow border rounded-lg w-full py-2 px-3 text-gray-700"
-                      // value={aiSettings.humanEscalationKeywords}
-                      // onChange={(e) =>
-                      //   setAiSettings({
-                      //     ...aiSettings,
-                      //     humanEscalationKeywords: e.target.value,
-                      //   })
-                      // }
-                      // disabled={!aiSettings.humanEscalationKeywordsEnabled}
+                      value={aiSettings?.isMessangerKeywords}
+                      onChange={(e) =>
+                        setAiSettings({
+                          ...aiSettings,
+                          isMessangerKeywords: e.target.value,
+                        })
+                      }
+                      disabled={!aiSettings?.isMessangerKeywords}
                     ></textarea>
                     <p className="text-xs text-gray-500 mt-1">
                       Messages containing these words trigger a human handover
@@ -739,21 +779,22 @@ const InboxAutomation: React.FC<InboxAutomationProps> = ({ pages }) => {
                   {/* 5. Closing Message (Fallback) */}
                   <div>
                     <label
-                      htmlFor="escalationMessage"
-                      className="block text-gray-700 text-sm font-bold mb-2">
+                      htmlFor="aiClosingMessage"
+                      className="block text-gray-700 text-sm font-bold mb-2"
+                    >
                       AI Closing Message (when escalating/failing to answer):
                     </label>
                     <textarea
-                      id="escalationMessage"
+                      id="aiClosingMessage"
                       rows="2"
                       className="shadow border rounded-lg w-full py-2 px-3 text-gray-700"
-                      // value={aiSettings.escalationMessage}
-                      // onChange={(e) =>
-                      //   setAiSettings({
-                      //     ...aiSettings,
-                      //     escalationMessage: e.target.value,
-                      //   })
-                      // }
+                      value={aiSettings?.aiClosingMessage}
+                      onChange={(e) =>
+                        setAiSettings({
+                          ...aiSettings,
+                          aiClosingMessage: e.target.value,
+                        })
+                      }
                     ></textarea>
                     <p className="text-xs text-gray-500 mt-1">
                       This message is sent to the user when the conversation is
@@ -763,8 +804,9 @@ const InboxAutomation: React.FC<InboxAutomationProps> = ({ pages }) => {
                 </div>
                 <div className="mt-4 flex justify-end ">
                   <button
-                    // onClick={saveAiSettings}
-                    className="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-6 rounded-lg shadow transition duration-200">
+                    onClick={saveAiSettings}
+                    className="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-6 rounded-lg shadow transition duration-200"
+                  >
                     Save
                   </button>
                 </div>
