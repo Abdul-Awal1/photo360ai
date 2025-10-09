@@ -68,22 +68,30 @@ const InstagramPostAutomation: React.FC = () => {
       `${process.env.NEXT_PUBLIC_BACKEND_SERVER}/api/v1/instagram-page/get-all-instagram-pages`,
       {
         method: "POST",
-        credentials: "include",
-        headers: { "Content-Type": "application/json" },
+        credentials: "include", // correct placement
+        headers: {
+          "Content-Type": "application/json",
+        },
+        // body: JSON.stringify({ email: email }), // body must be a JSON string
       }
     )
-      .then(async (response) => {
-        // console.log("Response object:", response);
-        const data = await response.json();
-        // console.log("Response data:", data);
-        if (data.status === 200) {
-          console.error("response ... instagram pages get all:", response);
+      .then((response) => {
+        console.log("reload", response);
+        return response.json();
+      })
+      .then((data) => {
+        if (data.status === 410) {
+          // localStorage.clear();
+          // window.location.replace("/auth/signin");
         } else {
-          console.error("Error else insta get all pages");
+          // setIsLoading(false);
+          console.log("reload insta", data.data);
+          // setData(data.data);
         }
       })
       .catch((error) => {
-        console.error("Error fetching pages lists insta:", error);
+        // setIsLoading(false);
+        console.error("Error:", error);
       });
   };
   return (
