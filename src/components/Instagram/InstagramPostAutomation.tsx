@@ -8,23 +8,13 @@ const InstagramPostAutomation: React.FC = () => {
   const [isConnected, setIsConnected] = useState(false); // track Instagram connection
   const [selectedPageId, setSelectedPageId] = useState<string | null>(null);
   const [selectedPostId, setSelectedPostId] = useState<string | null>(null);
+  const [pages, setPages] = useState([]);
 
   useEffect(() => {
     setIsMounted(true);
   }, []);
 
   // Mock pages
-  const pages = [
-    { id: "insta1", name: "@MyBrand", platform: "Instagram", status: "Active" },
-    {
-      id: "insta2",
-      name: "@CoolPage",
-      platform: "Instagram",
-      status: "Inactive",
-    },
-  ];
-
-  const platformPages = pages.filter((p) => p.platform === "Instagram");
   const selectedPage = pages.find((p) => p.id === selectedPageId);
 
   // Mock posts and comments
@@ -81,11 +71,12 @@ const InstagramPostAutomation: React.FC = () => {
       })
       .then((data) => {
         if (data.status === 410) {
-          // localStorage.clear();
-          // window.location.replace("/auth/signin");
+          localStorage.clear();
+          window.location.replace("/auth/signin");
         } else {
           // setIsLoading(false);
-          console.log("reload insta", data.data);
+          console.log("reload insta", data.page);
+          setPages(data.page);
           // setData(data.data);
         }
       })
@@ -97,7 +88,7 @@ const InstagramPostAutomation: React.FC = () => {
   return (
     <div className="p-6 bg-white rounded-lg shadow-md">
       {/* ----------------- Not connected ----------------- */}
-      {!isConnected ? (
+      {pages.length < 1 ? (
         <div className="flex flex-col items-center justify-center h-[500px] text-center">
           <div className="mb-6 w-24 h-24 rounded-full flex items-center justify-center bg-gradient-to-tr from-[#f58529] via-[#dd2a7b] to-[#8134af] text-white text-5xl shadow-lg">
             <FaInstagram />
@@ -122,15 +113,15 @@ const InstagramPostAutomation: React.FC = () => {
             Instagram Post Automation: Select an Account
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {platformPages.map((page) => (
+            {pages.map((page) => (
               <div
-                key={page.id}
-                onClick={() => setSelectedPageId(page.id)}
+                key={page._id}
+                onClick={() => setSelectedPageId(page._id)}
                 className="bg-gray-50 p-5 rounded-lg shadow-md border border-gray-200 cursor-pointer hover:shadow-lg hover:border-indigo-500 transition-all">
                 <h4 className="text-lg font-bold text-gray-800 mb-2">
                   {page.name}
                 </h4>
-                <p className="text-sm text-gray-500">{page.platform}</p>
+                <p className="text-sm text-gray-500">{page.userName}</p>
               </div>
             ))}
           </div>
