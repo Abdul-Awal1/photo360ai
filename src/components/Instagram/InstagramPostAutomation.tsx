@@ -64,21 +64,27 @@ const InstagramPostAutomation: React.FC = () => {
   }, []);
 
   const getAllInstagramPages = async () => {
-    const url = `${process.env.NEXT_PUBLIC_BACKEND_SERVER}/api/v1/instagram-page/get-all-instagram-pages`;
-
-    try {
-      const response = await axios.post(url, {
-        headers: {
-          "Content-Type": "application/json",
-        },
-        credentials: "include", // correct placement
-      });
-      if (response.status === 200) {
-        console.error("response ... instagram pages get all:", response);
+    fetch(
+      `${process.env.NEXT_PUBLIC_BACKEND_SERVER}/api/v1/instagram-page/get-all-instagram-pages`,
+      {
+        method: "POST",
+        credentials: "include",
+        headers: { "Content-Type": "application/json" },
       }
-    } catch (error) {
-      console.error("Error fetching post lists by pageId:", error);
-    }
+    )
+      .then(async (response) => {
+        // console.log("Response object:", response);
+        const data = await response.json();
+        // console.log("Response data:", data);
+        if (data.status === 200) {
+          console.error("response ... instagram pages get all:", response);
+        } else {
+          console.error("Error else insta get all pages");
+        }
+      })
+      .catch((error) => {
+        console.error("Error fetching pages lists insta:", error);
+      });
   };
   return (
     <div className="p-6 bg-white rounded-lg shadow-md">
