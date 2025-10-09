@@ -628,13 +628,14 @@ const InboxAutomation: React.FC<InboxAutomationProps> = ({ pages }) => {
                         type="number"
                         min="0"
                         className="shadow border rounded-lg w-2/3 py-2 px-3 text-gray-700"
-                        value={
-                          aiSettings.messangerAutoReplyUnit === "minutes"
-                            ? aiSettings.messangerAutoReplyDelay / 60
-                            : aiSettings.messangerAutoReplyUnit === "hours"
-                            ? aiSettings.messangerAutoReplyDelay / 3600
-                            : aiSettings.messangerAutoReplyDelay
-                        }
+                        // value={
+                        //   aiSettings.messangerAutoReplyUnit === "minutes"
+                        //     ? aiSettings.messangerAutoReplyDelay / 60
+                        //     : aiSettings.messangerAutoReplyUnit === "hours"
+                        //     ? aiSettings.messangerAutoReplyDelay / 3600
+                        //     : aiSettings.messangerAutoReplyDelay
+                        // }
+                        value={aiSettings.messangerAutoReplyDelay || 0}
                         onChange={(e) => {
                           const value = Math.max(
                             0,
