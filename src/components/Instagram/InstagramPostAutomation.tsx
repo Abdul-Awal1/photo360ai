@@ -1,4 +1,5 @@
 "use client";
+import axios from "axios";
 import React, { useState, useEffect } from "react";
 import { FaInstagram } from "react-icons/fa";
 
@@ -58,7 +59,27 @@ const InstagramPostAutomation: React.FC = () => {
   const filteredComments = allComments.filter(
     (c) => c.postId === selectedPostId
   );
+  useEffect(() => {
+    getAllInstagramPages();
+  }, []);
 
+  const getAllInstagramPages = async () => {
+    const url = `${process.env.NEXT_PUBLIC_BACKEND_SERVER}/api/v1/instagram-page/get-all-instagram-pages`;
+
+    try {
+      const response = await axios.post(url, {
+        headers: {
+          "Content-Type": "application/json",
+        },
+        credentials: "include", // correct placement
+      });
+      if (response.status === 200) {
+        console.error("response ... instagram pages get all:", response);
+      }
+    } catch (error) {
+      console.error("Error fetching post lists by pageId:", error);
+    }
+  };
   return (
     <div className="p-6 bg-white rounded-lg shadow-md">
       {/* ----------------- Not connected ----------------- */}
@@ -76,8 +97,7 @@ const InstagramPostAutomation: React.FC = () => {
           </p>
           <button
             onClick={() => setIsConnected(true)}
-            className="flex items-center justify-center px-6 py-3 bg-gradient-to-tr from-[#f58529] via-[#dd2a7b] to-[#8134af] hover:opacity-90 text-white text-lg font-semibold rounded-lg shadow-md transition"
-          >
+            className="flex items-center justify-center px-6 py-3 bg-gradient-to-tr from-[#f58529] via-[#dd2a7b] to-[#8134af] hover:opacity-90 text-white text-lg font-semibold rounded-lg shadow-md transition">
             <FaInstagram className="mr-2" /> Connect Instagram
           </button>
         </div>
@@ -92,8 +112,7 @@ const InstagramPostAutomation: React.FC = () => {
               <div
                 key={page.id}
                 onClick={() => setSelectedPageId(page.id)}
-                className="bg-gray-50 p-5 rounded-lg shadow-md border border-gray-200 cursor-pointer hover:shadow-lg hover:border-indigo-500 transition-all"
-              >
+                className="bg-gray-50 p-5 rounded-lg shadow-md border border-gray-200 cursor-pointer hover:shadow-lg hover:border-indigo-500 transition-all">
                 <h4 className="text-lg font-bold text-gray-800 mb-2">
                   {page.name}
                 </h4>
@@ -107,20 +126,17 @@ const InstagramPostAutomation: React.FC = () => {
         <>
           <button
             onClick={() => setSelectedPageId(null)}
-            className="flex items-center text-sm text-indigo-600 hover:text-indigo-800 font-semibold mb-6"
-          >
+            className="flex items-center text-sm text-indigo-600 hover:text-indigo-800 font-semibold mb-6">
             <svg
               className="w-4 h-4 mr-1"
               fill="none"
               stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
+              viewBox="0 0 24 24">
               <path
                 strokeLinecap="round"
                 strokeLinejoin="round"
                 strokeWidth="2"
-                d="M15 19l-7-7 7-7"
-              ></path>
+                d="M15 19l-7-7 7-7"></path>
             </svg>
             Back to Accounts
           </button>
@@ -132,8 +148,7 @@ const InstagramPostAutomation: React.FC = () => {
               <div
                 key={post.id}
                 onClick={() => setSelectedPostId(post.id)}
-                className="bg-white rounded-lg shadow-lg overflow-hidden cursor-pointer border hover:border-indigo-500 transition-all"
-              >
+                className="bg-white rounded-lg shadow-lg overflow-hidden cursor-pointer border hover:border-indigo-500 transition-all">
                 {post.image && (
                   <img
                     src={post.image}
@@ -156,20 +171,17 @@ const InstagramPostAutomation: React.FC = () => {
         <>
           <button
             onClick={() => setSelectedPostId(null)}
-            className="flex items-center text-sm text-indigo-600 hover:text-indigo-800 font-semibold mb-6"
-          >
+            className="flex items-center text-sm text-indigo-600 hover:text-indigo-800 font-semibold mb-6">
             <svg
               className="w-4 h-4 mr-1"
               fill="none"
               stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
+              viewBox="0 0 24 24">
               <path
                 strokeLinecap="round"
                 strokeLinejoin="round"
                 strokeWidth="2"
-                d="M15 19l-7-7 7-7"
-              ></path>
+                d="M15 19l-7-7 7-7"></path>
             </svg>
             Back to Posts
           </button>
@@ -180,8 +192,7 @@ const InstagramPostAutomation: React.FC = () => {
             {filteredComments.map((comment) => (
               <div
                 key={comment.id}
-                className="bg-gray-50 p-4 rounded-lg border"
-              >
+                className="bg-gray-50 p-4 rounded-lg border">
                 {comment.author !== "Admin" && (
                   <p className="font-semibold text-gray-800">
                     {comment.author}
@@ -196,15 +207,13 @@ const InstagramPostAutomation: React.FC = () => {
                       comment.author !== "Admin"
                         ? "ml-6 bg-indigo-50 border-indigo-200"
                         : "bg-green-50 border-green-200"
-                    }`}
-                  >
+                    }`}>
                     <p
                       className={`font-semibold text-sm ${
                         comment.author !== "Admin"
                           ? "text-indigo-800"
                           : "text-green-800"
-                      }`}
-                    >
+                      }`}>
                       AI Reply
                     </p>
                     <p
@@ -212,8 +221,7 @@ const InstagramPostAutomation: React.FC = () => {
                         comment.author !== "Admin"
                           ? "text-indigo-700"
                           : "text-green-700"
-                      }`}
-                    >
+                      }`}>
                       {comment.reply}
                     </p>
                   </div>
