@@ -387,3 +387,115 @@ video:fullscreen {
         .trust-orb-spinner {
             animation: spin 20s linear infinite;
         } */
+
+
+
+        /* --------------------landing page version 2 start ------ */
+
+         body { font-family: 'Inter', sans-serif; }
+        .gradient-text { background: linear-gradient(90deg, #6d28d9, #be185d); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .light-card { background: white; border: 1px solid #e9ecef; box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05); transition: all 0.3s ease; }
+        .light-card:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0, 0, 0, 0.07); }
+        .cta-button { background: linear-gradient(90deg, #8b5cf6, #ec4899); transition: all 0.3s ease; color: white; }
+        .cta-button:hover { transform: translateY(-2px); box-shadow: 0 10px 20px rgba(139, 92, 246, 0.3), 0 6px 6px rgba(236, 72, 153, 0.3); }
+        .hero-bg { background-color: #ffffff; background-image: radial-gradient(circle at 100% 0, rgba(139, 92, 246, 0.1) 0%, transparent 30%), radial-gradient(circle at 0 100%, rgba(236, 72, 153, 0.1) 0%, transparent 30%); }
+        .new-hero-bg { background-color: #F5F3FF; }
+        .dropdown:hover .dropdown-menu { display: block; }
+        .faq-item summary::-webkit-details-marker { display: none; }
+        .faq-item[open] summary i { transform: rotate(180deg); }
+        .integration-card { background: white; border: 1px solid #e9ecef; box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05); transition: all 0.3s ease; }
+        .integration-card:hover { transform: translateY(-5px) scale(1.02); box-shadow: 0 10px 20px rgba(0, 0, 0, 0.07); }
+        @keyframes float {
+          0% { transform: translateY(0px); }
+          50% { transform: translateY(-10px); }
+          100% { transform: translateY(0px); }
+        }
+        .animate-float { animation: float 6s ease-in-out infinite; }
+
+          body {
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            margin: 0;
+            background-color: #0f0c29; /* Fallback background */
+        }
+
+        .gradient-bg {
+            background: linear-gradient(-45deg, #0f0c29, #302b63, #24243e, #1a237e);
+            background-size: 400% 400%;
+            animation: gradient-animation 15s ease infinite;
+            position: relative;
+        }
+
+        @keyframes gradient-animation {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        #particles {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: 0;
+        }
+
+        .flow-line {
+            stroke-dasharray: 8;
+            stroke-dashoffset: 16;
+            animation: flow 1s linear infinite;
+        }
+
+        .flow-line-reverse {
+            stroke-dasharray: 8;
+            stroke-dashoffset: 16;
+            animation: flow-reverse 1s linear infinite;
+        }
+        
+        @keyframes flow {
+            to { stroke-dashoffset: 0; }
+        }
+
+        @keyframes flow-reverse {
+            from { stroke-dashoffset: 0; }
+            to { stroke-dashoffset: 16; }
+        }
+        
+        .fade-in-pop {
+            animation: fadeInPop 0.5s ease-out forwards;
+        }
+        
+        .comment-pop {
+            opacity: 0;
+            transform-origin: bottom left;
+            animation: commentPop 4s ease-in-out infinite;
+        }
+        .reply-pop {
+            opacity: 0;
+            transform-origin: bottom right;
+            animation: replyPop 4s ease-in-out infinite;
+        }
+        
+        @keyframes commentPop {
+            0%, 100% { opacity: 0; transform: scale(0.8) translateY(10px); }
+            10%, 60% { opacity: 1; transform: scale(1) translateY(0); }
+            70% { opacity: 0; transform: scale(0.9) translateY(5px); }
+        }
+
+        @keyframes replyPop {
+            0%, 100% { opacity: 0; transform: scale(0.8) translateY(10px); }
+            30%, 80% { opacity: 1; transform: scale(1) translateY(0); }
+            90% { opacity: 0; transform: scale(0.9) translateY(5px); }
+        }
+
+        @keyframes fadeInPop {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
