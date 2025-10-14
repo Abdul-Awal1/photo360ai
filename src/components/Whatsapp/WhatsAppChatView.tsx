@@ -276,24 +276,25 @@ const WhatsAppChatView: React.FC<WhatsAppChatViewProps> = ({
 										</div>
 
 										<div className="flex-grow p-4 overflow-y-auto">
-											{selectedConversations?.messages.map((message) => (
-												<div
-													key={message.id}
-													className={`flex mb-4 ${
-														message.isReply === false
-															? "justify-end"
-															: "justify-start"
-													}`}>
+											{selectedConversations?.messages.length > 0 &&
+												selectedConversations?.messages.map((message) => (
 													<div
-														className={`${
+														key={message.id}
+														className={`flex mb-4 ${
 															message.isReply === false
-																? "bg-[#DCF8C6] text-gray-800 rounded-l-lg rounded-br-lg"
-																: "bg-white text-gray-800 rounded-r-lg rounded-bl-lg"
-														} p-3 max-w-xs shadow-sm`}>
-														{message.text}
+																? "justify-end"
+																: "justify-start"
+														}`}>
+														<div
+															className={`${
+																message.isReply === false
+																	? "bg-[#DCF8C6] text-gray-800 rounded-l-lg rounded-br-lg"
+																	: "bg-white text-gray-800 rounded-r-lg rounded-bl-lg"
+															} p-3 max-w-xs shadow-sm`}>
+															{message.text}
+														</div>
 													</div>
-												</div>
-											))}
+												))}
 											{/* <div className="flex justify-end mb-4">
 												<div className="bg-[#DCF8C6] text-gray-800 p-3 rounded-l-lg rounded-br-lg max-w-xs shadow-sm">
 													Hello!
