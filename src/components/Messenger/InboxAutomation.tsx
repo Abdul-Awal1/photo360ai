@@ -228,6 +228,7 @@ const InboxAutomation: React.FC<InboxAutomationProps> = ({ pages }) => {
         aiSettings?.isMessangerKeywordsDetectEnable,
       isMessangerKeywords: aiSettings?.isMessangerKeywords,
       aiClosingMessage: aiSettings?.aiClosingMessage,
+      messangerAutoReplyDelayType: aiSettings.messangerAutoReplyDelayType,
     };
     // console.log("PayLoad 1111111111", payload);
     try {
@@ -554,49 +555,35 @@ const InboxAutomation: React.FC<InboxAutomationProps> = ({ pages }) => {
                         type="number"
                         min="0"
                         className="shadow border rounded-lg w-2/3 py-2 px-3 text-gray-700"
-                        // value={
-                        //   aiSettings.messangerAutoReplyUnit === "minutes"
-                        //     ? aiSettings.messangerAutoReplyDelay / 60
-                        //     : aiSettings.messangerAutoReplyUnit === "hours"
-                        //     ? aiSettings.messangerAutoReplyDelay / 3600
-                        //     : aiSettings.messangerAutoReplyDelay
-                        // }
                         value={aiSettings.messangerAutoReplyDelay || 0}
                         onChange={(e) => {
                           const value = Math.max(
                             0,
                             parseInt(e.target.value, 10) || 0
                           );
-                          let delayInSeconds = value;
-
-                          // Convert based on selected unit
-                          if (aiSettings.messangerAutoReplyUnit === "minutes")
-                            delayInSeconds = value * 60;
-                          else if (
-                            aiSettings.messangerAutoReplyUnit === "hours"
-                          )
-                            delayInSeconds = value * 3600;
-
                           setAiSettings({
                             ...aiSettings,
-                            messangerAutoReplyDelay: delayInSeconds,
+                            messangerAutoReplyDelay: value,
                           });
                         }}
                       />
 
                       <select
                         className="shadow border rounded-lg w-1/3 py-2 px-3 text-gray-700"
-                        value={aiSettings.messangerAutoReplyUnit || "seconds"}
+                        value={
+                          aiSettings.messangerAutoReplyDelayType || "seconds"
+                        }
                         onChange={(e) => {
-                          const newUnit = e.target.value;
+                          const newType = e.target.value;
                           setAiSettings({
                             ...aiSettings,
-                            messangerAutoReplyUnit: newUnit,
+                            messangerAutoReplyDelayType: newType,
                           });
                         }}>
                         <option value="seconds">seconds</option>
                         <option value="minutes">minutes</option>
                         <option value="hours">hours</option>
+                        {/* <option value="days">days</option> */}
                       </select>
                     </div>
                   </div>
