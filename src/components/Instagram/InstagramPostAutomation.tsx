@@ -75,8 +75,8 @@ const InstagramPostAutomation: React.FC = () => {
           window.location.replace("/auth/signin");
         } else {
           // setIsLoading(false);
-          console.log("reload insta", data.post);
-          setPosts(data.post);
+          console.log("reload insta", data);
+          // setPosts(data.post);
           // setData(data.data);
         }
       })
