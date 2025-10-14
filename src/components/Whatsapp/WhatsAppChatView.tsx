@@ -219,8 +219,12 @@ const WhatsAppChatView: React.FC<WhatsAppChatViewProps> = ({
 														: "hover:bg-gray-200"
 												}`}>
 												<img
-													src={convo?.avatar}
-													alt={convo?.senderName}
+													src={
+														convo?.avatar
+															? convo?.avatar
+															: "https://placehold.co/40x40/25D366/FFFFFF?text=User"
+													}
+													alt="User"
 													className="w-10 h-10 rounded-full"
 												/>
 
@@ -267,14 +271,24 @@ const WhatsAppChatView: React.FC<WhatsAppChatViewProps> = ({
 											/>
 
 											<p className="font-semibold">
-												{selectedConversations?.senderName && (
-													<span> ({selectedConversations?.senderName})</span>
-												)}
-												{selectedConversations?.senderPhone && (
-													<span className="text-gray-500">
-														{" "}
-														({selectedConversations?.senderPhone})
-													</span>
+												{selectedConversations?.senderName ===
+												selectedConversations?.senderPhone ? (
+													selectedConversations?.senderPhone
+												) : (
+													<>
+														{selectedConversations?.senderName && (
+															<span>
+																{" "}
+																({selectedConversations?.senderName})
+															</span>
+														)}
+														{selectedConversations?.senderPhone && (
+															<span className="text-gray-500">
+																{" "}
+																({selectedConversations?.senderPhone})
+															</span>
+														)}
+													</>
 												)}
 											</p>
 										</div>
