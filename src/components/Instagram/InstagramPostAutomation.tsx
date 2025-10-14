@@ -8,6 +8,7 @@ const InstagramPostAutomation: React.FC = () => {
   const [selectedPageName, setSelectedPageName] = useState<string | null>(null);
   const [pages, setPages] = useState([]);
   const [posts, setPosts] = useState([]);
+  const [comments, setComments] = useState([]);
 
   useEffect(() => {
     getAllInstagramPages();
@@ -53,7 +54,7 @@ const InstagramPostAutomation: React.FC = () => {
     getInstagramPosts(page.pageId);
   };
 
-  const getInstagramPosts = async (id) => {
+  const getInstagramPosts = async (pageId: String) => {
     fetch(
       `${process.env.NEXT_PUBLIC_BACKEND_SERVER}/api/v1/instagram-post/get-all-instagram-posts-by-page-id`,
       {
@@ -62,7 +63,7 @@ const InstagramPostAutomation: React.FC = () => {
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify({ pageId: id }), // body must be a JSON string
+        body: JSON.stringify({ pageId: pageId }), // body must be a JSON string
       }
     )
       .then((response) => {
@@ -77,6 +78,44 @@ const InstagramPostAutomation: React.FC = () => {
           // setIsLoading(false);
           console.log("reload insta", data);
           setPosts(data.data);
+          // setData(data.data);
+        }
+      })
+      .catch((error) => {
+        // setIsLoading(false);
+        console.error("Error:", error);
+      });
+  };
+
+  const handleChangePost = (post) => {
+    console.log("post", post);
+    setSelectedPostId(post.postId);
+    getInstagramComments(post.postId);
+  };
+  const getInstagramComments = async (postId: String) => {
+    fetch(
+      `${process.env.NEXT_PUBLIC_BACKEND_SERVER}/api/v1/instagram-comment/get-all-instagram-comments-by-post-id`,
+      {
+        method: "POST",
+        credentials: "include", // correct placement
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ postId: postId }), // body must be a JSON string
+      }
+    )
+      .then((response) => {
+        console.log("reload", response);
+        return response.json();
+      })
+      .then((data) => {
+        if (data.status === 410) {
+          localStorage.clear();
+          window.location.replace("/auth/signin");
+        } else {
+          // setIsLoading(false);
+          console.log("reload insta", data);
+          setComments(data.data);
           // setData(data.data);
         }
       })
@@ -115,7 +154,7 @@ const InstagramPostAutomation: React.FC = () => {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {pages.map((page) => (
               <div
-                key={page._id}
+                key={page.pageId}
                 onClick={() => handleChangePage(page)}
                 className="bg-gray-50 p-5 rounded-lg shadow-md border border-gray-200 cursor-pointer hover:shadow-lg hover:border-indigo-500 transition-all">
                 <h4 className="text-lg font-bold text-gray-800 mb-2">
@@ -152,8 +191,8 @@ const InstagramPostAutomation: React.FC = () => {
             {posts.length > 0 &&
               posts.map((post) => (
                 <div
-                  key={post.id}
-                  onClick={() => setSelectedPostId(post.id)}
+                  key={post.postId}
+                  onClick={() => handleChangePost(post)}
                   className="bg-white rounded-lg shadow-lg overflow-hidden cursor-pointer border hover:border-indigo-500 transition-all">
                   {post.image && (
                     <img
@@ -166,7 +205,7 @@ const InstagramPostAutomation: React.FC = () => {
                     <p className="text-gray-600 text-sm mb-2 truncate">
                       {post.content}
                     </p>
-                    <p className="text-xs text-gray-500">{post.stats}</p>
+                    <p className="text-xs text-gray-500">{post?.stats}</p>
                   </div>
                 </div>
               ))}
@@ -195,45 +234,46 @@ const InstagramPostAutomation: React.FC = () => {
             Replies for Post
           </h2>
           <div className="space-y-4">
-            {filteredComments.map((comment) => (
-              <div
-                key={comment.id}
-                className="bg-gray-50 p-4 rounded-lg border">
-                {comment.author !== "Admin" && (
-                  <p className="font-semibold text-gray-800">
-                    {comment.author}
-                  </p>
-                )}
-                {comment.text && (
-                  <p className="text-gray-700 my-1">{comment.text}</p>
-                )}
-                {comment.reply && (
-                  <div
-                    className={`mt-2 p-3 rounded-lg border ${
-                      comment.author !== "Admin"
-                        ? "ml-6 bg-indigo-50 border-indigo-200"
-                        : "bg-green-50 border-green-200"
-                    }`}>
-                    <p
-                      className={`font-semibold text-sm ${
-                        comment.author !== "Admin"
-                          ? "text-indigo-800"
-                          : "text-green-800"
-                      }`}>
-                      AI Reply
+            {comments.length > 0 &&
+              comments.map((comment) => (
+                <div
+                  key={comment.id}
+                  className="bg-gray-50 p-4 rounded-lg border">
+                  {comment.author !== "Admin" && (
+                    <p className="font-semibold text-gray-800">
+                      {comment.author}
                     </p>
-                    <p
-                      className={`text-sm ${
+                  )}
+                  {comment.text && (
+                    <p className="text-gray-700 my-1">{comment.text}</p>
+                  )}
+                  {comment.reply && (
+                    <div
+                      className={`mt-2 p-3 rounded-lg border ${
                         comment.author !== "Admin"
-                          ? "text-indigo-700"
-                          : "text-green-700"
+                          ? "ml-6 bg-indigo-50 border-indigo-200"
+                          : "bg-green-50 border-green-200"
                       }`}>
-                      {comment.reply}
-                    </p>
-                  </div>
-                )}
-              </div>
-            ))}
+                      <p
+                        className={`font-semibold text-sm ${
+                          comment.author !== "Admin"
+                            ? "text-indigo-800"
+                            : "text-green-800"
+                        }`}>
+                        AI Reply
+                      </p>
+                      <p
+                        className={`text-sm ${
+                          comment.author !== "Admin"
+                            ? "text-indigo-700"
+                            : "text-green-700"
+                        }`}>
+                        {comment.reply}
+                      </p>
+                    </div>
+                  )}
+                </div>
+              ))}
           </div>
         </>
       )}
