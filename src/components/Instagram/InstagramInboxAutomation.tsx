@@ -4,21 +4,9 @@ import { FaInstagram } from "react-icons/fa";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 
-interface Page {
-  _id: string;
-  pageId: string;
-  name: string;
-  isConnected: boolean;
-  photo?: string;
-  isOwner?: boolean;
-}
-interface InboxAutomationProps {
-  pages?: Page[];
-}
-const InstagramInboxAutomation: React.FC<InboxAutomationProps> = ({
-  pages,
-}) => {
+const InstagramInboxAutomation: React.FC = () => {
   const [isLoading, setIsLoading] = useState(true);
+  const [pages, setPages] = useState([]);
   const [isPageSubscribed, setIsPageSubscribed] = useState(false); // Used to trigger a data refetch
   const [connectingPageId, setConnectingPageId] = useState<string | null>(null);
   const [conversations, setConversations] = useState<any[]>([]);
@@ -34,8 +22,41 @@ const InstagramInboxAutomation: React.FC<InboxAutomationProps> = ({
   const [selectedPageName, setSelectedPageName] = useState<string | null>(null);
   useEffect(() => {
     setIsLoading(false);
+    getAllInstagramPages();
   }, []);
 
+  const getAllInstagramPages = async () => {
+    fetch(
+      `${process.env.NEXT_PUBLIC_BACKEND_SERVER}/api/v1/instagram-page/get-all-instagram-pages`,
+      {
+        method: "POST",
+        credentials: "include", // correct placement
+        headers: {
+          "Content-Type": "application/json",
+        },
+        // body: JSON.stringify({ email: email }), // body must be a JSON string
+      }
+    )
+      .then((response) => {
+        console.log("reload", response);
+        return response.json();
+      })
+      .then((data) => {
+        if (data.status === 410) {
+          localStorage.clear();
+          window.location.replace("/auth/signin");
+        } else {
+          // setIsLoading(false);
+          console.log("reload insta", data.page);
+          setPages(data.page);
+          // setData(data.data);
+        }
+      })
+      .catch((error) => {
+        // setIsLoading(false);
+        console.error("Error:", error);
+      });
+  };
   const handleFBLogin = () => {
     toast.info("Redirecting to Facebook for authentication...");
   };
