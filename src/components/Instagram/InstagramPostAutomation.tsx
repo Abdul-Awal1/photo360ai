@@ -146,29 +146,30 @@ const InstagramPostAutomation: React.FC = () => {
             Back to Accounts
           </button>
           <h2 className="text-2xl font-bold text-gray-800 mb-6">
-            Select a Post from {selectedPage.name}
+            Select a Post from {selectedPageName}
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {posts.map((post) => (
-              <div
-                key={post.id}
-                onClick={() => setSelectedPostId(post.id)}
-                className="bg-white rounded-lg shadow-lg overflow-hidden cursor-pointer border hover:border-indigo-500 transition-all">
-                {post.image && (
-                  <img
-                    src={post.image}
-                    alt="Post content"
-                    className="w-full h-48 object-cover"
-                  />
-                )}
-                <div className="p-4">
-                  <p className="text-gray-600 text-sm mb-2 truncate">
-                    {post.content}
-                  </p>
-                  <p className="text-xs text-gray-500">{post.stats}</p>
+            {posts.length > 0 &&
+              posts.map((post) => (
+                <div
+                  key={post.id}
+                  onClick={() => setSelectedPostId(post.id)}
+                  className="bg-white rounded-lg shadow-lg overflow-hidden cursor-pointer border hover:border-indigo-500 transition-all">
+                  {post.image && (
+                    <img
+                      src={post.image}
+                      alt="Post content"
+                      className="w-full h-48 object-cover"
+                    />
+                  )}
+                  <div className="p-4">
+                    <p className="text-gray-600 text-sm mb-2 truncate">
+                      {post.content}
+                    </p>
+                    <p className="text-xs text-gray-500">{post.stats}</p>
+                  </div>
                 </div>
-              </div>
-            ))}
+              ))}
           </div>
         </>
       ) : (
