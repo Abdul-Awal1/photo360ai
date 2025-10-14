@@ -257,7 +257,11 @@ const WhatsAppChatView: React.FC<WhatsAppChatViewProps> = ({
 									<>
 										<div className="p-3 bg-gray-200 flex items-center rounded-t-2xl">
 											<img
-												src={selectedConversations?.avatar}
+												src={
+													selectedConversations?.avatar
+														? selectedConversations?.avatar
+														: "https://placehold.co/40x40/25D366/FFFFFF?text=User"
+												}
 												alt="User"
 												className="w-10 h-10 rounded-full mr-3"
 											/>
@@ -276,8 +280,8 @@ const WhatsAppChatView: React.FC<WhatsAppChatViewProps> = ({
 										</div>
 
 										<div className="flex-grow p-4 overflow-y-auto">
-											{selectedConversations?.messages.length > 0 &&
-												selectedConversations?.messages.map((message) => (
+											{selectedConversations?.messages?.length > 0 &&
+												selectedConversations?.messages?.map((message) => (
 													<div
 														key={message.id}
 														className={`flex mb-4 ${
