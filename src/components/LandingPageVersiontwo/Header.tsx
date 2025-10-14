@@ -109,7 +109,9 @@ const Header: React.FC<HeaderProps> = ({ currentPage, setCurrentPage }) => {
       : "bg-violet-600 hover:bg-violet-700 text-white"
   }`;
   const [platformOpen, setPlatformOpen] = useState(false);
-
+  const handleChangeContact = () => {
+    window.open("/contact", "_blank"); // opens in a new tab
+  };
   return (
     <>
       {/* Header */}
@@ -177,7 +179,17 @@ const Header: React.FC<HeaderProps> = ({ currentPage, setCurrentPage }) => {
 
             <NavLink page="affiliate" name="Affiliate" />
             <NavLink page="pricing" name="Pricing" />
-            <NavLink page="contact" name="Contact" />
+            {/* <NavLink page="contact" name="Contact" /> */}
+            <button
+              onClick={handleChangeContact}
+              className={`transition-colors duration-300 ${
+                isHomePage && !isScrolled
+                  ? "text-gray-200 hover:text-white"
+                  : "text-gray-700 hover:text-violet-700"
+              }`}
+            >
+              Contact
+            </button>
           </nav>
 
           {/* Desktop Actions */}
