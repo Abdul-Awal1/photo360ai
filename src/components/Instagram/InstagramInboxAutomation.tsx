@@ -41,8 +41,8 @@ const InstagramInboxAutomation: React.FC<InboxAutomationProps> = ({
   };
 
   useEffect(() => {
-    // fetchConversationsUserList();
-    // getInboxSettingsData();
+    fetchConversationsUserList();
+    getInboxSettingsData();
   }, [selectedPageId]);
 
   const fetchConversationsUserList = async () => {
@@ -365,7 +365,7 @@ const InstagramInboxAutomation: React.FC<InboxAutomationProps> = ({
                     Back to Pages
                   </button>
                   <h3 className="text-lg font-bold text-gray-800 truncate">
-                    {selectedPage?.name}
+                    {selectedPageName}
                   </h3>
                 </div>
                 <div className="flex-grow overflow-y-auto">
@@ -378,7 +378,7 @@ const InstagramInboxAutomation: React.FC<InboxAutomationProps> = ({
                       <div
                         key={convo.senderId}
                         onClick={() => {
-                          // fetchConversationsByUser(convo.senderId);
+                          fetchConversationsByUser(convo.senderId);
                           setSelectedConversationId(convo.senderId);
                           setAvatar(convo.avatar);
                           setName(convo.senderName);
