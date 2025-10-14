@@ -76,7 +76,7 @@ const InstagramPostAutomation: React.FC = () => {
         } else {
           // setIsLoading(false);
           console.log("reload insta", data);
-          // setPosts(data.post);
+          setPosts(data.data);
           // setData(data.data);
         }
       })
