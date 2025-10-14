@@ -237,41 +237,43 @@ const InstagramPostAutomation: React.FC = () => {
             {comments.length > 0 &&
               comments.map((comment) => (
                 <div
-                  key={comment.id}
+                  key={comment.commentId}
                   className="bg-gray-50 p-4 rounded-lg border">
-                  {comment.author !== "Admin" && (
+                  {comment.commentorName !== "Admin" && (
                     <p className="font-semibold text-gray-800">
-                      {comment.author}
+                      {comment.commentorName}
                     </p>
                   )}
-                  {comment.text && (
-                    <p className="text-gray-700 my-1">{comment.text}</p>
+                  {comment.content && (
+                    <p className="text-gray-700 my-1">{comment.content}</p>
                   )}
-                  {comment.reply && (
-                    <div
-                      className={`mt-2 p-3 rounded-lg border ${
-                        comment.author !== "Admin"
-                          ? "ml-6 bg-indigo-50 border-indigo-200"
-                          : "bg-green-50 border-green-200"
-                      }`}>
-                      <p
-                        className={`font-semibold text-sm ${
-                          comment.author !== "Admin"
-                            ? "text-indigo-800"
-                            : "text-green-800"
+                  {comment.replies.length > 0 &&
+                    comment.replies.map((reply) => (
+                      <div
+                        key={reply.commentId}
+                        className={`mt-2 p-3 rounded-lg border ${
+                          reply.author !== "Admin"
+                            ? "ml-6 bg-indigo-50 border-indigo-200"
+                            : "bg-green-50 border-green-200"
                         }`}>
-                        AI Reply
-                      </p>
-                      <p
-                        className={`text-sm ${
-                          comment.author !== "Admin"
-                            ? "text-indigo-700"
-                            : "text-green-700"
-                        }`}>
-                        {comment.reply}
-                      </p>
-                    </div>
-                  )}
+                        <p
+                          className={`font-semibold text-sm ${
+                            reply.commentorName !== "Admin"
+                              ? "text-indigo-800"
+                              : "text-green-800"
+                          }`}>
+                          Reply
+                        </p>
+                        <p
+                          className={`text-sm ${
+                            reply.commentorName !== "Admin"
+                              ? "text-indigo-700"
+                              : "text-green-700"
+                          }`}>
+                          {reply.content}
+                        </p>
+                      </div>
+                    ))}
                 </div>
               ))}
           </div>
