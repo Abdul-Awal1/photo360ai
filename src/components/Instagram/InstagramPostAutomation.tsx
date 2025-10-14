@@ -50,7 +50,7 @@ const InstagramPostAutomation: React.FC = () => {
     console.log("page", page);
     setSelectedPageId(page.pageId);
     setSelectedPageName(page.name);
-    getInstagramPosts(page._id);
+    getInstagramPosts(page.pageId);
   };
 
   const getInstagramPosts = async (id) => {
@@ -75,7 +75,7 @@ const InstagramPostAutomation: React.FC = () => {
           window.location.replace("/auth/signin");
         } else {
           // setIsLoading(false);
-          console.log("reload insta", data.page);
+          console.log("reload insta", data.post);
           setPosts(data.post);
           // setData(data.data);
         }
