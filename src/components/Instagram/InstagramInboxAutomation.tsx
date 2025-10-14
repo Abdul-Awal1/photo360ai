@@ -31,6 +31,7 @@ const InstagramInboxAutomation: React.FC<InboxAutomationProps> = ({
     string | null
   >(null);
   const [aiSettings, setAiSettings] = useState({});
+  const [selectedPageName, setSelectedPageName] = useState<string | null>(null);
   useEffect(() => {
     setIsLoading(false);
   }, []);
@@ -40,8 +41,8 @@ const InstagramInboxAutomation: React.FC<InboxAutomationProps> = ({
   };
 
   useEffect(() => {
-    fetchConversationsUserList();
-    getInboxSettingsData();
+    // fetchConversationsUserList();
+    // getInboxSettingsData();
   }, [selectedPageId]);
 
   const fetchConversationsUserList = async () => {
@@ -179,7 +180,7 @@ const InstagramInboxAutomation: React.FC<InboxAutomationProps> = ({
     }
   };
 
-  const selectedPage = pages.find((p) => p.pageId === selectedPageId);
+  // const selectedPage = pages?.find((p) => p.pageId === selectedPageId);
 
   if (isLoading) {
     return (
@@ -266,7 +267,9 @@ const InstagramInboxAutomation: React.FC<InboxAutomationProps> = ({
                   <div
                     key={page.pageId}
                     onClick={() =>
-                      page.isConnected && setSelectedPageId(page.pageId)
+                      page.isConnected &&
+                      setSelectedPageId(page.pageId) &&
+                      setSelectedPageName(page.name)
                     }
                     className={`bg-gray-50 p-5 rounded-lg shadow-md border border-gray-200 transition-all flex flex-col justify-between ${
                       page.isConnected
@@ -375,7 +378,7 @@ const InstagramInboxAutomation: React.FC<InboxAutomationProps> = ({
                       <div
                         key={convo.senderId}
                         onClick={() => {
-                          fetchConversationsByUser(convo.senderId);
+                          // fetchConversationsByUser(convo.senderId);
                           setSelectedConversationId(convo.senderId);
                           setAvatar(convo.avatar);
                           setName(convo.senderName);
