@@ -1,50 +1,52 @@
 "use client";
 
 import React, { useState } from "react";
-
 import { FiPlus, FiTrash2 } from "react-icons/fi";
+
+interface QuickReply {
+	question: string;
+	answer: string;
+}
 
 interface AddQuickReplyModalProps {
 	onClose: () => void;
-
-	onSave: (replies: { id: string; shortcut: string; text: string }[]) => void;
+	onSave: (replies: QuickReply[]) => void;
 }
 
 const AddQuickReplyModal: React.FC<AddQuickReplyModalProps> = ({
 	onClose,
-
 	onSave,
 }) => {
-	const [replies, setReplies] = useState([
-		{ id: Date.now().toString(), shortcut: "", text: "" },
+	const [replies, setReplies] = useState<QuickReply[]>([
+		{ question: "", answer: "" },
 	]);
 
 	const handleAddReply = () => {
 		if (replies.length >= 100)
 			return alert("You can add up to 100 quick replies.");
 
-		setReplies([
-			...replies,
-
-			{ id: Date.now().toString(), shortcut: "", text: "" },
-		]);
+		setReplies([...replies, { question: "", answer: "" }]);
 	};
 
-	const handleChange = (id: string, field: string, value: string) => {
-		setReplies(
-			replies.map((r) => (r.id === id ? { ...r, [field]: value } : r))
-		);
+	const handleChange = (
+		index: number,
+		field: keyof QuickReply,
+		value: string
+	) => {
+		const updated = [...replies];
+		updated[index][field] = value;
+		setReplies(updated);
 	};
 
-	const handleRemove = (id: string) => {
-		setReplies(replies.filter((r) => r.id !== id));
+	const handleRemove = (index: number) => {
+		const updated = replies.filter((_, i) => i !== index);
+		setReplies(updated);
 	};
 
 	const handleSave = () => {
 		const validReplies = replies.filter(
-			(r) => r.text.trim() !== "" && r.shortcut.trim() !== ""
+			(r) => r.answer.trim() !== "" && r.question.trim() !== ""
 		);
-
 		onSave(validReplies);
 	};
 
@@ -53,7 +55,6 @@ const AddQuickReplyModal: React.FC<AddQuickReplyModalProps> = ({
 			<div className="bg-white rounded-lg shadow-2xl p-6 max-w-2xl w-full max-h-[90vh] flex flex-col">
 				<div className="flex justify-between items-center mb-4">
 					<h3 className="text-xl font-bold text-gray-900">Add Quick Replies</h3>
-
 					<button
 						onClick={onClose}
 						className="text-gray-500 hover:text-gray-800 text-3xl leading-none">
@@ -64,10 +65,10 @@ const AddQuickReplyModal: React.FC<AddQuickReplyModalProps> = ({
 				<div className="overflow-y-auto flex-grow pr-2 space-y-4">
 					{replies.map((reply, index) => (
 						<div
-							key={reply.id}
+							key={index}
 							className="p-3 bg-gray-50 rounded-lg border border-gray-200 relative">
 							<button
-								onClick={() => handleRemove(reply.id)}
+								onClick={() => handleRemove(index)}
 								className="absolute top-2 right-2 text-red-500 hover:text-red-700"
 								title="Remove">
 								<FiTrash2 size={18} />
@@ -80,19 +81,19 @@ const AddQuickReplyModal: React.FC<AddQuickReplyModalProps> = ({
 							<div className="grid md:grid-cols-2 gap-3">
 								<input
 									type="text"
-									value={reply.shortcut}
+									value={reply.question}
 									onChange={(e) =>
-										handleChange(reply.id, "shortcut", e.target.value)
+										handleChange(index, "question", e.target.value)
 									}
-									placeholder="Enter shortcut (e.g. /hours)"
+									placeholder="Enter question (e.g. What are your hours?)"
 									className="w-full p-2 border border-gray-300 rounded-md shadow-sm focus:ring-2 focus:ring-green-500 focus:border-green-500 transition"
 								/>
 
 								<input
 									type="text"
-									value={reply.text}
+									value={reply.answer}
 									onChange={(e) =>
-										handleChange(reply.id, "text", e.target.value)
+										handleChange(index, "answer", e.target.value)
 									}
 									placeholder="Enter reply text..."
 									className="w-full p-2 border border-gray-300 rounded-md shadow-sm focus:ring-2 focus:ring-green-500 focus:border-green-500 transition"

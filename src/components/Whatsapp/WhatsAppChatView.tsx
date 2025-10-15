@@ -21,6 +21,7 @@ const WhatsAppChatView: React.FC<WhatsAppChatViewProps> = ({
 	const [loadingConversations, setLoadingConversations] = useState(false);
 	const [selectedConversations, setSelectedConversations] = useState({});
 	const [conversations, setConversations] = useState([]);
+	const [loading, setLoading] = useState(false);
 
 	const [isConnected, setIsConnected] = useState(
 		account?.status === "connected"
@@ -28,13 +29,13 @@ const WhatsAppChatView: React.FC<WhatsAppChatViewProps> = ({
 
 	const [isModalOpen, setIsModalOpen] = useState(false);
 
-	const [greetingMessage, setGreetingMessage] = useState(
-		"Welcome to our brand! How can we help you today?"
-	);
+	// const [greetingMessage, setGreetingMessage] = useState(
+	// 	"Welcome to our brand! How can we help you today?"
+	// );
 
-	const [awayMessage, setAwayMessage] = useState(
-		"Thanks for your message! We're currently unavailable but will respond as soon as we return."
-	);
+	// const [awayMessage, setAwayMessage] = useState(
+	// 	"Thanks for your message! We're currently unavailable but will respond as soon as we return."
+	// );
 
 	const [quickReplies, setQuickReplies] = useState([
 		{
@@ -55,7 +56,11 @@ const WhatsAppChatView: React.FC<WhatsAppChatViewProps> = ({
 
 		{ id: "qr3", shortcut: "/pp", text: "You can see the price here [link]" },
 	]);
-
+	const [greetingMessage, setGreetingMessage] = useState("");
+	const [awayMessage, setAwayMessage] = useState("");
+	const [questionAnswer, setQuestionAnswer] = useState([
+		{ question: "", answer: "" },
+	]);
 	// const allConversations = [
 	// 	{
 	// 		id: "wc1",
@@ -116,6 +121,13 @@ const WhatsAppChatView: React.FC<WhatsAppChatViewProps> = ({
 
 	useEffect(() => {
 		setIsConnected(account?.status === "connected");
+		setGreetingMessage(account?.greetingMessage || "");
+		setAwayMessage(account?.awayMessage || "");
+		setQuestionAnswer(account?.question_answer || []);
+		// Reset selected conversation when account changes
+		setSelectedConversationId(null);
+		setSelectedConversations({});
+		// Fetch conversations for selected number
 		fetchWhatsAppConversations();
 	}, [account]);
 
@@ -141,6 +153,93 @@ const WhatsAppChatView: React.FC<WhatsAppChatViewProps> = ({
 			toast.error("Error fetching WhatsApp conversations.");
 		} finally {
 			setLoadingConversations(false);
+		}
+	};
+
+	const formatTime = (timestamp: string) => {
+		const date = new Date(timestamp);
+		const now = new Date();
+
+		const isToday =
+			date.getDate() === now.getDate() &&
+			date.getMonth() === now.getMonth() &&
+			date.getFullYear() === now.getFullYear();
+
+		if (isToday) {
+			return date.toLocaleTimeString("en-US", {
+				hour: "numeric",
+				minute: "numeric",
+				second: "numeric",
+				hour12: true,
+			});
+		} else {
+			return date.toLocaleDateString("en-US", {
+				month: "short",
+				day: "numeric",
+			});
+		}
+	};
+
+	const handleSubmit = async () => {
+		setLoading(true);
+
+		const payload = {
+			greetingMessage,
+			awayMessage,
+			question_answer: questionAnswer,
+		};
+		console.log("🚀 Payload:", payload);
+
+		const updated = await updateWhatsAppNumberSettings(
+			account?.phoneNumberId,
+			payload
+		);
+		if (updated) {
+			console.log("✅ Updated Settings:", updated);
+		}
+
+		setLoading(false);
+	};
+
+	const updateWhatsAppNumberSettings = async (
+		phoneNumberId: any,
+		payload: {
+			greetingMessage: string;
+			awayMessage: string;
+			question_answer: { question: string; answer: string }[];
+		}
+	) => {
+		if (!phoneNumberId) {
+			toast.error("phoneNumberId missing");
+			return;
+		}
+
+		try {
+			const res = await fetch(
+				`${process.env.NEXT_PUBLIC_BACKEND_SERVER}/api/v1/whatsapp/update-settings/${phoneNumberId}`,
+				{
+					method: "PUT",
+					headers: {
+						"Content-Type": "application/json",
+					},
+					credentials: "include",
+					body: JSON.stringify(payload),
+				}
+			);
+
+			const data = await res.json();
+
+			if (data.success) {
+				toast.success("Settings updated successfully!");
+				return data.data; // return updated WhatsApp number object
+			} else {
+				toast.error(data.message || "Failed to update settings.");
+				return null;
+			}
+		} catch (error) {
+			console.error("Error updating WhatsApp number:", error);
+			toast.error("Error updating WhatsApp number.");
+			return null;
 		}
 	};
 
@@ -219,8 +318,12 @@ const WhatsAppChatView: React.FC<WhatsAppChatViewProps> = ({
 														: "hover:bg-gray-200"
 												}`}>
 												<img
-													src={convo?.avatar}
-													alt={convo?.senderName}
+													src={
+														convo?.avatar
+															? convo?.avatar
+															: "https://placehold.co/40x40/25D366/FFFFFF?text=User"
+													}
+													alt="User"
 													className="w-10 h-10 rounded-full"
 												/>
 
@@ -231,7 +334,7 @@ const WhatsAppChatView: React.FC<WhatsAppChatViewProps> = ({
 														</p>
 
 														<p className="text-xs text-gray-500">
-															{convo?.lastMessageTime}
+															{formatTime(convo?.lastMessageTime)}
 														</p>
 													</div>
 
@@ -257,27 +360,41 @@ const WhatsAppChatView: React.FC<WhatsAppChatViewProps> = ({
 									<>
 										<div className="p-3 bg-gray-200 flex items-center rounded-t-2xl">
 											<img
-												src={selectedConversations?.avatar}
+												src={
+													selectedConversations?.avatar
+														? selectedConversations?.avatar
+														: "https://placehold.co/40x40/25D366/FFFFFF?text=User"
+												}
 												alt="User"
 												className="w-10 h-10 rounded-full mr-3"
 											/>
 
 											<p className="font-semibold">
-												{selectedConversations?.senderName && (
-													<span> ({selectedConversations?.senderName})</span>
-												)}
-												{selectedConversations?.senderPhone && (
-													<span className="text-gray-500">
-														{" "}
-														({selectedConversations?.senderPhone})
-													</span>
+												{selectedConversations?.senderName ===
+												selectedConversations?.senderPhone ? (
+													selectedConversations?.senderPhone
+												) : (
+													<>
+														{selectedConversations?.senderName && (
+															<span>
+																{" "}
+																({selectedConversations?.senderName})
+															</span>
+														)}
+														{selectedConversations?.senderPhone && (
+															<span className="text-gray-500">
+																{" "}
+																({selectedConversations?.senderPhone})
+															</span>
+														)}
+													</>
 												)}
 											</p>
 										</div>
 
 										<div className="flex-grow p-4 overflow-y-auto">
-											{selectedConversations?.messages.length > 0 &&
-												selectedConversations?.messages.map((message) => (
+											{selectedConversations?.messages?.length > 0 &&
+												selectedConversations?.messages?.map((message) => (
 													<div
 														key={message.id}
 														className={`flex mb-4 ${
@@ -351,15 +468,15 @@ const WhatsAppChatView: React.FC<WhatsAppChatViewProps> = ({
 								</h3>
 
 								<div className="space-y-3 max-h-64 overflow-y-auto pr-2">
-									{quickReplies.map((item) => (
+									{questionAnswer.map((item) => (
 										<div
-											key={item.id}
+											key={item?._id}
 											className="p-3 border rounded-lg">
 											<p className="font-semibold text-gray-700">
-												{item.shortcut}
+												{item.question}
 											</p>
 
-											<p>{item.text}</p>
+											<p>{item.answer}</p>
 										</div>
 									))}
 								</div>
@@ -371,7 +488,9 @@ const WhatsAppChatView: React.FC<WhatsAppChatViewProps> = ({
 								</button>
 							</div>
 
-							<div className="flex justify-end">
+							<div
+								className="flex justify-end"
+								onClick={handleSubmit}>
 								<button className="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-6 rounded-lg shadow transition duration-200">
 									Save
 								</button>
@@ -385,8 +504,7 @@ const WhatsAppChatView: React.FC<WhatsAppChatViewProps> = ({
 				<AddQuickReplyModal
 					onClose={() => setIsModalOpen(false)}
 					onSave={(newReplies) => {
-						setQuickReplies([...quickReplies, ...newReplies]);
-
+						setQuestionAnswer([...questionAnswer, ...newReplies]);
 						setIsModalOpen(false);
 					}}
 				/>
