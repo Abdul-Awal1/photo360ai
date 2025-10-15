@@ -59,6 +59,8 @@ const InboxAutomation: React.FC<InboxAutomationProps> = ({ pages }) => {
       if (data.status === 200) {
         setConversations(data.conversations);
         setSelectedConversations([]);
+        setAvatar("");
+        setName(null);
       } else {
         toast.error(data.message || "Failed to load conversations.");
       }
