@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import { FaWhatsapp } from "react-icons/fa";
 
 interface WhatsAppAccountListProps {
   accounts: any[];
@@ -51,20 +52,7 @@ const WhatsAppAccountList: React.FC<WhatsAppAccountListProps> = ({
       ) : (
         <>
           <div className="flex flex-col items-center justify-center py-12 px-6 bg-gray-50 border border-gray-200 rounded-lg">
-            <svg
-              className="w-16 h-16 text-gray-400 mb-4"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M8 10h.01M12 10h.01M16 10h.01M9 16h6m2 0a2 2 0 002-2V8a2 2 0 00-2-2H7a2 2 0 00-2 2v6a2 2 0 002 2h10z"
-              />
-            </svg>
+            <FaWhatsapp className="w-26 h-26 text-gray-400 mb-4" />;
             <h3 className="text-xl font-semibold text-gray-700 mb-2 text-center">
               No WhatsApp Accounts Connected
             </h3>
