@@ -63,7 +63,20 @@ const DashboardOverview: React.FC<DashboardOverviewProps> = ({
         // console.error("Error:", error);
       });
   };
-
+  // const [DashboardData, setDashboardData] = [
+  //   {
+  //     totalFbComments: 10,
+  //     Instagram
+  //     totalInstaComments: 12,
+  //     WhatsApp
+  //     totalWhatsAppComments: 55,
+  //     totalWhatsAppNegativeComments: 44,
+  //     totalWhatsAppSlangComments: 55,
+  //     Facebook inbox
+  //     Instagram DM
+  //     Combined totals
+  //   },
+  // ];
   return (
     <Card>
       <div className="">
@@ -95,7 +108,7 @@ const DashboardOverview: React.FC<DashboardOverviewProps> = ({
                 <div className="bg-white p-6 rounded-lg shadow-md border-l-4 border-purple-500 flex flex-col justify-between transition-transform hover:scale-[1.02] overflow-hidden">
                   <div className="flex justify-between items-start gap-5">
                     <h3 className="text-base font-semibold text-gray-600 whitespace-normal break-words">
-                      Comments Processed (7d)
+                      Comments Reply (Last 30 days)
                     </h3>
                     <FaRegCommentDots className="w-8 h-8 text-purple-500 flex-shrink-0" />
                   </div>
@@ -108,7 +121,7 @@ const DashboardOverview: React.FC<DashboardOverviewProps> = ({
                 <div className="bg-white p-6 rounded-lg shadow-md border-l-4 border-green-500 flex flex-col justify-between transition-transform hover:scale-[1.02] overflow-hidden">
                   <div className="flex justify-between items-start gap-5">
                     <h3 className="text-base font-semibold text-gray-600 whitespace-normal break-words">
-                      AI Replies (7d)
+                      Inbox Replies (Last 30 days)
                     </h3>
                     <FaWandMagicSparkles className="w-8 h-8 text-green-500 flex-shrink-0" />
                   </div>
@@ -133,7 +146,7 @@ const DashboardOverview: React.FC<DashboardOverviewProps> = ({
                         Negative
                       </p>
                       <p className="text-3xl font-bold text-red-600 break-words">
-                        {/* {data?.totalNegativeComments ?? 0} */}24
+                        {data?.totalNegativeComments ?? 0}
                       </p>
                     </div>
 
@@ -141,239 +154,241 @@ const DashboardOverview: React.FC<DashboardOverviewProps> = ({
                     <div className="flex flex-col items-center justify-center bg-red-50 rounded-lg p-3">
                       <p className="text-sm font-medium text-gray-600">Slang</p>
                       <p className="text-3xl font-bold text-red-600 break-words">
-                        {/* {data?.totalSlangComments ?? 0} */}12
+                        {data?.totalSlangComments ?? 0}
                       </p>
                     </div>
                   </div>
                 </div>
               </div>
 
-              <div className="">
-                <h2 className="text-2xl font-bold text-gray-800  mt-5">
-                  facebook Overview
-                </h2>
-                <div className="grid grid-cols-1 md:grid-cols-1 lg:grid-cols-2 2xl:grid-cols-4 gap-6 mt-10">
-                  {/* Total Connected Pages */}
-                  <div className="bg-white p-6 rounded-lg shadow-md border-l-4 border-blue-500 flex flex-col justify-between transition-transform hover:scale-[1.02] overflow-hidden">
-                    <div className="flex justify-between items-start gap-5">
-                      <h3 className="ttext-base font-semibold text-gray-600 whitespace-normal break-words">
-                        Total Connected Pages
-                      </h3>
-                      <IoDocumentsOutline className="w-8 h-8 text-blue-500 flex-shrink-0" />
-                    </div>
-                    <p className="text-4xl font-bold text-gray-800 mt-4 break-words max-w-full">
-                      {/* {data?.totalConnectedPages ?? 0} */}24
-                    </p>
-                  </div>
+              <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8 mt-8">
+                {/* ================= FACEBOOK ================= */}
+                <div className="bg-gradient-to-r from-blue-100 to-blue-300 shadow-md rounded-2xl p-6 hover:shadow-lg border border-gray-100 transition-all">
+                  <h2 className="text-lg font-semibold text-gray-800 mb-1 flex items-center">
+                    Facebook Summary
+                    <span className="text-sm text-gray-600 ml-1">
+                      (Last 30 days)
+                    </span>
+                  </h2>
+                  <div className="h-1 w-20 bg-gradient-to-r from-blue-400 to-blue-600 rounded-full mb-6"></div>
 
-                  {/* Comments Processed */}
-                  <div className="bg-white p-6 rounded-lg shadow-md border-l-4 border-purple-500 flex flex-col justify-between transition-transform hover:scale-[1.02] overflow-hidden">
-                    <div className="flex justify-between items-start gap-5">
-                      <h3 className="text-base font-semibold text-gray-600 whitespace-normal break-words">
-                        Comments Processed (30 days)
-                      </h3>
-                      <FaRegCommentDots className="w-8 h-8 text-purple-500 flex-shrink-0" />
-                    </div>
-                    <p className="text-4xl font-bold text-gray-800 mt-4 break-words max-w-full">
-                      {/* {data?.totalComments ?? 0} */}24
-                    </p>
-                  </div>
-
-                  {/* AI Replies */}
-                  <div className="bg-white p-6 rounded-lg shadow-md border-l-4 border-green-500 flex flex-col justify-between transition-transform hover:scale-[1.02] overflow-hidden">
-                    <div className="flex justify-between items-start gap-5">
-                      <h3 className="text-base font-semibold text-gray-600 whitespace-normal break-words">
-                        AI Replies (30 days)
-                      </h3>
-                      <FaWandMagicSparkles className="w-8 h-8 text-green-500 flex-shrink-0" />
-                    </div>
-                    <p className="text-4xl font-bold text-gray-800 mt-4 break-words max-w-full">
-                      {/* {data?.totalReplies ?? 0} */}24
-                    </p>
-                  </div>
-
-                  {/* Negative Comments Flagged */}
-                  <div className="bg-white p-6 rounded-lg shadow-md border-l-4 border-red-500 flex flex-col justify-between transition-transform hover:scale-[1.02] overflow-hidden">
-                    <div className="flex justify-between items-start gap-5">
-                      <h3 className="text-base font-semibold text-gray-600 whitespace-normal break-words">
-                        Comments Flagged
-                      </h3>
-                      <FaTimesCircle className="w-8 h-8 text-red-500 flex-shrink-0" />
-                    </div>
-
-                    <div className="mt-4 grid grid-cols-2 gap-4">
-                      {/* Negative Comments */}
-                      <div className="flex flex-col items-center justify-center bg-red-50 rounded-lg p-3">
-                        <p className="text-sm font-medium text-gray-600">
-                          Negative
-                        </p>
-                        <p className="text-3xl font-bold text-red-600 break-words">
-                          {/* {data?.totalNegativeComments ?? 0} */}24
-                        </p>
+                  <div className="grid grid-cols-2 gap-6">
+                    {/* Total Connected Pages */}
+                    <div className="bg-gradient-to-br from-blue-50 to-white  p-6 rounded-lg shadow-sm border-l-4 border-blue-600 hover:scale-[1.02] transition-transform">
+                      <div className="flex justify-between items-start">
+                        <h3 className="text-base font-semibold text-gray-700">
+                          Total Connected Pages
+                        </h3>
+                        <IoDocumentsOutline className="w-8 h-8 text-blue-600" />
                       </div>
+                      <p className="text-4xl font-bold text-gray-900 mt-4">
+                        {data?.totalFbConnectedPages ?? 0}
+                      </p>
+                    </div>
 
-                      {/* Slang Comments */}
-                      <div className="flex flex-col items-center justify-center bg-red-50 rounded-lg p-3">
-                        <p className="text-sm font-medium text-gray-600">
-                          Slang
-                        </p>
-                        <p className="text-3xl font-bold text-red-600 break-words">
-                          {/* {data?.totalSlangComments ?? 0} */}12
-                        </p>
+                    {/* Comments Processed */}
+                    <div className="bg-gradient-to-br from-blue-50 to-white  p-6 rounded-lg shadow-sm border-l-4  border-blue-600 hover:scale-[1.02] transition-transform">
+                      <div className="flex justify-between items-start">
+                        <h3 className="text-base font-semibold text-gray-700">
+                          Comments Reply
+                        </h3>
+                        <FaRegCommentDots className="w-8 h-8 text-blue-600" />
                       </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div className="">
-                <h2 className="text-2xl font-bold text-gray-800  mt-10">
-                  WhatsApp Overview
-                </h2>
-                <div className="grid grid-cols-1 md:grid-cols-1 lg:grid-cols-2 2xl:grid-cols-4 gap-6 mt-10">
-                  {/* Total Connected Pages */}
-                  <div className="bg-white p-6 rounded-lg shadow-md border-l-4 border-blue-500 flex flex-col justify-between transition-transform hover:scale-[1.02] overflow-hidden">
-                    <div className="flex justify-between items-start gap-5">
-                      <h3 className="ttext-base font-semibold text-gray-600 whitespace-normal break-words">
-                        Total Connected Pages
-                      </h3>
-                      <IoDocumentsOutline className="w-8 h-8 text-blue-500 flex-shrink-0" />
-                    </div>
-                    <p className="text-4xl font-bold text-gray-800 mt-4 break-words max-w-full">
-                      {/* {data?.totalConnectedPages ?? 0} */}24
-                    </p>
-                  </div>
-
-                  {/* Comments Processed */}
-                  <div className="bg-white p-6 rounded-lg shadow-md border-l-4 border-purple-500 flex flex-col justify-between transition-transform hover:scale-[1.02] overflow-hidden">
-                    <div className="flex justify-between items-start gap-5">
-                      <h3 className="text-base font-semibold text-gray-600 whitespace-normal break-words">
-                        Comments Processed (30 days)
-                      </h3>
-                      <FaRegCommentDots className="w-8 h-8 text-purple-500 flex-shrink-0" />
-                    </div>
-                    <p className="text-4xl font-bold text-gray-800 mt-4 break-words max-w-full">
-                      {/* {data?.totalComments ?? 0} */}24
-                    </p>
-                  </div>
-
-                  {/* AI Replies */}
-                  <div className="bg-white p-6 rounded-lg shadow-md border-l-4 border-green-500 flex flex-col justify-between transition-transform hover:scale-[1.02] overflow-hidden">
-                    <div className="flex justify-between items-start gap-5">
-                      <h3 className="text-base font-semibold text-gray-600 whitespace-normal break-words">
-                        AI Replies (30 days)
-                      </h3>
-                      <FaWandMagicSparkles className="w-8 h-8 text-green-500 flex-shrink-0" />
-                    </div>
-                    <p className="text-4xl font-bold text-gray-800 mt-4 break-words max-w-full">
-                      {/* {data?.totalReplies ?? 0} */}24
-                    </p>
-                  </div>
-
-                  {/* Negative Comments Flagged */}
-                  <div className="bg-white p-6 rounded-lg shadow-md border-l-4 border-red-500 flex flex-col justify-between transition-transform hover:scale-[1.02] overflow-hidden">
-                    <div className="flex justify-between items-start gap-5">
-                      <h3 className="text-base font-semibold text-gray-600 whitespace-normal break-words">
-                        Comments Flagged
-                      </h3>
-                      <FaTimesCircle className="w-8 h-8 text-red-500 flex-shrink-0" />
+                      <p className="text-4xl font-bold text-gray-900 mt-4">
+                        {data?.totalFbReplies ?? 0}
+                      </p>
                     </div>
 
-                    <div className="mt-4 grid grid-cols-2 gap-4">
-                      {/* Negative Comments */}
-                      <div className="flex flex-col items-center justify-center bg-red-50 rounded-lg p-3">
-                        <p className="text-sm font-medium text-gray-600">
-                          Negative
-                        </p>
-                        <p className="text-3xl font-bold text-red-600 break-words">
-                          {/* {data?.totalNegativeComments ?? 0} */}24
-                        </p>
+                    {/* AI Replies */}
+                    <div className="bg-gradient-to-br from-blue-50 to-white  p-6 rounded-lg shadow-sm border-l-4  border-blue-600 hover:scale-[1.02] transition-transform">
+                      <div className="flex justify-between items-start">
+                        <h3 className="text-base font-semibold text-gray-700">
+                          Inbox Reply
+                        </h3>
+                        <FaWandMagicSparkles className="w-8 h-8 text-blue-600" />
                       </div>
+                      <p className="text-4xl font-bold text-gray-900 mt-4">
+                        {data?.totalFbInboxReplies ?? 0}
+                      </p>
+                    </div>
 
-                      {/* Slang Comments */}
-                      <div className="flex flex-col items-center justify-center bg-red-50 rounded-lg p-3">
-                        <p className="text-sm font-medium text-gray-600">
-                          Slang
-                        </p>
-                        <p className="text-3xl font-bold text-red-600 break-words">
-                          {/* {data?.totalSlangComments ?? 0} */}12
-                        </p>
+                    {/* Comments Flagged */}
+                    <div className="bg-gradient-to-br from-blue-50 to-white p-6 rounded-lg shadow-sm border-l-4  border-blue-600 hover:scale-[1.02] transition-transform">
+                      <div className="flex justify-between items-start">
+                        <h3 className="text-base font-semibold text-gray-700">
+                          Comments Flagged
+                        </h3>
+                        <FaTimesCircle className="w-8 h-8 text-blue-600" />
+                      </div>
+                      <div className="mt-4 grid grid-cols-2 gap-4">
+                        <div className="flex flex-col items-center bg-blue-50 rounded-lg p-3">
+                          <p className="text-sm font-medium text-gray-600">
+                            Negative
+                          </p>
+                          <p className="text-3xl font-bold text-blue-600">
+                            {data?.totalFbNegativeComments ?? 0}
+                          </p>
+                        </div>
+                        <div className="flex flex-col items-center bg-blue-50 rounded-lg p-3">
+                          <p className="text-sm font-medium text-gray-600">
+                            Slang
+                          </p>
+                          <p className="text-3xl font-bold text-blue-600">
+                            {data?.totalFbSlangComments ?? 0}
+                          </p>
+                        </div>
                       </div>
                     </div>
                   </div>
                 </div>
-              </div>
-              <div className="">
-                <h2 className="text-2xl font-bold text-gray-800  mt-10">
-                  Instagram Overview
-                </h2>
-                <div className="grid grid-cols-1 md:grid-cols-1 lg:grid-cols-2 2xl:grid-cols-4 gap-6 mt-10">
-                  {/* Total Connected Pages */}
-                  <div className="bg-white p-6 rounded-lg shadow-md border-l-4 border-blue-500 flex flex-col justify-between transition-transform hover:scale-[1.02] overflow-hidden">
-                    <div className="flex justify-between items-start gap-5">
-                      <h3 className="ttext-base font-semibold text-gray-600 whitespace-normal break-words">
-                        Total Connected Pages
-                      </h3>
-                      <IoDocumentsOutline className="w-8 h-8 text-blue-500 flex-shrink-0" />
-                    </div>
-                    <p className="text-4xl font-bold text-gray-800 mt-4 break-words max-w-full">
-                      {/* {data?.totalConnectedPages ?? 0} */}24
-                    </p>
-                  </div>
 
-                  {/* Comments Processed */}
-                  <div className="bg-white p-6 rounded-lg shadow-md border-l-4 border-purple-500 flex flex-col justify-between transition-transform hover:scale-[1.02] overflow-hidden">
-                    <div className="flex justify-between items-start gap-5">
-                      <h3 className="text-base font-semibold text-gray-600 whitespace-normal break-words">
-                        Comments Processed (30 days)
-                      </h3>
-                      <FaRegCommentDots className="w-8 h-8 text-purple-500 flex-shrink-0" />
-                    </div>
-                    <p className="text-4xl font-bold text-gray-800 mt-4 break-words max-w-full">
-                      {/* {data?.totalComments ?? 0} */}24
-                    </p>
-                  </div>
+                {/* ================= WHATSAPP ================= */}
+                <div className="bg-gradient-to-r from-green-100 to-green-300 shadow-md rounded-2xl p-6 hover:shadow-lg border border-gray-100 transition-all">
+                  <h2 className="text-lg font-semibold text-gray-800 mb-1 flex items-center">
+                    WhatsApp Summary
+                    <span className="text-sm text-gray-600 ml-1">
+                      (Last 30 days)
+                    </span>
+                  </h2>
+                  <div className="h-1 w-20 bg-gradient-to-r from-green-400 to-green-600 rounded-full mb-6"></div>
 
-                  {/* AI Replies */}
-                  <div className="bg-white p-6 rounded-lg shadow-md border-l-4 border-green-500 flex flex-col justify-between transition-transform hover:scale-[1.02] overflow-hidden">
-                    <div className="flex justify-between items-start gap-5">
-                      <h3 className="text-base font-semibold text-gray-600 whitespace-normal break-words">
-                        AI Replies (30 days)
-                      </h3>
-                      <FaWandMagicSparkles className="w-8 h-8 text-green-500 flex-shrink-0" />
-                    </div>
-                    <p className="text-4xl font-bold text-gray-800 mt-4 break-words max-w-full">
-                      {/* {data?.totalReplies ?? 0} */}24
-                    </p>
-                  </div>
-
-                  {/* Negative Comments Flagged */}
-                  <div className="bg-white p-6 rounded-lg shadow-md border-l-4 border-red-500 flex flex-col justify-between transition-transform hover:scale-[1.02] overflow-hidden">
-                    <div className="flex justify-between items-start gap-5">
-                      <h3 className="text-base font-semibold text-gray-600 whitespace-normal break-words">
-                        Comments Flagged
-                      </h3>
-                      <FaTimesCircle className="w-8 h-8 text-red-500 flex-shrink-0" />
-                    </div>
-
-                    <div className="mt-4 grid grid-cols-2 gap-4">
-                      {/* Negative Comments */}
-                      <div className="flex flex-col items-center justify-center bg-red-50 rounded-lg p-3">
-                        <p className="text-sm font-medium text-gray-600">
-                          Negative
-                        </p>
-                        <p className="text-3xl font-bold text-red-600 break-words">
-                          {/* {data?.totalNegativeComments ?? 0} */}24
-                        </p>
+                  <div className="grid grid-rows-2 gap-6">
+                    <div className="bg-gradient-to-br from-green-50 to-white  p-6 rounded-lg shadow-sm border-l-4 border-green-500 hover:scale-[1.02] transition-transform">
+                      <div className="flex justify-between items-start">
+                        <h3 className="text-base font-semibold text-gray-700">
+                          Total Connected Numbers
+                        </h3>
+                        <IoDocumentsOutline className="w-8 h-8 text-green-500" />
                       </div>
+                      <p className="text-4xl font-bold text-gray-900 mt-4">
+                        {data?.totalWhatsAppConnectedPages ?? 0}
+                      </p>
+                    </div>
 
-                      {/* Slang Comments */}
-                      <div className="flex flex-col items-center justify-center bg-red-50 rounded-lg p-3">
-                        <p className="text-sm font-medium text-gray-600">
-                          Slang
-                        </p>
-                        <p className="text-3xl font-bold text-red-600 break-words">
-                          {/* {data?.totalSlangComments ?? 0} */}12
-                        </p>
+                    {/* <div className="bg-gradient-to-br from-green-50 to-white p-6 rounded-lg shadow-sm border-l-4 border-green-500 hover:scale-[1.02] transition-transform">
+                              <div className="flex justify-between items-start">
+                                <h3 className="text-base font-semibold text-gray-700">
+                                  Messages Processed
+                                </h3>
+                                <FaRegCommentDots className="w-8 h-8 text-green-500" />
+                              </div>
+                              <p className="text-4xl font-bold text-gray-900 mt-4">
+                                {DashboardData.totalComments}
+                              </p>
+                            </div> */}
+
+                    <div className="bg-gradient-to-br from-green-50 to-white p-6 rounded-lg shadow-sm border-l-4 border-green-500 hover:scale-[1.02] transition-transform ">
+                      <div className="flex justify-between items-start">
+                        <h3 className="text-base font-semibold text-gray-700">
+                          AI Reply
+                        </h3>
+                        <FaWandMagicSparkles className="w-8 h-8 text-green-500" />
+                      </div>
+                      <p className="text-4xl font-bold text-gray-900 mt-4">
+                        {data?.totalWhatsAppReplies ?? 0}
+                      </p>
+                    </div>
+
+                    {/* <div className="bg-gradient-to-br from-green-50 to-white p-6 rounded-lg shadow-sm border-l-4 border-green-500  hover:scale-[1.02] transition-transform">
+                              <div className="flex justify-between items-start">
+                                <h3 className="text-base font-semibold text-gray-700">
+                                  Messages Flagged
+                                </h3>
+                                <FaTimesCircle className="w-8 h-8 text-green-500" />
+                              </div>
+                              <div className="mt-4 grid grid-cols-2 gap-4">
+                                <div className="flex flex-col items-center bg-green-50 rounded-lg p-3">
+                                  <p className="text-sm font-medium text-gray-600">
+                                    Negative
+                                  </p>
+                                  <p className="text-3xl font-bold text-green-600">
+                                    {DashboardData.totalNegativeComments}
+                                  </p>
+                                </div>
+                                <div className="flex flex-col items-center bg-green-50 rounded-lg p-3">
+                                  <p className="text-sm font-medium text-gray-600">
+                                    Slang
+                                  </p>
+                                  <p className="text-3xl font-bold text-green-600">
+                                    {DashboardData.totalSlangComments}
+                                  </p>
+                                </div>
+                              </div>
+                            </div> */}
+                  </div>
+                </div>
+
+                {/* ================= INSTAGRAM ================= */}
+                <div className="bg-gradient-to-r from-orange-100 to-orange-300 shadow-md rounded-2xl p-6 hover:shadow-lg border border-gray-100 transition-all">
+                  <h2 className="text-lg font-semibold text-gray-800 mb-1 flex items-center">
+                    Instagram Summary
+                    <span className="text-sm text-gray-600 ml-1">
+                      (Last 30 days)
+                    </span>
+                  </h2>
+                  <div className="h-1 w-20 bg-gradient-to-r from-[#F58529] via-[#DD2A7B] via-[#8134AF] to-[#515BD4] rounded-full mb-6"></div>
+
+                  <div className="grid grid-cols-2 gap-6">
+                    <div className="bg-gradient-to-br from-orange-50 to-white p-6 rounded-lg shadow-sm border-l-4 border-[#F58529] hover:scale-[1.02] transition-transform">
+                      <div className="flex justify-between items-start">
+                        <h3 className="text-base font-semibold text-gray-700">
+                          Total Connected Pages
+                        </h3>
+                        <IoDocumentsOutline className="w-8 h-8 text-[#F58529]" />
+                      </div>
+                      <p className="text-4xl font-bold text-gray-900 mt-4">
+                        {data?.totalInstaConnectedInstaPages ?? 0}
+                      </p>
+                    </div>
+
+                    <div className="bg-gradient-to-br from-orange-50 to-white p-6 rounded-lg shadow-sm border-l-4  border-[#F58529] hover:scale-[1.02] transition-transform">
+                      <div className="flex justify-between items-start">
+                        <h3 className="text-base font-semibold text-gray-700">
+                          Comments Reply
+                        </h3>
+                        <FaRegCommentDots className="w-8 h-8 text-[#F58529]" />
+                      </div>
+                      <p className="text-4xl font-bold text-gray-900 mt-4">
+                        {data?.totalInstaReplies ?? 0}
+                      </p>
+                    </div>
+
+                    <div className="bg-gradient-to-br from-orange-50 to-white p-6 rounded-lg shadow-sm border-l-4  border-[#F58529] hover:scale-[1.02] transition-transform">
+                      <div className="flex justify-between items-start">
+                        <h3 className="text-base font-semibold text-gray-700">
+                          DM Reply
+                        </h3>
+                        <FaWandMagicSparkles className="w-8 h-8 text-[#F58529]" />
+                      </div>
+                      <p className="text-4xl font-bold text-gray-900 mt-4">
+                        {data?.totalInstaInboxReplies ?? 0}
+                      </p>
+                    </div>
+
+                    <div className="bg-gradient-to-br from-orange-50 to-white p-6 rounded-lg shadow-sm border-l-4  border-[#F58529] hover:scale-[1.02] transition-transform">
+                      <div className="flex justify-between items-start">
+                        <h3 className="text-base font-semibold text-gray-700">
+                          Comments Flagged
+                        </h3>
+                        <FaTimesCircle className="w-8 h-8 text-[#F58529]" />
+                      </div>
+                      <div className="mt-4 grid grid-cols-2 gap-4">
+                        <div className="flex flex-col items-center bg-orange-50 rounded-lg p-3">
+                          <p className="text-sm font-medium text-gray-600">
+                            Negative
+                          </p>
+                          <p className="text-3xl font-bold text-[#F58529]">
+                            {data?.totalInstaNegativeComments ?? 0}
+                          </p>
+                        </div>
+                        <div className="flex flex-col items-center bg-orange-50 rounded-lg p-3">
+                          <p className="text-sm font-medium text-gray-600">
+                            Slang
+                          </p>
+                          <p className="text-3xl font-bold text-[#F58529]">
+                            {data?.totalInstaSlangComments ?? 0}
+                          </p>
+                        </div>
                       </div>
                     </div>
                   </div>
