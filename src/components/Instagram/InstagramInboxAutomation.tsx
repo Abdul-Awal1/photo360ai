@@ -21,7 +21,6 @@ const InstagramInboxAutomation: React.FC = () => {
   const [aiSettings, setAiSettings] = useState({});
   const [selectedPageName, setSelectedPageName] = useState<string | null>(null);
   useEffect(() => {
-    setIsLoading(false);
     getAllInstagramPages();
   }, []);
 
@@ -42,6 +41,7 @@ const InstagramInboxAutomation: React.FC = () => {
         return response.json();
       })
       .then((data) => {
+        setIsLoading(false);
         if (data.status === 410) {
           localStorage.clear();
           window.location.replace("/auth/signin");
@@ -53,7 +53,7 @@ const InstagramInboxAutomation: React.FC = () => {
         }
       })
       .catch((error) => {
-        // setIsLoading(false);
+        setIsLoading(false);
         console.error("Error:", error);
       });
   };
@@ -81,6 +81,9 @@ const InstagramInboxAutomation: React.FC = () => {
       const data = await res.json();
       if (data.status === 200) {
         setConversations(data.conversations);
+        setSelectedConversations([]);
+        setAvatar("");
+        setName(null);
       } else {
         toast.error(data.message || "Failed to load conversations.");
       }

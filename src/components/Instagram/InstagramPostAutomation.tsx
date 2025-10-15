@@ -3,6 +3,7 @@ import React, { useState, useEffect } from "react";
 import { FaInstagram } from "react-icons/fa";
 
 const InstagramPostAutomation: React.FC = () => {
+  const [isLoading, setIsLoading] = useState(true);
   const [selectedPageId, setSelectedPageId] = useState<string | null>(null);
   const [selectedPostId, setSelectedPostId] = useState<string | null>(null);
   const [selectedPageName, setSelectedPageName] = useState<string | null>(null);
@@ -31,6 +32,7 @@ const InstagramPostAutomation: React.FC = () => {
         return response.json();
       })
       .then((data) => {
+        setIsLoading(false);
         if (data.status === 410) {
           localStorage.clear();
           window.location.replace("/auth/signin");
@@ -42,7 +44,7 @@ const InstagramPostAutomation: React.FC = () => {
         }
       })
       .catch((error) => {
-        // setIsLoading(false);
+        setIsLoading(false);
         console.error("Error:", error);
       });
   };
@@ -124,6 +126,14 @@ const InstagramPostAutomation: React.FC = () => {
         console.error("Error:", error);
       });
   };
+
+  if (isLoading) {
+    return (
+      <div className="flex items-center justify-center h-[500px]">
+        <p className="text-lg text-gray-600">Loading your pages...</p>
+      </div>
+    );
+  }
   return (
     <div className="p-6 bg-white rounded-lg shadow-md">
       {/* ----------------- Not connected ----------------- */}
