@@ -3,32 +3,22 @@ import Head from "next/head";
 import {
   FiHome,
   FiFileText,
-  FiMessageSquare,
-  FiAlertTriangle,
-  FiSettings,
-  FiActivity,
-  FiPieChart,
   FiLogOut,
   FiX,
   FiMenu,
-  FiBell,
   FiUser,
   FiInbox,
 } from "react-icons/fi";
 import {
-  RiArticleLine,
-  RiBankCardLine,
   RiCustomerService2Line,
-  RiDashboardLine,
-  RiFileListLine,
-  RiGiftLine,
-  RiPagesLine,
-  RiPhoneLine,
-  RiReplyLine,
+  RiMessengerLine,
   RiUserSettingsLine,
-  RiVipCrownFill,
 } from "react-icons/ri";
-import { FaInstagram, FaWhatsapp } from "react-icons/fa";
+import { FaFacebook, FaInstagram, FaWhatsapp } from "react-icons/fa";
+import { TfiInstagram } from "react-icons/tfi";
+import { CiFacebook } from "react-icons/ci";
+import { LiaFacebookMessenger } from "react-icons/lia";
+import { LiaFacebook } from "react-icons/lia";
 
 interface NavItem {
   name: string;
@@ -61,8 +51,8 @@ const AdminDashboardLayout: React.FC<AdminDashboardLayoutProps> = ({
   const [isDev, setIsDev] = useState(false);
 
   useEffect(() => {
-    const devMode = localStorage.getItem("isDev") === "true";
-    setIsDev(devMode);
+    // const devMode = localStorage.getItem("isDev") === "true";
+    // setIsDev(devMode);
 
     const email = localStorage.getItem("email") || "";
     const name = localStorage.getItem("name") || "";
@@ -153,10 +143,68 @@ const AdminDashboardLayout: React.FC<AdminDashboardLayoutProps> = ({
       section: "dashboardOverview",
       icon: <FiHome className="w-5 h-5 mr-3" />,
     },
+    // {
+    //   name: "Pages",
+    //   section: "pagesManagement",
+    //   icon: <FiFileText className="w-5 h-5 mr-3" />,
+    // },
+
+    // {
+    //   name: "Inbox Automation",
+    //   section: "inbox_automation",
+    //   icon: <FiInbox className="w-5 h-5 mr-3" />,
+    // },
+
     {
-      name: "Pages",
-      section: "pagesManagement",
-      icon: <FiFileText className="w-5 h-5 mr-3" />,
+      name: "Facebook",
+      section: "facebook",
+      type: "group",
+      icon: <LiaFacebook className="w-[26px] h-[26px] mr-3" />, // Group Icon
+      subItems: [
+        {
+          name: "Post Automation",
+          section: "pagesManagement",
+          icon: <CiFacebook className="w-5 h-5 mr-2" />, // Subitem Icon
+        },
+        {
+          name: "Inbox Automation",
+          section: "inbox_automation",
+          icon: <LiaFacebookMessenger className="w-[22px] h-[22px] mr-2" />, // Subitem Icon
+        },
+      ],
+    },
+    // {
+    //   name: "Instagram Post Automation",
+    //   section: "instagram_post_automation",
+    //   icon: <FaInstagram className="w-5 h-5 mr-3" />,
+    // },
+    // {
+    //   name: "Instagram Inbox Automation",
+    //   section: "instagram_inbox_automation",
+    //   icon: <FaInstagram className="w-5 h-5 mr-3" />,
+    // },
+    {
+      name: "Whatsapp Automation",
+      section: "whatsapp_automation",
+      icon: <FaWhatsapp className="w-5 h-5 mr-3" />,
+    },
+    {
+      name: "Instagram",
+      section: "instagram",
+      type: "group",
+      icon: <FaInstagram className="w-5 h-5 mr-3" />, // Group Icon
+      subItems: [
+        {
+          name: "Post Automation",
+          section: "instagram_post_automation",
+          icon: <TfiInstagram className="w-4 h-4 mr-2 text-white" />, // Subitem Icon
+        },
+        {
+          name: "Inbox Automation",
+          section: "instagram_inbox_automation",
+          icon: <RiMessengerLine className="w-[22px] h-[22px] mr-2" />, // Subitem Icon
+        },
+      ],
     },
     {
       name: "Account Settings",
@@ -194,10 +242,12 @@ const AdminDashboardLayout: React.FC<AdminDashboardLayoutProps> = ({
     },
   ];
 
-  const navItems = [
-    ...baseNavItems,
-    ...(isDev ? devNavItems : []), // Only include devNavItems in dev mode
-  ];
+  // const navItems = [
+  //   ...baseNavItems,
+  //   ...(isDev ? devNavItems : []), // Only include devNavItems in dev mode
+  // ];
+
+  const navItems = [...baseNavItems];
   const handleLogout = () => {
     setIsLoading(true);
     fetch(`${process.env.NEXT_PUBLIC_BACKEND_SERVER}/api/v1/users/logout`, {
@@ -282,6 +332,10 @@ const AdminDashboardLayout: React.FC<AdminDashboardLayoutProps> = ({
       </div>
     </div>
   );
+  const [openGroups, setOpenGroups] = useState({});
+  const toggleGroup = (section) => {
+    setOpenGroups((prev) => ({ ...prev, [section]: !prev[section] }));
+  };
   return (
     <>
       {isLoading ? (
@@ -333,35 +387,74 @@ const AdminDashboardLayout: React.FC<AdminDashboardLayoutProps> = ({
               </button>
             )}
           </div>
-
           <nav className="flex-grow">
             <ul>
               {navItems.map((item) => (
                 <li key={item.section} className="mb-2">
-                  <button
-                    onClick={() => {
-                      if (!item.disabled) {
+                  {item.type === "group" ? (
+                    <>
+                      <button
+                        onClick={() => toggleGroup(item.section)}
+                        className={`w-full text-left py-3 px-4 rounded-lg flex items-center justify-between transition duration-200
+                        ${
+                          activeSection === item.section
+                            ? "bg-indigo-700 text-white shadow-md"
+                            : "text-gray-300 hover:bg-gray-800 hover:text-white"
+                        }`}
+                      >
+                        <div className="flex items-center">
+                          {item.icon}
+                          {item.name}
+                        </div>
+                        <span className="ml-2">
+                          {openGroups[item.section] ? "\u25BC" : "\u25BA"}
+                        </span>
+                      </button>
+                      {openGroups[item.section] && (
+                        <ul className="ml-6 mt-2 space-y-1">
+                          {item.subItems.map((sub) => (
+                            <li key={sub.section}>
+                              <button
+                                onClick={() => {
+                                  setActiveSection(sub.section);
+                                  setIsMobileMenuOpen(false);
+                                }}
+                                className={`w-full text-left py-2 px-4 rounded-lg flex items-center transition duration-200
+                                ${
+                                  activeSection === sub.section
+                                    ? "bg-indigo-600 text-white"
+                                    : "text-gray-300 hover:bg-gray-700 hover:text-white"
+                                }`}
+                              >
+                                {sub.icon}
+                                {sub.name}
+                              </button>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                    </>
+                  ) : (
+                    <button
+                      onClick={() => {
                         setActiveSection(item.section);
                         setIsMobileMenuOpen(false);
-                      }
-                    }}
-                    className={`w-full text-left py-3 px-4 rounded-lg flex items-center transition duration-200
+                      }}
+                      className={`w-full text-left py-3 px-4 rounded-lg flex items-center transition duration-200
                     ${
                       activeSection === item.section
                         ? "bg-indigo-700 text-white shadow-md"
                         : "text-gray-300 hover:bg-gray-800 hover:text-white"
-                    }
-                    ${item.disabled ? "opacity-50 cursor-not-allowed" : ""}`}
-                    disabled={item.disabled}
-                  >
-                    {item.icon}
-                    {item.name}
-                  </button>
+                    }`}
+                    >
+                      {item.icon}
+                      {item.name}
+                    </button>
+                  )}
                 </li>
               ))}
             </ul>
           </nav>
-
           <button
             onClick={handleLogout}
             className="mt-4 w-full py-3 px-4 rounded-lg flex items-center justify-center bg-gradient-to-r from-sky-500 to-indigo-600 text-white hover:shadow-lg hover:scale-105 transition"

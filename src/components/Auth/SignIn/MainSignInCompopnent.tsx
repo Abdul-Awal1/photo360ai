@@ -19,10 +19,10 @@ const MainSignInComponent: React.FC = () => {
   const [isLoading, setIsLoading] = useState(false);
   const [isDev, setIsDev] = useState(false);
   useEffect(() => {
-    const isDevTemp = localStorage.getItem("isDev") || false;
-    if (isDevTemp === "true") {
-      setIsDev(true);
-    }
+    // const isDevTemp = localStorage.getItem("isDev") || false;
+    // if (isDevTemp === "true") {
+    //   setIsDev(true);
+    // }
     // console.log("Attempting");
     // localStorage.removeItem("fb_user_code");
   }, []);
@@ -62,46 +62,49 @@ const MainSignInComponent: React.FC = () => {
           "pages_read_engagement",
           "pages_manage_engagement",
           "pages_read_user_content",
+          // "pages_manage_posts",
           "public_profile",
           "pages_show_list",
-
-          // "pages_manage_posts",
-          // "pages_messaging",
-          // "ads_management",
-          // "business_management",
-          // "whatsapp_business_messaging",
-          // "whatsapp_business_management",
-          // "instagram_basic",
-          // "instagram_manage_comments",
-          // "instagram_manage_messages",
-          // "instagram_content_publish",
+          "ads_management",
+          "business_management",
+          "pages_messaging",
+          "whatsapp_business_messaging",
+          "whatsapp_business_management",
+          "instagram_basic",
+          "instagram_manage_comments",
+          "instagram_manage_messages",
+          "instagram_content_publish",
+          // "instagram_business_basic",
+          // "instagram_business_content_publish",
+          // "instagram_business_manage_messages",
+          // "instagram_business_manage_comments",
         ].join(",");
-        const isDev = localStorage.getItem("isDev");
-        if (isDev === "true") {
-          scope = [
-            "email",
-            "pages_manage_metadata",
-            "pages_read_engagement",
-            "pages_manage_engagement",
-            "pages_read_user_content",
-            // "pages_manage_posts",
-            "public_profile",
-            "pages_show_list",
-            "ads_management",
-            "business_management",
-            "pages_messaging",
-            "whatsapp_business_messaging",
-            "whatsapp_business_management",
-            "instagram_basic",
-            "instagram_manage_comments",
-            "instagram_manage_messages",
-            "instagram_content_publish",
-            // "instagram_business_basic",
-            // "instagram_business_content_publish",
-            // "instagram_business_manage_messages",
-            // "instagram_business_manage_comments",
-          ].join(",");
-        }
+        // const isDev = localStorage.getItem("isDev");
+        // if (isDev === "true") {
+        //   scope = [
+        //     "email",
+        //     "pages_manage_metadata",
+        //     "pages_read_engagement",
+        //     "pages_manage_engagement",
+        //     "pages_read_user_content",
+        //     // "pages_manage_posts",
+        //     "public_profile",
+        //     "pages_show_list",
+        //     "ads_management",
+        //     "business_management",
+        //     "pages_messaging",
+        //     "whatsapp_business_messaging",
+        //     "whatsapp_business_management",
+        //     "instagram_basic",
+        //     "instagram_manage_comments",
+        //     "instagram_manage_messages",
+        //     "instagram_content_publish",
+        //     // "instagram_business_basic",
+        //     // "instagram_business_content_publish",
+        //     // "instagram_business_manage_messages",
+        //     // "instagram_business_manage_comments",
+        //   ].join(",");
+        // }
 
         window.location.href = `https://www.facebook.com/v23.0/dialog/oauth?client_id=${clientId}&redirect_uri=${redirectUri}&scope=${scope}&auth_type=rerequest`;
       }
@@ -215,26 +218,33 @@ const MainSignInComponent: React.FC = () => {
           "pages_read_user_content",
           "public_profile",
           "pages_show_list",
+          "ads_management",
+          "business_management",
+          "pages_messaging",
+          "instagram_basic",
+          "instagram_manage_comments",
+          "instagram_manage_messages",
+          "instagram_content_publish",
         ].join(",");
-        const isDev = localStorage.getItem("isDev");
-        if (isDev === "true") {
-          scope = [
-            "email",
-            "pages_manage_metadata",
-            "pages_read_engagement",
-            "pages_manage_engagement",
-            "pages_read_user_content",
-            "public_profile",
-            "pages_show_list",
-            "ads_management",
-            "business_management",
-            "pages_messaging",
-            "instagram_basic",
-            "instagram_manage_comments",
-            "instagram_manage_messages",
-            "instagram_content_publish",
-          ].join(",");
-        }
+        // const isDev = localStorage.getItem("isDev");
+        // if (isDev === "true") {
+        //   scope = [
+        //     "email",
+        //     "pages_manage_metadata",
+        //     "pages_read_engagement",
+        //     "pages_manage_engagement",
+        //     "pages_read_user_content",
+        //     "public_profile",
+        //     "pages_show_list",
+        //     "ads_management",
+        //     "business_management",
+        //     "pages_messaging",
+        //     "instagram_basic",
+        //     "instagram_manage_comments",
+        //     "instagram_manage_messages",
+        //     "instagram_content_publish",
+        //   ].join(",");
+        // }
 
         window.location.href = `https://www.facebook.com/v23.0/dialog/oauth?client_id=${clientId}&redirect_uri=${redirectUri}&scope=${scope}&auth_type=rerequest`;
       }
@@ -257,7 +267,8 @@ const MainSignInComponent: React.FC = () => {
 
             <button
               onClick={handleLogout}
-              className="text-sm text-white hover:underline">
+              className="text-sm text-white hover:underline"
+            >
               <span className="font-bold">Logout</span>
             </button>
           </div>
@@ -339,7 +350,8 @@ const MainSignInComponent: React.FC = () => {
                     playsInline
                     controls
                     muted={isMuted}
-                    poster="https://placehold.co/640x360/cccccc/ffffff?text=Login+Video">
+                    poster="https://placehold.co/640x360/cccccc/ffffff?text=Login+Video"
+                  >
                     <source src="/fb_login.mp4" type="video/mp4" />
                     Your browser does not support the video tag.
                   </video>
@@ -347,7 +359,8 @@ const MainSignInComponent: React.FC = () => {
                   {isMuted && (
                     <button
                       onClick={handleUnmute}
-                      className="absolute bottom-4 right-4 bg-yellow-500 text-white px-3 py-1.5 rounded-md shadow-lg hover:bg-yellow-600 transition-transform transform hover:scale-105 text-sm font-semibold">
+                      className="absolute bottom-4 right-4 bg-yellow-500 text-white px-3 py-1.5 rounded-md shadow-lg hover:bg-yellow-600 transition-transform transform hover:scale-105 text-sm font-semibold"
+                    >
                       Unmute
                     </button>
                   )}
@@ -364,7 +377,8 @@ const MainSignInComponent: React.FC = () => {
                 <div className="space-y-4">
                   <button
                     onClick={handleFacebookLogin}
-                    className=" ping-button flex-1 w-full  flex items-center justify-center py-3 px-4 rounded-lg shadow-md transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-offset-2 bg-[#1877F2] text-white hover:bg-[#166FE5] focus:ring-[#1877F2]">
+                    className=" ping-button flex-1 w-full  flex items-center justify-center py-3 px-4 rounded-lg shadow-md transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-offset-2 bg-[#1877F2] text-white hover:bg-[#166FE5] focus:ring-[#1877F2]"
+                  >
                     <FaFacebook size={20} className="mr-3" />
                     Facebook
                   </button>
@@ -382,7 +396,8 @@ const MainSignInComponent: React.FC = () => {
                   <div className=" grid grid-cols-2  lg:grid-cols-1  gap-4">
                     <button
                       disabled
-                      className="flex-1 w-full flex items-center justify-center py-3 px-4 rounded-lg shadow border bg-gray-100 text-gray-400 cursor-not-allowed relative group">
+                      className="flex-1 w-full flex items-center justify-center py-3 px-4 rounded-lg shadow border bg-gray-100 text-gray-400 cursor-not-allowed relative group"
+                    >
                       <FaWhatsapp size={22} className="mr-2" /> WhatsApp
                       {/* <span className="absolute top-0 right-2 text-xs text-gray-500 group-hover:text-gray-700 ">
                         Coming Soon
@@ -391,7 +406,8 @@ const MainSignInComponent: React.FC = () => {
 
                     <button
                       disabled
-                      className="flex-1 w-full flex items-center justify-center py-3 px-4 rounded-lg shadow border bg-gray-100 text-gray-400 cursor-not-allowed relative group">
+                      className="flex-1 w-full flex items-center justify-center py-3 px-4 rounded-lg shadow border bg-gray-100 text-gray-400 cursor-not-allowed relative group"
+                    >
                       <FaGoogle size={22} className="mr-2" />
                       <span className="mr-6">Google</span>
                       {/* <span className="absolute top-0 right-2 text-xs text-gray-500 group-hover:text-gray-700">
@@ -400,10 +416,11 @@ const MainSignInComponent: React.FC = () => {
                     </button>
                     <button
                       onClick={() => {
-                        if (isDev) handleInstagramLogin();
+                        handleInstagramLogin();
                       }}
-                      disabled={!isDev}
-                      className="flex-1 w-full flex items-center justify-center py-3 px-4 rounded-lg shadow border bg-gray-100 text-gray-400 cursor-not-allowed relative group">
+                      // disabled={!isDev}
+                      className="flex-1 w-full flex items-center justify-center py-3 px-4 rounded-lg shadow border bg-gray-100 text-gray-400 cursor-not-allowed relative group"
+                    >
                       <FaInstagram size={22} className="mr-2" /> Instagram
                       {/* <span className="absolute top-0 right-2 text-xs text-gray-500 group-hover:text-gray-700">
                         Coming Soon
@@ -412,7 +429,8 @@ const MainSignInComponent: React.FC = () => {
 
                     <button
                       disabled
-                      className="flex-1 w-full flex items-center justify-center py-3 px-4 rounded-lg shadow border bg-gray-100 text-gray-400 cursor-not-allowed relative group">
+                      className="flex-1 w-full flex items-center justify-center py-3 px-4 rounded-lg shadow border bg-gray-100 text-gray-400 cursor-not-allowed relative group"
+                    >
                       <FaYoutube size={22} className="mr-2" /> YouTube
                       {/* <span className="absolute top-0 right-2 text-xs text-gray-500 group-hover:text-gray-700">
                         Coming Soon

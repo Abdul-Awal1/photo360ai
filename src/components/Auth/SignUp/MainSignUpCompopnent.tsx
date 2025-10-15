@@ -176,7 +176,7 @@ const MainSignUpCompopnent: React.FC = () => {
         // console.log("Response data:", data);
         if (data.status === 200) {
           localStorage.setItem("verificationEmail", email);
-          localStorage.setItem("isdev", data.isDev);
+          // localStorage.setItem("isdev", data.isDev);
           navigateToDashBoard();
           // console.log("Response data:222222222222222222", data);
           toast.success(data.message || "User registered successfully!");
@@ -209,7 +209,8 @@ const MainSignUpCompopnent: React.FC = () => {
         <div className="container mx-auto flex justify-between items-center px-4">
           <Link
             href="/"
-            className="flex items-center gap-2 text-2xl md:text-sm lg:text-xl xl:text-2xl font-bold text-white transform hover:scale-105 transition duration-300">
+            className="flex items-center gap-2 text-2xl md:text-sm lg:text-xl xl:text-2xl font-bold text-white transform hover:scale-105 transition duration-300"
+          >
             <img
               src="/Logo.svg"
               alt="Reply Master AI Logo"
@@ -330,7 +331,8 @@ const MainSignUpCompopnent: React.FC = () => {
                   <div>
                     <label
                       htmlFor="email"
-                      className="block text-sm font-medium text-gray-700 mb-1">
+                      className="block text-sm font-medium text-gray-700 mb-1"
+                    >
                       Email Address
                     </label>
                     <input
@@ -354,7 +356,8 @@ const MainSignUpCompopnent: React.FC = () => {
                   <div>
                     <label
                       htmlFor="password"
-                      className="block text-sm font-medium text-gray-700 mb-1">
+                      className="block text-sm font-medium text-gray-700 mb-1"
+                    >
                       Password
                     </label>
                     <div className="relative">
@@ -374,7 +377,8 @@ const MainSignUpCompopnent: React.FC = () => {
                       <button
                         type="button"
                         onClick={() => setIsPasswordHide(!isPasswordHide)}
-                        className="absolute inset-y-0 right-0 px-3 flex items-center text-gray-500 hover:text-indigo-600">
+                        className="absolute inset-y-0 right-0 px-3 flex items-center text-gray-500 hover:text-indigo-600"
+                      >
                         {isPasswordHide ? (
                           <EyeOff size={20} />
                         ) : (
@@ -481,13 +485,15 @@ const MainSignUpCompopnent: React.FC = () => {
                       <div className="ml-3 text-sm">
                         <label
                           htmlFor="terms"
-                          className="font-medium text-gray-700">
+                          className="font-medium text-gray-700"
+                        >
                           I agree to the{" "}
                           <a
                             href="/terms"
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="text-indigo-600 hover:underline">
+                            className="text-indigo-600 hover:underline"
+                          >
                             Terms
                           </a>{" "}
                           and{" "}
@@ -495,7 +501,8 @@ const MainSignUpCompopnent: React.FC = () => {
                             href="/privacy"
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="text-indigo-600 hover:underline">
+                            className="text-indigo-600 hover:underline"
+                          >
                             Privacy Policy
                           </a>
                         </label>
@@ -512,14 +519,16 @@ const MainSignUpCompopnent: React.FC = () => {
                     <button
                       type="submit"
                       disabled={isLoading}
-                      className="w-full flex justify-center py-3 px-4 border border-transparent rounded-lg shadow-sm text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 disabled:bg-indigo-400 disabled:cursor-not-allowed mb-2">
+                      className="w-full flex justify-center py-3 px-4 border border-transparent rounded-lg shadow-sm text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 disabled:bg-indigo-400 disabled:cursor-not-allowed mb-2"
+                    >
                       {isLoading ? "Creating Account..." : "Create Account"}
                     </button>
                   </div>
                 </form>
                 <Link
                   href="/auth/signin"
-                  className="text-xs sm:text-sm text-black hover:underline mt-3">
+                  className="text-xs sm:text-sm text-black hover:underline mt-3"
+                >
                   <span className="">Already have an account?</span>{" "}
                   <span className="text-indigo-600 hover:underline">
                     Log In
