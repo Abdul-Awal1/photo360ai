@@ -468,15 +468,15 @@ const WhatsAppChatView: React.FC<WhatsAppChatViewProps> = ({
 								</h3>
 
 								<div className="space-y-3 max-h-64 overflow-y-auto pr-2">
-									{quickReplies.map((item) => (
+									{questionAnswer.map((item) => (
 										<div
-											key={item.id}
+											key={item?._id}
 											className="p-3 border rounded-lg">
 											<p className="font-semibold text-gray-700">
-												{item.shortcut}
+												{item.question}
 											</p>
 
-											<p>{item.text}</p>
+											<p>{item.answer}</p>
 										</div>
 									))}
 								</div>
