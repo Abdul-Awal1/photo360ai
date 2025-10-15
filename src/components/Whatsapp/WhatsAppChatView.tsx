@@ -188,6 +188,7 @@ const WhatsAppChatView: React.FC<WhatsAppChatViewProps> = ({
 			awayMessage,
 			question_answer: questionAnswer,
 		};
+		console.log("🚀 Payload:", payload);
 
 		const updated = await updateWhatsAppNumberSettings(
 			account?.phoneNumberId,
