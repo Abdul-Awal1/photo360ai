@@ -17,9 +17,7 @@ const WhatsAppChatView: React.FC<WhatsAppChatViewProps> = ({
 	account,
 	onBack,
 }) => {
-	const [selectedConversationId, setSelectedConversationId] = useState<
-		string | null
-	>(null);
+	const [selectedConversationId, setSelectedConversationId] = useState(-1);
 	const [loadingConversations, setLoadingConversations] = useState(true);
 	const [selectedConversations, setSelectedConversations] = useState({});
 	const [conversations, setConversations] = useState([]);
@@ -127,7 +125,7 @@ const WhatsAppChatView: React.FC<WhatsAppChatViewProps> = ({
 		setAwayMessage(account?.awayMessage || "");
 		setQuestionAnswer(account?.question_answer || []);
 		// Reset selected conversation when account changes
-		setSelectedConversationId(null);
+		setSelectedConversationId(-1);
 		setSelectedConversations({});
 		// Fetch conversations for selected number
 		fetchWhatsAppConversations();
@@ -250,14 +248,11 @@ const WhatsAppChatView: React.FC<WhatsAppChatViewProps> = ({
 		}
 	};
 
-	const handleConversationSelect = (convo) => {
-		setSelectedConversationId(convo._id);
+	const handleConversationSelect = (convo, index) => {
+		setSelectedConversationId(index);
 		setSelectedConversations(convo);
 		console.log("convo---------------------", convo.messages[4].mediaUrl);
-		console.log(
-			"convo---------------------",
-			convo.messages[4].messageType === "image"
-		);
+		console.log("convo---------------------", convo.messages[4].text);
 	};
 
 	// useEffect(() => {
@@ -330,14 +325,14 @@ const WhatsAppChatView: React.FC<WhatsAppChatViewProps> = ({
 														No chat has appeared for this number.
 													</div>
 												) : (
-													conversations.map((convo) => (
+													conversations.map((convo, index) => (
 														<div
-															key={convo.id}
+															key={index}
 															onClick={() => {
-																handleConversationSelect(convo);
+																handleConversationSelect(convo, index);
 															}}
 															className={`p-3 mb-1 rounded-lg cursor-pointer flex items-start space-x-3 ${
-																selectedConversationId === convo._id
+																selectedConversationId === index
 																	? "bg-green-100"
 																	: "hover:bg-gray-200"
 															}`}>
@@ -434,10 +429,18 @@ const WhatsAppChatView: React.FC<WhatsAppChatViewProps> = ({
 																					: "bg-white text-gray-800 rounded-r-lg rounded-bl-lg"
 																			} p-3 max-w-xs shadow-sm`}>
 																			{/* {message.text} */}
-																			{message?.mediaUrl ? (
+																			{message.text !== "null" &&
+																			message.text !== null ? (
+																				message.text
+																			) : message?.mediaUrl ? (
 																				<>
 																					{message?.messageType === "image" ? (
 																						<div className="flex justify-center">
+																							{/* <img
+																								src={message?.mediaUrl}
+																								alt="sent media"
+																								className="rounded-md max-w-xs"
+																							/> */}
 																							<Image
 																								src={`${process.env.NEXT_PUBLIC_BACKEND_SERVER}/uploads/${message?.mediaUrl}`}
 																								className="w-full h-64 object-cover rounded-lg mb-6"
@@ -448,43 +451,46 @@ const WhatsAppChatView: React.FC<WhatsAppChatViewProps> = ({
 																						</div>
 																					) : message?.messageType ===
 																					  "video" ? (
-																						<video
-																							controls
-																							className="rounded-md max-w-xs">
-																							<source
-																								src={`${process.env.NEXT_PUBLIC_BACKEND_SERVER}/uploads/${message?.mediaUrl}`}
-																								type="video/mp4"
-																							/>
-																							Your browser does not support the
-																							video tag.
-																						</video>
+																						<>
+																							<video
+																								controls
+																								className="rounded-md max-w-xs">
+																								<source
+																									src={`${process.env.NEXT_PUBLIC_BACKEND_SERVER}/uploads/${message?.mediaUrl}`}
+																									type="video/mp4"
+																								/>
+																								Your browser does not support
+																								the video tag.
+																							</video>
+																						</>
 																					) : message?.messageType ===
 																					  "document" ? (
-																						<a
-																							href={`${process.env.NEXT_PUBLIC_BACKEND_SERVER}/uploads/${message?.mediaUrl}`}
-																							className="text-blue-600 hover:underline"
-																							download>
-																							Download Document
-																						</a>
+																						<>
+																							<a
+																								href={`${process.env.NEXT_PUBLIC_BACKEND_SERVER}/uploads/${message?.mediaUrl}`}
+																								className="text-blue-600 hover:underline"
+																								download>
+																								Download Document
+																							</a>
+																						</>
 																					) : message?.messageType ===
 																					  "audio" ? (
-																						<audio
-																							controls
-																							className="mt-2">
-																							<source
-																								src={`${process.env.NEXT_PUBLIC_BACKEND_SERVER}/uploads/${message?.mediaUrl}`}
-																								type="audio/mp3"
-																							/>
-																							Your browser does not support the
-																							audio element.
-																						</audio>
+																						<>
+																							<audio
+																								controls
+																								className="mt-2">
+																								<source
+																									src={`${process.env.NEXT_PUBLIC_BACKEND_SERVER}/uploads/${message?.mediaUrl}`}
+																									type="audio/mpeg"
+																								/>
+																								Your browser does not support
+																								the audio element.
+																							</audio>
+																						</>
 																					) : (
-																						"sssssss"
+																						""
 																					)}
 																				</>
-																			) : message?.text &&
-																			  message?.text !== "null" ? (
-																				message.text
 																			) : (
 																				"(No content)"
 																			)}
