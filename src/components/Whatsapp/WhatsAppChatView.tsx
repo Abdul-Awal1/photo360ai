@@ -425,7 +425,8 @@ const WhatsAppChatView: React.FC<WhatsAppChatViewProps> = ({
 																					: "bg-white text-gray-800 rounded-r-lg rounded-bl-lg"
 																			} p-3 max-w-xs shadow-sm`}>
 																			{/* {message.text} */}
-																			{message.text ? (
+																			{message.text !== "null" &&
+																			message.text !== null ? (
 																				message.text
 																			) : message?.mediaUrl ? (
 																				<>
