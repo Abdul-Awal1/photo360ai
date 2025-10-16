@@ -254,6 +254,7 @@ const WhatsAppChatView: React.FC<WhatsAppChatViewProps> = ({
 		setSelectedConversationId(convo._id);
 		setSelectedConversations(convo);
 		console.log("convo---------------------", convo.messages[4].mediaUrl);
+		console.log("convo---------------------", convo.messages[4].text);
 	};
 
 	// useEffect(() => {
