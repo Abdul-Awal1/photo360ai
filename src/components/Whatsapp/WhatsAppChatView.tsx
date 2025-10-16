@@ -254,7 +254,10 @@ const WhatsAppChatView: React.FC<WhatsAppChatViewProps> = ({
 		setSelectedConversationId(convo._id);
 		setSelectedConversations(convo);
 		console.log("convo---------------------", convo.messages[4].mediaUrl);
-		console.log("convo---------------------", convo.messages[4].text);
+		console.log(
+			"convo---------------------",
+			convo.messages[4].mediaType === "image"
+		);
 	};
 
 	// useEffect(() => {
@@ -474,7 +477,7 @@ const WhatsAppChatView: React.FC<WhatsAppChatViewProps> = ({
 																							audio element.
 																						</audio>
 																					) : (
-																						""
+																						"sssssss"
 																					)}
 																				</>
 																			) : message?.text &&
