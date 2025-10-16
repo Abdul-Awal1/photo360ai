@@ -250,6 +250,12 @@ const WhatsAppChatView: React.FC<WhatsAppChatViewProps> = ({
 		}
 	};
 
+	const handleConversationSelect = (convo) => {
+		setSelectedConversationId(convo._id);
+		setSelectedConversations(convo);
+		console.log("convo---------------------", convo.messages[4].mediaUrl);
+	};
+
 	// useEffect(() => {
 	// 	if (filteredConversations.length > 0 && !selectedConversationId) {
 	// 		setSelectedConversationId(filteredConversations[0].id);
@@ -324,8 +330,7 @@ const WhatsAppChatView: React.FC<WhatsAppChatViewProps> = ({
 														<div
 															key={convo.id}
 															onClick={() => {
-																setSelectedConversationId(convo._id);
-																setSelectedConversations(convo);
+																handleConversationSelect(convo);
 															}}
 															className={`p-3 mb-1 rounded-lg cursor-pointer flex items-start space-x-3 ${
 																selectedConversationId === convo._id
