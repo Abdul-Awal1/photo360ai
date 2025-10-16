@@ -6,6 +6,7 @@ import { FaWhatsapp } from "react-icons/fa";
 import AddQuickReplyModal from "../Dashboard/Common/AddQuickReplyModal";
 import { toast } from "react-toastify";
 import WhatsAppChatSkeleton from "../Dashboard/Loader/WhatsAppChatSkeleton";
+import Image from "next/image";
 
 interface WhatsAppChatViewProps {
 	account: {} | undefined;
@@ -430,10 +431,17 @@ const WhatsAppChatView: React.FC<WhatsAppChatViewProps> = ({
 																				<>
 																					{message?.mediaType === "image" ? (
 																						<div className="flex justify-center">
-																							<img
+																							{/* <img
 																								src={message?.mediaUrl}
 																								alt="sent media"
 																								className="rounded-md max-w-xs"
+																							/> */}
+																							<Image
+																								src={`${process.env.NEXT_PUBLIC_BACKEND_SERVER}/uploads/${message?.mediaUrl}`}
+																								className="w-full h-64 object-cover rounded-lg mb-6"
+																								width={800}
+																								height={800}
+																								alt="image"
 																							/>
 																						</div>
 																					) : message?.mediaType === "video" ? (
@@ -442,7 +450,7 @@ const WhatsAppChatView: React.FC<WhatsAppChatViewProps> = ({
 																								controls
 																								className="rounded-md max-w-xs">
 																								<source
-																									src={message?.mediaUrl}
+																									src={`${process.env.NEXT_PUBLIC_BACKEND_SERVER}/uploads/${message?.mediaUrl}`}
 																									type="video/mp4"
 																								/>
 																								Your browser does not support
@@ -453,7 +461,7 @@ const WhatsAppChatView: React.FC<WhatsAppChatViewProps> = ({
 																					  "document" ? (
 																						<>
 																							<a
-																								href={message?.mediaUrl}
+																								href={`${process.env.NEXT_PUBLIC_BACKEND_SERVER}/uploads/${message?.mediaUrl}`}
 																								className="text-blue-600 hover:underline"
 																								download>
 																								Download Document
@@ -462,7 +470,7 @@ const WhatsAppChatView: React.FC<WhatsAppChatViewProps> = ({
 																					) : message?.mediaType === "audio" ? (
 																						<>
 																							<a
-																								href={message?.mediaUrl}
+																								href={`${process.env.NEXT_PUBLIC_BACKEND_SERVER}/uploads/${message?.mediaUrl}`}
 																								className="text-blue-600 hover:underline"
 																								download>
 																								Download Audio
