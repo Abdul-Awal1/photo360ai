@@ -256,7 +256,7 @@ const WhatsAppChatView: React.FC<WhatsAppChatViewProps> = ({
 		console.log("convo---------------------", convo.messages[4].mediaUrl);
 		console.log(
 			"convo---------------------",
-			convo.messages[4].mediaType === "image"
+			convo.messages[4].messageType === "image"
 		);
 	};
 
@@ -436,7 +436,7 @@ const WhatsAppChatView: React.FC<WhatsAppChatViewProps> = ({
 																			{/* {message.text} */}
 																			{message?.mediaUrl ? (
 																				<>
-																					{message?.mediaType === "image" ? (
+																					{message?.messageType === "image" ? (
 																						<div className="flex justify-center">
 																							<Image
 																								src={`${process.env.NEXT_PUBLIC_BACKEND_SERVER}/uploads/${message?.mediaUrl}`}
@@ -446,7 +446,8 @@ const WhatsAppChatView: React.FC<WhatsAppChatViewProps> = ({
 																								alt="image"
 																							/>
 																						</div>
-																					) : message?.mediaType === "video" ? (
+																					) : message?.messageType ===
+																					  "video" ? (
 																						<video
 																							controls
 																							className="rounded-md max-w-xs">
@@ -457,7 +458,7 @@ const WhatsAppChatView: React.FC<WhatsAppChatViewProps> = ({
 																							Your browser does not support the
 																							video tag.
 																						</video>
-																					) : message?.mediaType ===
+																					) : message?.messageType ===
 																					  "document" ? (
 																						<a
 																							href={`${process.env.NEXT_PUBLIC_BACKEND_SERVER}/uploads/${message?.mediaUrl}`}
@@ -465,7 +466,8 @@ const WhatsAppChatView: React.FC<WhatsAppChatViewProps> = ({
 																							download>
 																							Download Document
 																						</a>
-																					) : message?.mediaType === "audio" ? (
+																					) : message?.messageType ===
+																					  "audio" ? (
 																						<audio
 																							controls
 																							className="mt-2">
