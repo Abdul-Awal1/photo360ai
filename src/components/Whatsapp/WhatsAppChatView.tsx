@@ -431,19 +431,10 @@ const WhatsAppChatView: React.FC<WhatsAppChatViewProps> = ({
 																					: "bg-white text-gray-800 rounded-r-lg rounded-bl-lg"
 																			} p-3 max-w-xs shadow-sm`}>
 																			{/* {message.text} */}
-																			{message?.mediaUrl}
-																			{message.text !== "null" &&
-																			message.text !== null ? (
-																				message.text
-																			) : message?.mediaUrl ? (
+																			{message?.mediaUrl ? (
 																				<>
 																					{message?.mediaType === "image" ? (
 																						<div className="flex justify-center">
-																							{/* <img
-																								src={message?.mediaUrl}
-																								alt="sent media"
-																								className="rounded-md max-w-xs"
-																							/> */}
 																							<Image
 																								src={`${process.env.NEXT_PUBLIC_BACKEND_SERVER}/uploads/${message?.mediaUrl}`}
 																								className="w-full h-64 object-cover rounded-lg mb-6"
@@ -453,41 +444,42 @@ const WhatsAppChatView: React.FC<WhatsAppChatViewProps> = ({
 																							/>
 																						</div>
 																					) : message?.mediaType === "video" ? (
-																						<>
-																							<video
-																								controls
-																								className="rounded-md max-w-xs">
-																								<source
-																									src={`${process.env.NEXT_PUBLIC_BACKEND_SERVER}/uploads/${message?.mediaUrl}`}
-																									type="video/mp4"
-																								/>
-																								Your browser does not support
-																								the video tag.
-																							</video>
-																						</>
+																						<video
+																							controls
+																							className="rounded-md max-w-xs">
+																							<source
+																								src={`${process.env.NEXT_PUBLIC_BACKEND_SERVER}/uploads/${message?.mediaUrl}`}
+																								type="video/mp4"
+																							/>
+																							Your browser does not support the
+																							video tag.
+																						</video>
 																					) : message?.mediaType ===
 																					  "document" ? (
-																						<>
-																							<a
-																								href={`${process.env.NEXT_PUBLIC_BACKEND_SERVER}/uploads/${message?.mediaUrl}`}
-																								className="text-blue-600 hover:underline"
-																								download>
-																								Download Document
-																							</a>
-																						</>
+																						<a
+																							href={`${process.env.NEXT_PUBLIC_BACKEND_SERVER}/uploads/${message?.mediaUrl}`}
+																							className="text-blue-600 hover:underline"
+																							download>
+																							Download Document
+																						</a>
 																					) : message?.mediaType === "audio" ? (
-																						<>
-																							<a
-																								href={`${process.env.NEXT_PUBLIC_BACKEND_SERVER}/uploads/${message?.mediaUrl}`}
-																								className="text-blue-600 hover:underline"
-																								download>
-																								Download Audio
-																							</a>
-																						</>
+																						<audio
+																							controls
+																							className="mt-2">
+																							<source
+																								src={`${process.env.NEXT_PUBLIC_BACKEND_SERVER}/uploads/${message?.mediaUrl}`}
+																								type="audio/mp3"
+																							/>
+																							Your browser does not support the
+																							audio element.
+																						</audio>
 																					) : (
 																						""
 																					)}
 																				</>
+																			) : message?.text &&
+																			  message?.text !== "null" ? (
+																				message.text
 																			) : (
 																				"(No content)"
 																			)}
