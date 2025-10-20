@@ -253,7 +253,45 @@ const HomePage: FC<HomePageProps> = ({ setCurrentPage }) => {
   const handleChangeSignUp = () => {
     window.location.href = "/auth/signup";
   };
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [isInView, setIsInView] = useState(false);
+  const [isMuted, setIsMuted] = useState(false);
 
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => setIsInView(entry.isIntersecting),
+      { threshold: 0.5 }
+    );
+
+    const videoEl = videoRef.current;
+    if (videoEl) observer.observe(videoEl);
+
+    return () => {
+      if (videoEl) observer.unobserve(videoEl);
+    };
+  }, []);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (video) {
+      if (isInView) {
+        video.muted = true;
+        video.play().catch((e) => {
+          console.warn("Autoplay failed", e);
+        });
+      } else {
+        video.pause();
+      }
+    }
+  }, [isInView]);
+
+  const handleUnmute = () => {
+    const video = videoRef.current;
+    if (video) {
+      video.muted = true;
+      setIsMuted(true);
+    }
+  };
   return (
     <>
       {/* Hero Section */}
@@ -368,10 +406,27 @@ const HomePage: FC<HomePageProps> = ({ setCurrentPage }) => {
           <h2 className="text-4xl font-bold text-gray-900 mb-8">
             See Reply Master AI in <span className="gradient-text">Action</span>
           </h2>
-          <div className="max-w-4xl mx-auto aspect-video bg-gray-900 rounded-xl shadow-2xl border border-gray-200 flex items-center justify-center">
-            <button className="text-white text-6xl opacity-80 hover:opacity-100 transition">
-              <i className="fas fa-play-circle"></i>
-            </button>
+          <div className="relative max-w-5xl mx-auto rounded-xl overflow-hidden shadow-2xl border border-gray-200 transition-shadow duration-300">
+            <div className="w-full aspect-w-16 aspect-h-9 bg-black relative">
+              <video
+                ref={videoRef}
+                className="w-full h-full object-cover"
+                playsInline
+                controls
+                muted={isMuted}
+                poster="https://placehold.co/640x360/cccccc/ffffff?text=Demo+Video"
+              >
+                <source src="/video.mp4" type="video/mp4" />
+                Your browser does not support the video tag.
+              </video>
+
+              {isMuted && (
+                <button
+                  onClick={handleUnmute}
+                  className="absolute bottom-4 right-4 bg-yellow-500 text-white px-4 py-2 rounded-md shadow-lg hover:bg-yellow-600 transition"
+                ></button>
+              )}
+            </div>
           </div>
         </div>
       </section>

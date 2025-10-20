@@ -1,5 +1,5 @@
 "use client";
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { HiEye, HiEyeOff } from "react-icons/hi"; // 👈 Password toggle icons
 import { FaCheckCircle, FaTimesCircle } from "react-icons/fa"; // 👈 Validation rule icons
 import Link from "next/link";
@@ -155,115 +155,202 @@ const ForgotPasswordEmailComponentRM: React.FC = () => {
       setIsLoading(false);
     }
   };
+  const canvasRef = useRef(null);
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    let particles = [];
+    const numParticles = 100;
+
+    class Particle {
+      constructor(x, y) {
+        this.x = x;
+        this.y = y;
+        this.size = Math.random() * 2 + 1;
+        this.speedX = Math.random() * 1 - 0.5;
+        this.speedY = Math.random() * 1 - 0.5;
+        this.color = "rgba(255, 255, 255, 0.5)";
+      }
+      update() {
+        if (this.x > canvas.width || this.x < 0) this.speedX *= -1;
+        if (this.y > canvas.height || this.y < 0) this.speedY *= -1;
+        this.x += this.speedX;
+        this.y += this.speedY;
+      }
+      draw() {
+        ctx.fillStyle = this.color;
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    function init() {
+      particles = [];
+      for (let i = 0; i < numParticles; i++) {
+        particles.push(
+          new Particle(
+            Math.random() * canvas.width,
+            Math.random() * canvas.height
+          )
+        );
+      }
+    }
+
+    let animationFrameId;
+    function animate() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles.forEach((p) => {
+        p.update();
+        p.draw();
+      });
+      animationFrameId = requestAnimationFrame(animate);
+    }
+
+    const handleResize = () => {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      init();
+    };
+
+    init();
+    animate();
+
+    window.addEventListener("resize", handleResize);
+
+    // Cleanup function
+    return () => {
+      window.removeEventListener("resize", handleResize);
+      cancelAnimationFrame(animationFrameId);
+    };
+  }, []);
+  const handleChangeForgotPassword = () => {
+    window.location.href = "/auth/forgotPassword/emailVerification";
+  };
 
   return (
-    <div className="min-h-screen bg-slate-50 flex flex-col">
-      {/* --- Nav --- */}
-      <nav className="bg-white shadow-sm py-4">
-        <div className="container mx-auto flex justify-between items-center px-4">
-          <Link
-            href="/"
-            className="flex items-center gap-2 text-2xl md:text-sm lg:text-xl xl:text-2xl font-bold text-white transform hover:scale-105 transition duration-300"
-          >
-            <img
-              src="/blacklogo.svg"
-              alt="Reply Master AI Logo"
-              className="w-36 sm:w-56 sm:h-8"
-            />
-          </Link>
-        </div>
-      </nav>
-
-      {/* --- Main --- */}
-      <main className="flex-grow flex items-center justify-center p-4 sm:p-6 lg:p-8">
-        <div className="w-full max-w-6xl mx-auto">
-          <div className="bg-white shadow-lg rounded-2xl md:grid md:grid-cols-12 overflow-hidden">
-            {/* Side Panel */}
-            <div className="hidden md:flex md:col-span-5 flex-col items-center justify-center p-12  gradient-bg-hero text-white text-center">
-              <img
-                src="/Icon_W.svg"
-                alt="Reply Master Icon"
-                className="w-32 h-32 mb-6 opacity-90"
-              />
-              <h1 className="text-4xl font-bold mb-3">Create a New Password</h1>
-              <p className="text-lg opacity-90 leading-relaxed">
-                Your new password must be secure and different from previous
-                passwords.
-              </p>
+    <>
+      <div className="gradient-bg text-white">
+        <canvas
+          ref={canvasRef}
+          id="particles"
+          className="fixed inset-0 -z-10 pointer-events-none"
+        ></canvas>
+        <div className="min-h-screen  flex flex-col">
+          {/* --- Nav --- */}
+          <nav className="shadow-sm py-4">
+            <div className="container mx-auto flex justify-between items-center px-4">
+              <Link
+                href="/"
+                className="flex items-center gap-2 text-2xl md:text-sm lg:text-xl xl:text-2xl font-bold text-white transform hover:scale-105 transition duration-300"
+              >
+                <img
+                  src="/Logo.svg"
+                  alt="Reply Master AI Logo"
+                  className="w-36 sm:w-56 sm:h-8"
+                />
+              </Link>
             </div>
+          </nav>
 
-            {/* Form */}
-            <div className="md:col-span-7 p-8 sm:p-12 flex flex-col justify-center">
-              <div className="max-w-md mx-auto w-full">
-                {isSuccess ? (
-                  <div className="text-center p-8 bg-green-50 rounded-lg border border-green-200">
-                    <h2 className="text-2xl font-bold text-green-800 mb-2">
-                      Success!
-                    </h2>
-                    <p className="text-green-700">
-                      Your password has been changed successfully.
-                    </p>
-                  </div>
-                ) : (
-                  <>
-                    <div className="text-center mb-8">
-                      <h1 className="text-3xl font-bold mb-2 text-gray-800">
-                        Set New Password
-                      </h1>
-                      <p className="text-gray-500">
-                        Please create a new, secure password for your account.
-                      </p>
-                    </div>
+          {/* --- Main --- */}
+          <main className="flex-grow flex  justify-center items-center p-4 sm:p-6 lg:p-8">
+            <div className="w-full max-w-6xl mx-auto">
+              <div className="rounded-2xl overflow-hidden">
+                {/* Side Panel */}
+                {/* <div className="hidden md:flex md:col-span-5 flex-col items-center justify-center p-12 text-white text-center">
+                  <h1 className="text-4xl font-bold mb-3">
+                    Create a New Password
+                  </h1>
+                  <p className="text-lg opacity-90 leading-relaxed">
+                    Your new password must be secure and different from previous
+                    passwords.
+                  </p>
+                </div> */}
 
-                    <form
-                      onSubmit={handleSubmit}
-                      className="space-y-5"
-                      noValidate
-                    >
-                      {/* Password */}
-                      <div>
-                        <label
-                          htmlFor="password"
-                          className="text-sm font-medium text-gray-700"
-                        >
-                          New Password
-                        </label>
-                        <div className="relative mt-1">
-                          <input
-                            id="password"
-                            type={isPasswordVisible ? "text" : "password"}
-                            value={password}
-                            onChange={(e) => setPassword(e.target.value)}
-                            className="w-full px-4 py-2.5 border border-gray-300 rounded-lg bg-gray-50 focus:outline-none focus:ring-2 focus:border-indigo-500 focus:ring-indigo-500/50 transition-all duration-300"
-                            required
-                          />
-                          <button
-                            type="button"
-                            onClick={() =>
-                              setIsPasswordVisible(!isPasswordVisible)
-                            }
-                            className="absolute inset-y-0 right-0 px-3 flex items-center text-gray-500 hover:text-indigo-600 transition-colors"
-                          >
-                            {isPasswordVisible ? <HiEyeOff /> : <HiEye />}
-                          </button>
+                {/* Form */}
+                <div className="md:col-span-7 p-8 sm:p-12 flex flex-col justify-center items-center">
+                  <div className="max-w-md mx-auto w-full">
+                    {isSuccess ? (
+                      <div className="text-center p-8 bg-green-50 rounded-lg border border-green-200">
+                        <h2 className="text-2xl font-bold text-green-800 mb-2">
+                          Success!
+                        </h2>
+                        <p className="text-green-700">
+                          Your password has been changed successfully.
+                        </p>
+                      </div>
+                    ) : (
+                      <>
+                        <img
+                          src="/Icon_W.svg"
+                          alt="Reply Master Icon"
+                          className="w-32 h-32 mb-6 opacity-90"
+                        />
+                        <div className="text-center mb-8">
+                          <h1 className="text-3xl font-bold mb-2 text-gray-800">
+                            Set New Password
+                          </h1>
+                          <p className="text-gray-500">
+                            Please create a new, secure password for your
+                            account.
+                          </p>
                         </div>
-                        {password.length > 0 && (
-                          <div
-                            className={`text-sm font-semibold mt-1 ${
-                              password.length >= 6
-                                ? "text-green-500"
-                                : "text-red-500"
-                            }`}
-                          >
-                            <p>
-                              {password.length >= 6
-                                ? "Password length is good."
-                                : "At least 6 characters required."}
-                            </p>
-                          </div>
-                        )}
 
-                        {/* {password.length > 0 && (
+                        <form
+                          onSubmit={handleSubmit}
+                          className="space-y-5"
+                          noValidate
+                        >
+                          {/* Password */}
+                          <div>
+                            <label
+                              htmlFor="password"
+                              className="text-sm font-medium text-gray-700"
+                            >
+                              New Password
+                            </label>
+                            <div className="relative mt-1">
+                              <input
+                                id="password"
+                                type={isPasswordVisible ? "text" : "password"}
+                                value={password}
+                                onChange={(e) => setPassword(e.target.value)}
+                                className="w-full px-4 py-2.5 border border-gray-300 rounded-lg bg-gray-50 focus:outline-none focus:ring-2 focus:border-indigo-500 focus:ring-indigo-500/50 transition-all duration-300"
+                                required
+                              />
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  setIsPasswordVisible(!isPasswordVisible)
+                                }
+                                className="absolute inset-y-0 right-0 px-3 flex items-center text-gray-500 hover:text-indigo-600 transition-colors"
+                              >
+                                {isPasswordVisible ? <HiEyeOff /> : <HiEye />}
+                              </button>
+                            </div>
+                            {password.length > 0 && (
+                              <div
+                                className={`text-sm font-semibold mt-1 ${
+                                  password.length >= 6
+                                    ? "text-green-500"
+                                    : "text-red-500"
+                                }`}
+                              >
+                                <p>
+                                  {password.length >= 6
+                                    ? "Password length is good."
+                                    : "At least 6 characters required."}
+                                </p>
+                              </div>
+                            )}
+
+                            {/* {password.length > 0 && (
                           <div className="mt-3 space-y-1.5 pl-1">
                             <RuleItem
                               text={rules.minLength.text}
@@ -287,79 +374,83 @@ const ForgotPasswordEmailComponentRM: React.FC = () => {
                             />
                           </div>
                         )} */}
-                      </div>
-
-                      {/* Confirm Password */}
-                      <div>
-                        <label
-                          htmlFor="confirm-password"
-                          className="text-sm font-medium text-gray-700"
-                        >
-                          Confirm New Password
-                        </label>
-                        <div className="relative mt-1">
-                          <input
-                            id="confirm-password"
-                            type={
-                              isConfirmPasswordVisible ? "text" : "password"
-                            }
-                            value={confirmPassword}
-                            onChange={(e) => setConfirmPassword(e.target.value)}
-                            className="w-full px-4 py-2.5 border border-gray-300 rounded-lg bg-gray-50 focus:outline-none focus:ring-2 focus:border-indigo-500 focus:ring-indigo-500/50 transition-all duration-300"
-                            required
-                          />
-                          <button
-                            type="button"
-                            onClick={() =>
-                              setIsConfirmPasswordVisible(
-                                !isConfirmPasswordVisible
-                              )
-                            }
-                            className="absolute inset-y-0 right-0 px-3 flex items-center text-gray-500 hover:text-indigo-600 transition-colors"
-                          >
-                            {isConfirmPasswordVisible ? (
-                              <HiEyeOff />
-                            ) : (
-                              <HiEye />
-                            )}
-                          </button>
-                        </div>
-
-                        {confirmPassword.length > 0 && (
-                          <div className="mt-2 pl-1">
-                            <RuleItem
-                              text={rules.match.text}
-                              isValid={validation.match}
-                            />
                           </div>
-                        )}
-                      </div>
 
-                      {error && (
-                        <p className="text-red-600 text-sm mt-1.5 text-center">
-                          {error}
-                        </p>
-                      )}
+                          {/* Confirm Password */}
+                          <div>
+                            <label
+                              htmlFor="confirm-password"
+                              className="text-sm font-medium text-gray-700"
+                            >
+                              Confirm New Password
+                            </label>
+                            <div className="relative mt-1">
+                              <input
+                                id="confirm-password"
+                                type={
+                                  isConfirmPasswordVisible ? "text" : "password"
+                                }
+                                value={confirmPassword}
+                                onChange={(e) =>
+                                  setConfirmPassword(e.target.value)
+                                }
+                                className="w-full px-4 py-2.5 border border-gray-300 rounded-lg bg-gray-50 focus:outline-none focus:ring-2 focus:border-indigo-500 focus:ring-indigo-500/50 transition-all duration-300"
+                                required
+                              />
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  setIsConfirmPasswordVisible(
+                                    !isConfirmPasswordVisible
+                                  )
+                                }
+                                className="absolute inset-y-0 right-0 px-3 flex items-center text-gray-500 hover:text-indigo-600 transition-colors"
+                              >
+                                {isConfirmPasswordVisible ? (
+                                  <HiEyeOff />
+                                ) : (
+                                  <HiEye />
+                                )}
+                              </button>
+                            </div>
 
-                      <div>
-                        <button
-                          type="submit"
-                          disabled={isLoading || !isPasswordValid}
-                          className="w-full flex justify-center py-3 px-4 border border-transparent rounded-lg shadow-sm text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 disabled:bg-indigo-400 disabled:cursor-not-allowed transition-all duration-300 transform hover:scale-105"
-                        >
-                          {isLoading ? "Saving..." : "Reset Password"}
-                        </button>
-                      </div>
-                    </form>
-                  </>
-                )}
+                            {confirmPassword.length > 0 && (
+                              <div className="mt-2 pl-1">
+                                <RuleItem
+                                  text={rules.match.text}
+                                  isValid={validation.match}
+                                />
+                              </div>
+                            )}
+                          </div>
+
+                          {error && (
+                            <p className="text-red-600 text-sm mt-1.5 text-center">
+                              {error}
+                            </p>
+                          )}
+
+                          <div>
+                            <button
+                              type="submit"
+                              disabled={isLoading || !isPasswordValid}
+                              className="w-full flex justify-center py-3 px-4 border border-transparent rounded-lg shadow-sm text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 disabled:bg-indigo-400 disabled:cursor-not-allowed transition-all duration-300 transform hover:scale-105"
+                            >
+                              {isLoading ? "Saving..." : "Reset Password"}
+                            </button>
+                          </div>
+                        </form>
+                      </>
+                    )}
+                  </div>
+                </div>
               </div>
             </div>
-          </div>
+          </main>
+          <ToastContainer position="top-right" autoClose={3000} />
         </div>
-      </main>
-      <ToastContainer position="top-right" autoClose={3000} />
-    </div>
+      </div>
+    </>
   );
 };
 
