@@ -13,6 +13,7 @@ import {
   RiCustomerService2Line,
   RiMessengerLine,
   RiUserSettingsLine,
+  RiVipCrownFill,
 } from "react-icons/ri";
 import { FaFacebook, FaInstagram, FaWhatsapp } from "react-icons/fa";
 import { TfiInstagram } from "react-icons/tfi";
@@ -210,6 +211,11 @@ const AdminDashboardLayout: React.FC<AdminDashboardLayoutProps> = ({
       name: "Account Settings",
       section: "account-management",
       icon: <FiUser className="w-5 h-5 mr-3" />,
+    },
+    {
+      name: "Upgrade Plan",
+      section: "upgrade_plan",
+      icon: <RiVipCrownFill className="w-5 h-5 mr-3" />,
     },
 
     {

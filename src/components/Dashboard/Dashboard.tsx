@@ -18,6 +18,7 @@ import InboxAutomation from "../Messenger/InboxAutomation";
 import WhatsappAutomation from "../Whatsapp/WhatsAppAutomation";
 import InstagramPostAutomation from "../Instagram/InstagramPostAutomation";
 import InstagramInboxAutomation from "../Instagram/InstagramInboxAutomation";
+import UpgradePlan from "../SuperAdmin/sections/UpgradePlan";
 
 const DashboardMain: React.FC = () => {
   const searchParams = useSearchParams();
@@ -300,6 +301,8 @@ const DashboardMain: React.FC = () => {
         return <InstagramPostAutomation />;
       case "instagram_inbox_automation":
         return <InstagramInboxAutomation />;
+      case "upgrade_plan":
+        return <UpgradePlan />;
 
       default:
         return <DashboardOverview />; // Fallback
