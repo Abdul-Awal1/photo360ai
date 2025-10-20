@@ -250,6 +250,9 @@ const HomePage: FC<HomePageProps> = ({ setCurrentPage }) => {
     }, 2000);
     return () => clearInterval(interval);
   }, []);
+  const handleChangeSignUp = () => {
+    window.location.href = "/auth/signup";
+  };
 
   return (
     <>
@@ -272,16 +275,13 @@ const HomePage: FC<HomePageProps> = ({ setCurrentPage }) => {
                 effortlessly.
               </p>
               <div className="mt-8 md:mt-10 flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
-                <a
-                  href="#auth"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    setCurrentPage("auth");
-                  }}
+                <button
+                  onClick={handleChangeSignUp}
                   className="inline-block bg-indigo-500 hover:bg-indigo-600 text-white font-semibold py-3 px-8 rounded-lg shadow-lg transition-transform transform hover:scale-105"
                 >
                   Get Started Free
-                </a>
+                </button>
+
                 <a
                   href="#video-demo"
                   onClick={(e) => {
@@ -599,16 +599,12 @@ const HomePage: FC<HomePageProps> = ({ setCurrentPage }) => {
           <p className="text-lg text-violet-200 max-w-2xl mx-auto my-6">
             Join 1,000+ businesses saving time with Reply Master AI.
           </p>
-          <a
-            href="#auth"
-            onClick={(e) => {
-              e.preventDefault();
-              setCurrentPage("auth");
-            }}
+          <button
+            onClick={handleChangeSignUp}
             className="bg-white text-violet-600 font-bold py-4 px-10 rounded-lg text-xl transition transform hover:scale-105 shadow-2xl"
           >
             Start Free Trial Today
-          </a>
+          </button>
         </div>
       </section>
     </>

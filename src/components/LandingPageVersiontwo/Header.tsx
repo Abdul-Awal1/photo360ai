@@ -103,15 +103,22 @@ const Header: React.FC<HeaderProps> = ({ currentPage, setCurrentPage }) => {
   const titleColor = isHomePage && !isScrolled ? "text-white" : "text-gray-800";
   const mobileButtonColor =
     isHomePage && !isScrolled ? "text-white" : "text-gray-800";
-  const signUpButtonClasses = `font-semibold py-2 px-5 rounded-lg transition ${
-    isHomePage && !isScrolled
-      ? "bg-white text-violet-700 hover:bg-gray-200"
-      : "bg-violet-600 hover:bg-violet-700 text-white"
-  }`;
+
   const [platformOpen, setPlatformOpen] = useState(false);
   const handleChangeContact = () => {
-    window.open("/contact", "_blank"); // opens in a new tab
+    window.open("/contact", "_blank");
   };
+  const handleChangeSignIn = () => {
+    window.location.href = "/auth/signin";
+  };
+  const handleChangeSignUp = () => {
+    window.location.href = "/auth/signup";
+  };
+  const headerTextColor =
+    isHomePage && !isScrolled ? "text-white" : "text-gray-600";
+  const headerTextHover =
+    isHomePage && !isScrolled ? "hover:text-white" : "hover:text-violet-600";
+
   return (
     <>
       {/* Header */}
@@ -142,11 +149,7 @@ const Header: React.FC<HeaderProps> = ({ currentPage, setCurrentPage }) => {
             >
               <button
                 onClick={() => setIsOpen(!isOpen)}
-                className={`transition-colors duration-300 flex items-center ${
-                  isHomePage && !isScrolled
-                    ? "text-gray-200 hover:text-white"
-                    : "text-gray-700 hover:text-violet-700"
-                }`}
+                className={`transition-colors duration-300 flex items-center ${headerTextColor} ${headerTextHover} `}
                 aria-expanded={isOpen}
               >
                 Platforms
@@ -182,11 +185,7 @@ const Header: React.FC<HeaderProps> = ({ currentPage, setCurrentPage }) => {
             {/* <NavLink page="contact" name="Contact" /> */}
             <button
               onClick={handleChangeContact}
-              className={`transition-colors duration-300 ${
-                isHomePage && !isScrolled
-                  ? "text-gray-200 hover:text-white"
-                  : "text-gray-700 hover:text-violet-700"
-              }`}
+              className={`transition-colors duration-300 ${headerTextColor} ${headerTextHover}`}
             >
               Contact
             </button>
@@ -199,17 +198,22 @@ const Header: React.FC<HeaderProps> = ({ currentPage, setCurrentPage }) => {
               name="Try Demo"
               className="px-3 md:px-1 lg:px-3 py-2 text-sm md:text-sm lg:text-base"
             />
-            <NavLink
-              page="auth"
-              name="Login"
-              className="px-3 md:px-1 lg:px-3 py-2 text-sm md:text-sm lg:text-base"
-            />
-            <NavLink
-              page="auth"
-              name="Sign Up Free"
-              className={signUpButtonClasses}
-              isButton={true}
-            />
+            <button
+              onClick={handleChangeSignIn}
+              className={`px-3 md:px-1 lg:px-3 py-2 text-sm md:text-sm lg:text-base transition-colors duration-300 ${headerTextColor} ${headerTextHover}`}
+            >
+              Login
+            </button>
+            <button
+              onClick={handleChangeSignUp}
+              className={`font-semibold py-2 px-5 rounded-lg transition ${
+                isHomePage && !isScrolled
+                  ? "bg-white text-violet-700 hover:bg-gray-200"
+                  : "bg-violet-600 hover:bg-violet-700 text-white"
+              }`}
+            >
+              Sign Up Free
+            </button>
           </div>
 
           {/* Mobile Menu Button */}
@@ -317,30 +321,37 @@ const Header: React.FC<HeaderProps> = ({ currentPage, setCurrentPage }) => {
                 name="Pricing"
                 className="w-full text-gray-800 hover:bg-violet-600 hover:text-white transition-all duration-200 py-2 px-3 rounded-md font-medium"
               />
-              <NavLink
-                page="contact"
-                name="Contact"
-                className="w-full text-gray-800 hover:bg-violet-600 hover:text-white transition-all duration-200 py-2 px-3 rounded-md font-medium"
-              />
+              <button
+                onClick={handleChangeContact}
+                className="flex justify-start items-start w-full text-gray-800 hover:bg-violet-600 hover:text-white transition-all duration-200 py-2 px-3 rounded-md font-medium"
+              >
+                Contact
+              </button>
 
               <div className="border-t border-gray-200 w-full my-4" />
 
               <NavLink
                 page="try-demo"
                 name="Try Demo"
-                className="w-full text-gray-800 hover:bg-violet-600 hover:text-white transition-all duration-200 py-2 px-3 rounded-md font-medium"
+                className=" w-full text-gray-800 hover:bg-violet-600 hover:text-white transition-all duration-200 py-2 px-3 rounded-md font-medium"
               />
-              <NavLink
-                page="auth"
-                name="Login"
-                className="w-full text-gray-800 hover:bg-violet-600 hover:text-white transition-all duration-200 py-2 px-3 rounded-md font-medium"
-              />
-              <NavLink
-                page="auth"
-                name="Sign Up Free"
-                className="w-full block text-center text-white font-semibold py-3 px-3 sm:px-5 rounded-lg transition-all duration-200 mt-2 bg-violet-600 hover:bg-violet-700"
-                isButton={true}
-              />
+              <button
+                onClick={handleChangeSignIn}
+                className="flex justify-start items-start w-full text-gray-800 hover:bg-violet-600 hover:text-white transition-all duration-200 py-2 px-3 rounded-md font-medium"
+              >
+                Login
+              </button>
+
+              <button
+                onClick={handleChangeSignUp}
+                className={`flex justify-start items-start w-full text-center font-semibold py-3 px-3 sm:px-5 rounded-lg transition-colors duration-300 ${
+                  isHomePage && !isScrolled
+                    ? "bg-white text-violet-700 hover:bg-gray-200"
+                    : "bg-violet-600 hover:bg-violet-700 text-white"
+                }`}
+              >
+                Sign Up Free
+              </button>
             </nav>
           </div>
         </div>

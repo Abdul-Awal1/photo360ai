@@ -151,14 +151,14 @@ const ForgotPasswordVerificationCodeComponent: React.FC = () => {
   return (
     <div className="min-h-screen bg-slate-50 flex flex-col">
       {/* --- Navigation Bar --- */}
-      <nav className="gradient-bg-hero shadow-sm py-4">
+      <nav className="bg-white shadow-sm py-4">
         <div className="container mx-auto flex justify-between items-center px-4">
           <Link
             href="/"
             className="flex items-center gap-2 text-2xl md:text-sm lg:text-xl xl:text-2xl font-bold text-white transform hover:scale-105 transition duration-300"
           >
             <img
-              src="/Logo.svg"
+              src="/blacklogo.svg"
               alt="Reply Master AI Logo"
               className="w-36 sm:w-56 sm:h-8"
             />
