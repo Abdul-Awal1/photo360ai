@@ -953,6 +953,20 @@ export default function TermsAndConditionsPage() {
             </p>
             <p className="text-sm">
               <a
+                href="/refund-policy"
+                className="hover:text-sky-700 dark:hover:text-sky-300 transition-colors duration-200 ease-in-out px-2 py-1 rounded-md hover:bg-sky-100 dark:hover:bg-gray-700"
+              >
+                Refund Policy
+              </a>
+              <span className="mx-1.5 text-gray-400 dark:text-gray-600">|</span>
+              <a
+                href="/gdpr-policy"
+                className="hover:text-sky-700 dark:hover:text-sky-300 transition-colors duration-200 ease-in-out px-2 py-1 rounded-md hover:bg-sky-100 dark:hover:bg-gray-700"
+              >
+                GDPR Policy
+              </a>
+              <span className="mx-1.5 text-gray-400 dark:text-gray-600">|</span>
+              <a
                 href="/privacy"
                 className="hover:text-sky-700 dark:hover:text-sky-300 transition-colors duration-200 ease-in-out px-2 py-1 rounded-md hover:bg-sky-100 dark:hover:bg-gray-700"
               >

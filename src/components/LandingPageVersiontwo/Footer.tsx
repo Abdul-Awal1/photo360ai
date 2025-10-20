@@ -227,6 +227,12 @@ const Footer: React.FC<FooterProps> = ({ setCurrentPage }) => {
   const handleChangeTerms = () => {
     window.open("/terms", "_blank");
   };
+  const handleChangeRefund = () => {
+    window.open("/refund-policy", "_blank");
+  };
+  const handleChangeGDPR = () => {
+    window.open("/gdpr-policy", "_blank");
+  };
 
   const handleChangePrivacyPolicy = () => {
     window.open("/privacy", "_blank");
@@ -451,10 +457,9 @@ const Footer: React.FC<FooterProps> = ({ setCurrentPage }) => {
                 </li>
                 <li>
                   <a
-                    href="#refund"
                     onClick={(e) => {
                       e.preventDefault();
-                      setCurrentPage("refund");
+                      handleChangeRefund();
                     }}
                     className="hover:text-white"
                   >
@@ -463,10 +468,9 @@ const Footer: React.FC<FooterProps> = ({ setCurrentPage }) => {
                 </li>
                 <li>
                   <a
-                    href="#gdpr"
                     onClick={(e) => {
                       e.preventDefault();
-                      setCurrentPage("gdpr");
+                      handleChangeGDPR();
                     }}
                     className="hover:text-white"
                   >
