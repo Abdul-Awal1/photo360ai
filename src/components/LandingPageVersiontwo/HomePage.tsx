@@ -1,7 +1,7 @@
 "use client";
 import React, { useState, useEffect, useRef, FC } from "react";
 import { FaFacebookF, FaInstagram, FaWhatsapp } from "react-icons/fa";
-
+// import {video} from "../../../public/"
 interface HomePageProps {
   setCurrentPage: (page: string) => void;
 }

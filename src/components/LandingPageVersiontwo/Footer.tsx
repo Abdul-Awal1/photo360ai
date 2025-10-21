@@ -288,7 +288,7 @@ const Footer: React.FC<FooterProps> = ({ setCurrentPage }) => {
       <footer className="bg-gray-900 text-gray-400">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-8 ">
           {/* Top section with links */}
-          <div className="grid grid-cols-1 gap-8 text-left sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-5 mb-8">
+          <div className="grid grid-cols-1 gap-8 text-left sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 mb-8">
             {/* Column 1: Company Info */}
             <div>
               <h3 className="font-semibold text-white mb-4">Reply Master AI</h3>
@@ -518,12 +518,12 @@ const Footer: React.FC<FooterProps> = ({ setCurrentPage }) => {
                   type="submit"
                   disabled={!user_email}
                   className={`rounded-r-md px-4 py-2 transition-colors 
-    ${
-      !user_email
-        ? "bg-gray-400 cursor-not-allowed text-white"
-        : "bg-blue-600 hover:bg-blue-700 text-white"
-    }
-  `}
+                  ${
+                    !user_email
+                      ? "bg-gray-400 cursor-not-allowed text-white"
+                      : "bg-blue-600 hover:bg-blue-700 text-white"
+                  }
+                `}
                 >
                   <Send size={20} />
                 </button>

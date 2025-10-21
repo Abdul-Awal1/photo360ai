@@ -244,7 +244,7 @@ const MainSignInComponentNew: React.FC = () => {
                 {/* <div className="hidden md:flex md:col-span-5 flex-col items-center justify-center p-12  text-white text-center"></div> */}
 
                 {/* --- Sign-In Form Section --- */}
-                <div className="md:col-span-7 p-8 sm:p-12 flex flex-col justify-center items-center">
+                <div className=" md:col-span-7 p-8 sm:p-12 flex flex-col justify-center items-center">
                   {/* <h1 className="text-4xl font-bold mb-3">Welcome Back!</h1>
                   <p className="text-lg opacity-90 leading-relaxed">
                     Sign in to access your dashboard and continue managing your

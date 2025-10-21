@@ -41,12 +41,12 @@ const FloatingChatbot = () => {
   if (!showBubble) return null;
 
   return (
-    <div className="fixed bottom-5 right-5 z-50">
-      {/* Full Chat Window */}
+    <div className="fixed bottom-5 right-5 w-fit h-fit z-[9999]">
+      {/* Chat Window */}
       <div
-        className={`w-80 sm:w-96 h-[500px] flex flex-col bg-white rounded-xl shadow-2xl border transition-all duration-300 ${
+        className={`absolute bottom-20 right-0 w-80 sm:w-96 h-[500px] flex flex-col bg-white rounded-xl shadow-2xl border transition-all duration-300 ${
           isOpen
-            ? "opacity-100 translate-y-0"
+            ? "opacity-100 translate-y-0 pointer-events-auto"
             : "opacity-0 translate-y-5 pointer-events-none"
         }`}
       >
@@ -56,6 +56,7 @@ const FloatingChatbot = () => {
             &times;
           </button>
         </div>
+
         <div className="flex-grow p-4 overflow-y-auto space-y-4">
           {messages.map((msg, index) => (
             <div
@@ -77,6 +78,7 @@ const FloatingChatbot = () => {
           ))}
           <div ref={chatEndRef} />
         </div>
+
         <div className="p-4 border-t">
           <form
             onSubmit={handleSendMessage}
@@ -99,11 +101,13 @@ const FloatingChatbot = () => {
         </div>
       </div>
 
-      {/* Chat Bubble / Open Button */}
+      {/* Floating Button */}
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className={`absolute bottom-0 right-0 w-16 h-16 bg-gradient-to-br from-violet-500 to-pink-500 rounded-full flex items-center justify-center text-white text-3xl shadow-xl transition-all duration-300 ${
-          isOpen ? "opacity-0 scale-0" : "opacity-100 scale-100"
+        className={`relative w-16 h-16 bg-gradient-to-br from-violet-500 to-pink-500 rounded-full flex items-center justify-center text-white text-3xl shadow-xl transition-all duration-300 ${
+          isOpen
+            ? "opacity-0 scale-0 pointer-events-none"
+            : "opacity-100 scale-100 pointer-events-auto"
         }`}
       >
         <i className="far fa-comment-dots"></i>

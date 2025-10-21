@@ -232,7 +232,13 @@ const ForgotPasswordEmailComponentRM: React.FC = () => {
   const handleChangeForgotPassword = () => {
     window.location.href = "/auth/forgotPassword/emailVerification";
   };
-
+  const getInputClassName = (error: string) =>
+    `w-full px-4 py-2.5 border rounded-lg bg-gray-800 text-white placeholder-gray-400 border-gray-600 
+  focus:outline-none focus:ring-2 transition-all duration-300 ${
+    error
+      ? "border-red-500 focus:ring-red-500/50"
+      : "focus:border-indigo-500 focus:ring-indigo-500/50"
+  }`;
   return (
     <>
       <div className="gradient-bg text-white">
@@ -241,7 +247,7 @@ const ForgotPasswordEmailComponentRM: React.FC = () => {
           id="particles"
           className="fixed inset-0 -z-10 pointer-events-none"
         ></canvas>
-        <div className="min-h-screen  flex flex-col">
+        <div className="min-h-screen flex flex-col">
           {/* --- Nav --- */}
           <nav className="shadow-sm py-4">
             <div className="container mx-auto flex justify-between items-center px-4">
@@ -259,7 +265,7 @@ const ForgotPasswordEmailComponentRM: React.FC = () => {
           </nav>
 
           {/* --- Main --- */}
-          <main className="flex-grow flex  justify-center items-center p-4 sm:p-6 lg:p-8">
+          <main className="flex-grow flex justify-center items-center min-h-screen px-4 sm:px-6 lg:px-8">
             <div className="w-full max-w-6xl mx-auto">
               <div className="rounded-2xl overflow-hidden">
                 {/* Side Panel */}
@@ -274,83 +280,93 @@ const ForgotPasswordEmailComponentRM: React.FC = () => {
                 </div> */}
 
                 {/* Form */}
-                <div className="md:col-span-7 p-8 sm:p-12 flex flex-col justify-center items-center">
-                  <div className="max-w-md mx-auto w-full">
-                    {isSuccess ? (
-                      <div className="text-center p-8 bg-green-50 rounded-lg border border-green-200">
-                        <h2 className="text-2xl font-bold text-green-800 mb-2">
-                          Success!
-                        </h2>
-                        <p className="text-green-700">
-                          Your password has been changed successfully.
-                        </p>
-                      </div>
-                    ) : (
-                      <>
-                        <img
-                          src="/Icon_W.svg"
-                          alt="Reply Master Icon"
-                          className="w-32 h-32 mb-6 opacity-90"
-                        />
-                        <div className="text-center mb-8">
-                          <h1 className="text-3xl font-bold mb-2 text-gray-800">
-                            Set New Password
-                          </h1>
-                          <p className="text-gray-500">
-                            Please create a new, secure password for your
-                            account.
-                          </p>
-                        </div>
-
-                        <form
-                          onSubmit={handleSubmit}
-                          className="space-y-5"
-                          noValidate
-                        >
-                          {/* Password */}
-                          <div>
-                            <label
-                              htmlFor="password"
-                              className="text-sm font-medium text-gray-700"
-                            >
-                              New Password
-                            </label>
-                            <div className="relative mt-1">
-                              <input
-                                id="password"
-                                type={isPasswordVisible ? "text" : "password"}
-                                value={password}
-                                onChange={(e) => setPassword(e.target.value)}
-                                className="w-full px-4 py-2.5 border border-gray-300 rounded-lg bg-gray-50 focus:outline-none focus:ring-2 focus:border-indigo-500 focus:ring-indigo-500/50 transition-all duration-300"
-                                required
-                              />
-                              <button
-                                type="button"
-                                onClick={() =>
-                                  setIsPasswordVisible(!isPasswordVisible)
-                                }
-                                className="absolute inset-y-0 right-0 px-3 flex items-center text-gray-500 hover:text-indigo-600 transition-colors"
-                              >
-                                {isPasswordVisible ? <HiEyeOff /> : <HiEye />}
-                              </button>
+                <div className="flex-grow flex items-center justify-center p-4 sm:p-6 lg:p-8">
+                  <div className="w-full max-w-6xl mx-auto">
+                    <div className=" rounded-2xl overflow-hidden">
+                      <div className="md:col-span-7 p-8 sm:p-12 flex flex-col justify-center items-center">
+                        {isSuccess ? (
+                          <div className="text-center p-8 bg-green-50 rounded-lg border border-green-200">
+                            <h2 className="text-2xl font-bold text-green-800 mb-2">
+                              Success!
+                            </h2>
+                            <p className="text-green-700">
+                              Your password has been changed successfully.
+                            </p>
+                          </div>
+                        ) : (
+                          <>
+                            <img
+                              src="/Icon_W.svg"
+                              alt="Reply Master Icon"
+                              className="w-32 h-32 mb-6 opacity-90"
+                            />
+                            <div className="text-center mb-8">
+                              <h1 className="text-3xl font-bold mb-2 text-white">
+                                Set New Password
+                              </h1>
+                              <p className="text-white">
+                                Please create a new, secure password for your
+                                account.
+                              </p>
                             </div>
-                            {password.length > 0 && (
-                              <div
-                                className={`text-sm font-semibold mt-1 ${
-                                  password.length >= 6
-                                    ? "text-green-500"
-                                    : "text-red-500"
-                                }`}
-                              >
-                                <p>
-                                  {password.length >= 6
-                                    ? "Password length is good."
-                                    : "At least 6 characters required."}
-                                </p>
-                              </div>
-                            )}
 
-                            {/* {password.length > 0 && (
+                            <form
+                              onSubmit={handleSubmit}
+                              className="space-y-5 w-full max-w-md mx-auto"
+                              noValidate
+                            >
+                              {/* Password */}
+                              <div>
+                                <label
+                                  htmlFor="password"
+                                  className="text-sm font-medium text-white"
+                                >
+                                  New Password
+                                </label>
+                                <div className="relative mt-1">
+                                  <input
+                                    id="password"
+                                    type={
+                                      isPasswordVisible ? "text" : "password"
+                                    }
+                                    value={password}
+                                    onChange={(e) =>
+                                      setPassword(e.target.value)
+                                    }
+                                    className={getInputClassName(error)}
+                                    required
+                                  />
+                                  <button
+                                    type="button"
+                                    onClick={() =>
+                                      setIsPasswordVisible(!isPasswordVisible)
+                                    }
+                                    className="absolute inset-y-0 right-0 px-3 flex items-center text-gray-500 hover:text-indigo-600 transition-colors"
+                                  >
+                                    {isPasswordVisible ? (
+                                      <HiEyeOff />
+                                    ) : (
+                                      <HiEye />
+                                    )}
+                                  </button>
+                                </div>
+                                {password.length > 0 && (
+                                  <div
+                                    className={`text-sm font-semibold mt-1 ${
+                                      password.length >= 6
+                                        ? "text-green-500"
+                                        : "text-red-500"
+                                    }`}
+                                  >
+                                    <p>
+                                      {password.length >= 6
+                                        ? "Password length is good."
+                                        : "At least 6 characters required."}
+                                    </p>
+                                  </div>
+                                )}
+
+                                {/* {password.length > 0 && (
                           <div className="mt-3 space-y-1.5 pl-1">
                             <RuleItem
                               text={rules.minLength.text}
@@ -374,74 +390,78 @@ const ForgotPasswordEmailComponentRM: React.FC = () => {
                             />
                           </div>
                         )} */}
-                          </div>
-
-                          {/* Confirm Password */}
-                          <div>
-                            <label
-                              htmlFor="confirm-password"
-                              className="text-sm font-medium text-gray-700"
-                            >
-                              Confirm New Password
-                            </label>
-                            <div className="relative mt-1">
-                              <input
-                                id="confirm-password"
-                                type={
-                                  isConfirmPasswordVisible ? "text" : "password"
-                                }
-                                value={confirmPassword}
-                                onChange={(e) =>
-                                  setConfirmPassword(e.target.value)
-                                }
-                                className="w-full px-4 py-2.5 border border-gray-300 rounded-lg bg-gray-50 focus:outline-none focus:ring-2 focus:border-indigo-500 focus:ring-indigo-500/50 transition-all duration-300"
-                                required
-                              />
-                              <button
-                                type="button"
-                                onClick={() =>
-                                  setIsConfirmPasswordVisible(
-                                    !isConfirmPasswordVisible
-                                  )
-                                }
-                                className="absolute inset-y-0 right-0 px-3 flex items-center text-gray-500 hover:text-indigo-600 transition-colors"
-                              >
-                                {isConfirmPasswordVisible ? (
-                                  <HiEyeOff />
-                                ) : (
-                                  <HiEye />
-                                )}
-                              </button>
-                            </div>
-
-                            {confirmPassword.length > 0 && (
-                              <div className="mt-2 pl-1">
-                                <RuleItem
-                                  text={rules.match.text}
-                                  isValid={validation.match}
-                                />
                               </div>
-                            )}
-                          </div>
 
-                          {error && (
-                            <p className="text-red-600 text-sm mt-1.5 text-center">
-                              {error}
-                            </p>
-                          )}
+                              {/* Confirm Password */}
+                              <div>
+                                <label
+                                  htmlFor="confirm-password"
+                                  className="text-sm font-medium text-white"
+                                >
+                                  Confirm New Password
+                                </label>
+                                <div className="relative mt-1">
+                                  <input
+                                    id="confirm-password"
+                                    type={
+                                      isConfirmPasswordVisible
+                                        ? "text"
+                                        : "password"
+                                    }
+                                    value={confirmPassword}
+                                    onChange={(e) =>
+                                      setConfirmPassword(e.target.value)
+                                    }
+                                    className={getInputClassName(error)}
+                                    required
+                                  />
+                                  <button
+                                    type="button"
+                                    onClick={() =>
+                                      setIsConfirmPasswordVisible(
+                                        !isConfirmPasswordVisible
+                                      )
+                                    }
+                                    className="absolute inset-y-0 right-0 px-3 flex items-center text-gray-500 hover:text-indigo-600 transition-colors"
+                                  >
+                                    {isConfirmPasswordVisible ? (
+                                      <HiEyeOff />
+                                    ) : (
+                                      <HiEye />
+                                    )}
+                                  </button>
+                                </div>
 
-                          <div>
-                            <button
-                              type="submit"
-                              disabled={isLoading || !isPasswordValid}
-                              className="w-full flex justify-center py-3 px-4 border border-transparent rounded-lg shadow-sm text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 disabled:bg-indigo-400 disabled:cursor-not-allowed transition-all duration-300 transform hover:scale-105"
-                            >
-                              {isLoading ? "Saving..." : "Reset Password"}
-                            </button>
-                          </div>
-                        </form>
-                      </>
-                    )}
+                                {confirmPassword.length > 0 && (
+                                  <div className="mt-2 pl-1">
+                                    <RuleItem
+                                      text={rules.match.text}
+                                      isValid={validation.match}
+                                    />
+                                  </div>
+                                )}
+                              </div>
+
+                              {error && (
+                                <p className="text-red-600 text-sm mt-1.5 text-center">
+                                  {error}
+                                </p>
+                              )}
+
+                              <div>
+                                <button
+                                  type="submit"
+                                  disabled={isLoading || !isPasswordValid}
+                                  className="w-full flex justify-center py-3 px-4 border border-transparent rounded-lg shadow-sm text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 disabled:bg-indigo-400 disabled:cursor-not-allowed transition-all duration-300 transform hover:scale-105"
+                                >
+                                  {isLoading ? "Saving..." : "Reset Password"}
+                                </button>
+                              </div>
+                            </form>
+                          </>
+                        )}
+                      </div>
+                    </div>
                   </div>
                 </div>
               </div>
