@@ -19,7 +19,10 @@ import WhatsappAutomation from "../Whatsapp/WhatsAppAutomation";
 import InstagramPostAutomation from "../Instagram/InstagramPostAutomation";
 import InstagramInboxAutomation from "../Instagram/InstagramInboxAutomation";
 import UpgradePlan from "../SuperAdmin/sections/UpgradePlan";
-
+import { toast } from "react-toastify";
+import { ToastContainer } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
+import FullPageLoader from "./Loader/FullPageLoader";
 const DashboardMain: React.FC = () => {
   const searchParams = useSearchParams();
   const router = useRouter();
@@ -187,6 +190,10 @@ const DashboardMain: React.FC = () => {
       setIsLoading(false);
     } else {
       if (data.status === 407) {
+        toast.error(
+          data.message ||
+            "This email is already registered with another facebook account."
+        );
         router.push("/choose-platform");
       } else {
         localStorage.clear();
@@ -311,27 +318,47 @@ const DashboardMain: React.FC = () => {
   return (
     //  Pass activeSection and setActiveSection as props to DashboardLayout
     // And render the current section content as children
-    <AdminDashboardLayout
-      activeSection={activeSection}
-      setActiveSection={setActiveSection}
-      userName={userName}
-      userEmail={userEmail}
-      setUserName={setUserName}
-      setUserEmail={setUserEmail}
-    >
-      {activeSection === "pagesManagement" && (
-        <div className="bg-blue-100 border-l-4 border-blue-500 text-blue-700 px-4 py-3 rounded-lg relative mb-6 text-center shadow">
-          <span>If you don't see your page here then, </span>
-          <button
-            onClick={() => setActiveSection("help")}
-            className="font-bold underline hover:text-blue-900 transition-colors"
+    <>
+      {isLoading ? (
+        <>
+          <FullPageLoader />
+        </>
+      ) : (
+        <>
+          {" "}
+          <AdminDashboardLayout
+            activeSection={activeSection}
+            setActiveSection={setActiveSection}
+            userName={userName}
+            userEmail={userEmail}
+            setUserName={setUserName}
+            setUserEmail={setUserEmail}
           >
-            click here for help.
-          </button>
-        </div>
+            {activeSection === "pagesManagement" && (
+              <div className="bg-blue-100 border-l-4 border-blue-500 text-blue-700 px-4 py-3 rounded-lg relative mb-6 text-center shadow">
+                <span>If you don't see your page here then, </span>
+                <button
+                  onClick={() => setActiveSection("help")}
+                  className="font-bold underline hover:text-blue-900 transition-colors"
+                >
+                  click here for help.
+                </button>
+              </div>
+            )}
+            {renderContent()}
+          </AdminDashboardLayout>
+        </>
       )}
-      {renderContent()}
-    </AdminDashboardLayout>
+      <ToastContainer
+        position="top-right"
+        autoClose={3000}
+        hideProgressBar={false}
+        newestOnTop={true}
+        closeOnClick
+        pauseOnHover
+        draggable
+      />
+    </>
   );
 };
 
