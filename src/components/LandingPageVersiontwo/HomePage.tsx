@@ -343,7 +343,7 @@ const HomePage: FC<HomePageProps> = ({ setCurrentPage }) => {
       </div>
 
       {/* Live Counter */}
-      <div className="bg-gray-800 py-4">
+      {/* <div className="bg-gray-800 py-4">
         <div className="container mx-auto px-6 text-center text-white">
           <p className="font-bold text-lg">
             Over{" "}
@@ -353,7 +353,7 @@ const HomePage: FC<HomePageProps> = ({ setCurrentPage }) => {
             replies automated already!
           </p>
         </div>
-      </div>
+      </div> */}
 
       {/* How It Works */}
       <section className="py-20 bg-gray-50">

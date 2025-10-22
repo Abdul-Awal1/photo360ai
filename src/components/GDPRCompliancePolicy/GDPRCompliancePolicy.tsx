@@ -35,17 +35,17 @@ const ListItem = ({ children }) => (
 );
 const GdprCompliancePolicy: React.FC = () => {
   const companyName = "Reply Master AI";
-  const effectiveDate = "October 1, 2025";
+  const effectiveDate = "October 22, 2025";
 
   const navItems = [
-    { id: "introduction", title: "Introduction" },
-    { id: "data-controller", title: "1. Data Controller" },
-    { id: "legal-basis", title: "2. Legal Basis for Processing" },
-    { id: "data-subject-rights", title: "3. Data Subject Rights" },
-    { id: "data-transfers", title: "4. Data Transfers" },
-    { id: "data-retention", title: "5. Data Retention" },
-    { id: "security-measures", title: "6. Security Measures" },
-    { id: "contact-info", title: "7. Contact Information" },
+    { id: "introduction", title: "1. Introduction and Scope" },
+    { id: "roles", title: "2. Our Roles" },
+    { id: "legal-basis", title: "3. Legal Basis for Processing" },
+    { id: "data-subject-rights", title: "4. Data Subject Rights" },
+    { id: "data-transfers", title: "5. International Data Transfers" },
+    { id: "dpa", title: "6. Data Processing Agreement" },
+    { id: "security", title: "7. Data Security" },
+    { id: "contact", title: "8. Contact Us" },
   ];
 
   const [activeSection, setActiveSection] = useState("introduction");
@@ -185,7 +185,7 @@ const GdprCompliancePolicy: React.FC = () => {
             <div className="relative z-10 p-6">
               <ShieldCheckIcon className="w-20 h-20 mx-auto mb-6 text-white/90 animate-pulse" />
               <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight mb-4 drop-shadow-md">
-                GDPR Compliance Policy
+                GDPR Compliance Statement
               </h1>
               <p className="text-white/90 text-lg sm:text-xl">
                 Last Updated: {effectiveDate}
@@ -197,85 +197,260 @@ const GdprCompliancePolicy: React.FC = () => {
           </header>
 
           <main className="space-y-16">
-            <Section title="Introduction" id="introduction">
+            <Section title="1. Introduction and Scope" id="introduction">
               <p>
-                {companyName} is committed to complying with the EU General Data
-                Protection Regulation (GDPR). This policy explains how we
-                collect, use, store, and protect personal data of individuals
-                located in the European Union (EU) and European Economic Area
-                (EEA).
+                {companyName} ("we," "us," or "our") is fully committed to
+                compliance with the General Data Protection Regulation (GDPR),
+                which applies to individuals ("Data Subjects") within the
+                European Economic Area (EEA) and the United Kingdom (UK).
+              </p>
+              <p>
+                This GDPR Compliance Statement explains our role as both a Data
+                Controller and a Data Processor, outlines the legal bases for
+                our processing activities, and details the specific rights
+                afforded to Data Subjects under the GDPR. This document
+                supplements our main Privacy Policy.
               </p>
             </Section>
 
-            <Section title="1. Data Controller" id="data-controller">
+            <Section
+              title="2. Our Roles as Data Controller and Data Processor"
+              id="roles"
+            >
               <p>
-                {companyName} acts as the Data Controller for the personal
-                information you provide to us through our platform, unless
-                otherwise specified.
+                The GDPR distinguishes between "Data Controllers" (who determine
+                the purposes and means of processing) and "Data Processors" (who
+                process data on behalf of a controller). {companyName} acts in
+                both capacities:
               </p>
-            </Section>
-
-            <Section title="2. Legal Basis for Processing" id="legal-basis">
               <p>
-                We process personal data only where lawful under GDPR,
-                including:
+                <strong>{companyName} as Data Controller:</strong> We act as a
+                Data Controller for the personal data of our direct customers
+                (the individuals or businesses who subscribe to our Service).
+                This includes:
               </p>
               <ul className="list-none space-y-3.5 mt-5 group">
-                <ListItem>Contractual necessity</ListItem>
-                <ListItem>Consent</ListItem>
-                <ListItem>Legitimate interests</ListItem>
-                <ListItem>Legal obligations</ListItem>
+                <ListItem>
+                  <strong>Account Information:</strong> Name, email address, and
+                  billing details provided at sign-up.
+                </ListItem>
+                <ListItem>
+                  <strong>Communication Data:</strong> Information you provide
+                  when contacting our support team.
+                </ListItem>
+                <ListItem>
+                  <strong>Usage Data:</strong> Automatically collected technical
+                  and interaction data about how you use the {companyName}{" "}
+                  dashboard and platform.
+                </ListItem>
+              </ul>
+              <p>
+                <strong>{companyName} as Data Processor:</strong> We act as a
+                Data Processor for the personal data that our customers (the
+                Controllers) manage through our Service. Our customers are the
+                Data Controllers for this data. This includes:
+              </p>
+              <ul className="list-none space-y-3.5 mt-5 group">
+                <ListItem>
+                  <strong>End-User Content:</strong> Comments from Facebook
+                  Pages, comments and Direct Messages from Instagram accounts,
+                  and messages from WhatsApp Business accounts.
+                </ListItem>
+                <ListItem>
+                  <strong>End-User Metadata:</strong> The associated names, user
+                  IDs (e.g., PSID), phone numbers, and timestamps connected to
+                  that content.
+                </ListItem>
+              </ul>
+              <p>
+                As the Data Controller, our Customer (the Facebook Page,
+                Instagram account, or WhatsApp Business account owner) is solely
+                responsible for ensuring they have a valid legal basis (e.g.,
+                consent, legitimate interest) to collect and process their
+                end-users' personal data using our Service.
+              </p>
+            </Section>
+
+            <Section
+              title="3. Legal Basis for Processing (As Data Controller)"
+              id="legal-basis"
+            >
+              <p>
+                We process our direct customers' personal data based on the
+                following legal bases under GDPR Article 6:
+              </p>
+              <ul className="list-none space-y-3.5 mt-5 group">
+                <ListItem>
+                  <strong>Contractual Necessity (Art. 6(1)(b)):</strong> We
+                  process your Account Information and associated data to
+                  fulfill our contract with you—that is, to provide, maintain,
+                  and secure the {companyName} Service you subscribed to.
+                </ListItem>
+                <ListItem>
+                  <strong>Legitimate Interests (Art. 6(1)(f)):</strong> We
+                  process Usage Data and Communication Data to operate and
+                  improve our Service, such as for security monitoring,
+                  analytics, bug fixing, and service enhancement. We also rely
+                  on legitimate interest for certain marketing communications,
+                  from which you can opt out.
+                </ListItem>
+                <ListItem>
+                  <strong>Legal Obligation (Art. 6(1)(c)):</strong> We may be
+                  required to process certain data (e.g., billing records) to
+                  comply with our legal and financial obligations.
+                </ListItem>
+                <ListItem>
+                  <strong>Consent (Art. 6(1)(a)):</strong> Where required, we
+                  will ask for your explicit consent to process your data, such
+                  as for sending non-essential marketing communications.
+                </ListItem>
+              </ul>
+            </Section>
+
+            <Section title="4. Data Subject Rights" id="data-subject-rights">
+              <p>
+                If you are a Data Subject in the EEA or UK, you have the
+                following rights regarding your personal data:
+              </p>
+              <ul className="list-none space-y-3.5 mt-5 group">
+                <ListItem>
+                  <strong>Right of Access (Art. 15):</strong> The right to
+                  request copies of your personal data.
+                </ListItem>
+                <ListItem>
+                  <strong>Right to Rectification (Art. 16):</strong> The right
+                  to request that we correct any inaccurate or incomplete data.
+                </ListItem>
+                <ListItem>
+                  <strong>Right to Erasure (Art. 17):</strong> The right to
+                  request that we erase your personal data ("right to be
+                  forgotten"), under certain conditions.
+                </ListItem>
+                <ListItem>
+                  <strong>Right to Restrict Processing (Art. 18):</strong> The
+                  right to request that we restrict the processing of your data,
+                  under certain conditions.
+                </ListItem>
+                <ListItem>
+                  <strong>Right to Object (Art. 21):</strong> The right to
+                  object to our processing of your data when it is based on
+                  legitimate interests.
+                </ListItem>
+                <ListItem>
+                  <strong>Right to Data Portability (Art. 20):</strong> The
+                  right to request that we transfer the data we have collected
+                  to another organization, or directly to you, in a structured,
+                  machine-readable format.
+                </ListItem>
+                <ListItem>
+                  <strong>Right to Withdraw Consent (Art. 7):</strong> If
+                  processing is based on your consent, you have the right to
+                  withdraw it at any time.
+                </ListItem>
+                <ListItem>
+                  <strong>Right to Lodge a Complaint (Art. 77):</strong> You
+                  have the right to lodge a complaint with your local Data
+                  Protection Authority (DPA).
+                </ListItem>
+              </ul>
+              <p>
+                <strong>How to Exercise Your Rights:</strong>
+              </p>
+              <ul className="list-none space-y-3.5 mt-5 group">
+                <ListItem>
+                  <strong>If you are a {companyName} Customer:</strong> You may
+                  exercise these rights by contacting us directly at{" "}
+                  <a
+                    href="mailto:support@replymaster.ai"
+                    className="text-sky-600 hover:text-sky-700 dark:text-sky-400 dark:hover:text-sky-300 underline inline-flex items-center group-hover:text-sky-700"
+                  >
+                    support@replymaster.ai
+                    <ExternalLinkIcon className="w-4 h-4 ml-1.5 transition-transform duration-200 group-hover:scale-110" />
+                  </a>
+                  .
+                </ListItem>
+                <ListItem>
+                  <strong>
+                    If your data is processed by our Service (e.g., you
+                    commented on a Facebook Page that uses our Service):
+                  </strong>{" "}
+                  You must contact the Data Controller (the owner of the
+                  Facebook Page, Instagram account, or WhatsApp Business
+                  account) to exercise your rights. {companyName}, as a Data
+                  Processor, is obligated to act upon the documented
+                  instructions of our customer (the Controller).
+                </ListItem>
               </ul>
             </Section>
 
             <Section
-              title="3. Data Subject Rights under GDPR"
-              id="data-subject-rights"
+              title="5. International Data Transfers"
+              id="data-transfers"
             >
               <p>
-                If you are an EU/EEA resident, you have the right to access,
-                rectify, erase, restrict processing, data portability, object,
-                and withdraw consent. To exercise these rights, please contact
-                us at{" "}
+                To provide the Service, we utilize third-party providers (such
+                as Google Cloud for hosting and OpenAI for AI processing) that
+                may be located outside the EEA. This means your data, and the
+                data you process, may be transferred to and stored in countries
+                like the United States.
+              </p>
+              <p>
+                We ensure such transfers are lawful under GDPR by relying on
+                established legal mechanisms, including:
+              </p>
+              <ul className="list-none space-y-3.5 mt-5 group">
+                <ListItem>
+                  <strong>Standard Contractual Clauses (SCCs):</strong> We have
+                  entered into (or will enter into) SCCs, also known as EU Model
+                  Clauses, with our third-party subprocessors to ensure your
+                  data receives an adequate level of protection, as required by
+                  EU law.
+                </ListItem>
+                <ListItem>
+                  <strong>Adequacy Decisions:</strong> We may rely on an
+                  Adequacy Decision from the European Commission, where
+                  applicable, which recognizes a non-EEA country as providing an
+                  equivalent level of data protection.
+                </ListItem>
+              </ul>
+            </Section>
+
+            <Section title="6. Data Processing Agreement (DPA)" id="dpa">
+              <p>
+                For our customers who are Data Controllers under GDPR, we offer
+                a Data Processing Agreement (DPA) as required by Article 28.
+                This DPA contractually governs our role as a Data Processor and
+                outlines our commitments to data security, confidentiality, and
+                compliance with your instructions. Our DPA is available upon
+                request by contacting{" "}
                 <a
                   href="mailto:support@replymaster.ai"
-                  className="text-sky-600 hover:text-sky-700 dark:text-sky-400 dark:hover:text-sky-300 underline"
+                  className="text-sky-600 hover:text-sky-700 dark:text-sky-400 dark:hover:text-sky-300 underline inline-flex items-center group-hover:text-sky-700"
                 >
                   support@replymaster.ai
+                  <ExternalLinkIcon className="w-4 h-4 ml-1.5 transition-transform duration-200 group-hover:scale-110" />
                 </a>
                 .
               </p>
             </Section>
 
-            <Section
-              title="4. Data Transfers Outside the EU/EEA"
-              id="data-transfers"
-            >
+            <Section title="7. Data Security" id="security">
               <p>
-                Our services may process and store data outside the EU/EEA. When
-                we transfer data internationally, we ensure adequate safeguards
-                such as Standard Contractual Clauses (SCCs).
+                As detailed in our main Privacy Policy, we implement robust
+                technical and organizational measures to protect personal data
+                from unauthorized access, use, alteration, or destruction, in
+                line with GDPR requirements.
               </p>
             </Section>
 
-            <Section title="5. Data Retention" id="data-retention">
+            <Section title="8. Contact Us" id="contact">
               <p>
-                We retain personal data only as long as necessary for the
-                purposes for which it was collected.
+                If you have any questions, concerns, or requests specifically
+                related to this GDPR Compliance Statement or your data
+                protection rights, please contact our data privacy team at:
               </p>
-            </Section>
-
-            <Section title="6. Security Measures" id="security-measures">
               <p>
-                We implement technical and organizational measures including
-                encryption and access control to protect personal data.
-              </p>
-            </Section>
-
-            <Section title="7. Contact Information" id="contact-info">
-              <p>
-                If you have any concerns about GDPR compliance, please contact
-                our Data Protection Officer (DPO) at{" "}
+                Email:{" "}
                 <a
                   href="mailto:support@replymaster.ai"
                   className="text-sky-600 hover:text-sky-700 dark:text-sky-400 dark:hover:text-sky-300 underline inline-flex items-center group-hover:text-sky-700"

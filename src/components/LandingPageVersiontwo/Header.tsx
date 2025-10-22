@@ -180,7 +180,7 @@ const Header: React.FC<HeaderProps> = ({ currentPage, setCurrentPage }) => {
               )}
             </div>
 
-            <NavLink page="affiliate" name="Affiliate" />
+            {/* <NavLink page="affiliate" name="Affiliate" /> */}
             <NavLink page="pricing" name="Pricing" />
             {/* <NavLink page="contact" name="Contact" /> */}
             <button
@@ -311,11 +311,11 @@ const Header: React.FC<HeaderProps> = ({ currentPage, setCurrentPage }) => {
                 </div>
               </div>
 
-              <NavLink
+              {/* <NavLink
                 page="affiliate"
                 name="Affiliate"
                 className="w-full text-gray-800 hover:bg-violet-600 hover:text-white transition-all duration-200 py-2 px-3 rounded-md font-medium"
-              />
+              /> */}
               <NavLink
                 page="pricing"
                 name="Pricing"
