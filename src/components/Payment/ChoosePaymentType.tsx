@@ -13,15 +13,15 @@ const ChoosePaymentType: React.FC = () => {
 	const id = params.id; // 👉 "6889edd75772d4cad0ec675f"
 	// Dummy plan data
 	const [plan, setPlan] = useState({
-		// packageName: "Premium",
-		// price: 49,
-		// billingCycle: "monthly",
-		// features: [
-		// 	"Unlimited event creation",
-		// 	"Priority customer support",
-		// 	"Advanced analytics dashboard",
-		// 	"Custom branding options",
-		// ],
+		packageName: "Premium",
+		price: 49,
+		billingCycle: "monthly",
+		features: [
+			"Unlimited event creation",
+			"Priority customer support",
+			"Advanced analytics dashboard",
+			"Custom branding options",
+		],
 	});
 	const [showEditProfileModal, setShowEditProfileModal] = useState(false);
 	const [contactNumber, setContactNumber] = useState("");
@@ -66,7 +66,7 @@ const ChoosePaymentType: React.FC = () => {
 				} else {
 					console.log(data);
 
-					setPlan(data.package);
+					// setPlan(data.package);
 				}
 			})
 			.catch((error) => {
