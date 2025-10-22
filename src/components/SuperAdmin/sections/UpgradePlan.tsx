@@ -307,7 +307,11 @@ const UpgradePlan: React.FC = () => {
 
 										{/* Button */}
 										<Link
-											href={`/choose-payment-type/` + plan._id}
+											href={
+												`/choose-payment-type/` +
+												plan._id +
+												`?billingCycle=${billingCycle}`
+											}
 											className={`w-full text-center py-3 px-6 rounded-lg font-semibold transition-transform duration-300 hover:scale-105 shadow-md hover:shadow-lg text-base ${
 												isFree
 													? "bg-white text-blue-600 hover:bg-blue-50"

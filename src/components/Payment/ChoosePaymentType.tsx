@@ -5,24 +5,32 @@ import axios from "axios";
 import { toast } from "react-toastify";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
-import { useParams } from "next/navigation";
+import { useParams, useSearchParams } from "next/navigation";
 import PhoneSettingsModal from "../Dashboard/Settings/PhoneSettingsModal";
 const ChoosePaymentType: React.FC = () => {
 	const sectionRef = useRef<HTMLDivElement | null>(null);
 	const params = useParams();
 	const id = params.id; // 👉 "6889edd75772d4cad0ec675f"
+	const searchParams = useSearchParams();
+	const billingCycle = searchParams.get("billingCycle");
 	// Dummy plan data
 	const [plan, setPlan] = useState({
-		packageName: "Premium",
-		price: 49,
-		billingCycle: "monthly",
-		features: [
-			"Unlimited event creation",
-			"Priority customer support",
-			"Advanced analytics dashboard",
-			"Custom branding options",
-		],
+		// packageName: "Premium",
+		// price: 49,
+		// billingCycle: "monthly",
+		// features: [
+		// 	"Unlimited event creation",
+		// 	"Priority customer support",
+		// 	"Advanced analytics dashboard",
+		// 	"Custom branding options",
+		// ],
 	});
+	const planFeatures: string[] = [
+		"Auto-reply to comments",
+		"Negative feedback detection",
+		"Real-time notifications",
+		"Limited AI responses",
+	];
 	const [showEditProfileModal, setShowEditProfileModal] = useState(false);
 	const [contactNumber, setContactNumber] = useState("");
 	const closeModal = useCallback(() => setShowEditProfileModal(false), []);
@@ -66,7 +74,7 @@ const ChoosePaymentType: React.FC = () => {
 				} else {
 					console.log(data);
 
-					// setPlan(data.package);
+					setPlan(data);
 				}
 			})
 			.catch((error) => {
@@ -299,17 +307,17 @@ const ChoosePaymentType: React.FC = () => {
 
 							{/* Selected Plan */}
 							<div className="bg-white bg-opacity-20 p-6 mb-8 text-center rounded-xl max-w-md mx-auto text-white">
-								<p className="text-lg">You have selected the{id}</p>
+								<p className="text-lg">You have selected the</p>
 								<p className="text-4xl font-bold my-2">
-									{plan.packageName} Plan
+									{plan?.packageName} Plan
 								</p>
 								<p className="text-2xl font-light">
-									<span className="font-bold">${plan.price}</span> /{" "}
-									{plan.billingCycle === "monthly" ? "month" : "year"}
+									<span className="font-bold">${plan?.price}</span> /{" "}
+									{billingCycle === "monthly" ? "month" : "year"}
 								</p>
 								{/* Plan Features */}
 								<ul className="mt-4 space-y-3 text-left sm:ml-14">
-									{plan.features.map((feature, index) => (
+									{planFeatures.map((feature, index) => (
 										<li
 											key={index}
 											className="flex items-start gap-3">
