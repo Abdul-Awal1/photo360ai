@@ -252,6 +252,7 @@ const MainSignInComponent: React.FC = () => {
       router.push("/auth/signin");
     }
   };
+
   return (
     <>
       <div className="min-h-screen bg-gray-50 flex flex-col">
@@ -374,13 +375,25 @@ const MainSignInComponent: React.FC = () => {
                 Connecting With
               </h2>
               <div className=" sm:mx-[80px] md:mx-[70px] lg:mx-[0px] xl:mx-[10px]">
-                <div className="space-y-4">
+                <div className="space-y-8">
                   <button
                     onClick={handleFacebookLogin}
                     className=" ping-button flex-1 w-full  flex items-center justify-center py-3 px-4 rounded-lg shadow-md transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-offset-2 bg-[#1877F2] text-white hover:bg-[#166FE5] focus:ring-[#1877F2]"
                   >
                     <FaFacebook size={20} className="mr-3" />
                     Facebook
+                  </button>
+                  <button
+                    onClick={handleFacebookLogin}
+                    className="ping-button flex-1 w-full flex items-center justify-center py-3 px-4 rounded-lg shadow-md transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-offset-2 bg-[#25D366] text-white hover:bg-[#1DA851] focus:ring-[#25D366]"
+                  >
+                    <FaWhatsapp size={24} className="mr-2" /> WhatsApp
+                  </button>
+                  <button
+                    onClick={handleFacebookLogin}
+                    className="ping-button flex-1 w-full flex items-center justify-center py-3 px-4 rounded-lg shadow-md text-white cursor- relative group bg-gradient-to-r from-[#F58529] via-[#DD2A7B] to-[#8134AF]"
+                  >
+                    <FaInstagram size={22} className="mr-2" /> Instagram
                   </button>
 
                   <div className="relative my-6">
@@ -394,15 +407,15 @@ const MainSignInComponent: React.FC = () => {
                     </div>
                   </div>
                   <div className=" grid grid-cols-2  lg:grid-cols-1  gap-4">
-                    <button
+                    {/* <button
                       disabled
                       className="flex-1 w-full flex items-center justify-center py-3 px-4 rounded-lg shadow border bg-gray-100 text-gray-400 cursor-not-allowed relative group"
                     >
                       <FaWhatsapp size={22} className="mr-2" /> WhatsApp
-                      {/* <span className="absolute top-0 right-2 text-xs text-gray-500 group-hover:text-gray-700 ">
+                      <span className="absolute top-0 right-2 text-xs text-gray-500 group-hover:text-gray-700 ">
                         Coming Soon
-                      </span> */}
-                    </button>
+                      </span>
+                    </button> */}
 
                     <button
                       disabled
@@ -414,18 +427,18 @@ const MainSignInComponent: React.FC = () => {
                         Coming Soon
                       </span> */}
                     </button>
-                    <button
+                    {/* <button
                       onClick={() => {
                         handleInstagramLogin();
                       }}
-                      // disabled={!isDev}
+                      disabled={!isDev}
                       className="flex-1 w-full flex items-center justify-center py-3 px-4 rounded-lg shadow border bg-gray-100 text-gray-400 cursor-not-allowed relative group"
                     >
                       <FaInstagram size={22} className="mr-2" /> Instagram
-                      {/* <span className="absolute top-0 right-2 text-xs text-gray-500 group-hover:text-gray-700">
+                      <span className="absolute top-0 right-2 text-xs text-gray-500 group-hover:text-gray-700">
                         Coming Soon
-                      </span> */}
-                    </button>
+                      </span>
+                    </button> */}
 
                     <button
                       disabled
