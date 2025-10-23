@@ -273,7 +273,8 @@ const InboxAutomation: React.FC<InboxAutomationProps> = ({ pages }) => {
           </p>
           <button
             onClick={handleFBLogin}
-            className="flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-6 rounded-lg shadow-md transition">
+            className="flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-6 rounded-lg shadow-md transition"
+          >
             <FaFacebook className="text-xl" />
             Connect with Facebook
           </button>
@@ -296,7 +297,8 @@ const InboxAutomation: React.FC<InboxAutomationProps> = ({ pages }) => {
                       page.isConnected
                         ? "cursor-pointer hover:shadow-lg hover:border-indigo-500"
                         : "opacity-70"
-                    }`}>
+                    }`}
+                  >
                     <div>
                       <h4 className="text-lg font-bold text-gray-800 mb-2">
                         {page.name}
@@ -306,7 +308,8 @@ const InboxAutomation: React.FC<InboxAutomationProps> = ({ pages }) => {
                           page.isConnected
                             ? "bg-green-100 text-green-800"
                             : "bg-red-100 text-red-800"
-                        }`}>
+                        }`}
+                      >
                         {page.isConnected ? "Connected" : "Disconnected"}
                       </span>
                     </div>
@@ -322,25 +325,29 @@ const InboxAutomation: React.FC<InboxAutomationProps> = ({ pages }) => {
                         page.isConnected
                           ? "bg-red-100 text-red-700 hover:bg-red-200"
                           : "bg-blue-100 text-blue-700 hover:bg-blue-200"
-                      }`}>
+                      }`}
+                    >
                       {connectingPageId === page.pageId ? (
                         <>
                           <svg
                             className="animate-spin h-4 w-4"
                             xmlns="http://www.w3.org/2000/svg"
                             fill="none"
-                            viewBox="0 0 24 24">
+                            viewBox="0 0 24 24"
+                          >
                             <circle
                               className="opacity-25"
                               cx="12"
                               cy="12"
                               r="10"
                               stroke="currentColor"
-                              strokeWidth="4"></circle>
+                              strokeWidth="4"
+                            ></circle>
                             <path
                               className="opacity-75"
                               fill="currentColor"
-                              d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                              d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
+                            ></path>
                           </svg>
                           <span>Processing...</span>
                         </>
@@ -372,17 +379,20 @@ const InboxAutomation: React.FC<InboxAutomationProps> = ({ pages }) => {
                 <div className="p-2 mb-2">
                   <button
                     onClick={() => setSelectedPageId(null)}
-                    className="flex items-center text-sm text-indigo-600 hover:text-indigo-800 font-semibold mb-3">
+                    className="flex items-center text-sm text-indigo-600 hover:text-indigo-800 font-semibold mb-3"
+                  >
                     <svg
                       className="w-4 h-4 mr-1"
                       fill="none"
                       stroke="currentColor"
-                      viewBox="0 0 24 24">
+                      viewBox="0 0 24 24"
+                    >
                       <path
                         strokeLinecap="round"
                         strokeLinejoin="round"
                         strokeWidth="2"
-                        d="M15 19l-7-7 7-7"></path>
+                        d="M15 19l-7-7 7-7"
+                      ></path>
                     </svg>
                     Back to Pages
                   </button>
@@ -409,7 +419,8 @@ const InboxAutomation: React.FC<InboxAutomationProps> = ({ pages }) => {
                           selectedConversationId === convo.senderId
                             ? "bg-indigo-100"
                             : "hover:bg-gray-200"
-                        }`}>
+                        }`}
+                      >
                         <img
                           src={convo.avatar}
                           alt={convo.senderName}
@@ -483,9 +494,11 @@ const InboxAutomation: React.FC<InboxAutomationProps> = ({ pages }) => {
                           return (
                             <div
                               key={msg.id}
-                              className={`flex ${alignment} mb-4`}>
+                              className={`flex ${alignment} mb-4`}
+                            >
                               <div
-                                className={`${bgColor} p-3 ${borderRadius} max-w-xs`}>
+                                className={`${bgColor} p-3 ${borderRadius} max-w-xs`}
+                              >
                                 {msg.text ? (
                                   msg.text
                                 ) : msg.photos?.length ? (
@@ -503,8 +516,56 @@ const InboxAutomation: React.FC<InboxAutomationProps> = ({ pages }) => {
                         })}
                       </div>
 
-                      <div className="p-4 border-t text-sm text-gray-400">
-                        Message input... (Preview only)
+                      {/* Messenger-style input field */}
+                      <div className="p-4 border-t bg-white flex items-center space-x-3">
+                        {/* Emoji Icon */}
+                        {/* <button className="text-gray-500 hover:text-gray-700">
+                          <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            fill="none"
+                            viewBox="0 0 24 24"
+                            strokeWidth={1.8}
+                            stroke="currentColor"
+                            className="w-6 h-6"
+                          >
+                            <path
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              d="M15.182 11.318a4 4 0 11-6.364 0M9.75 9.75h.008v.008H9.75V9.75zm4.5 0h.008v.008h-.008V9.75zM21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+                            />
+                          </svg>
+                        </button> */}
+
+                        {/* Message Input */}
+                        <input
+                          type="text"
+                          placeholder="Aa"
+                          className="flex-grow bg-gray-100 px-4 py-2 rounded-full text-sm text-gray-700 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                        />
+
+                        {/* Like Icon */}
+                        <button className="text-blue-500 hover:text-blue-600 transition">
+                          <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            fill="currentColor"
+                            viewBox="0 0 24 24"
+                            className="w-6 h-6"
+                          >
+                            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+                          </svg>
+                        </button>
+
+                        {/* Send Icon */}
+                        <button className="text-blue-500 hover:text-blue-600 transition">
+                          <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            fill="currentColor"
+                            viewBox="0 0 24 24"
+                            className="w-6 h-6"
+                          >
+                            <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z" />
+                          </svg>
+                        </button>
                       </div>
                     </>
                   </>
@@ -527,7 +588,8 @@ const InboxAutomation: React.FC<InboxAutomationProps> = ({ pages }) => {
                   <div className="flex items-center">
                     <label
                       htmlFor="isMessangerAutoReplyEnable"
-                      className="flex-grow text-gray-700 font-medium">
+                      className="flex-grow text-gray-700 font-medium"
+                    >
                       Enable Inbox Auto-Reply:
                     </label>
                     <label className="relative inline-flex items-center cursor-pointer">
@@ -582,7 +644,8 @@ const InboxAutomation: React.FC<InboxAutomationProps> = ({ pages }) => {
                             ...aiSettings,
                             messangerAutoReplyDelayType: newType,
                           });
-                        }}>
+                        }}
+                      >
                         <option value="seconds">seconds</option>
                         <option value="minutes">minutes</option>
                         <option value="hours">hours</option>
@@ -595,7 +658,8 @@ const InboxAutomation: React.FC<InboxAutomationProps> = ({ pages }) => {
                   <div>
                     <label
                       htmlFor="messangerAutoReplyMaxLimit"
-                      className="block text-gray-700 text-sm font-bold mb-2">
+                      className="block text-gray-700 text-sm font-bold mb-2"
+                    >
                       Max AI Replies per Conversation:
                     </label>
                     <input
@@ -632,7 +696,8 @@ const InboxAutomation: React.FC<InboxAutomationProps> = ({ pages }) => {
                   <div>
                     <label
                       htmlFor="triger"
-                      className="block text-gray-700 text-sm font-bold mb-2">
+                      className="block text-gray-700 text-sm font-bold mb-2"
+                    >
                       Escalation Trigger:
                     </label>
                     <select
@@ -644,7 +709,8 @@ const InboxAutomation: React.FC<InboxAutomationProps> = ({ pages }) => {
                           ...aiSettings,
                           triger: e.target.value,
                         })
-                      }>
+                      }
+                    >
                       <option value={"KEYWORDS_DETECTED"}>
                         Keywords detected
                       </option>
@@ -665,7 +731,8 @@ const InboxAutomation: React.FC<InboxAutomationProps> = ({ pages }) => {
                     <div className="flex items-center mb-2">
                       <label
                         htmlFor="isMessangerKeywordsDetectEnable"
-                        className="flex-grow text-gray-700 font-medium">
+                        className="flex-grow text-gray-700 font-medium"
+                      >
                         Enable Keyword Detection:
                       </label>
                       <label className="relative inline-flex items-center cursor-pointer">
@@ -686,7 +753,8 @@ const InboxAutomation: React.FC<InboxAutomationProps> = ({ pages }) => {
                     </div>
                     <label
                       htmlFor="isMessangerKeywords"
-                      className="block text-gray-700 text-sm font-bold mb-2">
+                      className="block text-gray-700 text-sm font-bold mb-2"
+                    >
                       Escalation Keywords (comma-separated):
                     </label>
                     <textarea
@@ -700,7 +768,8 @@ const InboxAutomation: React.FC<InboxAutomationProps> = ({ pages }) => {
                           isMessangerKeywords: e.target.value,
                         })
                       }
-                      disabled={!aiSettings?.isMessangerKeywords}></textarea>
+                      disabled={!aiSettings?.isMessangerKeywords}
+                    ></textarea>
                     <p className="text-xs text-gray-500 mt-1">
                       Messages containing these words trigger a human handover
                       and notification.
@@ -711,7 +780,8 @@ const InboxAutomation: React.FC<InboxAutomationProps> = ({ pages }) => {
                   <div>
                     <label
                       htmlFor="aiClosingMessage"
-                      className="block text-gray-700 text-sm font-bold mb-2">
+                      className="block text-gray-700 text-sm font-bold mb-2"
+                    >
                       AI Closing Message (when escalating/failing to answer):
                     </label>
                     <textarea
@@ -724,7 +794,8 @@ const InboxAutomation: React.FC<InboxAutomationProps> = ({ pages }) => {
                           ...aiSettings,
                           aiClosingMessage: e.target.value,
                         })
-                      }></textarea>
+                      }
+                    ></textarea>
                     <p className="text-xs text-gray-500 mt-1">
                       This message is sent to the user when the conversation is
                       handed over to a human agent.
@@ -734,7 +805,8 @@ const InboxAutomation: React.FC<InboxAutomationProps> = ({ pages }) => {
                 <div className="mt-4 flex justify-end ">
                   <button
                     onClick={saveAiSettings}
-                    className="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-6 rounded-lg shadow transition duration-200">
+                    className="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-6 rounded-lg shadow transition duration-200"
+                  >
                     Save
                   </button>
                 </div>

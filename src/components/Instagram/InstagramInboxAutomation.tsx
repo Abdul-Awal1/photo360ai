@@ -273,7 +273,8 @@ const InstagramInboxAutomation: React.FC = () => {
           </p>
           <button
             onClick={handleFBLogin}
-            className="flex items-center justify-center px-6 py-3 bg-gradient-to-tr from-[#f58529] via-[#dd2a7b] to-[#8134af] hover:opacity-90 text-white text-lg font-semibold rounded-lg shadow-md transition">
+            className="flex items-center justify-center px-6 py-3 bg-gradient-to-tr from-[#f58529] via-[#dd2a7b] to-[#8134af] hover:opacity-90 text-white text-lg font-semibold rounded-lg shadow-md transition"
+          >
             <FaInstagram className="text-xl mr-2" />
             Connect with Instagram
           </button>
@@ -299,7 +300,8 @@ const InstagramInboxAutomation: React.FC = () => {
                       page.isConnected
                         ? "cursor-pointer hover:shadow-lg hover:border-indigo-500"
                         : "opacity-70"
-                    }`}>
+                    }`}
+                  >
                     <div>
                       <h4 className="text-lg font-bold text-gray-800 mb-2">
                         {page.name}
@@ -309,7 +311,8 @@ const InstagramInboxAutomation: React.FC = () => {
                           page.isConnected
                             ? "bg-green-100 text-green-800"
                             : "bg-red-100 text-red-800"
-                        }`}>
+                        }`}
+                      >
                         {page.isConnected ? "Connected" : "Disconnected"}
                       </span>
                     </div>
@@ -325,25 +328,29 @@ const InstagramInboxAutomation: React.FC = () => {
                         page.isConnected
                           ? "bg-red-100 text-red-700 hover:bg-red-200"
                           : "bg-blue-100 text-blue-700 hover:bg-blue-200"
-                      }`}>
+                      }`}
+                    >
                       {connectingPageId === page.pageId ? (
                         <>
                           <svg
                             className="animate-spin h-4 w-4"
                             xmlns="http://www.w3.org/2000/svg"
                             fill="none"
-                            viewBox="0 0 24 24">
+                            viewBox="0 0 24 24"
+                          >
                             <circle
                               className="opacity-25"
                               cx="12"
                               cy="12"
                               r="10"
                               stroke="currentColor"
-                              strokeWidth="4"></circle>
+                              strokeWidth="4"
+                            ></circle>
                             <path
                               className="opacity-75"
                               fill="currentColor"
-                              d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                              d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
+                            ></path>
                           </svg>
                           <span>Processing...</span>
                         </>
@@ -374,17 +381,20 @@ const InstagramInboxAutomation: React.FC = () => {
                 <div className="p-2 mb-2">
                   <button
                     onClick={() => setSelectedPageId(null)}
-                    className="flex items-center text-sm text-indigo-600 hover:text-indigo-800 font-semibold mb-3">
+                    className="flex items-center text-sm text-indigo-600 hover:text-indigo-800 font-semibold mb-3"
+                  >
                     <svg
                       className="w-4 h-4 mr-1"
                       fill="none"
                       stroke="currentColor"
-                      viewBox="0 0 24 24">
+                      viewBox="0 0 24 24"
+                    >
                       <path
                         strokeLinecap="round"
                         strokeLinejoin="round"
                         strokeWidth="2"
-                        d="M15 19l-7-7 7-7"></path>
+                        d="M15 19l-7-7 7-7"
+                      ></path>
                     </svg>
                     Back to Pages
                   </button>
@@ -411,7 +421,8 @@ const InstagramInboxAutomation: React.FC = () => {
                           selectedConversationId === convo.senderId
                             ? "bg-indigo-100"
                             : "hover:bg-gray-200"
-                        }`}>
+                        }`}
+                      >
                         <img
                           src={convo.avatar}
                           alt={convo.senderName}
@@ -447,68 +458,107 @@ const InstagramInboxAutomation: React.FC = () => {
               <div className="w-2/3 bg-white rounded-2xl shadow-lg flex flex-col h-[700px]">
                 {selectedConversations ? (
                   <>
-                    <>
-                      <div className="p-4 border-b flex items-center">
-                        {avatar && name ? (
-                          <>
-                            <img
-                              src={avatar}
-                              alt="User"
-                              className="w-10 h-10 rounded-full mr-3"
-                            />
-                            <div>
-                              <p className="font-semibold">{name}</p>
-                              <p className="text-xs text-gray-500">
-                                Active now
-                              </p>
-                            </div>
-                          </>
-                        ) : (
-                          <p className="text-gray-400 italic">
-                            No user selected
-                          </p>
-                        )}
-                      </div>
-                      <div className="flex-grow p-4 overflow-y-auto">
-                        {selectedConversations.map((msg) => {
-                          const isFromPage = msg.isFromPage; // true if AI/Page, false if user
-                          const alignment = isFromPage
-                            ? "justify-end"
-                            : "justify-start";
-                          const bgColor = isFromPage
-                            ? "bg-blue-500 text-white"
-                            : "bg-gray-200 text-gray-800";
-                          const borderRadius = isFromPage
-                            ? "rounded-l-lg rounded-br-lg"
-                            : "rounded-r-lg rounded-bl-lg";
+                    {/* Header */}
+                    <div className="p-4 border-b flex items-center">
+                      {avatar && name ? (
+                        <>
+                          <img
+                            src={avatar}
+                            alt="User"
+                            className="w-10 h-10 rounded-full mr-3"
+                          />
+                          <div>
+                            <p className="font-semibold text-gray-900">
+                              {name}
+                            </p>
+                            <p className="text-xs text-gray-500">Active now</p>
+                          </div>
+                        </>
+                      ) : (
+                        <p className="text-gray-400 italic">No user selected</p>
+                      )}
+                    </div>
 
-                          return (
-                            <div
-                              key={msg.id}
-                              className={`flex ${alignment} mb-4`}>
-                              <div
-                                className={`${bgColor} p-3 ${borderRadius} max-w-xs`}>
-                                {msg.text ? (
-                                  msg.text
-                                ) : msg.photos?.length ? (
-                                  <img
-                                    src={msg.photos[0]}
-                                    alt="sent media"
-                                    className="rounded-md"
-                                  />
-                                ) : (
-                                  "(No content)"
-                                )}
-                              </div>
-                            </div>
-                          );
-                        })}
-                      </div>
+                    {/* Messages */}
+                    <div className="flex-grow p-4 overflow-y-auto bg-gray-50">
+                      {selectedConversations.map((msg) => {
+                        const isFromPage = msg.isFromPage;
+                        const alignment = isFromPage
+                          ? "justify-end"
+                          : "justify-start";
+                        const bubbleStyle = isFromPage
+                          ? "bg-[#3797F0] text-white rounded-3xl rounded-br-none"
+                          : "bg-gray-200 text-gray-800 rounded-3xl rounded-bl-none";
 
-                      <div className="p-4 border-t text-sm text-gray-400">
-                        Message input... (Preview only)
-                      </div>
-                    </>
+                        return (
+                          <div
+                            key={msg.id}
+                            className={`flex ${alignment} mb-4`}
+                          >
+                            <div className={`p-3 ${bubbleStyle} max-w-xs`}>
+                              {msg.text ? (
+                                msg.text
+                              ) : msg.photos?.length ? (
+                                <img
+                                  src={msg.photos[0]}
+                                  alt="sent media"
+                                  className="rounded-lg"
+                                />
+                              ) : (
+                                "(No content)"
+                              )}
+                            </div>
+                          </div>
+                        );
+                      })}
+                    </div>
+
+                    {/* Message Input — Instagram DM Style */}
+                    <div className="p-3 border-t bg-white flex items-center space-x-3">
+                      {/* <button className="text-gray-500 hover:text-gray-700">
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          fill="none"
+                          viewBox="0 0 24 24"
+                          strokeWidth={1.8}
+                          stroke="currentColor"
+                          className="w-6 h-6"
+                        >
+                          <path
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            d="M14.828 9.172a4 4 0 10-5.656 5.656M9 10h.01M15 10h.01M12 17.25v.008h.008v-.008H12z"
+                          />
+                        </svg>
+                      </button> */}
+
+                      <input
+                        type="text"
+                        placeholder="Message..."
+                        className="flex-grow bg-gray-100 px-4 py-2 rounded-full text-sm focus:outline-none focus:ring-1 focus:ring-gray-400"
+                      />
+
+                      <button className="text-gray-500 hover:text-gray-700">
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          fill="none"
+                          viewBox="0 0 24 24"
+                          strokeWidth={1.8}
+                          stroke="currentColor"
+                          className="w-6 h-6"
+                        >
+                          <path
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            d="M12 4.5v15m7.5-7.5h-15"
+                          />
+                        </svg>
+                      </button>
+
+                      <button className="bg-[#3797F0] hover:bg-[#318ce7] text-white px-4 py-2 rounded-full font-medium transition">
+                        Send
+                      </button>
+                    </div>
                   </>
                 ) : (
                   <div className="flex items-center justify-center h-full text-gray-500">
@@ -529,7 +579,8 @@ const InstagramInboxAutomation: React.FC = () => {
                   <div className="flex items-center">
                     <label
                       htmlFor="isMessangerAutoReplyEnable"
-                      className="flex-grow text-gray-700 font-medium">
+                      className="flex-grow text-gray-700 font-medium"
+                    >
                       Enable Inbox Auto-Reply:
                     </label>
                     <label className="relative inline-flex items-center cursor-pointer">
@@ -599,7 +650,8 @@ const InstagramInboxAutomation: React.FC = () => {
                             ...aiSettings,
                             messangerAutoReplyUnit: newUnit,
                           });
-                        }}>
+                        }}
+                      >
                         <option value="seconds">seconds</option>
                         <option value="minutes">minutes</option>
                         <option value="hours">hours</option>
@@ -611,7 +663,8 @@ const InstagramInboxAutomation: React.FC = () => {
                   <div>
                     <label
                       htmlFor="messangerAutoReplyMaxLimit"
-                      className="block text-gray-700 text-sm font-bold mb-2">
+                      className="block text-gray-700 text-sm font-bold mb-2"
+                    >
                       Max AI Replies per Conversation:
                     </label>
                     <input
@@ -648,7 +701,8 @@ const InstagramInboxAutomation: React.FC = () => {
                   <div>
                     <label
                       htmlFor="triger"
-                      className="block text-gray-700 text-sm font-bold mb-2">
+                      className="block text-gray-700 text-sm font-bold mb-2"
+                    >
                       Escalation Trigger:
                     </label>
                     <select
@@ -660,7 +714,8 @@ const InstagramInboxAutomation: React.FC = () => {
                           ...aiSettings,
                           triger: e.target.value,
                         })
-                      }>
+                      }
+                    >
                       <option value={"KEYWORDS_DETECTED"}>
                         Keywords detected
                       </option>
@@ -681,7 +736,8 @@ const InstagramInboxAutomation: React.FC = () => {
                     <div className="flex items-center mb-2">
                       <label
                         htmlFor="isMessangerKeywordsDetectEnable"
-                        className="flex-grow text-gray-700 font-medium">
+                        className="flex-grow text-gray-700 font-medium"
+                      >
                         Enable Keyword Detection:
                       </label>
                       <label className="relative inline-flex items-center cursor-pointer">
@@ -702,7 +758,8 @@ const InstagramInboxAutomation: React.FC = () => {
                     </div>
                     <label
                       htmlFor="isMessangerKeywords"
-                      className="block text-gray-700 text-sm font-bold mb-2">
+                      className="block text-gray-700 text-sm font-bold mb-2"
+                    >
                       Escalation Keywords (comma-separated):
                     </label>
                     <textarea
@@ -716,7 +773,8 @@ const InstagramInboxAutomation: React.FC = () => {
                           isMessangerKeywords: e.target.value,
                         })
                       }
-                      disabled={!aiSettings?.isMessangerKeywords}></textarea>
+                      disabled={!aiSettings?.isMessangerKeywords}
+                    ></textarea>
                     <p className="text-xs text-gray-500 mt-1">
                       Messages containing these words trigger a human handover
                       and notification.
@@ -727,7 +785,8 @@ const InstagramInboxAutomation: React.FC = () => {
                   <div>
                     <label
                       htmlFor="aiClosingMessage"
-                      className="block text-gray-700 text-sm font-bold mb-2">
+                      className="block text-gray-700 text-sm font-bold mb-2"
+                    >
                       AI Closing Message (when escalating/failing to answer):
                     </label>
                     <textarea
@@ -740,7 +799,8 @@ const InstagramInboxAutomation: React.FC = () => {
                           ...aiSettings,
                           aiClosingMessage: e.target.value,
                         })
-                      }></textarea>
+                      }
+                    ></textarea>
                     <p className="text-xs text-gray-500 mt-1">
                       This message is sent to the user when the conversation is
                       handed over to a human agent.
@@ -750,7 +810,8 @@ const InstagramInboxAutomation: React.FC = () => {
                 <div className="mt-4 flex justify-end ">
                   <button
                     onClick={saveAiSettings}
-                    className="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-6 rounded-lg shadow transition duration-200">
+                    className="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-6 rounded-lg shadow transition duration-200"
+                  >
                     Save
                   </button>
                 </div>

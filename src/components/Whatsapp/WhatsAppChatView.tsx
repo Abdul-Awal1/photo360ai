@@ -551,8 +551,80 @@ const WhatsAppChatView: React.FC<WhatsAppChatViewProps> = ({
 											</div> */}
                               </div>
 
-                              <div className="p-3 bg-gray-200 text-sm text-gray-400 rounded-b-2xl">
-                                Type a message... (Preview only)
+                              {/* WhatsApp-style message input area */}
+                              <div className="p-3 bg-gray-100 border-t rounded-b-2xl flex items-center space-x-3">
+                                {/* Emoji icon */}
+                                {/* <button className="text-gray-500 hover:text-gray-700">
+                                  <svg
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    fill="none"
+                                    viewBox="0 0 24 24"
+                                    strokeWidth={1.8}
+                                    stroke="currentColor"
+                                    className="w-6 h-6"
+                                  >
+                                    <path
+                                      strokeLinecap="round"
+                                      strokeLinejoin="round"
+                                      d="M15.182 11.318a4 4 0 11-6.364 0M9.75 9.75h.008v.008H9.75V9.75zm4.5 0h.008v.008h-.008V9.75zM21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+                                    />
+                                  </svg>
+                                </button> */}
+
+                                {/* Attachment icon */}
+                                {/* <button className="text-gray-500 hover:text-gray-700">
+                                  <svg
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    fill="none"
+                                    viewBox="0 0 24 24"
+                                    strokeWidth={1.8}
+                                    stroke="currentColor"
+                                    className="w-6 h-6"
+                                  >
+                                    <path
+                                      strokeLinecap="round"
+                                      strokeLinejoin="round"
+                                      d="M21.44 11.05l-8.9 8.9a5.25 5.25 0 11-7.43-7.43l8.9-8.9a3.75 3.75 0 115.3 5.3l-8.9 8.9a2.25 2.25 0 11-3.18-3.18l7.65-7.65"
+                                    />
+                                  </svg>
+                                </button> */}
+
+                                {/* Message input box */}
+                                <input
+                                  type="text"
+                                  placeholder="Type a message"
+                                  className="flex-grow bg-white rounded-full px-4 py-2 text-sm border border-gray-300 focus:outline-none focus:ring-2 focus:ring-green-500"
+                                />
+
+                                {/* Mic icon */}
+                                {/* <button className="text-gray-500 hover:text-gray-700">
+                                  <svg
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    fill="none"
+                                    viewBox="0 0 24 24"
+                                    strokeWidth={1.8}
+                                    stroke="currentColor"
+                                    className="w-6 h-6"
+                                  >
+                                    <path
+                                      strokeLinecap="round"
+                                      strokeLinejoin="round"
+                                      d="M12 18.75v2.25m0 0a6 6 0 01-6-6H4.5a7.5 7.5 0 0015 0H18a6 6 0 01-6 6zm0-15a3 3 0 013 3v4.5a3 3 0 01-6 0V6a3 3 0 013-3z"
+                                    />
+                                  </svg>
+                                </button> */}
+
+                                {/* Send icon */}
+                                <button className="text-green-600 hover:text-green-700">
+                                  <svg
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    fill="currentColor"
+                                    viewBox="0 0 24 24"
+                                    className="w-6 h-6"
+                                  >
+                                    <path d="M2.01 21l20.99-9L2.01 3 2 10l15 2-15 2z" />
+                                  </svg>
+                                </button>
                               </div>
                             </>
                           ) : (
