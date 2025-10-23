@@ -1,4 +1,3 @@
-// pages/terms-and-conditions.js
 "use client";
 import React from "react";
 import {
@@ -10,7 +9,7 @@ import {
   XIcon, // Added for closing mobile menu
 } from "lucide-react"; // Using lucide-react for icons
 import { useEffect, useState } from "react"; // For handling scroll and active nav item
-import Link from "next/link";
+// import Link from "next/link"; // Removed: Caused "Could not resolve next/link" error
 
 // Helper component for each section to maintain consistent styling
 const Section = ({ title, children, id }) => (
@@ -38,7 +37,7 @@ const ListItem = ({ children }) => (
 
 export default function TermsAndConditionsPage() {
   const companyName = "Reply Master AI";
-  const effectiveDate = "July 8, 2025";
+  const effectiveDate = "October 22, 2025";
 
   const navItems = [
     // { id: "introduction", title: "1. Introduction" },
@@ -99,8 +98,8 @@ export default function TermsAndConditionsPage() {
     <>
       <nav className="gradient-bg-hero shadow-md py-4 z-50 sticky top-0 ">
         <div className="container mx-auto flex justify-between items-center px-4">
-          <Link
-            href="/"
+          <a
+            href="/" // Changed Link to a
             className="flex items-center gap-2 text-lg lg:text-xl xl:text-2xl font-bold text-white transform hover:scale-105 transition duration-300"
           >
             <img
@@ -109,11 +108,13 @@ export default function TermsAndConditionsPage() {
               className="w-[150px] sm:w-[232px] h-8"
             />
             {/* Reply Master AI */}
-          </Link>
+          </a>
           <div className="flex items-center gap-4">
-            <Link href="/" className="text-sm  text-white hover:underline">
+            <a href="/" className="text-sm  text-white hover:underline">
+              {" "}
+              {/* Changed Link to a */}
               Back to Home
-            </Link>
+            </a>
             {/* Hamburger Menu Button - Visible on mobile screens */}
             <button
               onClick={() => setIsMobileNavOpen(true)}
@@ -230,9 +231,10 @@ export default function TermsAndConditionsPage() {
               <p>
                 Welcome to {companyName}! These Terms and Conditions ("Terms")
                 govern your access to and use of the {companyName} SaaS platform
-                ("Service"), an AI-powered Facebook Page Manager that automates
-                replies to comments, detects negative feedback, and notifies
-                administrators in real-time.
+                ("Service"), an AI-powered platform for managing Facebook Pages,
+                Instagram accounts, and WhatsApp Business communications, which
+                automates replies to comments, DMs, and messages, detects
+                negative feedback, and notifies administrators in real-time.
               </p>
               <p>
                 By accessing or using our Service, you agree to be bound by
@@ -247,7 +249,7 @@ export default function TermsAndConditionsPage() {
             <Section title="1. Acceptance of Terms" id="acceptance">
               <p>
                 <strong>1.1. Agreement:</strong> By creating an account,
-                accessing, Browse, or otherwise using any part of the{" "}
+                accessing, browsing, or otherwise using any part of the{" "}
                 {companyName} Service, you explicitly confirm that you have
                 thoroughly read, fully understood, and unequivocally agree to be
                 bound by these Terms, including any and all future
@@ -281,7 +283,8 @@ export default function TermsAndConditionsPage() {
                 {companyName} is a sophisticated and innovative
                 Software-as-a-Service (SaaS) platform meticulously engineered to
                 streamline, automate, and significantly enhance the management
-                of Facebook Pages for businesses, brands, public figures, and
+                of Facebook Pages, Instagram accounts, and WhatsApp Business
+                communications for businesses, brands, public figures, and
                 individuals. Our Service strategically leverages cutting-edge
                 artificial intelligence technologies to automate key aspects of
                 social media interaction, thereby optimizing engagement and
@@ -290,145 +293,109 @@ export default function TermsAndConditionsPage() {
               </p>
               <ul className="list-none space-y-3.5 mt-5 group">
                 <ListItem>
-                  <strong>2.1 Automated Replies:</strong> Our proprietary
+                  <strong>2.1. Automated Replies:</strong> Our proprietary
                   AI-powered engine is designed to intelligently generate and
-                  post relevant, context-aware, and human-like responses
-                  directly to comments on your designated Facebook Page posts.
-                  Providing instant, accurate, and appropriate replies to a wide
-                  range of user inquiries. This comprehensive automation aims to
-                  maintain consistently high engagement levels, foster positive
-                  customer relations, and significantly reduce the manual
-                  workload typically associated with active social media
-                  management.
+                  post relevant, context-aware, and human-like responses. This
+                  includes replies directly to comments on your designated
+                  Facebook Page posts and Instagram posts/Reels, responses to
+                  Instagram Direct Messages (DMs), and automated replies to
+                  incoming messages on your connected WhatsApp Business account.
+                  This automation aims to maintain high engagement levels and
+                  reduce manual workload.
                 </ListItem>
                 <ListItem>
-                  <strong>2.2 Negative Feedback Detection:</strong> The Service
+                  <strong>2.2. Negative Feedback Detection:</strong> The Service
                   incorporates advanced real-time sentiment analysis technology.
-                  This system continuously monitors all incoming comments on
-                  your connected Facebook Pages for negative tones, critical
-                  language, expressions of dissatisfaction, or potentially
-                  damaging content. This proactive detection mechanism is
-                  meticulously designed to swiftly identify and flag feedback
-                  that may pose a risk to your brand's reputation, allowing for
-                  timely intervention.
+                  This system continuously monitors incoming public comments on
+                  your connected Facebook Pages and Instagram accounts for
+                  negative tones, critical language, or potentially damaging
+                  content. This proactive detection mechanism is designed to
+                  swiftly identify and flag feedback that may pose a risk to
+                  your brand's reputation.
                 </ListItem>
                 <ListItem>
-                  <strong>2.3 Real-time Notifications:</strong> Upon the
+                  <strong>2.3. Real-time Notifications:</strong> Upon the
                   immediate detection of negative feedback (as identified by our
-                  sentiment analysis system) or other critical events that you
-                  have configured within your AI settings, the Service sends
-                  instant, real-time alerts. These notifications are dispatched
-                  to designated page administrators via preferred channels
-                  (e.g., in-dashboard alerts), ensuring that human oversight can
-                  be exercised swiftly to address sensitive situations, mitigate
-                  potential crises, and protect your brand's public image.
+                  sentiment analysis system) or other critical events configured
+                  in your settings, the Service sends instant, real-time alerts.
+                  These notifications are dispatched to designated
+                  administrators, ensuring that human oversight can be exercised
+                  swiftly to address sensitive situations.
                 </ListItem>
                 <ListItem>
-                  <strong>2.4 Knowledge Base Integration:</strong> Users are
-                  empowered with the ability to upload, input, and "train" the
-                  AI with a custom, proprietary knowledge base. This knowledge
-                  base can contain a wealth of business-specific information,
-                  including frequently asked questions (FAQs), detailed product
-                  descriptions, comprehensive service outlines, company
-                  policies, and other relevant data. This deep integration
-                  enables the AI to provide highly accurate, consistent, and
-                  on-brand answers to a broad spectrum of user queries, acting
-                  as a virtual expert for your business.
+                  <strong>2.4. Knowledge Base Integration:</strong> Users are
+                  empowered to upload, input, and "train" the AI with a custom,
+                  proprietary knowledge base. This knowledge base can contain
+                  business-specific information, including FAQs, product
+                  descriptions, service outlines, and company policies, enabling
+                  the AI to provide highly accurate and on-brand answers across
+                  all connected platforms (Facebook, Instagram, and WhatsApp).
                 </ListItem>
                 <ListItem>
-                  <strong>2.5 Analytics Dashboard:</strong> The Service provides
-                  a comprehensive and intuitive analytics dashboard. This
-                  centralized interface offers an insightful overview of your
-                  AI's performance, key engagement metrics, detailed comment
-                  volume trends, sentiment distribution (positive, neutral,
-                  negative), and other relevant operational data. This dashboard
-                  serves as a vital tool for monitoring the effectiveness of the
-                  AI, identifying areas for strategic improvement, and gaining
-                  actionable insights into your Facebook Page's interactions.
+                  <strong>2.5. Analytics Dashboard:</strong> The Service
+                  provides a comprehensive analytics dashboard, offering an
+                  insightful overview of your AI's performance, key engagement
+                  metrics, interaction volume trends, and sentiment distribution
+                  from your Facebook Page, Instagram account, and WhatsApp
+                  Business interactions.
                 </ListItem>
                 <ListItem>
-                  <strong>2.6 Page Management Interface:</strong> {companyName}{" "}
-                  includes a user-friendly and intuitive interface that
-                  facilitates the secure connection, efficient management, and
-                  straightforward disconnection of multiple Facebook Pages. This
-                  centralized control panel simplifies the administration of
-                  your various social media presences, allowing for streamlined
-                  operations across all your connected assets.
+                  <strong>2.6. Page Management Interface:</strong> {companyName}{" "}
+                  includes a user-friendly interface that facilitates the secure
+                  connection, efficient management, and straightforward
+                  disconnection of multiple Facebook Pages, Instagram accounts,
+                  and WhatsApp Business accounts.
                 </ListItem>
                 <ListItem>
-                  <strong>2.7 AI Configuration:</strong> The platform offers
-                  robust and granular customization options for tailoring the
-                  AI's behavior to precisely match your brand's unique voice and
-                  operational needs. You can fine-tune the AI's response tone
-                  (e.g., helpful, formal, friendly, concise), define specific
-                  keywords or phrases to monitor for heightened sensitivity or
-                  specific actions, and enable or disable various auto-reply
-                  functionalities as needed to align perfectly with your overall
-                  communication strategy.
+                  <strong>2.7. AI Configuration:</strong> The platform offers
+                  robust customization options for tailoring the AI's behavior,
+                  including response tone (e.g., helpful, formal, friendly),
+                  defining keywords, and enabling or disabling auto-reply
+                  functionalities to align with your communication strategy.
                 </ListItem>
                 <ListItem>
                   <strong>
-                    2.8 AI Response Handling for Diverse Content Types:
+                    2.8. AI Response Handling for Diverse Content Types:
                   </strong>{" "}
-                  {companyName} is designed to adapt to a wide array of content
-                  and page types. While our AI is highly configurable, your
-                  responsibility for content generated on your behalf and
-                  compliance with platform policies remains paramount.
+                  Your responsibility for all content generated on your behalf
+                  and compliance with all platform policies remains paramount.
                 </ListItem>
                 <ListItem>
                   <strong>
-                    2.8.1 Handling Political Comments (on Political Pages):
+                    2.8.1. Handling Political Comments (on Political Pages):
                   </strong>{" "}
-                  For Facebook Pages primarily focused on political discourse,
-                  our AI can be configured to respond based on the specific
-                  knowledge base and tone guidelines you provide. It is crucial
-                  for users to understand that while the AI can process and
-                  respond to political comments, it operates based on the data
-                  it is trained on and your defined configurations.{" "}
-                  {companyName} does not endorse any political stance and relies
-                  solely on user-provided context. Users are solely responsible
-                  for ensuring that AI-generated responses to political comments
-                  comply with all applicable laws, ethical guidelines, and
-                  Facebook's Community Standards regarding political content,
-                  misinformation, and hate speech. We strongly recommend careful
-                  review and configuration for such pages.
+                  For Facebook Pages or Instagram accounts focused on political
+                  discourse, our AI can be configured based on the knowledge
+                  base and tone you provide. {companyName} does not endorse any
+                  political stance. Users are solely responsible for ensuring
+                  AI-generated responses comply with all applicable laws and
+                  Meta's (Facebook and Instagram's) Community Standards
+                  regarding political content, misinformation, and hate speech.
                 </ListItem>
                 <ListItem>
-                  <strong>2.8.2 Handling Critical Page Comments:</strong> Our
-                  Service is equipped with "Negative Feedback Detection"
-                  capabilities to identify critical or negative comments. The AI
-                  can be configured to respond to such comments in a pre-defined
-                  manner (e.g., politely acknowledging the feedback, offering to
-                  resolve the issue privately, or escalating the comment for
-                  immediate human review via real-time notifications). This
-                  functionality is designed to help mitigate potential
-                  reputational damage and ensure timely customer service.
+                  <strong>2.8.2. Handling Critical Page Comments:</strong> Our
+                  "Negative Feedback Detection" identifies critical or negative
+                  public comments. The AI can be configured to respond in a
+                  pre-defined manner (e.g., acknowledging feedback, escalating
+                  for human review).
                 </ListItem>
                 <ListItem>
                   <strong>
-                    2.8.3 Handling Adult Page or Content Comments:
+                    2.8.3. Handling Adult Page or Content Comments:
                   </strong>{" "}
-                  {companyName} strictly adheres to Facebook's Platform Policies
-                  and Community Standards, which prohibit certain types of adult
-                  content. Our AI is{" "}
-                  <strong>
-                    not designed or intended to generate, promote, or facilitate
-                    the dissemination of explicit, illegal, or inappropriate
-                    adult content.{" "}
-                  </strong>
-                  If your Facebook Page deals with adult content, you are solely
-                  responsible for ensuring that all content on your page, and
-                  any AI-generated responses, fully comply with Facebook's
-                  policies and all applicable laws and regulations. Our AI
-                  models are generally configured to avoid generating sexually
-                  explicit or highly inappropriate content. Any attempts to use
-                  the Service to generate or disseminate content that violates
-                  these policies or laws may lead to immediate account
-                  suspension or termination, as outlined in our Acceptable Use
-                  Policy (Section 6). We strongly advise against using the AI to
-                  interact with or generate responses for content that is on the
-                  borderline of or violates Facebook's adult content policies,
-                  and human oversight is absolutely essential for such pages.
+                  {companyName} strictly adheres to Meta's Platform Policies and
+                  Community Standards (governing Facebook and Instagram) and the
+                  WhatsApp Business and Commerce Policies, which prohibit
+                  certain types of content. Our AI is not designed or intended
+                  to generate, promote, or facilitate explicit, illegal, or
+                  inappropriate adult content. If your Facebook Page or
+                  Instagram account deals with adult content, or your WhatsApp
+                  Business usage involves regulated goods, you are solely
+                  responsible for ensuring that all content and any AI-generated
+                  responses fully comply with all of Meta's applicable policies
+                  (including WhatsApp's) and all applicable laws. Any attempts
+                  to use the Service to violate these policies may lead to
+                  immediate account suspension or termination.
                 </ListItem>
               </ul>
             </Section>
@@ -437,48 +404,39 @@ export default function TermsAndConditionsPage() {
             <Section title="3. User Accounts and Access" id="user-accounts">
               <p>
                 <strong>3.1. Account Creation:</strong> To fully access and
-                utilize the extensive features and functionalities offered by
-                the Service, you are required to complete a Sign in process and
-                login to an account via Facebook. You explicitly agree to
-                provide information that is accurate, truthful, current, and
-                complete throughout the entire Sign in process and during your
-                ongoing use of the Service. Furthermore, you commit to promptly
-                updating your account information to ensure it remains accurate,
-                current, and complete at all times. Failure to provide or
-                maintain accurate, current, and complete information, or
-                providing false or misleading information, may result in the
-                immediate suspension or termination of your account and access
-                to the Service.
+                utilize the Service, you are required to complete a sign-in
+                process and log in to an account (e.g., via Facebook, Google, or
+                direct sign-up). You explicitly agree to provide information
+                that is accurate, truthful, current, and complete and to update
+                your information as needed. Failure to maintain accurate
+                information may result in the suspension or termination of your
+                account.
               </p>
               <p>
                 <strong>3.2. Account Security:</strong> You are solely and
-                exclusively responsible for maintaining the strict
-                confidentiality and security of your account login credentials,
-                including your username, password, and any other authentication
-                details. You bear full and complete responsibility for all
-                activities that occur under your account, regardless of whether
-                such activities were authorized by you. You agree to notify{" "}
-                {companyName} immediately, and in no event later than 24 hours,
-                of any unauthorized use of your account, any suspected or actual
-                breach of your account security, or any other security concern
-                that may arise. {companyName} cannot and will not be held liable
-                for any loss or damage arising from your failure to comply with
-                this critical security obligation.
+                exclusively responsible for maintaining the confidentiality and
+                security of your account login credentials. You bear full
+                responsibility for all activities that occur under your account.
+                You agree to notify {companyName} immediately of any
+                unauthorized use or breach of security. {companyName} will not
+                be liable for any loss or damage arising from your failure to
+                comply with this security obligation.
               </p>
               <p>
-                <strong>3.3. Access Tokens:</strong> You acknowledge and fully
-                understand that connecting your Facebook Page(s) to{" "}
-                {companyName} necessitates granting specific permissions and
-                providing Facebook Page Access Tokens to the Service. These
-                tokens are crucial as they enable {companyName} to access,
-                monitor, and interact with your Facebook Page(s) on your behalf,
-                strictly as authorized by Facebook's Graph API. You are solely
-                responsible for ensuring the ongoing security and integrity of
-                these tokens. You agree to promptly revoke any compromised
-                tokens directly through your Facebook account settings and to
-                immediately update or re-authenticate your connection within{" "}
-                {companyName} if your Facebook account, page, or any associated
-                security measures are compromised.
+                <strong>3.3. Access Tokens:</strong> You acknowledge that
+                connecting your Facebook Page(s), Instagram account(s), and/or
+                WhatsApp Business Account(s) to {companyName} necessitates
+                granting specific permissions and providing access credentials
+                (such as Meta Access Tokens for Facebook and Instagram, and/or
+                WhatsApp Business API credentials) to the Service. These
+                credentials are crucial for enabling {companyName} to access,
+                monitor, and interact with your accounts on your behalf, as
+                authorized by Meta's Graph API (for Facebook and Instagram) and
+                the WhatsApp Business API. You are solely responsible for
+                ensuring the ongoing security of these credentials and must
+                immediately revoke any compromised tokens or API keys through
+                your Meta (Facebook/Instagram) account settings or WhatsApp
+                Business Manager.
               </p>
             </Section>
 
@@ -490,13 +448,9 @@ export default function TermsAndConditionsPage() {
               <p>
                 <strong>Free Trial:</strong> Should you choose to opt for a free
                 trial, you will be granted temporary, limited access to a subset
-                of the Service's features for a specified duration, as
-                explicitly outlined during the trial sign-up process. This trial
-                is intended to allow you to evaluate the Service's capabilities.
-                At the conclusion of the trial period, your access to the trial
-                features may be automatically terminated, or your account may be
-                seamlessly converted to a paid subscription if you have
-                explicitly chosen to subscribe to a paid plan and provided valid
+                of the Service's features for a specified duration. At the
+                conclusion of the trial period, your access may be terminated or
+                converted to a paid subscription if you have provided valid
                 payment information.
               </p>
               <p>
@@ -514,56 +468,42 @@ export default function TermsAndConditionsPage() {
                 <strong>5.1. Your Content:</strong> You retain all ownership
                 rights, title, and interest in and to all content, data,
                 information, and materials that you provide, upload, transmit,
-                store, or otherwise make available through the Service. This
-                includes, but is not limited to, Facebook comments and any
-                information or data you input into the knowledge base for AI
-                training ("Your Content"). We do not claim any ownership rights
-                over Your Content.
+                or otherwise make available through the Service. This includes,
+                but is not limited to, Facebook comments, Instagram comments and
+                DMs, WhatsApp messages, and any information you input into the
+                knowledge base ("Your Content"). We do not claim any ownership
+                rights over Your Content.
               </p>
               <p>
                 <strong>5.2. License to {companyName}:</strong> To enable us to
-                fully operate, provide, maintain, improve, and develop the
-                Service, you hereby grant {companyName} a worldwide,
-                non-exclusive, royalty-free, fully paid, transferable, and
-                sublicensable license to use, reproduce, distribute, modify,
-                adapt, publish, and display Your Content. This license is
+                operate, provide, and improve the Service, you hereby grant{" "}
+                {companyName} a worldwide, non-exclusive, royalty-free,
+                transferable, and sublicensable license to use, reproduce,
+                distribute, modify, and display Your Content. This license is
                 granted solely for the specific purpose of performing the
-                Service's functionalities, which includes, but is not limited
-                to, AI processing of interactions, generating appropriate
-                replies, conducting analytics, and displaying reports within
-                your dashboard. This license will automatically terminate upon
-                the termination of your account, except for data that has been
-                anonymized or aggregated, which may be retained for analytical
-                purposes in accordance with our Privacy Policy.
+                Service's functionalities (e.g., AI processing, generating
+                replies, analytics). This license terminates upon the
+                termination of your account, except for anonymized or aggregated
+                data retained for analytical purposes.
               </p>
               <p>
-                <strong>5.3. AI Training:</strong> We understand and respect the
-                sensitivity surrounding data usage for AI model training.{" "}
-                {companyName} explicitly states that we do not use Your Content
-                to train our underlying AI models (e.g., GPT-4) or any other
-                proprietary AI models that we develop, unless explicitly stated
-                and agreed upon in a separate, specific agreement with you or
-                through a clearly defined opt-in feature within the Service.
-                Data that is sent to third-party AI API providers, such as
-                OpenAI, for the sole purpose of processing your specific
-                requests (e.g., generating a reply to a particular comment), is
-                subject to the respective third-party provider's data usage
-                policies. We configure our API calls to adhere to the default
-                privacy settings of these providers, which are generally
-                designed to prevent your data from being used for their general
-                model training.
+                <strong>5.3. AI Training:</strong> {companyName} explicitly
+                states that we do not use Your Content to train our underlying
+                AI models (e.g., GPT-4) or other proprietary models, unless
+                explicitly agreed upon in a separate agreement or opt-in
+                feature. Data sent to third-party AI API providers (e.g.,
+                OpenAI) for processing your specific requests is subject to
+                their policies. We configure our API calls to adhere to their
+                default privacy settings, which are generally designed to
+                prevent your data from being used for their general model
+                training.
               </p>
               <p>
-                <strong>5.4. Data Accuracy:</strong> You are solely and
-                exclusively responsible for the accuracy, quality, integrity,
-                legality, reliability, and appropriateness of all Your Content.
-                This includes ensuring that Your Content does not violate any
-                third-party rights, including intellectual property or privacy
-                rights. {companyName} is not responsible for any errors,
-                omissions, or inaccuracies in Your Content, nor for any
-                consequences, liabilities, or damages arising directly or
-                indirectly from inaccurate, incomplete, or inappropriate data
-                provided by you.
+                <strong>5.4. Data Accuracy:</strong> You are solely responsible
+                for the accuracy, quality, integrity, legality, and
+                appropriateness of all Your Content. {companyName} is not
+                responsible for any errors, omissions, or inaccuracies in Your
+                Content or any consequences arising from it.
               </p>
             </Section>
 
@@ -571,65 +511,53 @@ export default function TermsAndConditionsPage() {
             <Section title="6. Acceptable Use Policy" id="acceptable-use">
               <p>
                 You agree that your use of the Service will strictly adhere to
-                this Acceptable Use Policy. Any violation of this policy may
-                result in immediate suspension or termination of your account
-                and access to the Service, without refund. You agree not to use
-                the Service to:
+                this Acceptable Use Policy. Any violation may result in
+                immediate suspension or termination of your account. You agree
+                not to use the Service to:
               </p>
               <ul className="list-none space-y-3.5 mt-5 group">
                 <ListItem>
                   <strong>Violate Laws:</strong> Engage in any activity that
                   violates any applicable local, state, national, or
-                  international law or regulation, or any order of a court or
-                  governmental authority. This includes, but is not limited to,
-                  laws related to privacy, data protection, intellectual
-                  property, and consumer protection.
+                  international law or regulation.
                 </ListItem>
                 <ListItem>
                   <strong>Harmful Conduct:</strong> Engage in any activity that
                   is harmful, fraudulent, deceptive, threatening, abusive,
-                  harassing, defamatory, libelous, vulgar, obscene, invasive of
-                  another's privacy, hateful, racially or ethnically
-                  objectionable, or otherwise objectionable, as determined by{" "}
-                  {companyName}'s sole discretion.
+                  harassing, defamatory, obscene, or otherwise objectionable.
                 </ListItem>
                 <ListItem>
                   <strong>Spamming/Unauthorized Solicitation:</strong> Transmit
                   any unsolicited or unauthorized advertising, promotional
-                  materials, junk mail, spam, chain letters, pyramid schemes, or
-                  any other form of unauthorized solicitation.
+                  materials, junk mail, or spam.
                 </ListItem>
                 <ListItem>
                   <strong>Impersonation:</strong> Impersonate any person or
-                  entity, or falsely state or otherwise misrepresent your
-                  affiliation with a person or entity. This includes creating
-                  fake accounts or using the AI to mimic individuals without
-                  their consent.
+                  entity, or falsely state or misrepresent your affiliation with
+                  a person or entity.
                 </ListItem>
                 <ListItem>
                   <strong>Service Interference:</strong> Interfere with or
-                  disrupt the integrity or performance of the Service or data
-                  contained therein, or attempt to decipher, decompile, reverse
-                  engineer, or otherwise discover the source code of any
-                  transmissions to or from the servers running the Service.
+                  disrupt the integrity or performance of the Service, or
+                  attempt to reverse engineer or discover the source code.
                 </ListItem>
                 <ListItem>
                   <strong>Unauthorized Access:</strong> Attempt to gain
                   unauthorized access to the Service or its related systems or
-                  networks, or any other accounts, computer systems, or networks
-                  connected to the Service, through hacking, password mining, or
-                  any other illicit means.
+                  networks.
                 </ListItem>
                 <ListItem>
-                  <strong>Facebook Policy Violations:</strong> Use the Service
-                  for any purpose that violates Facebook's Platform Policies,
-                  Facebook's Terms of Service, or Facebook's Community
-                  Standards. You are solely and exclusively responsible for
-                  ensuring that your use of {companyName}, and all content
+                  <strong>
+                    Meta (Facebook, Instagram, WhatsApp) Policy Violations:
+                  </strong>{" "}
+                  Use the Service for any purpose that violates Meta's Platform
+                  Policies, Facebook's Terms of Service, Instagram's Terms of
+                  Use, Meta's Community Standards, or the WhatsApp Business and
+                  Commerce Policies. You are solely and exclusively responsible
+                  for ensuring that your use of {companyName}, and all content
                   generated or managed through it on your behalf, fully complies
-                  with all applicable Facebook policies and guidelines. Any
-                  violation of Facebook's policies by your use of the Service is
-                  your sole responsibility.
+                  with all applicable policies and guidelines from Meta and its
+                  platforms.
                 </ListItem>
                 <ListItem>
                   <strong>Prohibited Content Generation:</strong> Generate,
@@ -640,10 +568,8 @@ export default function TermsAndConditionsPage() {
                 <ListItem>
                   <strong>Promotional Communications:</strong> By using our
                   Service, you consent to receive promotional emails and updates
-                  from us, including information about new features, offers, and
-                  services. You may option out of these communications at any
-                  time by following the unsubscribe instructions included in the
-                  emails.
+                  from us. You may opt-out at any time by following the
+                  unsubscribe instructions.
                 </ListItem>
               </ul>
             </Section>
@@ -655,88 +581,64 @@ export default function TermsAndConditionsPage() {
             >
               <p>
                 <strong>7.1. {companyName} IP:</strong> All intellectual
-                property rights, including but not limited to copyrights,
-                patents, trademarks, trade secrets, software, design, text,
-                graphics, logos, and any other proprietary rights related to the
-                Service, are exclusively owned by {companyName} or its
-                licensors. This includes all underlying code, algorithms, and
-                models. You are granted a limited, non-exclusive,
-                non-transferable, revocable license to access and use the
-                Service solely for your internal business purposes as explicitly
-                permitted by these Terms. This license does not grant you any
-                rights to modify, adapt, sublicense, sell, reverse engineer,
-                decompile, disassemble, or otherwise exploit the Service or its
-                underlying intellectual property, nor to create derivative works
-                from it.
+                property rights, including copyrights, patents, trademarks,
+                trade secrets, software, and design related to the Service, are
+                exclusively owned by {companyName} or its licensors. You are
+                granted a limited, non-exclusive, non-transferable, revocable
+                license to access and use the Service solely for your internal
+                business purposes as permitted by these Terms.
               </p>
               <p>
-                <strong>7.2. Feedback:</strong> We highly value your feedback,
-                suggestions, comments, and ideas regarding the Service,
-                including potential improvements or new features ("Feedback").
-                If you choose to provide any such Feedback, you hereby grant{" "}
-                {companyName} a perpetual, irrevocable, worldwide, royalty-free,
-                fully paid, and sublicensable license to use, reproduce, modify,
-                adapt, publish, translate, create derivative works from,
-                distribute, publicly perform and display, and otherwise exploit
-                such Feedback in any form, media, or technology, whether now
-                known or hereafter developed, for any purpose, without any
-                obligation or compensation to you.
+                <strong>7.2. Feedback:</strong> If you provide any Feedback
+                (suggestions, comments, ideas) regarding the Service, you hereby
+                grant {companyName} a perpetual, irrevocable, worldwide,
+                royalty-free license to use, reproduce, modify, and otherwise
+                exploit such Feedback for any purpose, without any obligation or
+                compensation to you.
               </p>
             </Section>
 
             {/* Third-Party Services Section */}
             <Section title="8. Third-Party Services" id="third-party">
               <p>
-                <strong>8.1. Facebook:</strong> {companyName} is specifically
-                designed to integrate seamlessly with Facebook's Graph API and
-                Messenger Platform to provide its core functionalities. Your use
-                of Facebook's services, including your Facebook account and
-                pages, is entirely governed by Facebook's own Terms of Service
-                and Privacy Policy. You are solely responsible for maintaining
-                your Facebook account(s) in good standing and for ensuring your
-                continuous compliance with all Facebook policies, guidelines,
-                and community standards. {companyName} explicitly disclaims any
-                responsibility for any actions taken by Facebook regarding your
-                account or page, including but not limited to, account
-                suspension, page restrictions, or content removal, due to your
-                use of the Service or any other reason.
+                <strong>8.1. Meta (Facebook, Instagram, and WhatsApp):</strong>{" "}
+                {companyName} is designed to integrate with Meta's Graph API
+                (for Facebook and Instagram) and the WhatsApp Business API. Your
+                use of Meta's services (including Facebook, Instagram, and
+                WhatsApp) is entirely governed by their respective Terms of
+                Service, Platform Policies, Community Standards (for
+                Facebook/Instagram), and the WhatsApp Business Terms and
+                Policies. You are solely responsible for maintaining your
+                accounts in good standing and for ensuring compliance with all
+                applicable Meta policies. {companyName} explicitly disclaims any
+                responsibility for any actions taken by Meta (Facebook,
+                Instagram, or WhatsApp) regarding your account or page (e.g.,
+                suspension, restrictions, content removal).
               </p>
               <p>
                 <strong>8.2. OpenAI:</strong> {companyName} utilizes OpenAI's
-                GPT-4 API (or other specified OpenAI models) as its primary
-                artificial intelligence engine for functionalities such as
-                natural language understanding, natural language generation, and
-                sentiment analysis. Your use of these AI features within{" "}
-                {companyName} is subject to OpenAI's API Usage Policies and
-                other relevant terms and conditions. {companyName} is not
-                responsible for the accuracy, completeness, appropriateness, or
-                any potential biases of AI-generated content. You acknowledge
-                that AI technologies are probabilistic and may occasionally
-                produce unexpected or undesirable outputs. While we strive to
-                configure our interactions with OpenAI's API to respect your
-                data privacy, you understand that data sent to OpenAI for
-                processing is ultimately governed by their policies.
+                GPT-4 API (or other specified models) as its primary AI engine.
+                Your use of these AI features is subject to OpenAI's API Usage
+                Policies. {companyName} is not responsible for the accuracy,
+                completeness, or potential biases of AI-generated content. You
+                acknowledge that AI technologies are probabilistic and may
+                occasionally produce unexpected outputs.
               </p>
               <p>
                 <strong>8.3. Firebase:</strong> {companyName} leverages Google
-                Firebase for various essential backend services, including
-                robust user authentication, real-time database storage
-                (Firestore), and other critical cloud infrastructure components.
-                Your data stored within Firebase is subject to Google Cloud's
-                comprehensive terms of service, privacy policies, and their
-                extensive security measures.
+                Firebase for essential backend services, including user
+                authentication and database storage (Firestore). Your data
+                stored within Firebase is subject to Google Cloud's terms of
+                service and privacy policies.
               </p>
               <p>
                 <strong>8.4. Disclaimer:</strong> {companyName} is an
                 independent SaaS product and is not affiliated with, endorsed
-                by, sponsored by, or otherwise officially associated with
-                Facebook, OpenAI, or Google Firebase. We explicitly disclaim any
-                responsibility for any changes, outages, downtime, service
-                interruptions, or policy modifications made by these third-party
-                services that may impact the functionality, availability, or
-                overall performance of {companyName}. Your ability to use our
-                Service is contingent upon the continued availability and
-                policies of these third-party platforms.
+                by, or sponsored by Meta (Facebook, Instagram, WhatsApp),
+                OpenAI, or Google Firebase. We explicitly disclaim any
+                responsibility for any changes, outages, or policy modifications
+                made by these third-party services that may impact the
+                functionality or availability of {companyName}.
               </p>
             </Section>
 
@@ -747,34 +649,26 @@ export default function TermsAndConditionsPage() {
             >
               <p className="font-semibold text-red-600 dark:text-red-400 text-lg">
                 9.1. "AS IS" BASIS: THE SERVICE IS PROVIDED ON AN "AS IS" AND
-                "AS AVAILABLE" BASIS, WITHOUT ANY WARRANTIES OR CONDITIONS OF
-                ANY KIND, WHETHER EXPRESS, IMPLIED, OR STATUTORY. TO THE FULLEST
-                EXTENT PERMISSIBLE PURSUANT TO APPLICABLE LAW, {companyName},
-                ITS AFFILIATES, LICENSORS, AND SERVICE PROVIDERS EXPLICITLY
-                DISCLAIM ALL WARRANTIES, EXPRESS OR IMPLIED, INCLUDING, BUT NOT
-                LIMITED TO, IMPLIED WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
-                PARTICULAR PURPOSE, NON-INFRINGEMENT, AND ANY WARRANTIES ARISING
-                OUT OF COURSE OF DEALING OR USAGE OF TRADE.
+                "AS AVAILABLE" BASIS, WITHOUT ANY WARRANTIES OF ANY KIND,
+                WHETHER EXPRESS, IMPLIED, OR STATUTORY. TO THE FULLEST EXTENT
+                PERMISSIBLE BY LAW, {companyName} DISCLAIMS ALL WARRANTIES,
+                INCLUDING, BUT NOT LIMITED TO, IMPLIED WARRANTIES OF
+                MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, AND
+                NON-INFRINGEMENT.
               </p>
               <p className="mt-4">
                 9.2. LIMITATION OF LIABILITY: TO THE MAXIMUM EXTENT PERMITTED BY
                 APPLICABLE LAW, IN NO EVENT SHALL {companyName}, ITS AFFILIATES,
-                DIRECTORS, EMPLOYEES, AGENTS, PARTNERS, OR LICENSORS BE LIABLE
-                FOR ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, PUNITIVE,
-                OR EXEMPLARY DAMAGES, INCLUDING BUT NOT LIMITED TO, DAMAGES FOR
+                DIRECTORS, EMPLOYEES, AGENTS, OR LICENSORS BE LIABLE FOR ANY
+                INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, PUNITIVE, OR
+                EXEMPLARY DAMAGES, INCLUDING BUT NOT LIMITED TO, DAMAGES FOR
                 LOSS OF PROFITS, GOODWILL, USE, DATA, OR OTHER INTANGIBLE LOSSES
                 (EVEN IF {companyName} HAS BEEN ADVISED OF THE POSSIBILITY OF
                 SUCH DAMAGES), RESULTING FROM: (A) YOUR ACCESS TO OR USE OF OR
                 INABILITY TO ACCESS OR USE THE SERVICE; (B) ANY CONDUCT OR
-                CONTENT OF ANY THIRD PARTY ON THE SERVICE; (C) ANY CONTENT
-                OBTAINED FROM THE SERVICE; (D) UNAUTHORIZED ACCESS, USE, OR
-                ALTERATION OF YOUR TRANSMISSIONS OR CONTENT; OR (E) ANY OTHER
-                MATTER RELATING TO THE SERVICE. THIS LIMITATION OF LIABILITY
-                APPLIES WHETHER THE ALLEGED LIABILITY IS BASED ON WARRANTY,
-                CONTRACT, TORT (INCLUDING NEGLIGENCE), STRICT LIABILITY, OR ANY
-                OTHER LEGAL THEORY, WHETHER OR NOT WE HAVE BEEN INFORMED OF THE
-                POSSIBILITY OF SUCH DAMAGE, AND EVEN IF A REMEDY SET FORTH
-                HEREIN IS FOUND TO HAVE FAILED OF ITS ESSENTIAL PURPOSE.
+                CONTENT OF ANY THIRD PARTY ON THE SERVICE; (C) UNAUTHORIZED
+                ACCESS, USE, OR ALTERATION OF YOUR TRANSMISSIONS OR CONTENT; OR
+                (D) ANY OTHER MATTER RELATING TO THE SERVICE.
               </p>
             </Section>
 
@@ -782,57 +676,39 @@ export default function TermsAndConditionsPage() {
             <Section title="10. Indemnification" id="indemnification">
               <p>
                 You agree to indemnify, defend, and hold harmless {companyName},
-                its parent companies, subsidiaries, affiliates, officers,
-                directors, employees, agents, partners, and licensors from and
-                against any and all claims, liabilities, damages, losses, costs,
-                expenses, or fees (including reasonable attorneys' fees and
-                court costs) arising from or in any way related to: (a) your
-                access to or use of the Service; (b) your violation of these
-                Terms; (c) your violation of any third-party rights, including,
-                but not limited to, intellectual property rights, privacy
-                rights, or publicity rights; (d) your breach of any applicable
-                laws or regulations; or (e) any content you submit, post,
-                transmit, or otherwise make available through the Service. This
-                indemnification obligation will survive the termination of your
-                account and these Terms.
+                its affiliates, officers, directors, employees, and agents from
+                and against any and all claims, liabilities, damages, losses,
+                costs, or fees (including reasonable attorneys' fees) arising
+                from or related to: (a) your use of the Service; (b) your
+                violation of these Terms; (c) your violation of any third-party
+                rights; (d) your breach of any applicable laws; or (e) any
+                content you make available through the Service.
               </p>
             </Section>
 
             {/* Termination Section */}
             <Section title="11. Termination" id="termination">
               <p>
-                <strong>11.1. By You:</strong> You may terminate your account
-                and discontinue your use of the Service at any time by
-                contacting our dedicated support team through the provided
-                contact information. Your termination will be effective at the
-                end of your then-current billing cycle, and no refunds will be
-                provided for any unused portion of a subscription period, unless
-                otherwise explicitly stated in a separate refund policy or
-                required by applicable law.
+                <strong>11.1. By You:</strong> You may terminate your account at
+                any time by contacting our support team. Termination will be
+                effective at the end of your then-current billing cycle. No
+                refunds will be provided for any unused portion of a
+                subscription period.
               </p>
               <p>
                 <strong>11.2. By {companyName}:</strong> We reserve the right to
-                suspend or terminate your access to the Service, or any portion
-                thereof, at our sole discretion, without prior notice or
-                liability, for any reason whatsoever. This includes, but is not
-                limited to, if you breach these Terms, violate our Acceptable
-                Use Policy, if your use of the Service is deemed to violate
-                Facebook's Platform Policies, if we suspect fraudulent or
-                illegal activity, or if we are required to do so by law. We may
-                also terminate or suspend your account if we decide to
-                discontinue the Service or any part thereof.
+                suspend or terminate your access to the Service at our sole
+                discretion, without prior notice or liability, for any reason,
+                including if you breach these Terms, violate our Acceptable Use
+                Policy, violate Meta's Platform Policies, or if we suspect
+                fraudulent or illegal activity.
               </p>
               <p>
-                <strong>11.3. Effect of Termination:</strong> Upon the
-                termination of your account, your right to use the Service will
-                immediately cease. All provisions of these Terms which by their
-                nature should reasonably survive termination shall survive
-                termination, including, without limitation, ownership
-                provisions, warranty disclaimers, indemnity obligations, and
-                limitations of liability. Any data associated with your account
-                may be deleted after termination, in accordance with our data
-                retention policy, so it is your responsibility to export any
-                data you wish to retain prior to termination.
+                <strong>11.3. Effect of Termination:</strong> Upon termination,
+                your right to use the Service will immediately cease. All
+                provisions of these Terms which by their nature should survive
+                termination shall survive, including ownership provisions,
+                warranty disclaimers, indemnity, and limitations of liability.
               </p>
             </Section>
 
@@ -844,20 +720,18 @@ export default function TermsAndConditionsPage() {
               <p>
                 These Terms shall be governed by and construed in accordance
                 with the laws of your Jurisdiction, without regard to its
-                conflict of law principles. You agree that any legal action or
-                proceeding arising under or in connection with these Terms shall
-                be brought exclusively in the state or federal courts located in
-                your City, and you hereby irrevocably consent to the personal
-                jurisdiction and venue of such courts.
+                conflict of law principles. You agree that any legal action
+                arising under these Terms shall be brought exclusively in the
+                state or federal courts located in your City, and you
+                irrevocably consent to the personal jurisdiction and venue of
+                such courts.
               </p>
               <p>
                 <strong>12.1. Class Action Waiver:</strong> You agree that any
                 disputes arising out of or relating to these Terms or the
-                Service shall be resolved on an individual basis, and that you
-                may not bring a claim as a plaintiff or a class member in a
-                class, consolidated, or representative action. Class
-                arbitrations, class actions, private attorney general actions,
-                and consolidation with other arbitrations are not permitted.
+                Service shall be resolved on an individual basis. You may not
+                bring a claim as a plaintiff or a class member in a class,
+                consolidated, or representative action.
               </p>
             </Section>
 
@@ -866,15 +740,12 @@ export default function TermsAndConditionsPage() {
               <p>
                 {companyName} reserves the right, at its sole discretion, to
                 modify or replace these Terms at any time. We will provide
-                reasonable prior notice of any material changes to these Terms
-                by posting the updated Terms on our official website, through
-                prominent in-Service notifications, or via email to the address
-                associated with your account. The "Effective Date" at the top of
-                these Terms will always indicate when the latest changes took
-                effect. Your continued access or use of the Service after the
-                effective date of any such changes constitutes your full and
-                binding acceptance of the revised Terms. If you do not agree to
-                the new Terms, you must immediately stop using the Service.
+                reasonable prior notice of any material changes by posting the
+                updated Terms on our website, through in-Service notifications,
+                or via email. The "Last Updated" date at the top will indicate
+                when the changes took effect. Your continued use of the Service
+                after the effective date constitutes your binding acceptance of
+                the revised Terms.
               </p>
             </Section>
 
@@ -882,34 +753,24 @@ export default function TermsAndConditionsPage() {
             <Section title="14. General Provisions" id="general-provisions">
               <p>
                 <strong>14.1. Force Majeure:</strong> {companyName} shall not be
-                liable for any failure or delay in performing its obligations
-                under these Terms where such failure or delay results from any
-                cause beyond our reasonable control, including, without
-                limitation, acts of God, war, terrorism, riots, embargoes, acts
-                of civil or military authorities, fire, floods, accidents,
-                network infrastructure failures, strikes, or shortages of
-                transportation facilities, fuel, energy, labor, or materials.
+                liable for any failure or delay in performance resulting from
+                any cause beyond our reasonable control, including acts of God,
+                war, terrorism, riots, network infrastructure failures, strikes,
+                or shortages.
               </p>
               <p>
                 <strong>14.2. Severability:</strong> If any provision of these
-                Terms is held to be invalid or unenforceable by a court, the
-                remaining provisions of these Terms will remain in full force
-                and effect.
+                Terms is held to be invalid or unenforceable, the remaining
+                provisions will remain in full force and effect.
               </p>
               <p>
-                <strong>14.3. Entire Agreement:</strong> These Terms, together
-                with any documents expressly referred to in them, constitute the
-                entire agreement between you and {companyName} regarding your
-                use of the Service and supersede all prior and contemporaneous
-                understandings, agreements, representations, and warranties,
-                both written and oral, regarding such subject matter.
+                <strong>14.3. Entire Agreement:</strong> These Terms constitute
+                the entire agreement between you and {companyName} regarding
+                your use of the Service and supersede all prior understandings.
               </p>
               <p>
-                <strong>14.4. Non-Waiver:</strong> No waiver of any term or
-                condition set forth in these Terms shall be deemed a further or
-                continuing waiver of such term or condition or a waiver of any
-                other term or condition, and any failure of {companyName} to
-                assert a right or provision under these Terms shall not
+                <strong>14.4. Non-Waiver:</strong> Any failure of {companyName}{" "}
+                to assert a right or provision under these Terms shall not
                 constitute a waiver of such right or provision.
               </p>
             </Section>
@@ -917,9 +778,9 @@ export default function TermsAndConditionsPage() {
             {/* Contact Information Section */}
             <Section title="15. Contact Information" id="contact">
               <p>
-                If you have any questions, concerns, require clarification, or
-                wish to exercise any of your rights regarding these Terms and
-                Conditions, please do not hesitate to contact us at:
+                If you have any questions, concerns, or require clarification
+                regarding these Terms and Conditions, please do not hesitate to
+                contact us at:
               </p>
               <ul className="list-none space-y-3.5 mt-5 group">
                 <ListItem>
