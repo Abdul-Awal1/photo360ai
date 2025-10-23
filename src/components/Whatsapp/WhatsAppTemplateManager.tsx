@@ -4,14 +4,14 @@ import React, { useState, useEffect } from "react";
 interface WhatsAppTemplateManagerProps {
   connected: boolean;
   setConnected: React.Dispatch<React.SetStateAction<boolean>>;
-  templateCount: number;
-  updateTemplateCount: (count: number) => void;
+  //   templateCount: number;
+  //   updateTemplateCount: (count: number) => void;
 }
 const WhatsAppTemplateManager: React.FC<WhatsAppTemplateManagerProps> = ({
   connected,
   setConnected,
-  templateCount,
-  updateTemplateCount,
+  //   templateCount,
+  //   updateTemplateCount,
 }) => {
   // Initial data and state for the template manager
   const [templates, setTemplates] = useState([
@@ -49,9 +49,9 @@ const WhatsAppTemplateManager: React.FC<WhatsAppTemplateManagerProps> = ({
   const [testNumber, setTestNumber] = useState("8801XXXXXXXX");
   const [logs, setLogs] = useState<any>([]);
 
-  useEffect(() => {
-    updateTemplateCount(templates.length);
-  }, [templates, updateTemplateCount]);
+  //   useEffect(() => {
+  //     updateTemplateCount(templates.length);
+  //   }, [templates, updateTemplateCount]);
 
   function fakeMetaLogin() {
     setLogs((l: any) => [

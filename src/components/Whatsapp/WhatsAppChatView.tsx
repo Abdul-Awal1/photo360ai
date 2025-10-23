@@ -636,8 +636,8 @@ const WhatsAppChatView: React.FC<WhatsAppChatViewProps> = ({
                     <WhatsAppTemplateManager
                       connected={isConnected}
                       setConnected={setIsConnected}
-                      templateCount={templateCount}
-                      updateTemplateCount={updateTemplateCount}
+                      //   templateCount={templateCount}
+                      //   updateTemplateCount={updateTemplateCount}
                     />
                   </>
                 )}
