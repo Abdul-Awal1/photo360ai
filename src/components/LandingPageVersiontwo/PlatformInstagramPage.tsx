@@ -10,31 +10,99 @@ const PlatformInstagramPage = () => {
     platformColor,
     userAction,
     aiReply,
-  }) => {
-    return (
-      <div className="bg-white p-6 rounded-xl shadow-2xl border border-gray-100 min-h-[250px] flex items-center justify-center">
-        <div className="w-full flex justify-around items-center space-x-2">
-          {/* Step 1: Platform Action */}
+  }) => (
+    <div className="bg-white p-6 rounded-xl shadow-2xl border border-gray-100 min-h-[250px] flex items-center justify-center">
+      <div className="w-full flex flex-col md:flex-row justify-around items-center md:space-x-4 space-y-6 md:space-y-0">
+        {/* Platform Section */}
+        <div className="text-center flex flex-col items-center">
           <div
-            className="text-center animate-fade-in-up"
-            style={{ animationDelay: "0.2s" }}
+            className={`w-20 h-20 rounded-full flex items-center justify-center mb-2 ${platformColor}`}
           >
-            <div
-              className={`w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-2 ${platformColor}`}
-            >
-              {platformIcon}
-            </div>
-            <p className="font-semibold">{platformName}</p>
-            <p className="text-sm text-gray-500">{userAction}</p>
+            {platformIcon}
           </div>
+          <p className="font-semibold text-base md:text-lg">{platformName}</p>
+          <p className="text-sm text-gray-500 text-center">{userAction}</p>
+        </div>
 
-          {/* Arrow */}
-          <div
-            className="animate-fade-in-up"
-            style={{ animationDelay: "0.6s" }}
-          >
+        {/* Arrow */}
+        <svg
+          className="w-10 h-10 text-gray-300 hidden md:block"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+        >
+          <path
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            strokeWidth={2}
+            d="M17 8l4 4m0 0l-4 4m4-4H3"
+          />
+        </svg>
+
+        {/* Mobile Arrow (Down) */}
+        <svg
+          className="w-8 h-8 text-gray-300 md:hidden rotate-90 my-2"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+        >
+          <path
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            strokeWidth={2}
+            d="M17 8l4 4m0 0l-4 4m4-4H3"
+          />
+        </svg>
+
+        {/* AI Section */}
+        <div className="text-center flex flex-col items-center">
+          <div className="w-20 h-20 rounded-full flex items-center justify-center mb-2 bg-gradient-to-br from-blue-500 to-purple-600 animate-pulse-slow">
+            <img
+              src="/Icon_W.svg"
+              alt="Reply Master Icon"
+              className="w-14 h-auto"
+            />
+          </div>
+          <p className="font-semibold text-base md:text-lg">Reply Master AI</p>
+          <p className="text-sm text-gray-500">Processes & Replies</p>
+        </div>
+
+        {/* Arrow */}
+        <svg
+          className="w-10 h-10 text-gray-300 hidden md:block"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+        >
+          <path
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            strokeWidth={2}
+            d="M17 8l4 4m0 0l-4 4m4-4H3"
+          />
+        </svg>
+
+        {/* Mobile Arrow (Down) */}
+        <svg
+          className="w-8 h-8 text-gray-300 md:hidden rotate-90 my-2"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+        >
+          <path
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            strokeWidth={2}
+            d="M17 8l4 4m0 0l-4 4m4-4H3"
+          />
+        </svg>
+
+        {/* Reply Section */}
+        <div className="text-center flex flex-col items-center">
+          <div className="w-20 h-20 rounded-full flex items-center justify-center mb-2 bg-gray-800 text-white">
             <svg
-              className="w-12 h-12 text-gray-300"
+              xmlns="http://www.w3.org/2000/svg"
+              className="h-10 w-10"
               fill="none"
               viewBox="0 0 24 24"
               stroke="currentColor"
@@ -43,76 +111,16 @@ const PlatformInstagramPage = () => {
                 strokeLinecap="round"
                 strokeLinejoin="round"
                 strokeWidth={2}
-                d="M17 8l4 4m0 0l-4 4m4-4H3"
+                d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"
               />
             </svg>
           </div>
-
-          {/* Step 2: Reply Master AI */}
-          <div
-            className="text-center animate-fade-in-up"
-            style={{ animationDelay: "1s" }}
-          >
-            <div className="w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-2 bg-gradient-to-br from-blue-500 to-purple-600 animate-pulse-slow">
-              {/* <BrainIcon size={40} /> */}
-              <img
-                src="/Icon_W.svg"
-                alt="Reply Master Icon"
-                className="w-14 h-auto"
-              />
-            </div>
-            <p className="font-semibold">Reply Master AI</p>
-            <p className="text-sm text-gray-500">Processes & Replies</p>
-          </div>
-
-          {/* Arrow */}
-          <div
-            className="animate-fade-in-up"
-            style={{ animationDelay: "1.4s" }}
-          >
-            <svg
-              className="w-12 h-12 text-gray-300"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M17 8l4 4m0 0l-4 4m4-4H3"
-              />
-            </svg>
-          </div>
-
-          {/* Step 3: AI Response */}
-          <div
-            className="text-center animate-fade-in-up"
-            style={{ animationDelay: "1.8s" }}
-          >
-            <div className="w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-2 bg-gray-800 text-white">
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                className="h-10 w-10"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"
-                />
-              </svg>
-            </div>
-            <p className="font-semibold">Automated Reply</p>
-            <p className="text-sm text-gray-500">{aiReply}</p>
-          </div>
+          <p className="font-semibold text-base md:text-lg">Automated Reply</p>
+          <p className="text-sm text-gray-500">{aiReply}</p>
         </div>
       </div>
-    );
-  };
+    </div>
+  );
 
   const FeatureListItem = ({ children }) => (
     <li className="flex items-start space-x-3">
@@ -150,11 +158,13 @@ const PlatformInstagramPage = () => {
       </div>
     </li>
   );
-
+  const handleChangeSignUp = () => {
+    window.open("/auth/signup", "_blank");
+  };
   return (
     <div>
       <section className="bg-gradient-to-br from-pink-50 to-purple-100 py-20 mt-10">
-        <div className="container mx-auto px-6 grid md:grid-cols-2 gap-12 items-center">
+        <div className="container mx-auto px-6 grid md:grid-cols-1 xl:grid-cols-2  gap-12 items-center">
           <div className="animate-fade-in-up">
             <h2 className="text-4xl md:text-5xl font-extrabold text-gray-900 leading-tight">
               Instagram Automation by{" "}
@@ -164,7 +174,10 @@ const PlatformInstagramPage = () => {
               Convert every DM, comment, and story mention into a lead. Engage
               followers in real-time and drive sales directly from Instagram.
             </p>
-            <button className="mt-8 bg-gradient-to-r from-pink-500 to-purple-600 text-white font-bold py-3 px-6 rounded-lg text-lg hover:opacity-90 transition-opacity duration-300 shadow-lg">
+            <button
+              onClick={handleChangeSignUp}
+              className="mt-8 bg-gradient-to-r from-pink-500 to-purple-600 text-white font-bold py-3 px-6 rounded-lg text-lg hover:opacity-90 transition-opacity duration-300 shadow-lg"
+            >
               Automate Instagram Now
             </button>
           </div>
@@ -356,12 +369,12 @@ const PlatformInstagramPage = () => {
             handle your Facebook, Instagram, and WhatsApp conversations —
             smartly and instantly.
           </p>
-          <a
-            href="https://replymaster.ai"
+          <button
+            onClick={handleChangeSignUp}
             className="inline-block bg-white text-blue-600 font-bold py-3 px-8 rounded-lg text-lg hover:bg-gray-100 transition-colors duration-300 shadow-lg"
           >
-            Start your free trial today at replymaster.ai
-          </a>
+            Start today at replymaster.ai
+          </button>
           <p className="mt-6 text-blue-200 text-xl font-medium">
             One dashboard. One AI. Complete engagement.
           </p>

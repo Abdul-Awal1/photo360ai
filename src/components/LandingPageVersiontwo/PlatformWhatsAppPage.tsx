@@ -35,18 +35,21 @@ const PlatformWhatsAppPage = () => {
     aiReply,
   }) => (
     <div className="bg-white p-6 rounded-xl shadow-2xl border border-gray-100 min-h-[250px] flex items-center justify-center">
-      <div className="w-full flex justify-around items-center space-x-2">
-        <div className="text-center">
+      <div className="w-full flex flex-col md:flex-row justify-around items-center md:space-x-4 space-y-6 md:space-y-0">
+        {/* Platform Section */}
+        <div className="text-center flex flex-col items-center">
           <div
-            className={`w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-2 ${platformColor}`}
+            className={`w-20 h-20 rounded-full flex items-center justify-center mb-2 ${platformColor}`}
           >
             {platformIcon}
           </div>
-          <p className="font-semibold">{platformName}</p>
-          <p className="text-sm text-gray-500">{userAction}</p>
+          <p className="font-semibold text-base md:text-lg">{platformName}</p>
+          <p className="text-sm text-gray-500 text-center">{userAction}</p>
         </div>
+
+        {/* Arrow */}
         <svg
-          className="w-12 h-12 text-gray-300"
+          className="w-10 h-10 text-gray-300 hidden md:block"
           fill="none"
           viewBox="0 0 24 24"
           stroke="currentColor"
@@ -58,20 +61,38 @@ const PlatformWhatsAppPage = () => {
             d="M17 8l4 4m0 0l-4 4m4-4H3"
           />
         </svg>
-        <div className="text-center">
-          <div className="w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-2 bg-gradient-to-br from-blue-500 to-purple-600 animate-pulse-slow">
-            {/* <BrainIcon size={40} /> */}
+
+        {/* Mobile Arrow (Down) */}
+        <svg
+          className="w-8 h-8 text-gray-300 md:hidden rotate-90 my-2"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+        >
+          <path
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            strokeWidth={2}
+            d="M17 8l4 4m0 0l-4 4m4-4H3"
+          />
+        </svg>
+
+        {/* AI Section */}
+        <div className="text-center flex flex-col items-center">
+          <div className="w-20 h-20 rounded-full flex items-center justify-center mb-2 bg-gradient-to-br from-blue-500 to-purple-600 animate-pulse-slow">
             <img
               src="/Icon_W.svg"
               alt="Reply Master Icon"
               className="w-14 h-auto"
             />
           </div>
-          <p className="font-semibold">Reply Master AI</p>
+          <p className="font-semibold text-base md:text-lg">Reply Master AI</p>
           <p className="text-sm text-gray-500">Processes & Replies</p>
         </div>
+
+        {/* Arrow */}
         <svg
-          className="w-12 h-12 text-gray-300"
+          className="w-10 h-10 text-gray-300 hidden md:block"
           fill="none"
           viewBox="0 0 24 24"
           stroke="currentColor"
@@ -83,8 +104,25 @@ const PlatformWhatsAppPage = () => {
             d="M17 8l4 4m0 0l-4 4m4-4H3"
           />
         </svg>
-        <div className="text-center">
-          <div className="w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-2 bg-gray-800 text-white">
+
+        {/* Mobile Arrow (Down) */}
+        <svg
+          className="w-8 h-8 text-gray-300 md:hidden rotate-90 my-2"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+        >
+          <path
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            strokeWidth={2}
+            d="M17 8l4 4m0 0l-4 4m4-4H3"
+          />
+        </svg>
+
+        {/* Reply Section */}
+        <div className="text-center flex flex-col items-center">
+          <div className="w-20 h-20 rounded-full flex items-center justify-center mb-2 bg-gray-800 text-white">
             <svg
               xmlns="http://www.w3.org/2000/svg"
               className="h-10 w-10"
@@ -100,7 +138,7 @@ const PlatformWhatsAppPage = () => {
               />
             </svg>
           </div>
-          <p className="font-semibold">Automated Reply</p>
+          <p className="font-semibold text-base md:text-lg">Automated Reply</p>
           <p className="text-sm text-gray-500">{aiReply}</p>
         </div>
       </div>
@@ -122,11 +160,13 @@ const PlatformWhatsAppPage = () => {
       )}
     </div>
   );
-
+  const handleChangeSignUp = () => {
+    window.open("/auth/signup", "_blank");
+  };
   return (
     <div>
       <section className="bg-gradient-to-br from-green-50 to-emerald-100 py-20 mt-10">
-        <div className="container mx-auto px-6 grid md:grid-cols-2 gap-12 items-center">
+        <div className="container mx-auto px-6 grid md:grid-cols-1 xl:grid-cols-2  gap-12 items-center">
           <div className="animate-fade-in-up">
             <h2 className="text-4xl md:text-5xl font-extrabold text-gray-900 leading-tight">
               WhatsApp Automation by{" "}
@@ -136,7 +176,10 @@ const PlatformWhatsAppPage = () => {
               Build smart, human-like conversations on WhatsApp. Provide instant
               support, send updates, and recover lost sales automatically.
             </p>
-            <button className="mt-8 bg-green-600 text-white font-bold py-3 px-6 rounded-lg text-lg hover:bg-green-700 transition-colors duration-300 shadow-lg">
+            <button
+              onClick={handleChangeSignUp}
+              className="mt-8 bg-green-600 text-white font-bold py-3 px-6 rounded-lg text-lg hover:bg-green-700 transition-colors duration-300 shadow-lg"
+            >
               Automate WhatsApp Now
             </button>
           </div>
@@ -153,7 +196,7 @@ const PlatformWhatsAppPage = () => {
               </svg>
             }
             platformColor="bg-green-500"
-            userAction="New Message"
+            userAction="Message"
             aiReply="Smart Reply"
           />
         </div>
@@ -324,12 +367,12 @@ const PlatformWhatsAppPage = () => {
             handle your Facebook, Instagram, and WhatsApp conversations —
             smartly and instantly.
           </p>
-          <a
-            href="https://replymaster.ai"
+          <button
+            onClick={handleChangeSignUp}
             className="inline-block bg-white text-blue-600 font-bold py-3 px-8 rounded-lg text-lg hover:bg-gray-100 transition-colors duration-300 shadow-lg"
           >
-            Start your free trial today at replymaster.ai
-          </a>
+            Start today at replymaster.ai
+          </button>
           <p className="mt-6 text-blue-200 text-xl font-medium">
             One dashboard. One AI. Complete engagement.
           </p>

@@ -1,6 +1,12 @@
 "use client";
 import React, { useState, useEffect, useRef, FC } from "react";
-import { FaFacebookF, FaInstagram, FaWhatsapp } from "react-icons/fa";
+import {
+  FaChevronDown,
+  FaChevronUp,
+  FaFacebookF,
+  FaInstagram,
+  FaWhatsapp,
+} from "react-icons/fa";
 // import {video} from "../../../public/"
 interface HomePageProps {
   setCurrentPage: (page: string) => void;
@@ -251,7 +257,11 @@ const HomePage: FC<HomePageProps> = ({ setCurrentPage }) => {
     return () => clearInterval(interval);
   }, []);
   const handleChangeSignUp = () => {
-    window.location.href = "/auth/signup";
+    window.open("/auth/signup", "_blank");
+  };
+
+  const handleChangeTryDemo = () => {
+    window.open("/try-demo", "_blank");
   };
   const videoRef = useRef<HTMLVideoElement>(null);
   const [isInView, setIsInView] = useState(false);
@@ -291,6 +301,34 @@ const HomePage: FC<HomePageProps> = ({ setCurrentPage }) => {
       video.muted = true;
       setIsMuted(true);
     }
+  };
+  const [openIndex, setOpenIndex] = useState<number | null>(null);
+
+  const faqs = [
+    {
+      question: "Do I need coding skills?",
+      answer:
+        "No, not at all! Reply Master AI is a plug & play solution. You can connect your accounts and set up your first automations in just a few minutes, no technical skills required.",
+    },
+    {
+      question: "Is it safe?",
+      answer:
+        "Yes, security is our top priority. We are 100% secure, using official platform APIs for all integrations, and are fully GDPR-compliant.",
+    },
+    {
+      question: "What platforms are supported?",
+      answer:
+        "We currently support Facebook, Instagram, and WhatsApp. We're always working on adding more platforms!",
+    },
+    {
+      question: "Can I cancel anytime?",
+      answer:
+        "Absolutely. You can cancel your subscription at any time. There are no long-term contracts or hidden fees.",
+    },
+  ];
+
+  const toggleFAQ = (index: number) => {
+    setOpenIndex(openIndex === index ? null : index);
   };
   return (
     <>
@@ -334,7 +372,7 @@ const HomePage: FC<HomePageProps> = ({ setCurrentPage }) => {
                 </a>
               </div>
               <div className="mt-8 text-gray-400">
-                <p>✓ Trusted by 500+ Businesses</p>
+                <p>✓ Trusted by 100+ Businesses</p>
               </div>
             </div>
             <WorkflowAnimation />
@@ -450,7 +488,7 @@ const HomePage: FC<HomePageProps> = ({ setCurrentPage }) => {
           </div>
           <div className="mt-12">
             <h3 className="text-sm font-bold text-gray-500 uppercase tracking-widest mb-6">
-              Trusted by 500+ Businesses
+              Trusted by 100+ Businesses
             </h3>
             <div className="flex flex-wrap justify-center items-center gap-x-12 gap-y-8 opacity-75">
               <img
@@ -575,17 +613,13 @@ const HomePage: FC<HomePageProps> = ({ setCurrentPage }) => {
                 We're excited to bring it to Canada soon. Stay tuned!
               </p>
             </div>
-            <a
-              href="#try-demo"
-              onClick={(e) => {
-                e.preventDefault();
-                setCurrentPage("try-demo");
-              }}
+            <button
+              onClick={handleChangeTryDemo}
               className="font-bold text-violet-600 hover:text-violet-800 transition"
             >
               Go to Full Interactive Demo{" "}
               <i className="fas fa-arrow-right ml-1"></i>
-            </a>
+            </button>
           </div>
         </div>
       </section>
@@ -599,48 +633,32 @@ const HomePage: FC<HomePageProps> = ({ setCurrentPage }) => {
             </h2>
           </div>
           <div className="space-y-4">
-            <details className="faq-item bg-gray-50 p-6 rounded-lg border">
-              <summary className="font-semibold text-lg cursor-pointer flex justify-between items-center text-gray-900">
-                Do I need coding skills?
-                <i className="fas fa-chevron-down transition-transform duration-300"></i>
-              </summary>
-              <p className="text-gray-600 mt-4">
-                No, not at all! Reply Master AI is a plug & play solution. You
-                can connect your accounts and set up your first automations in
-                just a few minutes, no technical skills required.
-              </p>
-            </details>
-            <details className="faq-item bg-gray-50 p-6 rounded-lg border">
-              <summary className="font-semibold text-lg cursor-pointer flex justify-between items-center text-gray-900">
-                Is it safe?
-                <i className="fas fa-chevron-down transition-transform duration-300"></i>
-              </summary>
-              <p className="text-gray-600 mt-4">
-                Yes, security is our top priority. We are 100% secure, using
-                official platform APIs for all integrations, and are fully
-                GDPR-compliant.
-              </p>
-            </details>
-            <details className="faq-item bg-gray-50 p-6 rounded-lg border">
-              <summary className="font-semibold text-lg cursor-pointer flex justify-between items-center text-gray-900">
-                What platforms are supported?
-                <i className="fas fa-chevron-down transition-transform duration-300"></i>
-              </summary>
-              <p className="text-gray-600 mt-4">
-                We currently support Facebook, Instagram, and WhatsApp. We're
-                always working on adding more platforms!
-              </p>
-            </details>
-            <details className="faq-item bg-gray-50 p-6 rounded-lg border">
-              <summary className="font-semibold text-lg cursor-pointer flex justify-between items-center text-gray-900">
-                Can I cancel anytime?
-                <i className="fas fa-chevron-down transition-transform duration-300"></i>
-              </summary>
-              <p className="text-gray-600 mt-4">
-                Absolutely. You can cancel your subscription at any time. There
-                are no long-term contracts or hidden fees.
-              </p>
-            </details>
+            {faqs.map((faq, index) => (
+              <div
+                key={index}
+                className="faq-item bg-gray-50 p-6 rounded-lg border transition-all duration-300"
+              >
+                <button
+                  onClick={() => toggleFAQ(index)}
+                  className="w-full flex justify-between items-center text-left font-semibold text-lg cursor-pointer text-gray-900"
+                >
+                  {faq.question}
+                  {openIndex === index ? (
+                    <FaChevronUp className="text-gray-600 transition-transform duration-300" />
+                  ) : (
+                    <FaChevronDown className="text-gray-600 transition-transform duration-300" />
+                  )}
+                </button>
+
+                <div
+                  className={`overflow-hidden transition-all duration-500 ${
+                    openIndex === index ? "max-h-40 mt-4" : "max-h-0"
+                  }`}
+                >
+                  <p className="text-gray-600">{faq.answer}</p>
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       </section>

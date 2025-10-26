@@ -358,7 +358,7 @@ const Footer: React.FC<FooterProps> = ({ setCurrentPage }) => {
                   </a>
                 </li>
 
-                <li>
+                {/* <li>
                   <a
                     href="#affiliate"
                     onClick={(e) => {
@@ -369,7 +369,7 @@ const Footer: React.FC<FooterProps> = ({ setCurrentPage }) => {
                   >
                     Affiliate
                   </a>
-                </li>
+                </li> */}
                 {/* <li>
                 <a href="/faq" className="hover:text-white transition-colors">
                   FAQ

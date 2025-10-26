@@ -114,6 +114,9 @@ const Header: React.FC<HeaderProps> = ({ currentPage, setCurrentPage }) => {
   const handleChangeSignUp = () => {
     window.location.href = "/auth/signup";
   };
+  const handleChangeTryDemo = () => {
+    window.open("/try-demo", "_blank");
+  };
   const headerTextColor =
     isHomePage && !isScrolled ? "text-white" : "text-gray-600";
   const headerTextHover =
@@ -193,11 +196,13 @@ const Header: React.FC<HeaderProps> = ({ currentPage, setCurrentPage }) => {
 
           {/* Desktop Actions */}
           <div className="hidden md:flex items-center space-x-2">
-            <NavLink
-              page="try-demo"
-              name="Try Demo"
-              className="px-3 md:px-1 lg:px-3 py-2 text-sm md:text-sm lg:text-base"
-            />
+            <button
+              onClick={handleChangeTryDemo}
+              className={`px-3 md:px-1 lg:px-3 py-2 text-sm md:text-sm lg:text-base transition-colors duration-300 ${headerTextColor} ${headerTextHover}`}
+            >
+              Try Demo
+            </button>
+
             <button
               onClick={handleChangeSignIn}
               className={`px-3 md:px-1 lg:px-3 py-2 text-sm md:text-sm lg:text-base transition-colors duration-300 ${headerTextColor} ${headerTextHover}`}
@@ -330,11 +335,17 @@ const Header: React.FC<HeaderProps> = ({ currentPage, setCurrentPage }) => {
 
               <div className="border-t border-gray-200 w-full my-4" />
 
-              <NavLink
+              {/* <NavLink
                 page="try-demo"
                 name="Try Demo"
                 className=" w-full text-gray-800 hover:bg-violet-600 hover:text-white transition-all duration-200 py-2 px-3 rounded-md font-medium"
-              />
+              /> */}
+              <button
+                onClick={handleChangeTryDemo}
+                className="flex justify-start items-start w-full text-gray-800 hover:bg-violet-600 hover:text-white transition-all duration-200 py-2 px-3 rounded-md font-medium"
+              >
+                Try Demo
+              </button>
               <button
                 onClick={handleChangeSignIn}
                 className="flex justify-start items-start w-full text-gray-800 hover:bg-violet-600 hover:text-white transition-all duration-200 py-2 px-3 rounded-md font-medium"

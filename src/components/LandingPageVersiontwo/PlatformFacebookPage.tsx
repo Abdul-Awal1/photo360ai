@@ -35,18 +35,21 @@ const PlatformFacebookPage = () => {
     aiReply,
   }) => (
     <div className="bg-white p-6 rounded-xl shadow-2xl border border-gray-100 min-h-[250px] flex items-center justify-center">
-      <div className="w-full flex justify-around items-center space-x-2">
-        <div className="text-center">
+      <div className="w-full flex flex-col md:flex-row justify-around items-center md:space-x-4 space-y-6 md:space-y-0">
+        {/* Platform Section */}
+        <div className="text-center flex flex-col items-center">
           <div
-            className={`w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-2 ${platformColor}`}
+            className={`w-20 h-20 rounded-full flex items-center justify-center mb-2 ${platformColor}`}
           >
             {platformIcon}
           </div>
-          <p className="font-semibold">{platformName}</p>
-          <p className="text-sm text-gray-500">{userAction}</p>
+          <p className="font-semibold text-base md:text-lg">{platformName}</p>
+          <p className="text-sm text-gray-500 text-center">{userAction}</p>
         </div>
+
+        {/* Arrow */}
         <svg
-          className="w-12 h-12 text-gray-300"
+          className="w-10 h-10 text-gray-300 hidden md:block"
           fill="none"
           viewBox="0 0 24 24"
           stroke="currentColor"
@@ -58,20 +61,38 @@ const PlatformFacebookPage = () => {
             d="M17 8l4 4m0 0l-4 4m4-4H3"
           />
         </svg>
-        <div className="text-center">
-          <div className="w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-2 bg-gradient-to-br from-blue-500 to-purple-600 animate-pulse-slow">
-            {/* <BrainIcon size={40} /> */}
+
+        {/* Mobile Arrow (Down) */}
+        <svg
+          className="w-8 h-8 text-gray-300 md:hidden rotate-90 my-2"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+        >
+          <path
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            strokeWidth={2}
+            d="M17 8l4 4m0 0l-4 4m4-4H3"
+          />
+        </svg>
+
+        {/* AI Section */}
+        <div className="text-center flex flex-col items-center">
+          <div className="w-20 h-20 rounded-full flex items-center justify-center mb-2 bg-gradient-to-br from-blue-500 to-purple-600 animate-pulse-slow">
             <img
               src="/Icon_W.svg"
               alt="Reply Master Icon"
               className="w-14 h-auto"
             />
           </div>
-          <p className="font-semibold">Reply Master AI</p>
+          <p className="font-semibold text-base md:text-lg">Reply Master AI</p>
           <p className="text-sm text-gray-500">Processes & Replies</p>
         </div>
+
+        {/* Arrow */}
         <svg
-          className="w-12 h-12 text-gray-300"
+          className="w-10 h-10 text-gray-300 hidden md:block"
           fill="none"
           viewBox="0 0 24 24"
           stroke="currentColor"
@@ -83,8 +104,25 @@ const PlatformFacebookPage = () => {
             d="M17 8l4 4m0 0l-4 4m4-4H3"
           />
         </svg>
-        <div className="text-center">
-          <div className="w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-2 bg-gray-800 text-white">
+
+        {/* Mobile Arrow (Down) */}
+        <svg
+          className="w-8 h-8 text-gray-300 md:hidden rotate-90 my-2"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+        >
+          <path
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            strokeWidth={2}
+            d="M17 8l4 4m0 0l-4 4m4-4H3"
+          />
+        </svg>
+
+        {/* Reply Section */}
+        <div className="text-center flex flex-col items-center">
+          <div className="w-20 h-20 rounded-full flex items-center justify-center mb-2 bg-gray-800 text-white">
             <svg
               xmlns="http://www.w3.org/2000/svg"
               className="h-10 w-10"
@@ -100,7 +138,7 @@ const PlatformFacebookPage = () => {
               />
             </svg>
           </div>
-          <p className="font-semibold">Automated Reply</p>
+          <p className="font-semibold text-base md:text-lg">Automated Reply</p>
           <p className="text-sm text-gray-500">{aiReply}</p>
         </div>
       </div>
@@ -122,14 +160,16 @@ const PlatformFacebookPage = () => {
       )}
     </div>
   );
-
+  const handleChangeSignUp = () => {
+    window.open("/auth/signup", "_blank");
+  };
   return (
     <main>
       {/* Hero Section */}
 
       {/* Workflow Section */}
       <section className="bg-gradient-to-br from-blue-50 to-indigo-100 py-20 mt-10">
-        <div className="container mx-auto px-6 grid md:grid-cols-2 gap-12 items-center">
+        <div className="container mx-auto px-6 grid md:grid-cols-1 xl:grid-cols-2 gap-12 items-center">
           <div className="animate-fade-in-up">
             <h2 className="text-4xl md:text-5xl font-extrabold text-gray-900 leading-tight">
               Facebook Automation by{" "}
@@ -140,7 +180,10 @@ const PlatformFacebookPage = () => {
               comments and DMs, manage conversations, and never miss a lead
               again.
             </p>
-            <button className="mt-8 bg-blue-600 text-white font-bold py-3 px-6 rounded-lg text-lg hover:bg-blue-700 transition-colors duration-300 shadow-lg">
+            <button
+              onClick={handleChangeSignUp}
+              className="mt-8 bg-blue-600 text-white font-bold py-3 px-6 rounded-lg text-lg hover:bg-blue-700 transition-colors duration-300 shadow-lg"
+            >
               Automate Facebook Now
             </button>
           </div>
@@ -157,8 +200,8 @@ const PlatformFacebookPage = () => {
               </svg>
             }
             platformColor="bg-blue-600"
-            userAction="New Comment"
-            aiReply="Instant DM"
+            userAction="New Comment + Inbox Message"
+            aiReply="Instant Reply"
           />
         </div>
       </section>
@@ -302,36 +345,35 @@ const PlatformFacebookPage = () => {
       </section>
       {/* Why Users Love Section */}
       <section className="py-20 bg-blue-50">
-        <div className="container mx-auto px-6 text-center max-w-4xl">
-          <h2 className="text-3xl md:text-4xl font-bold text-gray-900">
+        <div className="container mx-auto px-4 sm:px-6 text-center max-w-5xl">
+          <h2 className="text-3xl sm:text-4xl font-bold text-gray-900">
             Why Users Love Reply Master AI
           </h2>
-          <div className="mt-10 bg-[#f0f4ff] py-12 px-6 rounded-2xl">
-            <h3 className="text-center text-2xl font-semibold text-[#1877F2] mb-10">
+
+          <div className="mt-10 bg-[#f0f4ff] py-10 sm:py-12 px-4 sm:px-6 rounded-2xl">
+            <h3 className="text-2xl sm:text-3xl font-semibold text-[#1877F2] mb-10">
               Key Facebook Auto-Reply Features
             </h3>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 justify-items-center">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 place-items-center">
               {/* Top 3 boxes */}
-              <p className="text-lg bg-white p-6 rounded-xl shadow-md border border-gray-100 hover:bg-[#1877F2] hover:text-white transition-all duration-300 w-full max-w-sm text-center">
+              <p className="text-base sm:text-lg bg-white p-6 rounded-xl shadow-md border border-gray-100 hover:bg-[#1877F2] hover:text-white transition-all duration-300 w-full max-w-sm">
                 Respond to every comment & message instantly
               </p>
-              <p className="text-lg bg-white p-6 rounded-xl shadow-md border border-gray-100 hover:bg-[#1877F2] hover:text-white transition-all duration-300 w-full max-w-sm text-center">
+              <p className="text-base sm:text-lg bg-white p-6 rounded-xl shadow-md border border-gray-100 hover:bg-[#1877F2] hover:text-white transition-all duration-300 w-full max-w-sm">
                 Reduce manual workload by up to 80%
               </p>
-              <p className="text-lg bg-white p-6 rounded-xl shadow-md border border-gray-100 hover:bg-[#1877F2] hover:text-white transition-all duration-300 w-full max-w-sm text-center">
+              <p className="text-base sm:text-lg bg-white p-6 rounded-xl shadow-md border border-gray-100 hover:bg-[#1877F2] hover:text-white transition-all duration-300 w-full max-w-sm">
                 Increase customer satisfaction & page rating
               </p>
 
-              {/* Bottom 2 boxes — centered */}
-              <div className="col-span-full flex justify-center gap-8">
-                <p className="text-lg bg-white p-10 rounded-xl shadow-md border border-gray-100 hover:bg-[#1877F2] hover:text-white transition-all duration-300 w-full max-w-sm text-center">
-                  Handle negative comments proactively
-                </p>
-                <p className="text-lg bg-white p-6 rounded-xl shadow-md border border-gray-100 hover:bg-[#1877F2] hover:text-white transition-all duration-300 w-full max-w-sm text-center">
-                  Build consistent brand voice across platforms
-                </p>
-              </div>
+              {/* Bottom 2 boxes — now responsive and aligned */}
+              <p className="text-base sm:text-lg bg-white p-6 rounded-xl shadow-md border border-gray-100 hover:bg-[#1877F2] hover:text-white transition-all duration-300 w-full max-w-sm">
+                Handle negative comments proactively
+              </p>
+              <p className="text-base sm:text-lg bg-white p-6 rounded-xl shadow-md border border-gray-100 hover:bg-[#1877F2] hover:text-white transition-all duration-300 w-full max-w-sm">
+                Build consistent brand voice across platforms
+              </p>
             </div>
           </div>
         </div>
@@ -347,12 +389,12 @@ const PlatformFacebookPage = () => {
             handle your Facebook, Instagram, and WhatsApp conversations —
             smartly and instantly.
           </p>
-          <a
-            href="https://replymaster.ai"
+          <button
+            onClick={handleChangeSignUp}
             className="inline-block bg-white text-blue-600 font-bold py-3 px-8 rounded-lg text-lg hover:bg-gray-100 transition-colors duration-300 shadow-lg"
           >
-            Start your free trial today at replymaster.ai
-          </a>
+            Start today at replymaster.ai
+          </button>
           <p className="mt-6 text-blue-200 text-xl font-medium">
             One dashboard. One AI. Complete engagement.
           </p>
