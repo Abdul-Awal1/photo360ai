@@ -50,7 +50,6 @@ const ChoosePaymentType: React.FC = () => {
 			}, 100);
 		}
 		getPlanById(id);
-		getAllDiscounts();
 	}, []);
 
 	const getPlanById = async (packageId: String) => {
@@ -304,14 +303,17 @@ const ChoosePaymentType: React.FC = () => {
 				const active = data.data.find((d: any) => d.isActive);
 				if (active) {
 					setDiscount(active.discount);
+					return active.discount;
 				}
 			}
+			return 0;
 		} catch (err) {
 			console.error("Error fetching discount:", err);
+			return 0;
 		}
 	};
 
-	const getPrice = (plan: any) => {
+	const getPrice = async (plan: any) => {
 		let basePrice = plan.price;
 		let finalPrice = basePrice;
 
@@ -320,10 +322,10 @@ const ChoosePaymentType: React.FC = () => {
 			finalPrice = basePrice;
 
 			console.log("Yearly subscription selected discount", discount);
-
+			const tempDiscount = await getAllDiscounts();
 			// Apply backend discount only for yearly
-			if (discount > 0) {
-				finalPrice = finalPrice - (finalPrice * discount) / 100;
+			if (tempDiscount > 0) {
+				finalPrice = finalPrice - (finalPrice * tempDiscount) / 100;
 			}
 		}
 
