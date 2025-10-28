@@ -42,6 +42,10 @@ const DashboardMain: React.FC = () => {
     if (tokentest) {
       settoken(tokentest);
     }
+    const section = searchParams.get("section");
+    if (section === "upgrade_plan") {
+      setActiveSection("upgrade_plan");
+    }
     const replymasterai = localStorage.getItem("replymasterai") || "";
     if (replymasterai === "true") {
       handleFBLoginWithToken();
