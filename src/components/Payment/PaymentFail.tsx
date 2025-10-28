@@ -13,7 +13,8 @@ const XCircleIcon = () => (
     strokeWidth="2"
     strokeLinecap="round"
     strokeLinejoin="round"
-    className="text-red-500">
+    className="text-red-500"
+  >
     <circle cx="12" cy="12" r="10"></circle>
     <line x1="15" y1="9" x2="9" y2="15"></line>
     <line x1="9" y1="9" x2="15" y2="15"></line>
@@ -66,13 +67,15 @@ const PaymentFail = () => {
 
             <div className="flex items-center justify-center space-x-4">
               <a
-                href="/"
-                className="inline-block bg-gray-600 text-white font-semibold px-8 py-3 rounded-full hover:bg-gray-700 transition-transform transform hover:scale-105 duration-300 shadow-md">
+                href="/dashboard"
+                className="inline-block bg-gray-600 text-white font-semibold px-8 py-3 rounded-full hover:bg-gray-700 transition-transform transform hover:scale-105 duration-300 shadow-md"
+              >
                 Return to Homepage
               </a>
               <a
-                href="/dashboard"
-                className="inline-block bg-blue-600 text-white font-semibold px-8 py-3 rounded-full hover:bg-blue-700 transition-transform transform hover:scale-105 duration-300 shadow-md">
+                href="/dashboard?section=upgrade_plan"
+                className="inline-block bg-blue-600 text-white font-semibold px-8 py-3 rounded-full hover:bg-blue-700 transition-transform transform hover:scale-105 duration-300 shadow-md"
+              >
                 Try Again
               </a>
             </div>
