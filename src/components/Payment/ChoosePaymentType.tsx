@@ -319,6 +319,8 @@ const ChoosePaymentType: React.FC = () => {
 			basePrice = plan.price * 12;
 			finalPrice = basePrice;
 
+			console.log("Yearly subscription selected discount", discount);
+
 			// Apply backend discount only for yearly
 			if (discount > 0) {
 				finalPrice = finalPrice - (finalPrice * discount) / 100;
