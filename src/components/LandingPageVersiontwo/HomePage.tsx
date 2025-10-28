@@ -472,7 +472,7 @@ const HomePage: FC<HomePageProps> = ({ setCurrentPage }) => {
       {/* Social Proof & Testimonials */}
       <section className="py-20 bg-gray-50">
         <div className="container mx-auto px-6 text-center">
-          <div className="max-w-3xl mx-auto">
+          {/* <div className="max-w-3xl mx-auto">
             <img
               src="favicon.svg"
               alt="Customer photo"
@@ -485,7 +485,7 @@ const HomePage: FC<HomePageProps> = ({ setCurrentPage }) => {
             <p className="mt-4 font-bold text-gray-700">
               – Sarah, Small Business Owner
             </p>
-          </div>
+          </div> */}
           <div className="mt-12">
             <h3 className="text-sm font-bold text-gray-500 uppercase tracking-widest mb-6">
               Trusted by 100+ Businesses
