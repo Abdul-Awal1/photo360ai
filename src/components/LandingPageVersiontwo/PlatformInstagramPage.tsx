@@ -2,7 +2,8 @@
 import { BrainIcon, CheckIcon } from "lucide-react";
 import React, { useState, useEffect } from "react";
 import { FiCheck } from "react-icons/fi";
-
+import FloatingChatbot from "./FloatingChatbot";
+import Link from "next/link";
 const PlatformInstagramPage = () => {
   const AnimatedWorkflow = ({
     platformName,
@@ -163,6 +164,24 @@ const PlatformInstagramPage = () => {
   };
   return (
     <div>
+      <nav className="gradient-bg-hero shadow-md py-4 z-50 sticky top-0">
+        <div className="container mx-auto flex justify-between items-center px-4">
+          <Link
+            href="/"
+            className="flex items-center gap-2 text-lg lg:text-xl xl:text-2xl font-bold text-white transform hover:scale-105 transition duration-300"
+          >
+            {/* Reply Master AI */}
+            <img
+              src="/Logo.svg"
+              alt="Reply Master AI Logo"
+              className="w-58 h-8"
+            />
+          </Link>
+          <Link href="/" className="text-sm text-white hover:underline">
+            Back to Home
+          </Link>
+        </div>
+      </nav>
       <section className="bg-gradient-to-br from-pink-50 to-purple-100 py-20 mt-10">
         <div className="container mx-auto px-6 grid md:grid-cols-1 xl:grid-cols-2  gap-12 items-center">
           <div className="animate-fade-in-up">
@@ -380,6 +399,7 @@ const PlatformInstagramPage = () => {
           </p>
         </div>
       </section>
+      <FloatingChatbot />
     </div>
   );
 };

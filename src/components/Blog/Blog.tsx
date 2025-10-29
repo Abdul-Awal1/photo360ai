@@ -9,6 +9,7 @@ import SkeletonList from "../Dashboard/Loader/SkeletonList";
 import Link from "next/link";
 import Image from "next/image";
 import axios from "axios";
+import FloatingChatbot from "../LandingPageVersiontwo/FloatingChatbot";
 const Blog = () => {
   // State for mobile navigation menu
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -606,6 +607,7 @@ const Blog = () => {
           draggable
         />
       </div>
+      <FloatingChatbot />
     </>
   );
 };

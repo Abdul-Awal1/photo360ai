@@ -117,6 +117,21 @@ const Header: React.FC<HeaderProps> = ({ currentPage, setCurrentPage }) => {
   const handleChangeTryDemo = () => {
     window.open("/try-demo", "_blank");
   };
+  const handleChangeAffiliate = () => {
+    window.open("/affiliate", "_blank");
+  };
+  const handleChangeFeatures = () => {
+    window.open("/features", "_blank");
+  };
+  const handleChangeFacebook = () => {
+    window.open("/platforms/facebook", "_blank");
+  };
+  const handleChangeInstagram = () => {
+    window.open("/platforms/instagram", "_blank");
+  };
+  const handleChangeWhatsApp = () => {
+    window.open("/platforms/whatsapp", "_blank");
+  };
   const headerTextColor =
     isHomePage && !isScrolled ? "text-white" : "text-gray-600";
   const headerTextHover =
@@ -144,7 +159,13 @@ const Header: React.FC<HeaderProps> = ({ currentPage, setCurrentPage }) => {
 
           {/* Desktop Menu */}
           <nav className="hidden md:flex space-x-4 md:space-x-2 lg:space-x-6 items-center font-medium text-base md:text-sm lg:text-base">
-            <NavLink page="features" name="Features" />
+            {/* <NavLink page="features" name="Features" /> */}
+            <button
+              onClick={handleChangeFeatures}
+              className={`px-3 md:px-1 lg:px-3 py-2 text-sm md:text-sm lg:text-base transition-colors duration-300 ${headerTextColor} ${headerTextHover}`}
+            >
+              Features
+            </button>
             <div
               className="relative group dropdown"
               onMouseEnter={() => setIsOpen(true)}
@@ -161,29 +182,53 @@ const Header: React.FC<HeaderProps> = ({ currentPage, setCurrentPage }) => {
 
               {isOpen && (
                 <div className="absolute left-0 mt-0 w-48 bg-white border border-gray-100 shadow-lg rounded-lg transition-all duration-200 z-50">
-                  <NavLink
+                  {/* <NavLink
                     page="platform-facebook"
                     name="Facebook"
                     onClick={() => setIsOpen(false)}
                     className="block px-4 py-2 text-gray-700 hover:bg-violet-600 hover:text-white rounded-md"
-                  />
-                  <NavLink
+                  /> */}
+                  <button
+                    onClick={handleChangeFacebook}
+                    className="block w-full text-left px-4 py-2 text-gray-700 hover:bg-violet-600 hover:text-white rounded-md"
+                  >
+                    Facebook
+                  </button>
+                  {/* <NavLink
                     page="platform-instagram"
                     name="Instagram"
                     onClick={() => setIsOpen(false)}
                     className="block px-4 py-2 text-gray-700 hover:bg-violet-600 hover:text-white rounded-md"
-                  />
-                  <NavLink
+                  /> */}
+                  <button
+                    onClick={handleChangeInstagram}
+                    className="block w-full text-left px-4 py-2 text-gray-700 hover:bg-violet-600 hover:text-white rounded-md"
+                  >
+                    Instagram
+                  </button>
+                  {/* <NavLink
                     page="platform-whatsapp"
                     name="WhatsApp"
                     onClick={() => setIsOpen(false)}
                     className="block px-4 py-2 text-gray-700 hover:bg-violet-600 hover:text-white rounded-md"
-                  />
+                  /> */}
+                  <button
+                    onClick={handleChangeWhatsApp}
+                    className="block w-full text-left px-4 py-2 text-gray-700 hover:bg-violet-600 hover:text-white rounded-md"
+                  >
+                    WhatsApp
+                  </button>
                 </div>
               )}
             </div>
 
             {/* <NavLink page="affiliate" name="Affiliate" /> */}
+            <button
+              onClick={handleChangeAffiliate}
+              className={`px-3 md:px-1 lg:px-3 py-2 text-sm md:text-sm lg:text-base transition-colors duration-300 ${headerTextColor} ${headerTextHover}`}
+            >
+              Affiliate
+            </button>
             <NavLink page="pricing" name="Pricing" />
             {/* <NavLink page="contact" name="Contact" /> */}
             <button
@@ -315,12 +360,19 @@ const Header: React.FC<HeaderProps> = ({ currentPage, setCurrentPage }) => {
                   </div>
                 </div>
               </div>
-
+              {/* Mobile View  */}
               {/* <NavLink
                 page="affiliate"
                 name="Affiliate"
                 className="w-full text-gray-800 hover:bg-violet-600 hover:text-white transition-all duration-200 py-2 px-3 rounded-md font-medium"
               /> */}
+              <button
+                onClick={handleChangeAffiliate}
+                className="flex justify-start items-start w-full text-gray-800 hover:bg-violet-600 hover:text-white transition-all duration-200 py-2 px-3 rounded-md font-medium"
+              >
+                Affiliate
+              </button>
+
               <NavLink
                 page="pricing"
                 name="Pricing"

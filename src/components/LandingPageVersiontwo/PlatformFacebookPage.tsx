@@ -2,7 +2,8 @@
 import { BrainIcon } from "lucide-react";
 import React from "react";
 import { FiCheck } from "react-icons/fi";
-
+import FloatingChatbot from "./FloatingChatbot";
+import Link from "next/link";
 const PlatformFacebookPage = () => {
   // Supporting subcomponents inside the same file
   const FeatureListItem = ({ children }) => (
@@ -166,7 +167,24 @@ const PlatformFacebookPage = () => {
   return (
     <main>
       {/* Hero Section */}
-
+      <nav className="gradient-bg-hero shadow-md py-4 z-50 sticky top-0">
+        <div className="container mx-auto flex justify-between items-center px-4">
+          <Link
+            href="/"
+            className="flex items-center gap-2 text-lg lg:text-xl xl:text-2xl font-bold text-white transform hover:scale-105 transition duration-300"
+          >
+            {/* Reply Master AI */}
+            <img
+              src="/Logo.svg"
+              alt="Reply Master AI Logo"
+              className="w-58 h-8"
+            />
+          </Link>
+          <Link href="/" className="text-sm text-white hover:underline">
+            Back to Home
+          </Link>
+        </div>
+      </nav>
       {/* Workflow Section */}
       <section className="bg-gradient-to-br from-blue-50 to-indigo-100 py-20 mt-10">
         <div className="container mx-auto px-6 grid md:grid-cols-1 xl:grid-cols-2 gap-12 items-center">
@@ -400,6 +418,7 @@ const PlatformFacebookPage = () => {
           </p>
         </div>
       </section>
+      <FloatingChatbot />
     </main>
   );
 };

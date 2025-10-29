@@ -99,12 +99,12 @@
 
 // ------- Landing page version 2 start from here ---------------
 "use client";
+import FeaturesPage from "@/components/Features/FeaturesPage";
 import AboutPage from "@/components/LandingPageVersiontwo/AboutPage";
 import AffiliatePage from "@/components/LandingPageVersiontwo/AffiliatePage";
 import AuthPage from "@/components/LandingPageVersiontwo/AuthPage";
 import BlogPage from "@/components/LandingPageVersiontwo/BlogPage";
 import ContactPage from "@/components/LandingPageVersiontwo/ContactPage";
-import FeaturesPage from "@/components/LandingPageVersiontwo/FeaturesPage";
 import FloatingChatbot from "@/components/LandingPageVersiontwo/FloatingChatbot";
 import Footer from "@/components/LandingPageVersiontwo/Footer";
 import GdprPage from "@/components/LandingPageVersiontwo/GdprPage";

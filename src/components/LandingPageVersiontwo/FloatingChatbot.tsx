@@ -1,47 +1,50 @@
 "use client";
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect } from "react";
+import { AiOutlineClose } from "react-icons/ai";
+
 const FloatingChatbot = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [showBubble, setShowBubble] = useState(false);
-  const [messages, setMessages] = useState([
-    {
-      from: "ai",
-      text: "Hi there! Have any questions about automating your replies? I can help!",
-    },
-  ]);
-  const [input, setInput] = useState("");
-  const chatEndRef = useRef(null);
+  const [showWelcome, setShowWelcome] = useState(true);
 
   useEffect(() => {
-    const timer = setTimeout(() => setShowBubble(true), 2500);
+    const timer = setTimeout(() => setShowBubble(true), 2000);
     return () => clearTimeout(timer);
   }, []);
 
-  useEffect(() => {
-    chatEndRef.current?.scrollIntoView({ behavior: "smooth" });
-  }, [messages]);
+  //chat.replymaster.ai/chat
+  https: return (
+    <div className="fixed bottom-5 right-5 w-fit h-fit z-[9999] flex items-end gap-1 animate-float">
+      {/* Welcome Message Bubble */}
+      {showBubble && showWelcome && (
+        <div className="bg-white shadow-lg px-4 py-2 rounded-lg border flex items-center space-x-2 text-gray-700 animate-fadeIn mb-10">
+          <button
+            onClick={() => setShowWelcome(false)}
+            className="hover:text-black text-gray-600"
+          >
+            <AiOutlineClose size={18} />
+          </button>
+          <p className="text-sm">
+            Welcome to <strong>Reply Master AI</strong> Ask your query here.{" "}
+            <span role="img" aria-label="wave">
+              👋
+            </span>
+          </p>
+        </div>
+      )}
 
-  const handleSendMessage = (e) => {
-    e.preventDefault();
-    if (!input.trim()) return;
+      {/* Floating Logo Button */}
+      <button
+        onClick={() => setIsOpen(!isOpen)}
+        className="relative w-16 h-16 flex items-center justify-center text-white text-3xl shadow-none transition-all duration-300 bg-transparent"
+      >
+        <img
+          src="/favicon.svg"
+          alt="Logo"
+          className="w-16 h-16 object-contain hover:scale-110 transition-transform "
+        />
+      </button>
 
-    const userMessage = { from: "user", text: input };
-    setMessages((prev) => [...prev, userMessage]);
-    setInput("");
-
-    setTimeout(() => {
-      const aiResponse = {
-        from: "ai",
-        text: "Thanks for your question! For detailed support, please visit our Contact page or sign up for a free trial to speak with our team.",
-      };
-      setMessages((prev) => [...prev, aiResponse]);
-    }, 1500);
-  };
-
-  if (!showBubble) return null;
-
-  return (
-    <div className="fixed bottom-5 right-5 w-fit h-fit z-[9999]">
       {/* Chat Window */}
       <div
         className={`absolute bottom-20 right-0 w-80 sm:w-96 h-[500px] flex flex-col bg-white rounded-xl shadow-2xl border transition-all duration-300 ${
@@ -52,42 +55,22 @@ const FloatingChatbot = () => {
       >
         <div className="p-4 bg-gradient-to-r from-violet-600 to-pink-500 rounded-t-xl text-white flex justify-between items-center">
           <h3 className="font-bold text-lg">Reply Master AI</h3>
-          <button onClick={() => setIsOpen(false)} className="text-xl">
-            &times;
+          <button onClick={() => setIsOpen(false)} className="text-white">
+            <AiOutlineClose size={22} />
           </button>
         </div>
 
         <div className="flex-grow p-4 overflow-y-auto space-y-4">
-          {messages.map((msg, index) => (
-            <div
-              key={index}
-              className={`flex ${
-                msg.from === "user" ? "justify-end" : "justify-start"
-              }`}
-            >
-              <div
-                className={`max-w-[80%] p-3 rounded-2xl ${
-                  msg.from === "user"
-                    ? "bg-violet-500 text-white rounded-br-none"
-                    : "bg-gray-200 text-gray-800 rounded-bl-none"
-                }`}
-              >
-                {msg.text}
-              </div>
-            </div>
-          ))}
-          <div ref={chatEndRef} />
+          <div className="bg-gray-200 text-gray-800 rounded-2xl p-3 max-w-[80%]">
+            Hi there! Have any questions about automating your replies? I can
+            help!
+          </div>
         </div>
 
         <div className="p-4 border-t">
-          <form
-            onSubmit={handleSendMessage}
-            className="flex items-center space-x-2"
-          >
+          <form className="flex items-center space-x-2">
             <input
               type="text"
-              value={input}
-              onChange={(e) => setInput(e.target.value)}
               className="w-full p-3 border border-gray-300 rounded-lg"
               placeholder="Ask a question..."
             />
@@ -100,19 +83,8 @@ const FloatingChatbot = () => {
           </form>
         </div>
       </div>
-
-      {/* Floating Button */}
-      <button
-        onClick={() => setIsOpen(!isOpen)}
-        className={`relative w-16 h-16 bg-gradient-to-br from-violet-500 to-pink-500 rounded-full flex items-center justify-center text-white text-3xl shadow-xl transition-all duration-300 ${
-          isOpen
-            ? "opacity-0 scale-0 pointer-events-none"
-            : "opacity-100 scale-100 pointer-events-auto"
-        }`}
-      >
-        <i className="far fa-comment-dots"></i>
-      </button>
     </div>
   );
 };
+
 export default FloatingChatbot;

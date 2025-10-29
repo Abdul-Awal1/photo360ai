@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import FloatingChatbot from "../LandingPageVersiontwo/FloatingChatbot";
 
 // Intersection Observer Hook
 const useIntersectionObserver = (options) => {
@@ -327,6 +328,7 @@ const AboutUs = () => {
           </div>
         </div>
       </section> */}
+      <FloatingChatbot />
     </div>
   );
 };

@@ -14,6 +14,7 @@ import { toast } from "react-toastify";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import Link from "next/link";
+import FloatingChatbot from "../LandingPageVersiontwo/FloatingChatbot";
 const ContactUs = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [formSubmitted, setFormSubmitted] = useState(false);
@@ -259,6 +260,7 @@ const ContactUs = () => {
         pauseOnHover
         draggable
       />
+      <FloatingChatbot />
     </>
   );
 };
