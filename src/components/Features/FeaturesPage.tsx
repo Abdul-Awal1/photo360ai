@@ -1,7 +1,27 @@
 "use client";
+import Link from "next/link";
 import React, { useState, useEffect } from "react";
+import FloatingChatbot from "../LandingPageVersiontwo/FloatingChatbot";
 const FeaturesPage = () => (
   <main>
+    <nav className="gradient-bg-hero shadow-md py-4 z-50 sticky top-0">
+      <div className="container mx-auto flex justify-between items-center px-4">
+        <Link
+          href="/"
+          className="flex items-center gap-2 text-lg lg:text-xl xl:text-2xl font-bold text-white transform hover:scale-105 transition duration-300"
+        >
+          {/* Reply Master AI */}
+          <img
+            src="/Logo.svg"
+            alt="Reply Master AI Logo"
+            className="w-58 h-8"
+          />
+        </Link>
+        <Link href="/" className="text-sm text-white hover:underline">
+          Back to Home
+        </Link>
+      </div>
+    </nav>
     <section className="pt-32 pb-20 text-center hero-bg">
       <div className="container mx-auto px-6">
         <h1 className="text-4xl md:text-5xl font-extrabold text-gray-900 leading-tight mb-4">
@@ -265,6 +285,7 @@ const FeaturesPage = () => (
         </div>
       </div>
     </section>
+    <FloatingChatbot />
   </main>
 );
 export default FeaturesPage;

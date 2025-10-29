@@ -346,7 +346,7 @@ const HomePage: FC<HomePageProps> = ({ setCurrentPage }) => {
                 <span className="text-indigo-400">Master Every Reply.</span>
               </h1>
               <p className="mt-4 md:mt-6 text-lg md:text-xl text-gray-300 max-w-xl mx-auto lg:mx-0">
-                ReplyMaster.ai handles Facebook, WhatsApp, and Instagram
+                Reply Master AI handles Facebook, WhatsApp, and Instagram
                 messages and comments for you — instantly, intelligently,
                 effortlessly.
               </p>

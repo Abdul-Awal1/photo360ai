@@ -246,6 +246,15 @@ const Footer: React.FC<FooterProps> = ({ setCurrentPage }) => {
   const handleChangeAboutUs = () => {
     window.open("/about", "_blank");
   };
+  const handleChangeFeatures = () => {
+    window.open("/features", "_blank");
+  };
+  const handleChangeSupport = () => {
+    window.open(
+      "https://support.replymaster.ai/customer_support/form",
+      "_blank"
+    );
+  };
   const [user_email, setUserEmail] = useState("");
 
   const postUserEmail = async (e) => {
@@ -334,12 +343,11 @@ const Footer: React.FC<FooterProps> = ({ setCurrentPage }) => {
               <ul className="space-y-2">
                 <li>
                   <a
-                    href="#features"
                     onClick={(e) => {
                       e.preventDefault();
-                      setCurrentPage("features");
+                      handleChangeFeatures();
                     }}
-                    className="hover:text-white"
+                    className="hover:text-white transition-colors cursor-pointer"
                   >
                     Features
                   </a>
@@ -421,6 +429,17 @@ const Footer: React.FC<FooterProps> = ({ setCurrentPage }) => {
                     className="hover:text-white transition-colors cursor-pointer"
                   >
                     Contact Us
+                  </a>
+                </li>
+                <li>
+                  <a
+                    onClick={(e) => {
+                      e.preventDefault();
+                      handleChangeSupport();
+                    }}
+                    className="hover:text-white transition-colors cursor-pointer"
+                  >
+                    Support
                   </a>
                 </li>
                 {/* <li>
