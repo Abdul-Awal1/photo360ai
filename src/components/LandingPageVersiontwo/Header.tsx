@@ -223,12 +223,12 @@ const Header: React.FC<HeaderProps> = ({ currentPage, setCurrentPage }) => {
             </div>
 
             {/* <NavLink page="affiliate" name="Affiliate" /> */}
-            <button
+            {/* <button
               onClick={handleChangeAffiliate}
               className={`px-3 md:px-1 lg:px-3 py-2 text-sm md:text-sm lg:text-base transition-colors duration-300 ${headerTextColor} ${headerTextHover}`}
             >
               Affiliate
-            </button>
+            </button> */}
             <NavLink page="pricing" name="Pricing" />
             {/* <NavLink page="contact" name="Contact" /> */}
             <button
@@ -366,12 +366,12 @@ const Header: React.FC<HeaderProps> = ({ currentPage, setCurrentPage }) => {
                 name="Affiliate"
                 className="w-full text-gray-800 hover:bg-violet-600 hover:text-white transition-all duration-200 py-2 px-3 rounded-md font-medium"
               /> */}
-              <button
+              {/* <button
                 onClick={handleChangeAffiliate}
                 className="flex justify-start items-start w-full text-gray-800 hover:bg-violet-600 hover:text-white transition-all duration-200 py-2 px-3 rounded-md font-medium"
               >
                 Affiliate
-              </button>
+              </button> */}
 
               <NavLink
                 page="pricing"
