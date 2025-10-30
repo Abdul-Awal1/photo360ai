@@ -88,7 +88,7 @@ const ChoosePaymentType: React.FC = () => {
 		axios({
 			method: "post",
 			url: url,
-			data: { packageId },
+			data: { packageId, packageMode: billingCycle },
 			withCredentials: true,
 		})
 			.then(function (response) {
