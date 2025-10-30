@@ -1368,7 +1368,7 @@ const Packages = () => {
                 </div>
 
                 {/* Duration */}
-                <div>
+                {/* <div>
                   <label className="block text-sm font-semibold text-gray-700 mb-2">
                     Duration (in days)
                   </label>
@@ -1381,7 +1381,7 @@ const Packages = () => {
                     placeholder="30"
                     className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none transition"
                   />
-                </div>
+                </div> */}
 
                 {/* Buttons */}
                 <div className="flex flex-col sm:flex-row justify-end gap-3 pt-4 sticky bottom-0 bg-white pb-4">
