@@ -167,8 +167,14 @@ const UpgradePlan: React.FC = () => {
       setIsLogedInCheck(true);
     } else {
       window.location.href = "/auth/signin";
+      setIsLogedInCheck(false);
     }
   };
+  useEffect(() => {
+    if (isLogedInCheck) {
+      setIsLogedInCheck(false);
+    }
+  }, [isLogedInCheck]);
   return (
     <>
       {isLogedInCheck ? (
