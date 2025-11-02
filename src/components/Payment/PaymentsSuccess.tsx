@@ -237,7 +237,7 @@ const PaymentSuccess = () => {
 							<div className="flex justify-between items-center mb-2">
 								<span className="text-gray-600">Amount Paid:</span>
 								<span className="font-bold text-gray-800">
-									{paymentInfo?.payment?.amount}
+									${paymentInfo?.payment?.dollarAmount}
 								</span>
 							</div>
 							<div className="flex justify-between items-center">
