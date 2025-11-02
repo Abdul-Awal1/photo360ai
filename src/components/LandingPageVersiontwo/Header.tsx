@@ -132,6 +132,9 @@ const Header: React.FC<HeaderProps> = ({ currentPage, setCurrentPage }) => {
   const handleChangeWhatsApp = () => {
     window.open("/platforms/whatsapp", "_blank");
   };
+  const handleChangePricing = () => {
+    window.open("/pricing", "_blank");
+  };
   const headerTextColor =
     isHomePage && !isScrolled ? "text-white" : "text-gray-600";
   const headerTextHover =
@@ -229,7 +232,13 @@ const Header: React.FC<HeaderProps> = ({ currentPage, setCurrentPage }) => {
             >
               Affiliate
             </button> */}
-            <NavLink page="pricing" name="Pricing" />
+            {/* <NavLink page="pricing" name="Pricing" /> */}
+            <button
+              onClick={handleChangePricing}
+              className={`transition-colors duration-300 ${headerTextColor} ${headerTextHover}`}
+            >
+              Pricing
+            </button>
             {/* <NavLink page="contact" name="Contact" /> */}
             <button
               onClick={handleChangeContact}
@@ -373,11 +382,17 @@ const Header: React.FC<HeaderProps> = ({ currentPage, setCurrentPage }) => {
                 Affiliate
               </button> */}
 
-              <NavLink
+              {/* <NavLink
                 page="pricing"
                 name="Pricing"
                 className="w-full text-gray-800 hover:bg-violet-600 hover:text-white transition-all duration-200 py-2 px-3 rounded-md font-medium"
-              />
+              /> */}
+              <button
+                onClick={handleChangePricing}
+                className="flex justify-start items-start w-full text-gray-800 hover:bg-violet-600 hover:text-white transition-all duration-200 py-2 px-3 rounded-md font-medium"
+              >
+                Pricing
+              </button>
               <button
                 onClick={handleChangeContact}
                 className="flex justify-start items-start w-full text-gray-800 hover:bg-violet-600 hover:text-white transition-all duration-200 py-2 px-3 rounded-md font-medium"
