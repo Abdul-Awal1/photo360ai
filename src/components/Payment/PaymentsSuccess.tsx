@@ -29,6 +29,7 @@ const PaymentSuccess = () => {
 	const [db, setDb] = useState(null);
 	const [userId, setUserId] = useState(null);
 	const [isAuthReady, setIsAuthReady] = useState(false);
+	const [paymentInfo, setPaymentInfo] = useState({});
 	const params = useParams();
 	const id = params.id; // 👉 "6889edd75772d4cad0ec675f"
 	// Toggle mobile menu
@@ -63,6 +64,7 @@ const PaymentSuccess = () => {
 					window.location.replace("/auth/signin");
 				} else {
 					console.log(data);
+					setPaymentInfo(data);
 				}
 			})
 			.catch((error) => {
@@ -223,16 +225,25 @@ const PaymentSuccess = () => {
 							</h4>
 							<div className="flex justify-between items-center mb-2">
 								<span className="text-gray-600">Plan:</span>
-								<span className="font-bold text-gray-800">Pro Monthly</span>
+								<span className="font-bold text-gray-800">
+									{paymentInfo?.planName}{" "}
+									{paymentInfo?.payment?.packageMode === "monthly"
+										? "Monthly"
+										: paymentInfo?.payment?.packageMode === "yearly"
+										? "Yearly"
+										: paymentInfo?.payment?.packageMode}
+								</span>
 							</div>
 							<div className="flex justify-between items-center mb-2">
 								<span className="text-gray-600">Amount Paid:</span>
-								<span className="font-bold text-gray-800">$29.99</span>
+								<span className="font-bold text-gray-800">
+									{paymentInfo?.payment?.amount}
+								</span>
 							</div>
 							<div className="flex justify-between items-center">
 								<span className="text-gray-600">Transaction ID:</span>
 								<span className="font-mono text-sm text-gray-600 bg-gray-200 px-2 py-1 rounded">
-									TXN-1A2B3C4D5E6F
+									{paymentInfo?.payment?.tranId}
 								</span>
 							</div>
 						</div>
