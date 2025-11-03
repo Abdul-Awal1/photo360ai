@@ -133,12 +133,14 @@ const FloatingChatbot = () => {
 					{messages.map((msg, index) => (
 						<div
 							key={index}
-							className={`rounded-2xl p-3 max-w-[80%] ${
+							className={`whitespace-pre-wrap rounded-2xl p-3 max-w-[80%] ${
 								msg.sender === "user"
 									? "bg-violet-100 text-gray-900 self-end ml-auto"
 									: "bg-gray-200 text-gray-800"
 							}`}>
-							{msg.text}
+							<pre className="whitespace-pre-wrap leading-relaxed">
+								{msg.text}
+							</pre>
 						</div>
 					))}
 					<div ref={chatEndRef} /> {/* Auto-scroll target */}
