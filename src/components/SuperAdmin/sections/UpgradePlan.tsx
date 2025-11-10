@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useEffect, useRef } from "react";
-import { Star, CheckCircle } from "lucide-react";
+import { Star, CheckCircle, Clock } from "lucide-react";
 import Link from "next/link";
 import axios from "axios";
 
@@ -14,10 +14,13 @@ const UpgradePlan: React.FC = () => {
   const [isLoading, setIsLoading] = useState(true);
 
   const planFeatures: string[] = [
-    "Auto-reply to comments",
+    "Auto-reply to comments and Inbox",
+    "AI response available(WhatsApp Comming Soon)",
     "Negative feedback detection",
-    "Real-time notifications",
-    "Limited AI responses",
+    "Analytics Dashboard access",
+    "Multi-admin support",
+    "Use across multiple platforms",
+    "Manage multiple pages",
   ];
 
   useEffect(() => {
@@ -74,6 +77,14 @@ const UpgradePlan: React.FC = () => {
       if (discount > 0) {
         finalPrice = finalPrice - (finalPrice * discount) / 100;
       }
+    } else {
+      basePrice = plan.price;
+      finalPrice = basePrice;
+
+      // Apply backend discount only for yearly
+      if (discount > 0) {
+        finalPrice = finalPrice - (finalPrice * discount) / 100;
+      }
     }
 
     // Apply plan-specific discount
@@ -89,10 +100,10 @@ const UpgradePlan: React.FC = () => {
     const savedPercent = (savedAmount / basePrice) * 100;
 
     return {
-      basePrice: basePrice.toFixed(0),
-      finalPrice: finalPrice.toFixed(0),
-      savedAmount: savedAmount.toFixed(0),
-      savedPercent: savedPercent.toFixed(0),
+      basePrice: basePrice.toFixed(2),
+      finalPrice: finalPrice.toFixed(2),
+      savedAmount: savedAmount.toFixed(2),
+      savedPercent: savedPercent.toFixed(2),
     };
   };
 
@@ -210,6 +221,97 @@ const UpgradePlan: React.FC = () => {
   const options = Array.from({ length: 24 }, (_, i) => (i + 1) * 200);
   const options2 = Array.from({ length: 12 }, (_, i) => i + 1);
 
+  // --- 11.11 Offer Setup ---
+
+  // Offer Start & End
+  const OFFER_START_DATE = "November 10, 2025 14:00:00"; // 6 PM
+  const OFFER_END_DATE = "November 13, 2025 18:00:00"; // 6 PM
+
+  // Check if current time is within range
+  const now = +new Date();
+  const IS_OFFER_APPLICABLE =
+    now >= +new Date(OFFER_START_DATE) && now <= +new Date(OFFER_END_DATE);
+
+  const MOCK_GLOBAL_DISCOUNT = 50; // Normal yearly discount
+  const OFFER_YEARLY_DISCOUNT = 50; // Discount during offer window
+
+  const currentYearlyDiscount = IS_OFFER_APPLICABLE
+    ? OFFER_YEARLY_DISCOUNT
+    : MOCK_GLOBAL_DISCOUNT;
+
+  // Utility to calculate time difference
+  const calculateTimeLeft = (targetDate) => {
+    const difference = +new Date(targetDate) - +new Date();
+    let timeLeft = {};
+
+    if (difference > 0) {
+      timeLeft = {
+        days: Math.floor(difference / (1000 * 60 * 60 * 24)),
+        hours: Math.floor((difference / (1000 * 60 * 60)) % 24),
+        minutes: Math.floor((difference / 1000 / 60) % 60),
+        seconds: Math.floor((difference / 1000) % 60),
+      };
+    } else {
+      timeLeft = { days: 0, hours: 0, minutes: 0, seconds: 0 };
+    }
+
+    return timeLeft;
+  };
+  // -------------------------
+  const CountdownTimer = ({ targetDate }) => {
+    const [timeLeft, setTimeLeft] = useState(calculateTimeLeft(targetDate));
+    const [isOfferActive, setIsOfferActive] = useState(
+      +new Date(targetDate) > +new Date()
+    );
+
+    useEffect(() => {
+      if (!isOfferActive) return;
+
+      const timer = setInterval(() => {
+        const newTimeLeft = calculateTimeLeft(targetDate);
+        setTimeLeft(newTimeLeft);
+        if (
+          newTimeLeft.days === 0 &&
+          newTimeLeft.hours === 0 &&
+          newTimeLeft.minutes === 0 &&
+          newTimeLeft.seconds === 0
+        ) {
+          setIsOfferActive(false);
+          clearInterval(timer);
+        }
+      }, 1000);
+
+      return () => clearInterval(timer);
+    }, [targetDate, isOfferActive]);
+
+    const TimeSegment = ({ value, label }) => (
+      <div className="flex flex-col items-center bg-white/10 backdrop-blur-sm p-2 md:p-3 rounded-lg min-w-[55px] md:min-w-[70px] shadow-lg border border-yellow-300/30">
+        <span className="text-2xl md:text-4xl font-extrabold tabular-nums text-yellow-300">
+          {String(value).padStart(2, "0")}
+        </span>
+        <span className="text-xs md:text-sm uppercase font-medium text-white opacity-90 mt-1">
+          {label}
+        </span>
+      </div>
+    );
+
+    if (!isOfferActive) {
+      return (
+        <div className="text-xl md:text-3xl font-bold text-white bg-red-600 p-4 rounded-xl shadow-inner">
+          Offer Expired!
+        </div>
+      );
+    }
+
+    return (
+      <div className="flex space-x-2 md:space-x-4">
+        <TimeSegment value={timeLeft.days} label="Days" />
+        <TimeSegment value={timeLeft.hours} label="Hours" />
+        <TimeSegment value={timeLeft.minutes} label="Mins" />
+        <TimeSegment value={timeLeft.seconds} label="Secs" />
+      </div>
+    );
+  };
   return (
     <>
       {isLogedInCheck ? (
@@ -252,7 +354,49 @@ const UpgradePlan: React.FC = () => {
             Choose the plan that's right for your business
             {/* or use Pay-as-you-go */} for flexible replies.
           </p>
+          {/* --- 11.11 Offer Banner (NEW) --- */}
+          {IS_OFFER_APPLICABLE && (
+            <div className="mx-auto max-w-6xl relative overflow-hidden bg-purple-700 text-white rounded-2xl shadow-2xl p-6 md:p-8 mb-12 transform hover:scale-[1.01] transition-transform duration-500">
+              {/* Confetti Background */}
+              <div
+                className="absolute inset-0 opacity-10 pointer-events-none"
+                style={{
+                  backgroundImage:
+                    "radial-gradient(circle, #fcd34d 1px, transparent 1px), radial-gradient(circle, #fcd34d 1px, transparent 1px)",
+                  backgroundSize: "20px 20px",
+                  backgroundPosition: "0 0, 10px 10px",
+                }}
+              />
 
+              {/* Main Layout */}
+              <div className="relative z-10 flex flex-col md:flex-row items-center justify-between gap-6 md:gap-8 lg:gap-12 text-center md:text-left">
+                {/* Icon + Headline */}
+                <div className="flex flex-col md:flex-row items-center gap-3 md:gap-4 lg:gap-6">
+                  {/* Dynamically sized icon */}
+                  <Clock
+                    size={40} // base (mobile)
+                    className="text-yellow-400 animate-pulse w-12 h-12 md:w-20 md:h-20 lg:w-14 lg:h-14"
+                  />
+
+                  <div>
+                    <p className="text-xl md:text-3xl lg:text-4xl font-extrabold leading-tight">
+                      🔥 11.11 MEGA SAVINGS EVENT!
+                    </p>
+                    <p className="text-base md:text-lg lg:text-xl font-semibold text-yellow-300 mt-1">
+                      Get an extra discount on All Plans!
+                    </p>
+                  </div>
+                </div>
+
+                {/* Countdown */}
+                <div className="w-full md:w-auto flex justify-center md:justify-end">
+                  <CountdownTimer targetDate={OFFER_END_DATE} />
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* ------------------------------- */}
           {/* Toggle Buttons */}
           <div className="flex justify-center mb-10">
             <div className="bg-white rounded-full p-1 flex space-x-1 shadow-md border border-gray-200">
@@ -268,6 +412,9 @@ const UpgradePlan: React.FC = () => {
                 }`}
               >
                 Monthly
+                <span className="ml-2 bg-green-100 text-green-800 text-xs font-semibold px-2 py-0.5 rounded-full">
+                  Save {discount}%
+                </span>
               </button>
               <button
                 onClick={() => {

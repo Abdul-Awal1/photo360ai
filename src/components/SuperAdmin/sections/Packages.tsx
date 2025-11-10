@@ -1015,12 +1015,12 @@ const Packages = () => {
                             label="Discount Active"
                             value={pkg.isDiscountActive}
                             isBoolean
-                          />
+                          /> */}
                           <Feature
                             label="Discount Active For Monthly"
                             value={pkg.isDiscountActiveForMonthlyPackage}
                             isBoolean
-                          /> */}
+                          />
                         </div>
                       </div>
                     ))}
@@ -1251,8 +1251,8 @@ const Packages = () => {
                 </div>
 
                 {/* Discount Section */}
-                {/* <div className="space-y-4">
-                  <div className="flex items-center justify-between bg-gray-50 p-3 rounded-lg">
+                <div className="space-y-4">
+                  {/* <div className="flex items-center justify-between bg-gray-50 p-3 rounded-lg">
                     <span className="text-sm font-semibold text-gray-700">
                       Discount Active
                     </span>
@@ -1322,7 +1322,7 @@ const Packages = () => {
                       disabled
                       className="w-full px-4 py-2 border border-gray-300 rounded-lg bg-gray-100 outline-none"
                     />
-                  </div>
+                  </div> */}
 
                   <div className="flex items-center justify-between bg-gray-50 p-3 rounded-lg">
                     <span className="text-sm font-semibold text-gray-700">
@@ -1349,7 +1349,7 @@ const Packages = () => {
                       />
                     </label>
                   </div>
-                </div> */}
+                </div>
 
                 {/* Number of Pages */}
                 <div>
