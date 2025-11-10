@@ -159,9 +159,9 @@ const UpgradePlan: React.FC = () => {
     calculateCost();
 
   const [isLogedInCheck, setIsLogedInCheck] = useState(false);
+  const [name, setName] = useState("");
   const handleChangePricing = (id: string) => {
-    const isLogedIn = localStorage.getItem("replymasterai") || "";
-    if (isLogedIn === "true") {
+    if (name === "true") {
       window.location.href =
         `/choose-payment-type/` + id + `?billingCycle=${billingCycle}`;
       setIsLogedInCheck(true);
@@ -171,7 +171,11 @@ const UpgradePlan: React.FC = () => {
     }
   };
   useEffect(() => {
-    if (isLogedInCheck) {
+    const isLogedIn = localStorage.getItem("replymasterai") || "";
+    setName(isLogedIn);
+    if (isLogedIn === "true") {
+      setIsLogedInCheck(true);
+    } else {
       setIsLogedInCheck(false);
     }
   }, [isLogedInCheck]);
@@ -245,8 +249,8 @@ const UpgradePlan: React.FC = () => {
             Simple, Transparent Pricing
           </h2>
           <p className="text-lg text-gray-600 mb-12 max-w-2xl mx-auto">
-            Choose the plan that's right for your business or use Pay-as-you-go
-            for flexible replies.
+            Choose the plan that's right for your business
+            {/* or use Pay-as-you-go */} for flexible replies.
           </p>
 
           {/* Toggle Buttons */}
@@ -282,7 +286,7 @@ const UpgradePlan: React.FC = () => {
                 </span>
               </button>
               {/* Pay As You Go */}
-              <button
+              {/* <button
                 onClick={() => {
                   setPayAsYouGo(true);
                 }}
@@ -293,7 +297,7 @@ const UpgradePlan: React.FC = () => {
                 }`}
               >
                 Pay As You Go
-              </button>
+              </button> */}
             </div>
           </div>
 
@@ -541,7 +545,12 @@ const UpgradePlan: React.FC = () => {
                           <div>
                             {" "}
                             <h3 className="text-xl font-bold mb-3">
-                              Auto Reply : {plan.noOfAutoReply}
+                              Auto Reply :{" "}
+                              {isFree
+                                ? plan.noOfAutoReply
+                                : billingCycle === "yearly"
+                                ? plan.noOfAutoReply * 12
+                                : plan.noOfAutoReply}
                             </h3>
                             {/* <CheckCircle
                         size={18}
