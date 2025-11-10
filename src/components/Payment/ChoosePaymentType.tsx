@@ -327,7 +327,14 @@ const ChoosePaymentType: React.FC = () => {
 			if (tempDiscount > 0) {
 				finalPrice = finalPrice - (finalPrice * tempDiscount) / 100;
 			}
-		}
+		} else {
+      basePrice = plan.price;
+      finalPrice = basePrice;
+const tempDiscount = await getAllDiscounts();
+      // Apply backend discount only for yearly
+      if (tempDiscount > 0) {
+        finalPrice = finalPrice - (finalPrice * tempDiscount) / 100;
+      }
 
 		// Apply plan-specific discount
 		if (plan.isDiscountActive) {
