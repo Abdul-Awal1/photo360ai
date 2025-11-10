@@ -224,8 +224,8 @@ const UpgradePlan: React.FC = () => {
   // --- 11.11 Offer Setup ---
 
   // Offer Start & End
-  const OFFER_START_DATE = "November 10, 2025 14:00:00"; // 6 PM
-  const OFFER_END_DATE = "November 13, 2025 18:00:00"; // 6 PM
+  const OFFER_START_DATE = "November 10, 2025 20:00:00"; // 8 PM
+  const OFFER_END_DATE = "November 13, 2025 20:00:00"; // 8 PM
 
   // Check if current time is within range
   const now = +new Date();
