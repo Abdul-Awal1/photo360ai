@@ -352,7 +352,7 @@ const ChoosePaymentType: React.FC = () => {
 
     const savedAmount = basePrice - finalPrice;
     const savedPercent = (savedAmount / basePrice) * 100;
-    setPrice(finalPrice.toFixed(0));
+    setPrice(finalPrice.toFixed(2));
     // return {
     // 	basePrice: basePrice.toFixed(0),
     // 	finalPrice: finalPrice.toFixed(0),
