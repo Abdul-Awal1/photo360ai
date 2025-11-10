@@ -175,13 +175,43 @@ const UpgradePlan: React.FC = () => {
       setIsLogedInCheck(false);
     }
   }, [isLogedInCheck]);
+
+  // ----------------- Pay As You Go --------------------
+
+  const [replyCount, setReplyCount] = useState<number>(200);
+  const [payAsYouGo, setPayAsYouGo] = useState(false);
+  // duration must always be a valid positive integer (months)
+  const [duration, setDuration] = useState<number>(1);
+  // Conversion rate: 1 USD = takaToDollarRate ৳
+  const takaToDollarRate = 120;
+  const takaPerReply = 0.4; // base taka per reply
+  // Pay-as-you-go calculator
+  const calculatePayAsYouGo = () => {
+    const repliesNum = Math.max(0, Math.floor(Number(replyCount) || 0));
+    const durationNum = Math.max(1, Math.floor(Number(duration) || 1));
+    // Price per reply (in USD)
+    const dollarPerReply = 0.0033;
+    // Total cost = replies × $0.0033 × duration (in months)
+    const totalDollar = repliesNum * dollarPerReply * durationNum;
+
+    return {
+      totalDollar: totalDollar.toFixed(4),
+      finalDollarPerReply: dollarPerReply.toFixed(4),
+    };
+  };
+
+  const { totalDollar, finalDollarPerReply } = calculatePayAsYouGo();
+  const [isOpen, setIsOpen] = useState(false);
+  const [isOpen2, setIsOpen2] = useState(false);
+  const options = Array.from({ length: 24 }, (_, i) => (i + 1) * 200);
+  const options2 = Array.from({ length: 12 }, (_, i) => i + 1);
+
   return (
     <>
       {isLogedInCheck ? (
         <> </>
       ) : (
         <>
-          {" "}
           <nav className="gradient-bg-hero shadow-md py-4 z-50 sticky top-0">
             <div className="container mx-auto flex justify-between items-center px-4">
               <Link
@@ -215,17 +245,20 @@ const UpgradePlan: React.FC = () => {
             Simple, Transparent Pricing
           </h2>
           <p className="text-lg text-gray-600 mb-12 max-w-2xl mx-auto">
-            Choose the plan that's right for your business and start automating
-            your Facebook engagement today.
+            Choose the plan that's right for your business or use Pay-as-you-go
+            for flexible replies.
           </p>
 
           {/* Toggle Buttons */}
           <div className="flex justify-center mb-10">
             <div className="bg-white rounded-full p-1 flex space-x-1 shadow-md border border-gray-200">
               <button
-                onClick={() => setBillingCycle("monthly")}
+                onClick={() => {
+                  setBillingCycle("monthly"); // <-- set billing cycle
+                  setPayAsYouGo(false); // <-- turn off Pay As You Go
+                }}
                 className={`px-6 py-2 rounded-full font-semibold text-sm md:text-base ${
-                  billingCycle === "monthly"
+                  !payAsYouGo && billingCycle === "monthly"
                     ? "bg-blue-600 text-white shadow"
                     : "text-gray-700 hover:bg-gray-100"
                 }`}
@@ -233,9 +266,12 @@ const UpgradePlan: React.FC = () => {
                 Monthly
               </button>
               <button
-                onClick={() => setBillingCycle("yearly")}
+                onClick={() => {
+                  setBillingCycle("yearly");
+                  setPayAsYouGo(false);
+                }}
                 className={`px-6 py-2 rounded-full font-semibold text-sm md:text-base flex items-center ${
-                  billingCycle === "yearly"
+                  !payAsYouGo && billingCycle === "yearly"
                     ? "bg-blue-600 text-white shadow"
                     : "text-gray-700 hover:bg-gray-100"
                 }`}
@@ -245,6 +281,19 @@ const UpgradePlan: React.FC = () => {
                   Save {discount}%
                 </span>
               </button>
+              {/* Pay As You Go */}
+              <button
+                onClick={() => {
+                  setPayAsYouGo(true);
+                }}
+                className={`px-6 py-2 rounded-full font-semibold text-sm md:text-base ${
+                  payAsYouGo
+                    ? "bg-blue-600 text-white shadow"
+                    : "text-gray-700 hover:bg-gray-100"
+                }`}
+              >
+                Pay As You Go
+              </button>
             </div>
           </div>
 
@@ -253,121 +302,291 @@ const UpgradePlan: React.FC = () => {
             <p className="text-gray-500">Loading plans...</p>
           ) : (
             <div className="flex flex-wrap justify-center gap-6 lg:gap-10">
-              {apiPackages.map((plan: any, index) => {
-                const isFree = plan.packageType === "free";
+              {payAsYouGo ? (
+                <>
+                  {" "}
+                  <div className="w-full max-w-md mx-auto bg-white rounded-xl shadow-lg p-8 text-left">
+                    <h3 className="text-2xl font-bold mb-4 text-gray-800">
+                      Pay As You Go
+                    </h3>
+                    <div className="mb-5 relative">
+                      <label className="block text-sm font-semibold mb-2 text-gray-700">
+                        Select Reply Count:
+                      </label>
 
-                return (
-                  <div
-                    key={plan._id}
-                    className={`relative flex flex-col rounded-xl shadow-xl hover:shadow-2xl transition-all duration-300 border hover:-translate-y-2 ${
-                      isFree
-                        ? "bg-blue-600 text-white border-blue-700"
-                        : "bg-white text-gray-800 border-gray-300"
-                    }`}
-                    style={{ transitionDelay: `${index * 100}ms` }}
-                  >
-                    {/* Badge */}
-                    <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-yellow-400 text-gray-800 text-xs font-bold px-4 py-1.5 rounded-full shadow-lg flex items-center">
-                      <Star size={14} className="mr-1 text-yellow-600" />
-                      Available
+                      {/* Dropdown button */}
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setIsOpen(!isOpen);
+                          if (!isOpen) setIsOpen2(false);
+                        }}
+                        className="w-full flex justify-between items-center border border-gray-300 rounded-lg px-4 py-2.5 bg-white text-gray-700 shadow-sm focus:ring-2 focus:ring-blue-500 hover:shadow-md transition-all duration-200"
+                      >
+                        <span>
+                          {replyCount ? `${replyCount} Replies` : "Select..."}
+                        </span>
+
+                        {/* Arrow icon */}
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          className={`h-5 w-5 text-gray-500 transform transition-transform duration-200 ${
+                            isOpen ? "rotate-180" : ""
+                          }`}
+                          fill="none"
+                          viewBox="0 0 24 24"
+                          stroke="currentColor"
+                          strokeWidth={2}
+                        >
+                          <path
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            d="M19 9l-7 7-7-7"
+                          />
+                        </svg>
+                      </button>
+
+                      {/* Dropdown options */}
+                      {isOpen && (
+                        <div className="absolute z-50 mt-2 w-full bg-white border border-gray-200 rounded-lg shadow-lg max-h-[265px] overflow-y-auto scrollbar-thin scrollbar-thumb-blue-400 scrollbar-track-gray-100 animate-fade-in">
+                          {options.map((value) => (
+                            <div
+                              key={value}
+                              onClick={() => {
+                                setReplyCount(value);
+                                setIsOpen(false);
+                              }}
+                              className={`px-4 py-2 text-sm cursor-pointer transition-colors ${
+                                replyCount === value
+                                  ? "bg-blue-600 text-white"
+                                  : "hover:bg-blue-100 text-gray-700"
+                              }`}
+                            >
+                              {value} Replies
+                            </div>
+                          ))}
+                        </div>
+                      )}
                     </div>
 
-                    <div className="p-6 lg:p-8 flex flex-col flex-grow">
-                      {/* Plan Name */}
-                      <h3 className="text-2xl font-bold mb-3">
-                        {plan.packageName}
-                      </h3>
+                    <div className="mb-5 relative">
+                      <label className="block text-sm font-semibold mb-2 text-gray-700">
+                        Select Duration:
+                      </label>
 
-                      {/* Description */}
-                      <p className="mb-6 h-16 text-sm">
-                        {isFree
-                          ? "Experience Reply Master AI for 14 days."
-                          : "Premium features to scale your business."}
+                      {/* Dropdown button */}
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setIsOpen2(!isOpen2); // toggle this dropdown
+                          if (!isOpen2) setIsOpen(false); // close the other
+                        }}
+                        className="w-full flex justify-between items-center border border-gray-300 rounded-lg px-4 py-2.5 bg-white text-gray-700 shadow-sm focus:ring-2 focus:ring-blue-500 hover:shadow-md transition-all duration-200"
+                      >
+                        <span>
+                          {duration
+                            ? `${duration} Month${duration > 1 ? "s" : ""}`
+                            : "Select..."}
+                        </span>
+
+                        {/* Arrow icon */}
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          className={`h-5 w-5 text-gray-500 transform transition-transform duration-200 ${
+                            isOpen2 ? "rotate-180" : ""
+                          }`}
+                          fill="none"
+                          viewBox="0 0 24 24"
+                          stroke="currentColor"
+                          strokeWidth={2}
+                        >
+                          <path
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            d="M19 9l-7 7-7-7"
+                          />
+                        </svg>
+                      </button>
+
+                      {/* Dropdown options */}
+                      {isOpen2 && (
+                        <div className="absolute z-50 mt-2 w-full bg-white border border-gray-200 rounded-lg shadow-lg max-h-[180px] overflow-y-auto scrollbar-thin scrollbar-thumb-blue-400 scrollbar-track-gray-100 animate-fade-in">
+                          {options2.map((value) => (
+                            <div
+                              key={value}
+                              onClick={() => {
+                                setDuration(value);
+                                setIsOpen2(false);
+                              }}
+                              className={`px-4 py-2 text-sm cursor-pointer transition-colors ${
+                                duration === value
+                                  ? "bg-blue-600 text-white"
+                                  : "hover:bg-blue-100 text-gray-700"
+                              }`}
+                            >
+                              {value} Month{value > 1 ? "s" : ""}
+                            </div>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+
+                    <div className="mt-6 bg-blue-50 p-4 rounded-lg text-gray-700">
+                      <p>
+                        <strong>Price per Reply:</strong>${finalDollarPerReply}
                       </p>
+                      <p>
+                        <strong>Total Cost:</strong>
+                        {/* {totalTaka} ৳  */} ${totalDollar}
+                      </p>
+                    </div>
 
-                      {/* Price */}
-                      <div className="mb-6">
-                        {isFree ? (
-                          <span className="text-2xl font-bold">
-                            Free Trial - {plan.duration} days
-                          </span>
-                        ) : (
-                          (() => {
-                            const {
-                              basePrice,
-                              finalPrice,
-                              savedAmount,
-                              savedPercent,
-                            } = getPrice(plan);
+                    <button
+                      onClick={() => {
+                        const isLogedIn =
+                          typeof window !== "undefined"
+                            ? localStorage.getItem("replymasterai") || ""
+                            : "";
+                        if (isLogedIn === "true") {
+                          const params = new URLSearchParams();
+                          params.append("type", "payg");
+                          params.append("replies", String(replyCount));
+                          params.append("months", String(duration));
+                          params.append(
+                            "perReplyTaka",
+                            String(finalTakaPerReply)
+                          );
+                          window.location.href = `/checkout?${params.toString()}`;
+                        } else {
+                          window.location.href = "/auth/signin";
+                        }
+                      }}
+                      className="w-full mt-6 bg-blue-600 text-white py-3 rounded-lg font-semibold hover:bg-blue-700 transition-transform duration-300 hover:scale-105"
+                    >
+                      Proceed to Payment
+                    </button>
+                  </div>
+                </>
+              ) : (
+                <>
+                  {" "}
+                  {apiPackages.map((plan: any, index) => {
+                    const isFree = plan.packageType === "free";
 
-                            return parseInt(savedAmount) > 0 ? (
-                              <div className="flex items-center space-x-2">
-                                <span className="text-gray-400 line-through text-xl">
-                                  ${basePrice}
-                                </span>
-                                <span className="text-5xl font-extrabold ">
-                                  ${finalPrice}
-                                </span>
-                                <span className="ml-2 bg-green-100 text-green-800 text-xs font-semibold px-2 py-1 rounded-full">
-                                  Save ${savedAmount}
-                                </span>
-                              </div>
-                            ) : (
-                              <span className="text-5xl font-extrabold">
-                                ${finalPrice}
+                    return (
+                      <div
+                        key={plan._id}
+                        className={`relative flex flex-col rounded-xl shadow-xl hover:shadow-2xl transition-all duration-300 border hover:-translate-y-2 ${
+                          isFree
+                            ? "bg-blue-600 text-white border-blue-700"
+                            : "bg-white text-gray-800 border-gray-300"
+                        }`}
+                        style={{ transitionDelay: `${index * 100}ms` }}
+                      >
+                        {/* Badge */}
+                        <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-yellow-400 text-gray-800 text-xs font-bold px-4 py-1.5 rounded-full shadow-lg flex items-center">
+                          <Star size={14} className="mr-1 text-yellow-600" />
+                          Available
+                        </div>
+
+                        <div className="p-6 lg:p-8 flex flex-col flex-grow">
+                          {/* Plan Name */}
+                          <h3 className="text-2xl font-bold mb-3">
+                            {plan.packageName}
+                          </h3>
+
+                          {/* Description */}
+                          <p className="mb-6 h-16 text-sm">
+                            {isFree
+                              ? "Experience Reply Master AI for 14 days."
+                              : "Premium features to scale your business."}
+                          </p>
+
+                          {/* Price */}
+                          <div className="mb-6">
+                            {isFree ? (
+                              <span className="text-2xl font-bold">
+                                Free Trial - {plan.duration} days
                               </span>
-                            );
-                          })()
-                        )}
-                      </div>
+                            ) : (
+                              (() => {
+                                const {
+                                  basePrice,
+                                  finalPrice,
+                                  savedAmount,
+                                  savedPercent,
+                                } = getPrice(plan);
 
-                      <div>
-                        {" "}
-                        <h3 className="text-xl font-bold mb-3">
-                          Auto Reply : {plan.noOfAutoReply}
-                        </h3>
-                        {/* <CheckCircle
+                                return parseInt(savedAmount) > 0 ? (
+                                  <div className="flex items-center space-x-2">
+                                    <span className="text-gray-400 line-through text-xl">
+                                      ${basePrice}
+                                    </span>
+                                    <span className="text-5xl font-extrabold ">
+                                      ${finalPrice}
+                                    </span>
+                                    <span className="ml-2 bg-green-100 text-green-800 text-xs font-semibold px-2 py-1 rounded-full">
+                                      Save ${savedAmount}
+                                    </span>
+                                  </div>
+                                ) : (
+                                  <span className="text-5xl font-extrabold">
+                                    ${finalPrice}
+                                  </span>
+                                );
+                              })()
+                            )}
+                          </div>
+
+                          <div>
+                            {" "}
+                            <h3 className="text-xl font-bold mb-3">
+                              Auto Reply : {plan.noOfAutoReply}
+                            </h3>
+                            {/* <CheckCircle
                         size={18}
                         className="mr-2 mt-0.5 flex-shrink-0 text-green-500"
                       /> */}
+                          </div>
+
+                          {/* Features */}
+                          <ul className="text-left space-y-3 mb-8 flex-grow text-sm">
+                            {planFeatures.map((feature, fIndex) => (
+                              <>
+                                {" "}
+                                <li key={fIndex} className="flex items-start">
+                                  <CheckCircle
+                                    size={18}
+                                    className="mr-2 mt-0.5 flex-shrink-0 text-green-500"
+                                  />
+                                  <span>{feature}</span>
+                                </li>
+                              </>
+                            ))}
+                          </ul>
+
+                          {/* Button */}
+                          <button
+                            onClick={() => handleChangePricing(plan._id)}
+                            //   href={
+                            //     `/choose-payment-type/` +
+                            //     plan._id +
+                            //     `?billingCycle=${billingCycle}`
+                            //   }
+                            className={`w-full text-center py-3 px-6 rounded-lg font-semibold transition-transform duration-300 hover:scale-105 shadow-md hover:shadow-lg text-base ${
+                              isFree
+                                ? "bg-white text-blue-600 hover:bg-blue-50"
+                                : "bg-blue-600 text-white hover:bg-blue-700"
+                            }`}
+                          >
+                            {isFree ? "Start Free Trial" : "Choose Plan"}
+                          </button>
+                        </div>
                       </div>
-
-                      {/* Features */}
-                      <ul className="text-left space-y-3 mb-8 flex-grow text-sm">
-                        {planFeatures.map((feature, fIndex) => (
-                          <>
-                            {" "}
-                            <li key={fIndex} className="flex items-start">
-                              <CheckCircle
-                                size={18}
-                                className="mr-2 mt-0.5 flex-shrink-0 text-green-500"
-                              />
-                              <span>{feature}</span>
-                            </li>
-                          </>
-                        ))}
-                      </ul>
-
-                      {/* Button */}
-                      <button
-                        onClick={() => handleChangePricing(plan._id)}
-                        //   href={
-                        //     `/choose-payment-type/` +
-                        //     plan._id +
-                        //     `?billingCycle=${billingCycle}`
-                        //   }
-                        className={`w-full text-center py-3 px-6 rounded-lg font-semibold transition-transform duration-300 hover:scale-105 shadow-md hover:shadow-lg text-base ${
-                          isFree
-                            ? "bg-white text-blue-600 hover:bg-blue-50"
-                            : "bg-blue-600 text-white hover:bg-blue-700"
-                        }`}
-                      >
-                        {isFree ? "Start Free Trial" : "Choose Plan"}
-                      </button>
-                    </div>
-                  </div>
-                );
-              })}
+                    );
+                  })}
+                </>
+              )}
             </div>
           )}
         </div>

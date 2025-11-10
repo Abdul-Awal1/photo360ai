@@ -469,12 +469,12 @@ video:fullscreen {
         .comment-pop {
             opacity: 0;
             transform-origin: bottom left;
-            animation: commentPop 4s ease-in-out infinite;
+            animation: commentPop 8s ease-in-out infinite;
         }
         .reply-pop {
             opacity: 0;
             transform-origin: bottom right;
-            animation: replyPop 4s ease-in-out infinite;
+            animation: replyPop 8s ease-in-out infinite;
         }
         
         @keyframes commentPop {
