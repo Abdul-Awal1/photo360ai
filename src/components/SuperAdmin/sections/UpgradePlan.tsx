@@ -623,125 +623,134 @@ const UpgradePlan: React.FC = () => {
                 </>
               ) : (
                 <>
-                  {" "}
                   {apiPackages.map((plan: any, index) => {
                     const isFree = plan.packageType === "free";
 
                     return (
-                      <div
-                        key={plan._id}
-                        className={`relative flex flex-col rounded-xl shadow-xl hover:shadow-2xl transition-all duration-300 border hover:-translate-y-2 ${
-                          isFree
-                            ? "bg-blue-600 text-white border-blue-700"
-                            : "bg-white text-gray-800 border-gray-300"
-                        }`}
-                        style={{ transitionDelay: `${index * 100}ms` }}
-                      >
-                        {/* Badge */}
-                        <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-yellow-400 text-gray-800 text-xs font-bold px-4 py-1.5 rounded-full shadow-lg flex items-center">
-                          <Star size={14} className="mr-1 text-yellow-600" />
-                          Available
-                        </div>
+                      <>
+                        {!isFree && (
+                          <div
+                            key={plan._id}
+                            className={`relative flex flex-col rounded-xl shadow-xl hover:shadow-2xl transition-all duration-300 border hover:-translate-y-2 ${
+                              isFree
+                                ? "bg-blue-600 text-white border-blue-700"
+                                : "bg-white text-gray-800 border-gray-300"
+                            }`}
+                            style={{ transitionDelay: `${index * 100}ms` }}
+                          >
+                            {/* Badge */}
+                            <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-yellow-400 text-gray-800 text-xs font-bold px-4 py-1.5 rounded-full shadow-lg flex items-center">
+                              <Star
+                                size={14}
+                                className="mr-1 text-yellow-600"
+                              />
+                              Available
+                            </div>
 
-                        <div className="p-6 lg:p-8 flex flex-col flex-grow">
-                          {/* Plan Name */}
-                          <h3 className="text-2xl font-bold mb-3">
-                            {plan.packageName}
-                          </h3>
+                            <div className="p-6 lg:p-8 flex flex-col flex-grow">
+                              {/* Plan Name */}
+                              <h3 className="text-2xl font-bold mb-3">
+                                {plan.packageName}
+                              </h3>
 
-                          {/* Description */}
-                          <p className="mb-6 h-16 text-sm">
-                            {isFree
-                              ? "Experience Reply Master AI for 14 days."
-                              : "Premium features to scale your business."}
-                          </p>
+                              {/* Description */}
+                              <p className="mb-6 h-16 text-sm">
+                                {isFree
+                                  ? "Experience Reply Master AI for 14 days."
+                                  : "Premium features to scale your business."}
+                              </p>
 
-                          {/* Price */}
-                          <div className="mb-6">
-                            {isFree ? (
-                              <span className="text-2xl font-bold">
-                                Free Trial - {plan.duration} days
-                              </span>
-                            ) : (
-                              (() => {
-                                const {
-                                  basePrice,
-                                  finalPrice,
-                                  savedAmount,
-                                  savedPercent,
-                                } = getPrice(plan);
-
-                                return parseInt(savedAmount) > 0 ? (
-                                  <div className="flex items-center space-x-2">
-                                    <span className="text-gray-400 line-through text-xl">
-                                      ${basePrice}
-                                    </span>
-                                    <span className="text-5xl font-extrabold ">
-                                      ${finalPrice}
-                                    </span>
-                                    <span className="ml-2 bg-green-100 text-green-800 text-xs font-semibold px-2 py-1 rounded-full">
-                                      Save ${savedAmount}
-                                    </span>
-                                  </div>
-                                ) : (
-                                  <span className="text-5xl font-extrabold">
-                                    ${finalPrice}
+                              {/* Price */}
+                              <div className="mb-6">
+                                {isFree ? (
+                                  <span className="text-2xl font-bold">
+                                    Free Trial - {plan.duration} days
                                   </span>
-                                );
-                              })()
-                            )}
-                          </div>
+                                ) : (
+                                  (() => {
+                                    const {
+                                      basePrice,
+                                      finalPrice,
+                                      savedAmount,
+                                      savedPercent,
+                                    } = getPrice(plan);
 
-                          <div>
-                            {" "}
-                            <h3 className="text-xl font-bold mb-3">
-                              Auto Reply :{" "}
-                              {isFree
-                                ? plan.noOfAutoReply
-                                : billingCycle === "yearly"
-                                ? plan.noOfAutoReply * 12
-                                : plan.noOfAutoReply}
-                            </h3>
-                            {/* <CheckCircle
+                                    return parseInt(savedAmount) > 0 ? (
+                                      <div className="flex items-center space-x-2">
+                                        <span className="text-gray-400 line-through text-xl">
+                                          ${basePrice}
+                                        </span>
+                                        <span className="text-5xl font-extrabold ">
+                                          ${finalPrice}
+                                        </span>
+                                        <span className="ml-2 bg-green-100 text-green-800 text-xs font-semibold px-2 py-1 rounded-full">
+                                          Save ${savedAmount}
+                                        </span>
+                                      </div>
+                                    ) : (
+                                      <span className="text-5xl font-extrabold">
+                                        ${finalPrice}
+                                      </span>
+                                    );
+                                  })()
+                                )}
+                              </div>
+
+                              <div>
+                                {" "}
+                                <h3 className="text-xl font-bold mb-3">
+                                  Auto Reply :{" "}
+                                  {isFree
+                                    ? plan.noOfAutoReply
+                                    : billingCycle === "yearly"
+                                    ? plan.noOfAutoReply * 12
+                                    : plan.noOfAutoReply}
+                                </h3>
+                                {/* <CheckCircle
                         size={18}
                         className="mr-2 mt-0.5 flex-shrink-0 text-green-500"
                       /> */}
+                              </div>
+
+                              {/* Features */}
+                              <ul className="text-left space-y-3 mb-8 flex-grow text-sm">
+                                {planFeatures.map((feature, fIndex) => (
+                                  <>
+                                    {" "}
+                                    <li
+                                      key={fIndex}
+                                      className="flex items-start"
+                                    >
+                                      <CheckCircle
+                                        size={18}
+                                        className="mr-2 mt-0.5 flex-shrink-0 text-green-500"
+                                      />
+                                      <span>{feature}</span>
+                                    </li>
+                                  </>
+                                ))}
+                              </ul>
+
+                              {/* Button */}
+                              <button
+                                onClick={() => handleChangePricing(plan._id)}
+                                //   href={
+                                //     `/choose-payment-type/` +
+                                //     plan._id +
+                                //     `?billingCycle=${billingCycle}`
+                                //   }
+                                className={`w-full text-center py-3 px-6 rounded-lg font-semibold transition-transform duration-300 hover:scale-105 shadow-md hover:shadow-lg text-base ${
+                                  isFree
+                                    ? "bg-white text-blue-600 hover:bg-blue-50"
+                                    : "bg-blue-600 text-white hover:bg-blue-700"
+                                }`}
+                              >
+                                {isFree ? "Start Free Trial" : "Choose Plan"}
+                              </button>
+                            </div>
                           </div>
-
-                          {/* Features */}
-                          <ul className="text-left space-y-3 mb-8 flex-grow text-sm">
-                            {planFeatures.map((feature, fIndex) => (
-                              <>
-                                {" "}
-                                <li key={fIndex} className="flex items-start">
-                                  <CheckCircle
-                                    size={18}
-                                    className="mr-2 mt-0.5 flex-shrink-0 text-green-500"
-                                  />
-                                  <span>{feature}</span>
-                                </li>
-                              </>
-                            ))}
-                          </ul>
-
-                          {/* Button */}
-                          <button
-                            onClick={() => handleChangePricing(plan._id)}
-                            //   href={
-                            //     `/choose-payment-type/` +
-                            //     plan._id +
-                            //     `?billingCycle=${billingCycle}`
-                            //   }
-                            className={`w-full text-center py-3 px-6 rounded-lg font-semibold transition-transform duration-300 hover:scale-105 shadow-md hover:shadow-lg text-base ${
-                              isFree
-                                ? "bg-white text-blue-600 hover:bg-blue-50"
-                                : "bg-blue-600 text-white hover:bg-blue-700"
-                            }`}
-                          >
-                            {isFree ? "Start Free Trial" : "Choose Plan"}
-                          </button>
-                        </div>
-                      </div>
+                        )}
+                      </>
                     );
                   })}
                 </>
