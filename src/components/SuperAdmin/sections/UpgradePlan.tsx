@@ -14,12 +14,12 @@ const UpgradePlan: React.FC = () => {
   const [isLoading, setIsLoading] = useState(true);
 
   const planFeatures: string[] = [
-    "Auto-reply to comments and Inbox",
-    "AI response available(WhatsApp Coming Soon)",
+    "Auto-reply across Facebook, Instagram & WhatsApp",
+    "AI-powered smart responses",
     "Negative feedback detection",
-    "Analytics Dashboard access",
-    "Multi-admin support",
-    "Use across multiple platforms",
+    "Analytics dashboard",
+    "Team member (multi-admin) support",
+    "Works across multiple platforms",
     "Manage multiple pages",
   ];
 
