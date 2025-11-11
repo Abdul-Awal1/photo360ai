@@ -15,7 +15,7 @@ const UpgradePlan: React.FC = () => {
 
   const planFeatures: string[] = [
     "Auto-reply to comments and Inbox",
-    "AI response available(WhatsApp Comming Soon)",
+    "AI response available(WhatsApp Coming Soon)",
     "Negative feedback detection",
     "Analytics Dashboard access",
     "Multi-admin support",
