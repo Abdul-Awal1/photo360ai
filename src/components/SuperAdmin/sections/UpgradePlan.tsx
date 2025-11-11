@@ -385,6 +385,9 @@ const UpgradePlan: React.FC = () => {
                     <p className="text-base md:text-lg lg:text-xl font-semibold text-yellow-300 mt-1">
                       Get an extra discount on All Plans!
                     </p>
+                    <p className="text-base font-serif text-yellow-300 mt-1">
+                      Offer Ends November 13 at 8 PM
+                    </p>
                   </div>
                 </div>
 
