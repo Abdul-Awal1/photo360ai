@@ -339,7 +339,7 @@ const AccountManagement: React.FC = () => {
                       Plan Name
                     </th>
                     <th className="py-3 px-4 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
-                      Status
+                      Payment Status
                     </th>
                     <th className="py-3 px-4 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
                       Price
@@ -364,7 +364,7 @@ const AccountManagement: React.FC = () => {
                       <td className="py-4 px-4 text-sm">
                         <span
                           className={`px-2 py-1 inline-flex text-xs leading-5 font-semibold rounded-full ${
-                            sub.status === "Active"
+                            sub.status === "completed"
                               ? "bg-green-100 text-green-800"
                               : "bg-red-100 text-red-800"
                           }`}
@@ -373,7 +373,7 @@ const AccountManagement: React.FC = () => {
                         </span>
                       </td>
                       <td className="py-4 px-4 text-sm text-gray-700">
-                        ${sub?.packageId?.price.toFixed(2)}
+                        ${sub?.dollarAmount.toFixed(2)}
                       </td>
                       {/* <td className="py-4 px-4 text-sm text-gray-700">
                         {sub.billingCycle}
