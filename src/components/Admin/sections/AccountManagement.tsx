@@ -373,7 +373,12 @@ const AccountManagement: React.FC = () => {
                         </span>
                       </td>
                       <td className="py-4 px-4 text-sm text-gray-700">
-                        ${sub?.dollarAmount?.toFixed(2) ?? 0}
+                        $
+                        {sub?.paymentMethod === "free"
+                          ? 0
+                          : sub?.dollarAmount
+                          ? sub?.dollarAmount.toFixed(2)
+                          : 0}
                       </td>
                       {/* <td className="py-4 px-4 text-sm text-gray-700">
                         {sub.billingCycle}
