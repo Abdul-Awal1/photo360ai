@@ -55,7 +55,7 @@ const ChoosePaymentType: React.FC = () => {
     }
     getPlanById(id);
   }, []);
-  const [isLoading, setIsLoading] = useState(true);
+  const [isLoading, setIsLoading] = useState(false);
   const getPlanById = async (packageId: String) => {
     fetch(
       `${process.env.NEXT_PUBLIC_BACKEND_SERVER}/api/v1/subscription-plans/get-package-by-id`,
@@ -387,12 +387,10 @@ const ChoosePaymentType: React.FC = () => {
             <canvas
               ref={canvasRef}
               id="particles"
-              className="fixed inset-0 -z-10 pointer-events-none"
-            ></canvas>
+              className="fixed inset-0 -z-10 pointer-events-none"></canvas>
             <div
               ref={sectionRef}
-              className="min-h-screen flex items-center justify-center p-4 transition-opacity duration-500 opacity-0 "
-            >
+              className="min-h-screen flex items-center justify-center p-4 transition-opacity duration-500 opacity-0 ">
               <div className="w-full max-w-2xl">
                 <div className="bg-white bg-opacity-10 backdrop-blur-lg rounded-2xl shadow-2xl p-8 text-white border border-white border-opacity-20">
                   {/* Title */}
@@ -424,8 +422,7 @@ const ChoosePaymentType: React.FC = () => {
                             viewBox="0 0 24 24"
                             strokeWidth={2}
                             stroke="currentColor"
-                            className="w-5 h-5 text-green-400 flex-shrink-0 mt-1"
-                          >
+                            className="w-5 h-5 text-green-400 flex-shrink-0 mt-1">
                             <path
                               strokeLinecap="round"
                               strokeLinejoin="round"
@@ -460,8 +457,7 @@ const ChoosePaymentType: React.FC = () => {
                     {/* SSLCommerz Button */}
                     <button
                       onClick={() => handlePayment(id)}
-                      className="group bg-white text-gray-800 rounded-lg p-6 text-center transition-all duration-300 hover:bg-gray-100 hover:shadow-2xl hover:-translate-y-1 transform"
-                    >
+                      className="group bg-white text-gray-800 rounded-lg p-6 text-center transition-all duration-300 hover:bg-gray-100 hover:shadow-2xl hover:-translate-y-1 transform">
                       <img
                         src="/sslbig.png"
                         alt="SSLCommerz"
@@ -488,14 +484,12 @@ const ChoosePaymentType: React.FC = () => {
                 isOpen={showEditProfileModal}
                 onClose={closeModal}
                 title="Edit Phone"
-                size="max-w-xl"
-              >
+                size="max-w-xl">
                 <div className="space-y-4">
                   <div>
                     <label
                       htmlFor="editPhone"
-                      className="block text-sm font-medium text-gray-700"
-                    >
+                      className="block text-sm font-medium text-gray-700">
                       Phone Number:
                     </label>
                     <input
@@ -523,14 +517,12 @@ const ChoosePaymentType: React.FC = () => {
                         setContactNumber("");
                         setContactNumberError("");
                       }}
-                      className="bg-gray-200 hover:bg-gray-300 text-gray-800 font-semibold py-2 px-4 rounded-lg shadow-md transition duration-200 ease-in-out"
-                    >
+                      className="bg-gray-200 hover:bg-gray-300 text-gray-800 font-semibold py-2 px-4 rounded-lg shadow-md transition duration-200 ease-in-out">
                       Cancel
                     </button>
                     <button
                       onClick={handleSaveProfile}
-                      className="bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-2 px-4 rounded-lg shadow-md transition duration-200 ease-in-out"
-                    >
+                      className="bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-2 px-4 rounded-lg shadow-md transition duration-200 ease-in-out">
                       Save Changes
                     </button>
                   </div>
