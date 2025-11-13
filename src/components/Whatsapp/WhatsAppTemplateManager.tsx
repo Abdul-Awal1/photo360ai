@@ -445,7 +445,7 @@ const WhatsAppTemplateManager: React.FC<WhatsAppTemplateManagerProps> = ({
                         }}
                         className="px-3 py-1 rounded-md bg-indigo-600 text-white text-sm font-medium shadow-sm hover:bg-indigo-700"
                       >
-                        Send Test
+                        Send
                       </button>
                     </div>
                   </div>
@@ -619,7 +619,7 @@ const WhatsAppTemplateManager: React.FC<WhatsAppTemplateManagerProps> = ({
                     Must be unique, no spaces allowed.
                   </p>
 
-                  <label className="text-sm text-slate-500 mt-3 block font-medium">
+                  {/* <label className="text-sm text-slate-500 mt-3 block font-medium">
                     Language
                   </label>
                   <select
@@ -633,9 +633,9 @@ const WhatsAppTemplateManager: React.FC<WhatsAppTemplateManagerProps> = ({
                     <option value="bn_BD">Bangla (Bangladesh)</option>
                     <option value="es_ES">Spanish (Spain)</option>
                     <option value="pt_BR">Portuguese (Brazil)</option>
-                  </select>
+                  </select> */}
 
-                  <label className="text-sm text-slate-500 mt-3 block font-medium">
+                  {/* <label className="text-sm text-slate-500 mt-3 block font-medium">
                     Category
                   </label>
                   <select
@@ -648,7 +648,7 @@ const WhatsAppTemplateManager: React.FC<WhatsAppTemplateManagerProps> = ({
                     <option>Transactional</option>
                     <option>Marketing</option>
                     <option>Authentication</option>
-                  </select>
+                  </select> */}
                 </div>
 
                 <div>
