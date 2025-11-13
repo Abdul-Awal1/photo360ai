@@ -7,6 +7,7 @@ import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import { useParams, useSearchParams } from "next/navigation";
 import PhoneSettingsModal from "../Dashboard/Settings/PhoneSettingsModal";
+import PaymentSkeletonLoader from "../Dashboard/Loader/PaymentSkeletonLoader";
 const ChoosePaymentType: React.FC = () => {
   const sectionRef = useRef<HTMLDivElement | null>(null);
   const params = useParams();
@@ -54,7 +55,7 @@ const ChoosePaymentType: React.FC = () => {
     }
     getPlanById(id);
   }, []);
-
+  const [isLoading, setIsLoading] = useState(true);
   const getPlanById = async (packageId: String) => {
     fetch(
       `${process.env.NEXT_PUBLIC_BACKEND_SERVER}/api/v1/subscription-plans/get-package-by-id`,
@@ -75,14 +76,17 @@ const ChoosePaymentType: React.FC = () => {
         if (data.status === 410) {
           localStorage.clear();
           window.location.replace("/auth/signin");
+          setIsLoading(false);
         } else {
           console.log(data);
           getPrice(data);
           setPlan(data);
+          setIsLoading(false);
         }
       })
       .catch((error) => {
         // console.error("Error:", error);
+        setIsLoading(false);
       });
   };
 
@@ -103,11 +107,13 @@ const ChoosePaymentType: React.FC = () => {
           } else {
             toast.error("Payment initiation failed. Please try again.");
           }
+          setIsLoading(false);
         }
       })
       .catch(function (error) {
         console.error("Error initiating payment:", error);
         toast.error("Error initiating payment. Please try again.");
+        setIsLoading(false);
       });
   };
 
@@ -130,6 +136,7 @@ const ChoosePaymentType: React.FC = () => {
         if (data.status === 410) {
           localStorage.clear();
           window.location.replace("/auth/signin");
+          setIsLoading(false);
         } else {
           if (data?.user?.phoneNumber) {
             handlePaymentSSL(packageId);
@@ -138,10 +145,12 @@ const ChoosePaymentType: React.FC = () => {
             setShowEditProfileModal(true);
             setContactNumberError("");
           }
+          setIsLoading(false);
         }
       })
       .catch((error) => {
         // console.error("Error:", error);
+        setIsLoading(false);
       });
   };
 
@@ -199,19 +208,23 @@ const ChoosePaymentType: React.FC = () => {
         if (data.status === 410) {
           localStorage.clear();
           window.location.replace("/auth/signin");
+          setIsLoading(false);
         } else if (data.status === 200) {
           // setIsLoading(false);
           // setIsLoading(false);
+          setIsLoading(false);
           toast.success(`Phone number updated successfully!`);
           handlePaymentSSL(id);
           setShowEditProfileModal(false);
         } else {
           toast.error(data.message);
+          setIsLoading(false);
         }
       })
       .catch((error) => {
         //setIsLoading(false);
         toast.error(error.message);
+        setIsLoading(false);
         // console.error("Error:", error);
       });
   };
@@ -363,161 +376,170 @@ const ChoosePaymentType: React.FC = () => {
 
   return (
     <>
-      <div className="gradient-bg text-white">
-        <canvas
-          ref={canvasRef}
-          id="particles"
-          className="fixed inset-0 -z-10 pointer-events-none"
-        ></canvas>
-        <div
-          ref={sectionRef}
-          className="min-h-screen flex items-center justify-center p-4 transition-opacity duration-500 opacity-0 "
-        >
-          <div className="w-full max-w-2xl">
-            <div className="bg-white bg-opacity-10 backdrop-blur-lg rounded-2xl shadow-2xl p-8 text-white border border-white border-opacity-20">
-              {/* Title */}
-              <h2 className="text-3xl font-bold text-center mb-2">
-                Complete Your Purchase
-              </h2>
-              <p className="text-center text-white text-opacity-80 mb-8">
-                You're one step away from unlocking amazing features.
-              </p>
+      {isLoading ? (
+        <>
+          <PaymentSkeletonLoader />
+        </>
+      ) : (
+        <>
+          {" "}
+          <div className="gradient-bg text-white">
+            <canvas
+              ref={canvasRef}
+              id="particles"
+              className="fixed inset-0 -z-10 pointer-events-none"
+            ></canvas>
+            <div
+              ref={sectionRef}
+              className="min-h-screen flex items-center justify-center p-4 transition-opacity duration-500 opacity-0 "
+            >
+              <div className="w-full max-w-2xl">
+                <div className="bg-white bg-opacity-10 backdrop-blur-lg rounded-2xl shadow-2xl p-8 text-white border border-white border-opacity-20">
+                  {/* Title */}
+                  <h2 className="text-3xl font-bold text-center mb-2">
+                    Complete Your Purchase
+                  </h2>
+                  <p className="text-center text-white text-opacity-80 mb-8">
+                    You're one step away from unlocking amazing features.
+                  </p>
 
-              {/* Selected Plan */}
-              <div className="bg-white bg-opacity-20 p-6 mb-8 text-center rounded-xl max-w-md mx-auto text-white">
-                <p className="text-lg">You have selected the</p>
-                <p className="text-4xl font-bold my-2">
-                  {plan?.packageName} Plan
-                </p>
-                <p className="text-2xl font-light">
-                  <span className="font-bold">${price}</span> /{" "}
-                  {billingCycle === "monthly" ? "month" : "year"}
-                </p>
-                {/* Plan Features */}
-                <ul className="mt-4 space-y-3 text-left sm:ml-14">
-                  {planFeatures.map((feature, index) => (
-                    <li key={index} className="flex items-start gap-3">
-                      {/* Check Icon */}
-                      <svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        fill="none"
-                        viewBox="0 0 24 24"
-                        strokeWidth={2}
-                        stroke="currentColor"
-                        className="w-5 h-5 text-green-400 flex-shrink-0 mt-1"
-                      >
-                        <path
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          d="M5 13l4 4L19 7"
-                        />
-                      </svg>
+                  {/* Selected Plan */}
+                  <div className="bg-white bg-opacity-20 p-6 mb-8 text-center rounded-xl max-w-md mx-auto text-white">
+                    <p className="text-lg">You have selected the</p>
+                    <p className="text-4xl font-bold my-2">
+                      {plan?.packageName} Plan
+                    </p>
+                    <p className="text-2xl font-light">
+                      <span className="font-bold">${price}</span> /{" "}
+                      {billingCycle === "monthly" ? "month" : "year"}
+                    </p>
+                    {/* Plan Features */}
+                    <ul className="mt-4 space-y-3 text-left sm:ml-14">
+                      {planFeatures.map((feature, index) => (
+                        <li key={index} className="flex items-start gap-3">
+                          {/* Check Icon */}
+                          <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            fill="none"
+                            viewBox="0 0 24 24"
+                            strokeWidth={2}
+                            stroke="currentColor"
+                            className="w-5 h-5 text-green-400 flex-shrink-0 mt-1"
+                          >
+                            <path
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              d="M5 13l4 4L19 7"
+                            />
+                          </svg>
 
-                      {/* Feature Text */}
-                      <span className="leading-tight">{feature}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
+                          {/* Feature Text */}
+                          <span className="leading-tight">{feature}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
 
-              {/* Payment Methods */}
-              <h3 className="text-xl font-semibold text-center mb-6">
-                Choose Your Payment Method
-              </h3>
+                  {/* Payment Methods */}
+                  <h3 className="text-xl font-semibold text-center mb-6">
+                    Choose Your Payment Method
+                  </h3>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                {/* Stripe Button */}
-                <button className="group bg-white text-gray-800 rounded-lg p-6 text-center transition-all duration-300 hover:bg-gray-100 hover:shadow-2xl hover:-translate-y-1 transform">
-                  <img
-                    src="/stripebig.png"
-                    alt="Stripe"
-                    className="h-10 mx-auto  transition-transform duration-300 group-hover:scale-110"
-                  />
-                  {/* <p className="font-semibold text-lg">Pay with Stripe</p>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    {/* Stripe Button */}
+                    <button className="group bg-white text-gray-800 rounded-lg p-6 text-center transition-all duration-300 hover:bg-gray-100 hover:shadow-2xl hover:-translate-y-1 transform">
+                      <img
+                        src="/stripebig.png"
+                        alt="Stripe"
+                        className="h-10 mx-auto  transition-transform duration-300 group-hover:scale-110"
+                      />
+                      {/* <p className="font-semibold text-lg">Pay with Stripe</p>
               <p className="text-sm text-gray-500">Credit & Debit Cards</p> */}
-                </button>
+                    </button>
 
-                {/* SSLCommerz Button */}
-                <button
-                  onClick={() => handlePayment(id)}
-                  className="group bg-white text-gray-800 rounded-lg p-6 text-center transition-all duration-300 hover:bg-gray-100 hover:shadow-2xl hover:-translate-y-1 transform"
-                >
-                  <img
-                    src="/sslbig.png"
-                    alt="SSLCommerz"
-                    className="h-10 mx-auto  transition-transform duration-300 group-hover:scale-110"
-                  />
-                  {/* <p className="font-semibold text-lg">Pay with SSLCommerz</p>
+                    {/* SSLCommerz Button */}
+                    <button
+                      onClick={() => handlePayment(id)}
+                      className="group bg-white text-gray-800 rounded-lg p-6 text-center transition-all duration-300 hover:bg-gray-100 hover:shadow-2xl hover:-translate-y-1 transform"
+                    >
+                      <img
+                        src="/sslbig.png"
+                        alt="SSLCommerz"
+                        className="h-10 mx-auto  transition-transform duration-300 group-hover:scale-110"
+                      />
+                      {/* <p className="font-semibold text-lg">Pay with SSLCommerz</p>
               <p className="text-sm text-gray-500">Local & Mobile Banking</p> */}
-                </button>
+                    </button>
+                  </div>
+                </div>
               </div>
-            </div>
-          </div>
-          <ToastContainer
-            position="top-right"
-            autoClose={3000}
-            hideProgressBar={false}
-            newestOnTop={true}
-            closeOnClick
-            pauseOnHover
-            draggable
-          />
+              <ToastContainer
+                position="top-right"
+                autoClose={3000}
+                hideProgressBar={false}
+                newestOnTop={true}
+                closeOnClick
+                pauseOnHover
+                draggable
+              />
 
-          {/* Edit Profile Modal */}
-          <PhoneSettingsModal
-            isOpen={showEditProfileModal}
-            onClose={closeModal}
-            title="Edit Phone"
-            size="max-w-xl"
-          >
-            <div className="space-y-4">
-              <div>
-                <label
-                  htmlFor="editPhone"
-                  className="block text-sm font-medium text-gray-700"
-                >
-                  Phone Number:
-                </label>
-                <input
-                  type="text"
-                  id="editPhone"
-                  value={contactNumber}
-                  autoComplete="off"
-                  onChange={(e) => handleChangeContactNumber(e)}
-                  className="mt-1 block w-full p-2 border border-gray-300 rounded-md shadow-sm 
+              {/* Edit Profile Modal */}
+              <PhoneSettingsModal
+                isOpen={showEditProfileModal}
+                onClose={closeModal}
+                title="Edit Phone"
+                size="max-w-xl"
+              >
+                <div className="space-y-4">
+                  <div>
+                    <label
+                      htmlFor="editPhone"
+                      className="block text-sm font-medium text-gray-700"
+                    >
+                      Phone Number:
+                    </label>
+                    <input
+                      type="text"
+                      id="editPhone"
+                      value={contactNumber}
+                      autoComplete="off"
+                      onChange={(e) => handleChangeContactNumber(e)}
+                      className="mt-1 block w-full p-2 border border-gray-300 rounded-md shadow-sm 
                bg-white text-gray-900 
                dark:bg-gray-800 dark:text-white dark:border-gray-600
                focus:border-indigo-500 focus:ring focus:ring-indigo-300 focus:ring-opacity-50"
-                  ref={ContactRef}
-                />
-                {contactNumberError && (
-                  <div className="text-[#ef4444] text-base font-semibold">
-                    {contactNumberError}
+                      ref={ContactRef}
+                    />
+                    {contactNumberError && (
+                      <div className="text-[#ef4444] text-base font-semibold">
+                        {contactNumberError}
+                      </div>
+                    )}
                   </div>
-                )}
-              </div>
-              <div className="flex justify-end pt-4 border-t mt-4 space-x-2">
-                <button
-                  onClick={() => {
-                    closeModal();
-                    setContactNumber("");
-                    setContactNumberError("");
-                  }}
-                  className="bg-gray-200 hover:bg-gray-300 text-gray-800 font-semibold py-2 px-4 rounded-lg shadow-md transition duration-200 ease-in-out"
-                >
-                  Cancel
-                </button>
-                <button
-                  onClick={handleSaveProfile}
-                  className="bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-2 px-4 rounded-lg shadow-md transition duration-200 ease-in-out"
-                >
-                  Save Changes
-                </button>
-              </div>
+                  <div className="flex justify-end pt-4 border-t mt-4 space-x-2">
+                    <button
+                      onClick={() => {
+                        closeModal();
+                        setContactNumber("");
+                        setContactNumberError("");
+                      }}
+                      className="bg-gray-200 hover:bg-gray-300 text-gray-800 font-semibold py-2 px-4 rounded-lg shadow-md transition duration-200 ease-in-out"
+                    >
+                      Cancel
+                    </button>
+                    <button
+                      onClick={handleSaveProfile}
+                      className="bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-2 px-4 rounded-lg shadow-md transition duration-200 ease-in-out"
+                    >
+                      Save Changes
+                    </button>
+                  </div>
+                </div>
+              </PhoneSettingsModal>
             </div>
-          </PhoneSettingsModal>
-        </div>
-      </div>
+          </div>
+        </>
+      )}
     </>
   );
 };

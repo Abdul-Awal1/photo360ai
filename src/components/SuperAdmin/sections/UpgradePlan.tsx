@@ -4,6 +4,7 @@ import React, { useState, useEffect, useRef } from "react";
 import { Star, CheckCircle, Clock } from "lucide-react";
 import Link from "next/link";
 import axios from "axios";
+import PricingSkeletonLoader from "@/components/Dashboard/Loader/PricingSkeletonLoader";
 
 const UpgradePlan: React.FC = () => {
   const [billingCycle, setBillingCycle] = useState<"monthly" | "yearly">(
@@ -12,6 +13,7 @@ const UpgradePlan: React.FC = () => {
   const [apiPackages, setApiPackages] = useState<any[]>([]);
   const [discount, setDiscount] = useState<any[]>([]);
   const [isLoading, setIsLoading] = useState(true);
+  const [isLoading2, setIsLoading2] = useState(true);
 
   const planFeatures: string[] = [
     "Auto-reply across Facebook, Instagram & WhatsApp",
@@ -39,6 +41,7 @@ const UpgradePlan: React.FC = () => {
       console.error("Error fetching packages:", error);
     } finally {
       setIsLoading(false);
+      setIsLoading2(false);
     }
   };
 
@@ -59,9 +62,11 @@ const UpgradePlan: React.FC = () => {
         if (active) {
           setDiscount(active.discount);
         }
+        setIsLoading2(false);
       }
     } catch (err) {
       console.error("Error fetching discount:", err);
+      setIsLoading2(false);
     }
   };
 
@@ -346,97 +351,104 @@ const UpgradePlan: React.FC = () => {
           background: "linear-gradient(135deg, #f0f9ff, #e0f2fe)",
         }}
       >
-        <div className="container mx-auto text-center">
-          <h2 className="text-3xl md:text-4xl font-bold text-gray-800 mb-4">
-            Simple, Transparent Pricing
-          </h2>
-          <p className="text-lg text-gray-600 mb-12 max-w-2xl mx-auto">
-            Choose the plan that's right for your business
-            {/* or use Pay-as-you-go */} for flexible replies.
-          </p>
-          {/* --- 11.11 Offer Banner (NEW) --- */}
-          {IS_OFFER_APPLICABLE && (
-            <div className="mx-auto max-w-6xl relative overflow-hidden bg-purple-700 text-white rounded-2xl shadow-2xl p-6 md:p-8 mb-12 transform hover:scale-[1.01] transition-transform duration-500">
-              {/* Confetti Background */}
-              <div
-                className="absolute inset-0 opacity-10 pointer-events-none"
-                style={{
-                  backgroundImage:
-                    "radial-gradient(circle, #fcd34d 1px, transparent 1px), radial-gradient(circle, #fcd34d 1px, transparent 1px)",
-                  backgroundSize: "20px 20px",
-                  backgroundPosition: "0 0, 10px 10px",
-                }}
-              />
+        <>
+          {isLoading2 ? (
+            <>
+              <PricingSkeletonLoader />{" "}
+            </>
+          ) : (
+            <>
+              <div className="container mx-auto text-center">
+                <h2 className="text-3xl md:text-4xl font-bold text-gray-800 mb-4">
+                  Simple, Transparent Pricing
+                </h2>
+                <p className="text-lg text-gray-600 mb-12 max-w-2xl mx-auto">
+                  Choose the plan that's right for your business
+                  {/* or use Pay-as-you-go */} for flexible replies.
+                </p>
+                {/* --- 11.11 Offer Banner (NEW) --- */}
+                {IS_OFFER_APPLICABLE && (
+                  <div className="mx-auto max-w-6xl relative overflow-hidden bg-purple-700 text-white rounded-2xl shadow-2xl p-6 md:p-8 mb-12 transform hover:scale-[1.01] transition-transform duration-500">
+                    {/* Confetti Background */}
+                    <div
+                      className="absolute inset-0 opacity-10 pointer-events-none"
+                      style={{
+                        backgroundImage:
+                          "radial-gradient(circle, #fcd34d 1px, transparent 1px), radial-gradient(circle, #fcd34d 1px, transparent 1px)",
+                        backgroundSize: "20px 20px",
+                        backgroundPosition: "0 0, 10px 10px",
+                      }}
+                    />
 
-              {/* Main Layout */}
-              <div className="relative z-10 flex flex-col md:flex-row items-center justify-between gap-6 md:gap-8 lg:gap-12 text-center md:text-left">
-                {/* Icon + Headline */}
-                <div className="flex flex-col md:flex-row items-center gap-3 md:gap-4 lg:gap-6">
-                  {/* Dynamically sized icon */}
-                  <Clock
-                    size={40} // base (mobile)
-                    className="text-yellow-400 animate-pulse w-12 h-12 md:w-20 md:h-20 lg:w-14 lg:h-14"
-                  />
+                    {/* Main Layout */}
+                    <div className="relative z-10 flex flex-col md:flex-row items-center justify-between gap-6 md:gap-8 lg:gap-12 text-center md:text-left">
+                      {/* Icon + Headline */}
+                      <div className="flex flex-col md:flex-row items-center gap-3 md:gap-4 lg:gap-6">
+                        {/* Dynamically sized icon */}
+                        <Clock
+                          size={40} // base (mobile)
+                          className="text-yellow-400 animate-pulse w-12 h-12 md:w-20 md:h-20 lg:w-14 lg:h-14"
+                        />
 
-                  <div>
-                    <p className="text-xl md:text-3xl lg:text-4xl font-extrabold leading-tight">
-                      🔥 11.11 MEGA SAVINGS EVENT!
-                    </p>
-                    <p className="text-base md:text-lg lg:text-xl font-semibold text-yellow-300 mt-1">
-                      Get an extra discount on All Plans!
-                    </p>
-                    <p className="text-base font-serif text-yellow-300 mt-1">
-                      Offer Ends November 13 at 8 PM
-                    </p>
+                        <div>
+                          <p className="text-xl md:text-3xl lg:text-4xl font-extrabold leading-tight">
+                            🔥 11.11 MEGA SAVINGS EVENT!
+                          </p>
+                          <p className="text-base md:text-lg lg:text-xl font-semibold text-yellow-300 mt-1">
+                            Get an extra discount on All Plans!
+                          </p>
+                          <p className="text-base font-serif text-yellow-300 mt-1">
+                            Offer Ends November 13 at 8 PM
+                          </p>
+                        </div>
+                      </div>
+
+                      {/* Countdown */}
+                      <div className="w-full md:w-auto flex justify-center md:justify-end">
+                        <CountdownTimer targetDate={OFFER_END_DATE} />
+                      </div>
+                    </div>
                   </div>
-                </div>
+                )}
 
-                {/* Countdown */}
-                <div className="w-full md:w-auto flex justify-center md:justify-end">
-                  <CountdownTimer targetDate={OFFER_END_DATE} />
-                </div>
-              </div>
-            </div>
-          )}
-
-          {/* ------------------------------- */}
-          {/* Toggle Buttons */}
-          <div className="flex justify-center mb-10">
-            <div className="bg-white rounded-full p-1 flex space-x-1 shadow-md border border-gray-200">
-              <button
-                onClick={() => {
-                  setBillingCycle("monthly"); // <-- set billing cycle
-                  setPayAsYouGo(false); // <-- turn off Pay As You Go
-                }}
-                className={`px-6 py-2 rounded-full font-semibold text-sm md:text-base ${
-                  !payAsYouGo && billingCycle === "monthly"
-                    ? "bg-blue-600 text-white shadow"
-                    : "text-gray-700 hover:bg-gray-100"
-                }`}
-              >
-                Monthly
-                <span className="ml-2 bg-green-100 text-green-800 text-xs font-semibold px-2 py-0.5 rounded-full">
-                  Save {discount}%
-                </span>
-              </button>
-              <button
-                onClick={() => {
-                  setBillingCycle("yearly");
-                  setPayAsYouGo(false);
-                }}
-                className={`px-6 py-2 rounded-full font-semibold text-sm md:text-base flex items-center ${
-                  !payAsYouGo && billingCycle === "yearly"
-                    ? "bg-blue-600 text-white shadow"
-                    : "text-gray-700 hover:bg-gray-100"
-                }`}
-              >
-                Yearly
-                <span className="ml-2 bg-green-100 text-green-800 text-xs font-semibold px-2 py-0.5 rounded-full">
-                  Save {discount}%
-                </span>
-              </button>
-              {/* Pay As You Go */}
-              {/* <button
+                {/* ------------------------------- */}
+                {/* Toggle Buttons */}
+                <div className="flex justify-center mb-10">
+                  <div className="bg-white rounded-full p-1 flex space-x-1 shadow-md border border-gray-200">
+                    <button
+                      onClick={() => {
+                        setBillingCycle("monthly"); // <-- set billing cycle
+                        setPayAsYouGo(false); // <-- turn off Pay As You Go
+                      }}
+                      className={`px-6 py-2 rounded-full font-semibold text-sm md:text-base ${
+                        !payAsYouGo && billingCycle === "monthly"
+                          ? "bg-blue-600 text-white shadow"
+                          : "text-gray-700 hover:bg-gray-100"
+                      }`}
+                    >
+                      Monthly
+                      <span className="ml-2 bg-green-100 text-green-800 text-xs font-semibold px-2 py-0.5 rounded-full">
+                        Save {discount}%
+                      </span>
+                    </button>
+                    <button
+                      onClick={() => {
+                        setBillingCycle("yearly");
+                        setPayAsYouGo(false);
+                      }}
+                      className={`px-6 py-2 rounded-full font-semibold text-sm md:text-base flex items-center ${
+                        !payAsYouGo && billingCycle === "yearly"
+                          ? "bg-blue-600 text-white shadow"
+                          : "text-gray-700 hover:bg-gray-100"
+                      }`}
+                    >
+                      Yearly
+                      <span className="ml-2 bg-green-100 text-green-800 text-xs font-semibold px-2 py-0.5 rounded-full">
+                        Save {discount}%
+                      </span>
+                    </button>
+                    {/* Pay As You Go */}
+                    {/* <button
                 onClick={() => {
                   setPayAsYouGo(true);
                 }}
@@ -448,316 +460,330 @@ const UpgradePlan: React.FC = () => {
               >
                 Pay As You Go
               </button> */}
-            </div>
-          </div>
-
-          {/* Pricing Cards */}
-          {isLoading ? (
-            <p className="text-gray-500">Loading plans...</p>
-          ) : (
-            <div className="flex flex-wrap justify-center gap-6 lg:gap-10">
-              {payAsYouGo ? (
-                <>
-                  {" "}
-                  <div className="w-full max-w-md mx-auto bg-white rounded-xl shadow-lg p-8 text-left">
-                    <h3 className="text-2xl font-bold mb-4 text-gray-800">
-                      Pay As You Go
-                    </h3>
-                    <div className="mb-5 relative">
-                      <label className="block text-sm font-semibold mb-2 text-gray-700">
-                        Select Reply Count:
-                      </label>
-
-                      {/* Dropdown button */}
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setIsOpen(!isOpen);
-                          if (!isOpen) setIsOpen2(false);
-                        }}
-                        className="w-full flex justify-between items-center border border-gray-300 rounded-lg px-4 py-2.5 bg-white text-gray-700 shadow-sm focus:ring-2 focus:ring-blue-500 hover:shadow-md transition-all duration-200"
-                      >
-                        <span>
-                          {replyCount ? `${replyCount} Replies` : "Select..."}
-                        </span>
-
-                        {/* Arrow icon */}
-                        <svg
-                          xmlns="http://www.w3.org/2000/svg"
-                          className={`h-5 w-5 text-gray-500 transform transition-transform duration-200 ${
-                            isOpen ? "rotate-180" : ""
-                          }`}
-                          fill="none"
-                          viewBox="0 0 24 24"
-                          stroke="currentColor"
-                          strokeWidth={2}
-                        >
-                          <path
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            d="M19 9l-7 7-7-7"
-                          />
-                        </svg>
-                      </button>
-
-                      {/* Dropdown options */}
-                      {isOpen && (
-                        <div className="absolute z-50 mt-2 w-full bg-white border border-gray-200 rounded-lg shadow-lg max-h-[265px] overflow-y-auto scrollbar-thin scrollbar-thumb-blue-400 scrollbar-track-gray-100 animate-fade-in">
-                          {options.map((value) => (
-                            <div
-                              key={value}
-                              onClick={() => {
-                                setReplyCount(value);
-                                setIsOpen(false);
-                              }}
-                              className={`px-4 py-2 text-sm cursor-pointer transition-colors ${
-                                replyCount === value
-                                  ? "bg-blue-600 text-white"
-                                  : "hover:bg-blue-100 text-gray-700"
-                              }`}
-                            >
-                              {value} Replies
-                            </div>
-                          ))}
-                        </div>
-                      )}
-                    </div>
-
-                    <div className="mb-5 relative">
-                      <label className="block text-sm font-semibold mb-2 text-gray-700">
-                        Select Duration:
-                      </label>
-
-                      {/* Dropdown button */}
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setIsOpen2(!isOpen2); // toggle this dropdown
-                          if (!isOpen2) setIsOpen(false); // close the other
-                        }}
-                        className="w-full flex justify-between items-center border border-gray-300 rounded-lg px-4 py-2.5 bg-white text-gray-700 shadow-sm focus:ring-2 focus:ring-blue-500 hover:shadow-md transition-all duration-200"
-                      >
-                        <span>
-                          {duration
-                            ? `${duration} Month${duration > 1 ? "s" : ""}`
-                            : "Select..."}
-                        </span>
-
-                        {/* Arrow icon */}
-                        <svg
-                          xmlns="http://www.w3.org/2000/svg"
-                          className={`h-5 w-5 text-gray-500 transform transition-transform duration-200 ${
-                            isOpen2 ? "rotate-180" : ""
-                          }`}
-                          fill="none"
-                          viewBox="0 0 24 24"
-                          stroke="currentColor"
-                          strokeWidth={2}
-                        >
-                          <path
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            d="M19 9l-7 7-7-7"
-                          />
-                        </svg>
-                      </button>
-
-                      {/* Dropdown options */}
-                      {isOpen2 && (
-                        <div className="absolute z-50 mt-2 w-full bg-white border border-gray-200 rounded-lg shadow-lg max-h-[180px] overflow-y-auto scrollbar-thin scrollbar-thumb-blue-400 scrollbar-track-gray-100 animate-fade-in">
-                          {options2.map((value) => (
-                            <div
-                              key={value}
-                              onClick={() => {
-                                setDuration(value);
-                                setIsOpen2(false);
-                              }}
-                              className={`px-4 py-2 text-sm cursor-pointer transition-colors ${
-                                duration === value
-                                  ? "bg-blue-600 text-white"
-                                  : "hover:bg-blue-100 text-gray-700"
-                              }`}
-                            >
-                              {value} Month{value > 1 ? "s" : ""}
-                            </div>
-                          ))}
-                        </div>
-                      )}
-                    </div>
-
-                    <div className="mt-6 bg-blue-50 p-4 rounded-lg text-gray-700">
-                      <p>
-                        <strong>Price per Reply:</strong>${finalDollarPerReply}
-                      </p>
-                      <p>
-                        <strong>Total Cost:</strong>
-                        {/* {totalTaka} ৳  */} ${totalDollar}
-                      </p>
-                    </div>
-
-                    <button
-                      onClick={() => {
-                        const isLogedIn =
-                          typeof window !== "undefined"
-                            ? localStorage.getItem("replymasterai") || ""
-                            : "";
-                        if (isLogedIn === "true") {
-                          const params = new URLSearchParams();
-                          params.append("type", "payg");
-                          params.append("replies", String(replyCount));
-                          params.append("months", String(duration));
-                          params.append(
-                            "perReplyTaka",
-                            String(finalTakaPerReply)
-                          );
-                          window.location.href = `/checkout?${params.toString()}`;
-                        } else {
-                          window.location.href = "/auth/signin";
-                        }
-                      }}
-                      className="w-full mt-6 bg-blue-600 text-white py-3 rounded-lg font-semibold hover:bg-blue-700 transition-transform duration-300 hover:scale-105"
-                    >
-                      Proceed to Payment
-                    </button>
                   </div>
-                </>
-              ) : (
-                <>
-                  {apiPackages.map((plan: any, index) => {
-                    const isFree = plan.packageType === "free";
+                </div>
 
-                    return (
+                {/* Pricing Cards */}
+                {isLoading ? (
+                  <p className="text-gray-500">Loading plans...</p>
+                ) : (
+                  <div className="flex flex-wrap justify-center gap-6 lg:gap-10">
+                    {payAsYouGo ? (
                       <>
-                        {!isFree && (
-                          <div
-                            key={plan._id}
-                            className={`relative flex flex-col rounded-xl shadow-xl hover:shadow-2xl transition-all duration-300 border hover:-translate-y-2 ${
-                              isFree
-                                ? "bg-blue-600 text-white border-blue-700"
-                                : "bg-white text-gray-800 border-gray-300"
-                            }`}
-                            style={{ transitionDelay: `${index * 100}ms` }}
-                          >
-                            {/* Badge */}
-                            <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-yellow-400 text-gray-800 text-xs font-bold px-4 py-1.5 rounded-full shadow-lg flex items-center">
-                              <Star
-                                size={14}
-                                className="mr-1 text-yellow-600"
-                              />
-                              Available
-                            </div>
+                        {" "}
+                        <div className="w-full max-w-md mx-auto bg-white rounded-xl shadow-lg p-8 text-left">
+                          <h3 className="text-2xl font-bold mb-4 text-gray-800">
+                            Pay As You Go
+                          </h3>
+                          <div className="mb-5 relative">
+                            <label className="block text-sm font-semibold mb-2 text-gray-700">
+                              Select Reply Count:
+                            </label>
 
-                            <div className="p-6 lg:p-8 flex flex-col flex-grow">
-                              {/* Plan Name */}
-                              <h3 className="text-2xl font-bold mb-3">
-                                {plan.packageName}
-                              </h3>
+                            {/* Dropdown button */}
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setIsOpen(!isOpen);
+                                if (!isOpen) setIsOpen2(false);
+                              }}
+                              className="w-full flex justify-between items-center border border-gray-300 rounded-lg px-4 py-2.5 bg-white text-gray-700 shadow-sm focus:ring-2 focus:ring-blue-500 hover:shadow-md transition-all duration-200"
+                            >
+                              <span>
+                                {replyCount
+                                  ? `${replyCount} Replies`
+                                  : "Select..."}
+                              </span>
 
-                              {/* Description */}
-                              <p className="mb-6 h-16 text-sm">
-                                {isFree
-                                  ? "Experience Reply Master AI for 14 days."
-                                  : "Premium features to scale your business."}
-                              </p>
+                              {/* Arrow icon */}
+                              <svg
+                                xmlns="http://www.w3.org/2000/svg"
+                                className={`h-5 w-5 text-gray-500 transform transition-transform duration-200 ${
+                                  isOpen ? "rotate-180" : ""
+                                }`}
+                                fill="none"
+                                viewBox="0 0 24 24"
+                                stroke="currentColor"
+                                strokeWidth={2}
+                              >
+                                <path
+                                  strokeLinecap="round"
+                                  strokeLinejoin="round"
+                                  d="M19 9l-7 7-7-7"
+                                />
+                              </svg>
+                            </button>
 
-                              {/* Price */}
-                              <div className="mb-6">
-                                {isFree ? (
-                                  <span className="text-2xl font-bold">
-                                    Free Trial - {plan.duration} days
-                                  </span>
-                                ) : (
-                                  (() => {
-                                    const {
-                                      basePrice,
-                                      finalPrice,
-                                      savedAmount,
-                                      savedPercent,
-                                    } = getPrice(plan);
-
-                                    return parseInt(savedAmount) > 0 ? (
-                                      <div className="flex items-center space-x-2">
-                                        <span className="text-gray-400 line-through text-xl">
-                                          ${basePrice}
-                                        </span>
-                                        <span className="text-5xl font-extrabold ">
-                                          ${finalPrice}
-                                        </span>
-                                        <span className="ml-2 bg-green-100 text-green-800 text-xs font-semibold px-2 py-1 rounded-full">
-                                          Save ${savedAmount}
-                                        </span>
-                                      </div>
-                                    ) : (
-                                      <span className="text-5xl font-extrabold">
-                                        ${finalPrice}
-                                      </span>
-                                    );
-                                  })()
-                                )}
+                            {/* Dropdown options */}
+                            {isOpen && (
+                              <div className="absolute z-50 mt-2 w-full bg-white border border-gray-200 rounded-lg shadow-lg max-h-[265px] overflow-y-auto scrollbar-thin scrollbar-thumb-blue-400 scrollbar-track-gray-100 animate-fade-in">
+                                {options.map((value) => (
+                                  <div
+                                    key={value}
+                                    onClick={() => {
+                                      setReplyCount(value);
+                                      setIsOpen(false);
+                                    }}
+                                    className={`px-4 py-2 text-sm cursor-pointer transition-colors ${
+                                      replyCount === value
+                                        ? "bg-blue-600 text-white"
+                                        : "hover:bg-blue-100 text-gray-700"
+                                    }`}
+                                  >
+                                    {value} Replies
+                                  </div>
+                                ))}
                               </div>
+                            )}
+                          </div>
 
-                              <div>
-                                {" "}
-                                <h3 className="text-xl font-bold mb-3">
-                                  Auto Reply :{" "}
-                                  {isFree
-                                    ? plan.noOfAutoReply
-                                    : billingCycle === "yearly"
-                                    ? plan.noOfAutoReply * 12
-                                    : plan.noOfAutoReply}
-                                </h3>
-                                {/* <CheckCircle
+                          <div className="mb-5 relative">
+                            <label className="block text-sm font-semibold mb-2 text-gray-700">
+                              Select Duration:
+                            </label>
+
+                            {/* Dropdown button */}
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setIsOpen2(!isOpen2); // toggle this dropdown
+                                if (!isOpen2) setIsOpen(false); // close the other
+                              }}
+                              className="w-full flex justify-between items-center border border-gray-300 rounded-lg px-4 py-2.5 bg-white text-gray-700 shadow-sm focus:ring-2 focus:ring-blue-500 hover:shadow-md transition-all duration-200"
+                            >
+                              <span>
+                                {duration
+                                  ? `${duration} Month${
+                                      duration > 1 ? "s" : ""
+                                    }`
+                                  : "Select..."}
+                              </span>
+
+                              {/* Arrow icon */}
+                              <svg
+                                xmlns="http://www.w3.org/2000/svg"
+                                className={`h-5 w-5 text-gray-500 transform transition-transform duration-200 ${
+                                  isOpen2 ? "rotate-180" : ""
+                                }`}
+                                fill="none"
+                                viewBox="0 0 24 24"
+                                stroke="currentColor"
+                                strokeWidth={2}
+                              >
+                                <path
+                                  strokeLinecap="round"
+                                  strokeLinejoin="round"
+                                  d="M19 9l-7 7-7-7"
+                                />
+                              </svg>
+                            </button>
+
+                            {/* Dropdown options */}
+                            {isOpen2 && (
+                              <div className="absolute z-50 mt-2 w-full bg-white border border-gray-200 rounded-lg shadow-lg max-h-[180px] overflow-y-auto scrollbar-thin scrollbar-thumb-blue-400 scrollbar-track-gray-100 animate-fade-in">
+                                {options2.map((value) => (
+                                  <div
+                                    key={value}
+                                    onClick={() => {
+                                      setDuration(value);
+                                      setIsOpen2(false);
+                                    }}
+                                    className={`px-4 py-2 text-sm cursor-pointer transition-colors ${
+                                      duration === value
+                                        ? "bg-blue-600 text-white"
+                                        : "hover:bg-blue-100 text-gray-700"
+                                    }`}
+                                  >
+                                    {value} Month{value > 1 ? "s" : ""}
+                                  </div>
+                                ))}
+                              </div>
+                            )}
+                          </div>
+
+                          <div className="mt-6 bg-blue-50 p-4 rounded-lg text-gray-700">
+                            <p>
+                              <strong>Price per Reply:</strong>$
+                              {finalDollarPerReply}
+                            </p>
+                            <p>
+                              <strong>Total Cost:</strong>
+                              {/* {totalTaka} ৳  */} ${totalDollar}
+                            </p>
+                          </div>
+
+                          <button
+                            onClick={() => {
+                              const isLogedIn =
+                                typeof window !== "undefined"
+                                  ? localStorage.getItem("replymasterai") || ""
+                                  : "";
+                              if (isLogedIn === "true") {
+                                const params = new URLSearchParams();
+                                params.append("type", "payg");
+                                params.append("replies", String(replyCount));
+                                params.append("months", String(duration));
+                                params.append(
+                                  "perReplyTaka",
+                                  String(finalTakaPerReply)
+                                );
+                                window.location.href = `/checkout?${params.toString()}`;
+                              } else {
+                                window.location.href = "/auth/signin";
+                              }
+                            }}
+                            className="w-full mt-6 bg-blue-600 text-white py-3 rounded-lg font-semibold hover:bg-blue-700 transition-transform duration-300 hover:scale-105"
+                          >
+                            Proceed to Payment
+                          </button>
+                        </div>
+                      </>
+                    ) : (
+                      <>
+                        {apiPackages.map((plan: any, index) => {
+                          const isFree = plan.packageType === "free";
+
+                          return (
+                            <>
+                              {!isFree && (
+                                <div
+                                  key={plan._id}
+                                  className={`relative flex flex-col rounded-xl shadow-xl hover:shadow-2xl transition-all duration-300 border hover:-translate-y-2 ${
+                                    isFree
+                                      ? "bg-blue-600 text-white border-blue-700"
+                                      : "bg-white text-gray-800 border-gray-300"
+                                  }`}
+                                  style={{
+                                    transitionDelay: `${index * 100}ms`,
+                                  }}
+                                >
+                                  {/* Badge */}
+                                  <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-yellow-400 text-gray-800 text-xs font-bold px-4 py-1.5 rounded-full shadow-lg flex items-center">
+                                    <Star
+                                      size={14}
+                                      className="mr-1 text-yellow-600"
+                                    />
+                                    Available
+                                  </div>
+
+                                  <div className="p-6 lg:p-8 flex flex-col flex-grow">
+                                    {/* Plan Name */}
+                                    <h3 className="text-2xl font-bold mb-3">
+                                      {plan.packageName}
+                                    </h3>
+
+                                    {/* Description */}
+                                    <p className="mb-6 h-16 text-sm">
+                                      {isFree
+                                        ? "Experience Reply Master AI for 14 days."
+                                        : "Premium features to scale your business."}
+                                    </p>
+
+                                    {/* Price */}
+                                    <div className="mb-6">
+                                      {isFree ? (
+                                        <span className="text-2xl font-bold">
+                                          Free Trial - {plan.duration} days
+                                        </span>
+                                      ) : (
+                                        (() => {
+                                          const {
+                                            basePrice,
+                                            finalPrice,
+                                            savedAmount,
+                                            savedPercent,
+                                          } = getPrice(plan);
+
+                                          return parseInt(savedAmount) > 0 ? (
+                                            <div className="flex items-center space-x-2">
+                                              <span className="text-gray-400 line-through text-xl">
+                                                ${basePrice}
+                                              </span>
+                                              <span className="text-5xl font-extrabold ">
+                                                ${finalPrice}
+                                              </span>
+                                              <span className="ml-2 bg-green-100 text-green-800 text-xs font-semibold px-2 py-1 rounded-full">
+                                                Save ${savedAmount}
+                                              </span>
+                                            </div>
+                                          ) : (
+                                            <span className="text-5xl font-extrabold">
+                                              ${finalPrice}
+                                            </span>
+                                          );
+                                        })()
+                                      )}
+                                    </div>
+
+                                    <div>
+                                      {" "}
+                                      <h3 className="text-xl font-bold mb-3">
+                                        Auto Reply :{" "}
+                                        {isFree
+                                          ? plan.noOfAutoReply
+                                          : billingCycle === "yearly"
+                                          ? plan.noOfAutoReply * 12
+                                          : plan.noOfAutoReply}
+                                      </h3>
+                                      {/* <CheckCircle
                         size={18}
                         className="mr-2 mt-0.5 flex-shrink-0 text-green-500"
                       /> */}
-                              </div>
+                                    </div>
 
-                              {/* Features */}
-                              <ul className="text-left space-y-3 mb-8 flex-grow text-sm">
-                                {planFeatures.map((feature, fIndex) => (
-                                  <>
-                                    {" "}
-                                    <li
-                                      key={fIndex}
-                                      className="flex items-start"
+                                    {/* Features */}
+                                    <ul className="text-left space-y-3 mb-8 flex-grow text-sm">
+                                      {planFeatures.map((feature, fIndex) => (
+                                        <>
+                                          {" "}
+                                          <li
+                                            key={fIndex}
+                                            className="flex items-start"
+                                          >
+                                            <CheckCircle
+                                              size={18}
+                                              className="mr-2 mt-0.5 flex-shrink-0 text-green-500"
+                                            />
+                                            <span>{feature}</span>
+                                          </li>
+                                        </>
+                                      ))}
+                                    </ul>
+
+                                    {/* Button */}
+                                    <button
+                                      onClick={() =>
+                                        handleChangePricing(plan._id)
+                                      }
+                                      //   href={
+                                      //     `/choose-payment-type/` +
+                                      //     plan._id +
+                                      //     `?billingCycle=${billingCycle}`
+                                      //   }
+                                      className={`w-full text-center py-3 px-6 rounded-lg font-semibold transition-transform duration-300 hover:scale-105 shadow-md hover:shadow-lg text-base ${
+                                        isFree
+                                          ? "bg-white text-blue-600 hover:bg-blue-50"
+                                          : "bg-blue-600 text-white hover:bg-blue-700"
+                                      }`}
                                     >
-                                      <CheckCircle
-                                        size={18}
-                                        className="mr-2 mt-0.5 flex-shrink-0 text-green-500"
-                                      />
-                                      <span>{feature}</span>
-                                    </li>
-                                  </>
-                                ))}
-                              </ul>
-
-                              {/* Button */}
-                              <button
-                                onClick={() => handleChangePricing(plan._id)}
-                                //   href={
-                                //     `/choose-payment-type/` +
-                                //     plan._id +
-                                //     `?billingCycle=${billingCycle}`
-                                //   }
-                                className={`w-full text-center py-3 px-6 rounded-lg font-semibold transition-transform duration-300 hover:scale-105 shadow-md hover:shadow-lg text-base ${
-                                  isFree
-                                    ? "bg-white text-blue-600 hover:bg-blue-50"
-                                    : "bg-blue-600 text-white hover:bg-blue-700"
-                                }`}
-                              >
-                                {isFree ? "Start Free Trial" : "Choose Plan"}
-                              </button>
-                            </div>
-                          </div>
-                        )}
+                                      {isFree
+                                        ? "Start Free Trial"
+                                        : "Choose Plan"}
+                                    </button>
+                                  </div>
+                                </div>
+                              )}
+                            </>
+                          );
+                        })}
                       </>
-                    );
-                  })}
-                </>
-              )}
-            </div>
+                    )}
+                  </div>
+                )}
+              </div>
+            </>
           )}
-        </div>
+        </>
       </div>
     </>
   );
