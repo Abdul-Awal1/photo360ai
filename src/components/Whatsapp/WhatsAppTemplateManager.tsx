@@ -37,6 +37,27 @@ const WhatsAppTemplateManager: React.FC<WhatsAppTemplateManagerProps> = ({
       content: "Hi {{1}}, this is a reminder for invoice #{{2}}.",
     },
   ]);
+  // Dummy number list
+  const [numbers, setNumbers] = useState([
+    { id: 1, number: "01732324232", checked: false },
+    { id: 2, number: "01812345678", checked: false },
+    { id: 3, number: "01987654321", checked: false },
+    { id: 4, number: "01611223344", checked: false },
+    { id: 5, number: "01599887766", checked: false },
+  ]);
+  const [selectAll, setSelectAll] = useState(false);
+  // Number list handlers
+  const toggleSelectAll = () => {
+    const newSelectAll = !selectAll;
+    setSelectAll(newSelectAll);
+    setNumbers(numbers.map((n) => ({ ...n, checked: newSelectAll })));
+  };
+
+  const toggleNumber = (id: number) => {
+    setNumbers(
+      numbers.map((n) => (n.id === id ? { ...n, checked: !n.checked } : n))
+    );
+  };
   const [selected, setSelected] = useState<any>(null);
   const [showEditor, setShowEditor] = useState(false);
   const [editorData, setEditorData] = useState({
@@ -202,7 +223,7 @@ const WhatsAppTemplateManager: React.FC<WhatsAppTemplateManagerProps> = ({
             </div>
           </div>
           <div className="flex items-center gap-4 w-full sm:w-auto">
-            <button
+            {/* <button
               onClick={() => {
                 if (connected) {
                   setConnected(false);
@@ -223,12 +244,48 @@ const WhatsAppTemplateManager: React.FC<WhatsAppTemplateManagerProps> = ({
               }`}
             >
               {connected ? "Connected" : "Connect WhatsApp Business"}
-            </button>
+            </button> */}
           </div>
         </header>
 
         <main className="grid grid-cols-1 lg:grid-cols-12 gap-6">
           {/* Left column - templates */}
+          <aside className="lg:col-span-3 bg-white border-r shadow-sm rounded-2xl p-5 overflow-y-auto">
+            <h2 className="text-lg font-semibold text-gray-800 mb-4">
+              Number List
+            </h2>
+
+            <div className="flex items-center mb-2">
+              <input
+                type="checkbox"
+                checked={selectAll}
+                onChange={toggleSelectAll}
+                className="h-4 w-4 mr-2"
+              />
+              <span className="text-sm font-medium text-gray-700">
+                Select All
+              </span>
+            </div>
+
+            <div className="border rounded-md divide-y">
+              {numbers.map((num) => (
+                <label
+                  key={num.id}
+                  className="flex items-center justify-between px-3 py-2 hover:bg-gray-100 cursor-pointer"
+                >
+                  <div className="flex items-center">
+                    <input
+                      type="checkbox"
+                      checked={num.checked}
+                      onChange={() => toggleNumber(num.id)}
+                      className="h-4 w-4 mr-3"
+                    />
+                    <span className="text-gray-800 text-sm">{num.number}</span>
+                  </div>
+                </label>
+              ))}
+            </div>
+          </aside>
           <section className="lg:col-span-7">
             <div className="bg-white rounded-2xl shadow-lg p-5">
               <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between mb-4 gap-3">
@@ -398,7 +455,7 @@ const WhatsAppTemplateManager: React.FC<WhatsAppTemplateManagerProps> = ({
           </section>
 
           {/* Right column - test & logs */}
-          <aside className="lg:col-span-5 space-y-6">
+          {/* <aside className="lg:col-span-5 space-y-6">
             <div className="bg-white rounded-2xl shadow-lg p-5">
               <h3 className="text-md font-semibold mb-3">
                 Test Message Sender
@@ -515,7 +572,7 @@ const WhatsAppTemplateManager: React.FC<WhatsAppTemplateManagerProps> = ({
                 App Mode: <strong className="text-green-600">Production</strong>
               </div>
             </div>
-          </aside>
+          </aside> */}
         </main>
 
         {/* Editor Modal */}
