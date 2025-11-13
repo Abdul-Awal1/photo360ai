@@ -10,7 +10,7 @@ const PricingSkeletonLoader = () => {
       <div className="h-4 w-1/2 mx-auto bg-gray-200 rounded mb-12"></div>
 
       {/* 11.11 Offer Banner Skeleton */}
-      <div className="mx-auto max-w-6xl relative overflow-hidden bg-purple-200 rounded-2xl shadow-2xl p-8 mb-12">
+      {/* <div className="mx-auto max-w-6xl relative overflow-hidden bg-purple-200 rounded-2xl shadow-2xl p-8 mb-12">
         <div className="flex flex-col md:flex-row items-center justify-between gap-8 text-center md:text-left">
           <div className="flex flex-col md:flex-row items-center gap-6">
             <div className="w-16 h-16 bg-purple-300 rounded-full"></div>
@@ -22,7 +22,7 @@ const PricingSkeletonLoader = () => {
           </div>
           <div className="w-48 h-12 bg-purple-300 rounded mx-auto md:mx-0"></div>
         </div>
-      </div>
+      </div> */}
 
       {/* Toggle Buttons */}
       <div className="flex justify-center mb-10">
