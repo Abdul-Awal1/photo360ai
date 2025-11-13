@@ -300,12 +300,12 @@ const WhatsAppTemplateManager: React.FC<WhatsAppTemplateManagerProps> = ({
                   >
                     Create Template
                   </button>
-                  <button
+                  {/* <button
                     disabled={!connected}
                     className="flex-1 sm:flex-none px-3 py-1.5 rounded-md border text-sm font-medium text-slate-700 hover:bg-slate-50 disabled:bg-slate-100 disabled:cursor-not-allowed disabled:text-slate-400"
                   >
                     Sync
-                  </button>
+                  </button> */}
                 </div>
               </div>
 
