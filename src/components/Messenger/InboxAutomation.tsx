@@ -231,6 +231,7 @@ const InboxAutomation: React.FC<InboxAutomationProps> = ({ pages }) => {
         aiSettings?.isMessangerKeywordsDetectEnable,
       isMessangerKeywords: aiSettings?.isMessangerKeywords,
       aiClosingMessage: aiSettings?.aiClosingMessage,
+      aiWelcomeMessage: aiSettings?.aiWelcomeMessage,
       messangerAutoReplyDelayType: aiSettings.messangerAutoReplyDelayType,
     };
     // console.log("PayLoad 1111111111", payload);
@@ -610,7 +611,7 @@ const InboxAutomation: React.FC<InboxAutomationProps> = ({ pages }) => {
                   </div>
 
                   {/* 2. Reply Cooldown (Time interval of message reply) */}
-
+                  {/* 
                   <div className="flex items-center justify-between">
                     <label className="text-gray-700 font-medium">
                       Minimum Reply Cooldown:
@@ -649,13 +650,13 @@ const InboxAutomation: React.FC<InboxAutomationProps> = ({ pages }) => {
                         <option value="seconds">seconds</option>
                         <option value="minutes">minutes</option>
                         <option value="hours">hours</option>
-                        {/* <option value="days">days</option> */}
+                        <option value="days">days</option>
                       </select>
                     </div>
-                  </div>
+                  </div> */}
 
                   {/* 3. Total AI message reply count */}
-                  <div>
+                  {/* <div>
                     <label
                       htmlFor="messangerAutoReplyMaxLimit"
                       className="block text-gray-700 text-sm font-bold mb-2"
@@ -682,17 +683,41 @@ const InboxAutomation: React.FC<InboxAutomationProps> = ({ pages }) => {
                     <p className="text-xs text-gray-500 mt-1">
                       Set a limit on consecutive AI replies before handover.
                     </p>
+                  </div> */}
+                  <div>
+                    <label
+                      htmlFor="aiWelcomeMessage"
+                      className="block text-gray-700 text-sm font-bold mb-2"
+                    >
+                      AI Welcome Message
+                    </label>
+                    <textarea
+                      id="aiWelcomeMessage"
+                      rows="2"
+                      className="shadow border rounded-lg w-full py-2 px-3 text-gray-700"
+                      value={aiSettings?.aiWelcomeMessage}
+                      onChange={(e) =>
+                        setAiSettings({
+                          ...aiSettings,
+                          aiWelcomeMessage: e.target.value,
+                        })
+                      }
+                    ></textarea>
+                    {/* <p className="text-xs text-gray-500 mt-1">
+                      This message is sent to the user when the conversation is
+                      handed over to a human agent.
+                    </p> */}
                   </div>
                 </div>
               </div>
 
               {/* 4, 5, 6. Human Escalation Settings */}
               <div>
-                <h3 className="text-xl font-semibold text-gray-700 mb-4">
+                {/* <h3 className="text-xl font-semibold text-gray-700 mb-4">
                   Human Escalation
-                </h3>
-                <div className="p-4 bg-gray-50 rounded-lg border space-y-4">
-                  {/* 4. Escalation Trigger */}
+                </h3> */}
+                {/* <div className="p-4 bg-gray-50 rounded-lg border space-y-4">
+                  4. Escalation Trigger
                   <div>
                     <label
                       htmlFor="triger"
@@ -726,7 +751,7 @@ const InboxAutomation: React.FC<InboxAutomationProps> = ({ pages }) => {
                     </select>
                   </div>
 
-                  {/* 6. Keyword Detection Toggle and Input */}
+                  6. Keyword Detection Toggle and Input
                   <div>
                     <div className="flex items-center mb-2">
                       <label
@@ -776,7 +801,7 @@ const InboxAutomation: React.FC<InboxAutomationProps> = ({ pages }) => {
                     </p>
                   </div>
 
-                  {/* 5. Closing Message (Fallback) */}
+                  5. Closing Message (Fallback)
                   <div>
                     <label
                       htmlFor="aiClosingMessage"
@@ -801,7 +826,7 @@ const InboxAutomation: React.FC<InboxAutomationProps> = ({ pages }) => {
                       handed over to a human agent.
                     </p>
                   </div>
-                </div>
+                </div> */}
                 <div className="mt-4 flex justify-end ">
                   <button
                     onClick={saveAiSettings}
