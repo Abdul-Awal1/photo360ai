@@ -25,7 +25,7 @@ const InboxAutomation: React.FC<InboxAutomationProps> = ({ pages }) => {
   const [connectingPageId, setConnectingPageId] = useState<string | null>(null);
   const [conversations, setConversations] = useState<any[]>([]);
   const [selectedConversations, setSelectedConversations] = useState<any[]>([]);
-  const [avatar, setAvatar] = useState<string | Blob>(String);
+  const [avatar, setAvatar] = useState<string>("");
   const [name, setName] = useState<string | null>(null);
   const [loadingConversations, setLoadingConversations] = useState(false);
   const [selectedPageId, setSelectedPageId] = useState<string | null>(null);
@@ -582,9 +582,9 @@ const InboxAutomation: React.FC<InboxAutomationProps> = ({ pages }) => {
                       </div>
 
                       {/* Messenger-style input field */}
-                      <div className="p-4 border-t bg-white flex items-center space-x-3">
-                        {/* Emoji Icon */}
-                        {/* <button className="text-gray-500 hover:text-gray-700">
+                      {/* <div className="p-4 border-t bg-white flex items-center space-x-3"> */}
+                      {/* Emoji Icon */}
+                      {/* <button className="text-gray-500 hover:text-gray-700">
                           <svg
                             xmlns="http://www.w3.org/2000/svg"
                             fill="none"
@@ -601,15 +601,15 @@ const InboxAutomation: React.FC<InboxAutomationProps> = ({ pages }) => {
                           </svg>
                         </button> */}
 
-                        {/* Message Input */}
-                        <input
+                      {/* Message Input */}
+                      {/* <input
                           type="text"
                           placeholder="Aa"
                           className="flex-grow bg-gray-100 px-4 py-2 rounded-full text-sm text-gray-700 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500"
-                        />
+                        /> */}
 
-                        {/* Like Icon */}
-                        {/* <button className="text-blue-500 hover:text-blue-600 transition">
+                      {/* Like Icon */}
+                      {/* <button className="text-blue-500 hover:text-blue-600 transition">
                           <svg
                             xmlns="http://www.w3.org/2000/svg"
                             fill="currentColor"
@@ -620,38 +620,38 @@ const InboxAutomation: React.FC<InboxAutomationProps> = ({ pages }) => {
                           </svg>
                         </button> */}
 
-                        {/* Send Icon */}
-                        <div className="p-4 border-t bg-white flex items-center space-x-3">
-                          {/* Message Input */}
-                          <input
-                            type="text"
-                            placeholder="Aa"
-                            value={inputMessage} // 1. Bind value
-                            onChange={(e) => setInputMessage(e.target.value)} // 2. Update state
-                            onKeyDown={handleKeyDown} // 3. Allow sending with Enter key
-                            className="flex-grow bg-gray-100 px-4 py-2 rounded-full text-sm text-gray-700 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500"
-                          />
+                      {/* Send Icon */}
+                      <div className="p-4 border-t bg-white flex items-center space-x-3">
+                        {/* Message Input */}
+                        <input
+                          type="text"
+                          placeholder="Aa"
+                          value={inputMessage}
+                          onChange={(e) => setInputMessage(e.target.value)}
+                          onKeyDown={handleKeyDown}
+                          className="flex-grow bg-gray-100 px-4 py-2 rounded-full text-sm text-gray-700 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                        />
 
-                          <button
-                            onClick={handleSendMessage} // 4. Attach click handler
-                            disabled={!inputMessage.trim()} // Optional: Disable if empty
-                            className={`transition ${
-                              inputMessage.trim()
-                                ? "text-blue-500 hover:text-blue-600 cursor-pointer"
-                                : "text-gray-400 cursor-not-allowed"
-                            }`}
+                        <button
+                          onClick={handleSendMessage}
+                          disabled={!inputMessage.trim()}
+                          className={`transition ${
+                            inputMessage.trim()
+                              ? "text-blue-500 hover:text-blue-600 cursor-pointer"
+                              : "text-gray-400 cursor-not-allowed"
+                          }`}
+                        >
+                          <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            fill="currentColor"
+                            viewBox="0 0 24 24"
+                            className="w-6 h-6"
                           >
-                            <svg
-                              xmlns="http://www.w3.org/2000/svg"
-                              fill="currentColor"
-                              viewBox="0 0 24 24"
-                              className="w-6 h-6"
-                            >
-                              <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z" />
-                            </svg>
-                          </button>
-                        </div>
+                            <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z" />
+                          </svg>
+                        </button>
                       </div>
+                      {/* </div> */}
                     </>
                   </>
                 ) : (
