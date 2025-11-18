@@ -112,7 +112,7 @@ const InboxAutomation: React.FC<InboxAutomationProps> = ({ pages }) => {
       // toast.error("Please select a page first!");
       return;
     }
-    setIsLoading(true);
+    // setIsLoading(true);
     try {
       // Replace with your actual API endpoint to get pages
       const res = await fetch(
@@ -198,7 +198,7 @@ const InboxAutomation: React.FC<InboxAutomationProps> = ({ pages }) => {
     }
   };
   const fetchPages = async () => {
-    setIsLoading(true);
+    // setIsLoading(true);
     try {
       // Replace with your actual API endpoint to get pages
       const res = await fetch(
@@ -344,7 +344,8 @@ const InboxAutomation: React.FC<InboxAutomationProps> = ({ pages }) => {
           </p>
           <button
             onClick={handleFBLogin}
-            className="flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-6 rounded-lg shadow-md transition">
+            className="flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-6 rounded-lg shadow-md transition"
+          >
             <FaFacebook className="text-xl" />
             Connect with Facebook
           </button>
@@ -367,7 +368,8 @@ const InboxAutomation: React.FC<InboxAutomationProps> = ({ pages }) => {
                       page.isConnected
                         ? "cursor-pointer hover:shadow-lg hover:border-indigo-500"
                         : "opacity-70"
-                    }`}>
+                    }`}
+                  >
                     <div>
                       <h4 className="text-lg font-bold text-gray-800 mb-2">
                         {page.name}
@@ -377,7 +379,8 @@ const InboxAutomation: React.FC<InboxAutomationProps> = ({ pages }) => {
                           page.isConnected
                             ? "bg-green-100 text-green-800"
                             : "bg-red-100 text-red-800"
-                        }`}>
+                        }`}
+                      >
                         {page.isConnected ? "Connected" : "Disconnected"}
                       </span>
                     </div>
@@ -396,25 +399,29 @@ const InboxAutomation: React.FC<InboxAutomationProps> = ({ pages }) => {
                         page.isConnected
                           ? "bg-red-100 text-red-700 hover:bg-red-200"
                           : "bg-blue-100 text-blue-700 hover:bg-blue-200"
-                      }`}>
+                      }`}
+                    >
                       {connectingPageId === page.pageId ? (
                         <>
                           <svg
                             className="animate-spin h-4 w-4"
                             xmlns="http://www.w3.org/2000/svg"
                             fill="none"
-                            viewBox="0 0 24 24">
+                            viewBox="0 0 24 24"
+                          >
                             <circle
                               className="opacity-25"
                               cx="12"
                               cy="12"
                               r="10"
                               stroke="currentColor"
-                              strokeWidth="4"></circle>
+                              strokeWidth="4"
+                            ></circle>
                             <path
                               className="opacity-75"
                               fill="currentColor"
-                              d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                              d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
+                            ></path>
                           </svg>
                           <span>Processing...</span>
                         </>
@@ -446,17 +453,20 @@ const InboxAutomation: React.FC<InboxAutomationProps> = ({ pages }) => {
                 <div className="p-2 mb-2">
                   <button
                     onClick={() => setSelectedPageId(null)}
-                    className="flex items-center text-sm text-indigo-600 hover:text-indigo-800 font-semibold mb-3">
+                    className="flex items-center text-sm text-indigo-600 hover:text-indigo-800 font-semibold mb-3"
+                  >
                     <svg
                       className="w-4 h-4 mr-1"
                       fill="none"
                       stroke="currentColor"
-                      viewBox="0 0 24 24">
+                      viewBox="0 0 24 24"
+                    >
                       <path
                         strokeLinecap="round"
                         strokeLinejoin="round"
                         strokeWidth="2"
-                        d="M15 19l-7-7 7-7"></path>
+                        d="M15 19l-7-7 7-7"
+                      ></path>
                     </svg>
                     Back to Pages
                   </button>
@@ -483,7 +493,8 @@ const InboxAutomation: React.FC<InboxAutomationProps> = ({ pages }) => {
                           selectedConversationId === convo.senderId
                             ? "bg-indigo-100"
                             : "hover:bg-gray-200"
-                        }`}>
+                        }`}
+                      >
                         <img
                           src={convo.avatar}
                           alt={convo.senderName}
@@ -557,9 +568,11 @@ const InboxAutomation: React.FC<InboxAutomationProps> = ({ pages }) => {
                           return (
                             <div
                               key={msg.id}
-                              className={`flex ${alignment} mb-4`}>
+                              className={`flex ${alignment} mb-4`}
+                            >
                               <div
-                                className={`${bgColor} p-3 ${borderRadius} max-w-xs`}>
+                                className={`${bgColor} p-3 ${borderRadius} max-w-xs`}
+                              >
                                 {msg.text ? (
                                   msg.text
                                 ) : msg.photos?.length ? (
@@ -635,12 +648,14 @@ const InboxAutomation: React.FC<InboxAutomationProps> = ({ pages }) => {
                             inputMessage.trim()
                               ? "text-blue-500 hover:text-blue-600 cursor-pointer"
                               : "text-gray-400 cursor-not-allowed"
-                          }`}>
+                          }`}
+                        >
                           <svg
                             xmlns="http://www.w3.org/2000/svg"
                             fill="currentColor"
                             viewBox="0 0 24 24"
-                            className="w-6 h-6">
+                            className="w-6 h-6"
+                          >
                             <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z" />
                           </svg>
                         </button>
@@ -667,7 +682,8 @@ const InboxAutomation: React.FC<InboxAutomationProps> = ({ pages }) => {
                   <div className="flex items-center">
                     <label
                       htmlFor="isMessangerAutoReplyEnable"
-                      className="flex-grow text-gray-700 font-medium">
+                      className="flex-grow text-gray-700 font-medium"
+                    >
                       Enable Inbox Auto-Reply:
                     </label>
                     <label className="relative inline-flex items-center cursor-pointer">
@@ -764,7 +780,8 @@ const InboxAutomation: React.FC<InboxAutomationProps> = ({ pages }) => {
                   <div>
                     <label
                       htmlFor="aiWelcomeMessage"
-                      className="block text-gray-700 text-sm font-bold mb-2">
+                      className="block text-gray-700 text-sm font-bold mb-2"
+                    >
                       AI Welcome Message
                     </label>
                     <textarea
@@ -777,7 +794,8 @@ const InboxAutomation: React.FC<InboxAutomationProps> = ({ pages }) => {
                           ...aiSettings,
                           aiWelcomeMessage: e.target.value,
                         })
-                      }></textarea>
+                      }
+                    ></textarea>
                     {/* <p className="text-xs text-gray-500 mt-1">
                       This message is sent to the user when the conversation is
                       handed over to a human agent.
@@ -904,13 +922,15 @@ const InboxAutomation: React.FC<InboxAutomationProps> = ({ pages }) => {
                 </div> */}
                 <button
                   onClick={() => setIsModalOpen(true)}
-                  className="mt-3 w-full bg-green-600 hover:bg-green-700 text-white font-semibold py-2 px-4 rounded-lg transition duration-200">
+                  className="mt-3 w-full bg-green-600 hover:bg-green-700 text-white font-semibold py-2 px-4 rounded-lg transition duration-200"
+                >
                   Add Quick Reply
                 </button>
                 <div className="mt-4 flex justify-end ">
                   <button
                     onClick={saveAiSettings}
-                    className="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-6 rounded-lg shadow transition duration-200">
+                    className="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-6 rounded-lg shadow transition duration-200"
+                  >
                     Update
                   </button>
                 </div>
@@ -945,7 +965,7 @@ const InboxAutomation: React.FC<InboxAutomationProps> = ({ pages }) => {
           }}
         />
       )}
-      {isModalOpen && (
+      {/* {isModalOpen && (
         <AddQuickReplyModalInbox
           onClose={() => setIsModalOpen(false)}
           onSave={(newReplies) => {
@@ -953,7 +973,7 @@ const InboxAutomation: React.FC<InboxAutomationProps> = ({ pages }) => {
             setIsModalOpen(false);
           }}
         />
-      )}
+      )} */}
       <ToastContainer
         position="top-right"
         autoClose={3000}
