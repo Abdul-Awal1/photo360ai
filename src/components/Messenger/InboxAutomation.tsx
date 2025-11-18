@@ -631,9 +631,9 @@ const InboxAutomation: React.FC<InboxAutomationProps> = ({ pages }) => {
 
                         <button
                           onClick={handleSendMessage}
-                          disabled={!inputMessage.trim()}
+                          disabled={inputMessage.length <= 0}
                           className={`transition ${
-                            inputMessage.trim()
+                            inputMessage.length > 0
                               ? "text-blue-500 hover:text-blue-600 cursor-pointer"
                               : "text-gray-400 cursor-not-allowed"
                           }`}>
