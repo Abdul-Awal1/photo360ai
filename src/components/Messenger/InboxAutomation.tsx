@@ -159,7 +159,8 @@ const InboxAutomation: React.FC<InboxAutomationProps> = ({ pages }) => {
       };
 
       const res = await fetch(
-        `${process.env.NEXT_PUBLIC_BACKEND_SERVER}/api/v1/messenger/send-message`,
+        process.env.NEXT_PUBLIC_BACKEND_SERVER +
+          `/api/v1/messenger/send-message`,
         {
           method: "POST",
           headers: { "Content-Type": "application/json" },
