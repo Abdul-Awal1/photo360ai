@@ -4,6 +4,7 @@ import { FaFacebook } from "react-icons/fa";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import InboxConfirmationModal from "./InboxConfirmationModal";
+import AddQuickReplyModalInbox from "../Dashboard/Common/AddQuickReplyModalInbox";
 
 // Define the structure of a Page object, similar to PagesManagement
 interface Page {
@@ -36,6 +37,10 @@ const InboxAutomation: React.FC<InboxAutomationProps> = ({ pages }) => {
   const [showDisconnectModal, setShowDisconnectModal] = useState<Page | null>(
     null
   );
+  const [questionAnswer, setQuestionAnswer] = useState([
+    { question: "", answer: "" },
+  ]);
+  const [inputMessage, setInputMessage] = useState("");
   useEffect(() => {
     setIsLoading(false);
   }, []);
@@ -132,6 +137,55 @@ const InboxAutomation: React.FC<InboxAutomationProps> = ({ pages }) => {
     } finally {
       setIsLoading(false);
       setIsPageSubscribed(false); // Reset the refetch trigger
+    }
+  };
+  const handleSendMessage = async () => {
+    if (!inputMessage.trim()) return;
+    if (!selectedPageId || !selectedConversationId) {
+      toast.error("Recipient or Page not selected.");
+      return;
+    }
+
+    try {
+      const payload = {
+        recipientId: selectedConversationId,
+        message: inputMessage,
+        pageId: selectedPageId,
+      };
+
+      const res = await fetch(
+        `${process.env.NEXT_PUBLIC_BACKEND_SERVER}/api/v1/messenger/send-message`,
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          credentials: "include",
+          body: JSON.stringify(payload),
+        }
+      );
+
+      const data = await res.json();
+
+      if (data.status === 200) {
+        setInputMessage("");
+
+        await fetchConversationsByUser(selectedConversationId);
+
+        fetchConversationsUserList();
+
+        toast.success("Message sent!");
+      } else {
+        toast.error(data.message || "Failed to send message.");
+      }
+    } catch (error) {
+      console.error(error);
+      toast.error("An error occurred while sending the message.");
+    }
+  };
+
+  // Optional: Handle 'Enter' key press
+  const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === "Enter") {
+      handleSendMessage();
     }
   };
   const fetchPages = async () => {
@@ -266,6 +320,7 @@ const InboxAutomation: React.FC<InboxAutomationProps> = ({ pages }) => {
     }
   };
 
+  const [isModalOpen, setIsModalOpen] = useState(false);
   return (
     <div className="p-6 bg-white rounded-lg shadow-md">
       {/* If no pages are connected */}
@@ -554,7 +609,7 @@ const InboxAutomation: React.FC<InboxAutomationProps> = ({ pages }) => {
                         />
 
                         {/* Like Icon */}
-                        <button className="text-blue-500 hover:text-blue-600 transition">
+                        {/* <button className="text-blue-500 hover:text-blue-600 transition">
                           <svg
                             xmlns="http://www.w3.org/2000/svg"
                             fill="currentColor"
@@ -563,19 +618,39 @@ const InboxAutomation: React.FC<InboxAutomationProps> = ({ pages }) => {
                           >
                             <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
                           </svg>
-                        </button>
+                        </button> */}
 
                         {/* Send Icon */}
-                        <button className="text-blue-500 hover:text-blue-600 transition">
-                          <svg
-                            xmlns="http://www.w3.org/2000/svg"
-                            fill="currentColor"
-                            viewBox="0 0 24 24"
-                            className="w-6 h-6"
+                        <div className="p-4 border-t bg-white flex items-center space-x-3">
+                          {/* Message Input */}
+                          <input
+                            type="text"
+                            placeholder="Aa"
+                            value={inputMessage} // 1. Bind value
+                            onChange={(e) => setInputMessage(e.target.value)} // 2. Update state
+                            onKeyDown={handleKeyDown} // 3. Allow sending with Enter key
+                            className="flex-grow bg-gray-100 px-4 py-2 rounded-full text-sm text-gray-700 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                          />
+
+                          <button
+                            onClick={handleSendMessage} // 4. Attach click handler
+                            disabled={!inputMessage.trim()} // Optional: Disable if empty
+                            className={`transition ${
+                              inputMessage.trim()
+                                ? "text-blue-500 hover:text-blue-600 cursor-pointer"
+                                : "text-gray-400 cursor-not-allowed"
+                            }`}
                           >
-                            <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z" />
-                          </svg>
-                        </button>
+                            <svg
+                              xmlns="http://www.w3.org/2000/svg"
+                              fill="currentColor"
+                              viewBox="0 0 24 24"
+                              className="w-6 h-6"
+                            >
+                              <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z" />
+                            </svg>
+                          </button>
+                        </div>
                       </div>
                     </>
                   </>
@@ -836,6 +911,12 @@ const InboxAutomation: React.FC<InboxAutomationProps> = ({ pages }) => {
                     </p>
                   </div>
                 </div> */}
+                <button
+                  onClick={() => setIsModalOpen(true)}
+                  className="mt-3 w-full bg-green-600 hover:bg-green-700 text-white font-semibold py-2 px-4 rounded-lg transition duration-200"
+                >
+                  Add Quick Reply
+                </button>
                 <div className="mt-4 flex justify-end ">
                   <button
                     onClick={saveAiSettings}
@@ -872,6 +953,15 @@ const InboxAutomation: React.FC<InboxAutomationProps> = ({ pages }) => {
           onConfirm={() => {
             handleClickDisconnectPage(showDisconnectModal);
             setShowDisconnectModal(null);
+          }}
+        />
+      )}
+      {isModalOpen && (
+        <AddQuickReplyModalInbox
+          onClose={() => setIsModalOpen(false)}
+          onSave={(newReplies) => {
+            setQuestionAnswer([...questionAnswer, ...newReplies]);
+            setIsModalOpen(false);
           }}
         />
       )}
