@@ -211,13 +211,17 @@ const WhatsAppTemplateManager: React.FC<WhatsAppTemplateManagerProps> = ({
 
 			if (res.ok) {
 				toast.success("Template updated successfully!");
+				setSelected(null);
 				return data.data;
 			} else {
+				setSelected(null);
 				toast.error(data.message || "Failed to update template.");
 			}
 		} catch (error) {
+			setSelected(null);
 			toast.error("Error updating template.");
 		} finally {
+			setSelected(null);
 			// setIsLoading(false);
 		}
 	};
@@ -637,19 +641,33 @@ const WhatsAppTemplateManager: React.FC<WhatsAppTemplateManagerProps> = ({
 								</h4>
 								<div className="flex items-center gap-2">
 									<button
-										onClick={() => setShowEditor(false)}
+										onClick={() => {
+											setShowEditor(false);
+											setSelected(null);
+										}}
 										className="px-3 py-1 rounded-md border text-slate-700 hover:bg-slate-50">
 										Close
 									</button>
-									<button
-										onClick={() =>
-											selected?._id
-												? updateTemplateById(selected._id, editorData)
-												: saveTemplate
-										}
-										className="px-4 py-1.5 rounded-md bg-indigo-600 text-white font-medium shadow-sm hover:bg-indigo-700">
-										Save
-									</button>
+									{selected?._id ? (
+										<>
+											{" "}
+											<button
+												onClick={() =>
+													updateTemplateById(selected._id, editorData)
+												}
+												className="px-4 py-1.5 rounded-md bg-indigo-600 text-white font-medium shadow-sm hover:bg-indigo-700">
+												Update
+											</button>
+										</>
+									) : (
+										<>
+											<button
+												onClick={saveTemplate}
+												className="px-4 py-1.5 rounded-md bg-indigo-600 text-white font-medium shadow-sm hover:bg-indigo-700">
+												Save
+											</button>
+										</>
+									)}
 								</div>
 							</div>
 
