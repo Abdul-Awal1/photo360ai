@@ -633,7 +633,7 @@ const WhatsAppTemplateManager: React.FC<WhatsAppTemplateManagerProps> = ({
 						<div className="bg-white rounded-2xl shadow-lg w-full max-w-3xl p-6">
 							<div className="flex items-center justify-between mb-4">
 								<h4 className="text-lg font-semibold">
-									{selected._id ? "Edit Template" : "Create New Template"}
+									{selected?._id ? "Edit Template" : "Create New Template"}
 								</h4>
 								<div className="flex items-center gap-2">
 									<button
@@ -643,7 +643,7 @@ const WhatsAppTemplateManager: React.FC<WhatsAppTemplateManagerProps> = ({
 									</button>
 									<button
 										onClick={() =>
-											selected._id
+											selected?._id
 												? updateTemplateById(selected._id, editorData)
 												: saveTemplate
 										}
