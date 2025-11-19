@@ -4,7 +4,6 @@ import { FaFacebook } from "react-icons/fa";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import InboxConfirmationModal from "./InboxConfirmationModal";
-import AddQuickReplyModalInbox from "../Dashboard/Common/AddQuickReplyModalInbox";
 
 // Define the structure of a Page object, similar to PagesManagement
 
@@ -40,7 +39,7 @@ const InboxAutomation: React.FC<InboxAutomationProps> = ({ pages }) => {
   const [questionAnswer, setQuestionAnswer] = useState([
     { question: "", answer: "" },
   ]);
-
+  const [isModalOpen, setIsModalOpen] = useState(false);
   useEffect(() => {
     setIsLoading(false);
   }, []);
@@ -274,14 +273,6 @@ const InboxAutomation: React.FC<InboxAutomationProps> = ({ pages }) => {
 
   const selectedPage = pages?.find((p) => p.pageId === selectedPageId);
 
-  if (isLoading) {
-    return (
-      <div className="flex items-center justify-center h-[500px]">
-        <p className="text-lg text-gray-600">Loading your pages...</p>
-      </div>
-    );
-  }
-
   const saveAiSettings = async () => {
     if (!selectedPageId) {
       toast.error("Please select a page first!");
@@ -335,8 +326,13 @@ const InboxAutomation: React.FC<InboxAutomationProps> = ({ pages }) => {
     }
   };
 
-  const [isModalOpen, setIsModalOpen] = useState(false);
-
+  if (isLoading) {
+    return (
+      <div className="flex items-center justify-center h-[500px]">
+        <p className="text-lg text-gray-600">Loading your pages...</p>
+      </div>
+    );
+  }
   return (
     <div className="p-6 bg-white rounded-lg shadow-md">
       {/* If no pages are connected */}
