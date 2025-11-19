@@ -144,60 +144,60 @@ const InboxAutomation: React.FC<InboxAutomationProps> = ({ pages }) => {
       setIsPageSubscribed(false); // Reset the refetch trigger
     }
   };
-  const handleSendMessage = async () => {
-    if (!inputMessage.trim()) return;
-    if (!selectedPageId || !selectedConversationId) {
-      toast.error("Recipient or Page not selected.");
-      return;
-    }
+  // const handleSendMessage = async () => {
+  //   if (!inputMessage.trim()) return;
+  //   if (!selectedPageId || !selectedConversationId) {
+  //     toast.error("Recipient or Page not selected.");
+  //     return;
+  //   }
 
-    try {
-      const payload = {
-        recipientId: selectedConversationId,
-        message: inputMessage,
-        pageId: selectedPageId,
-      };
+  //   try {
+  //     const payload = {
+  //       recipientId: selectedConversationId,
+  //       message: inputMessage,
+  //       pageId: selectedPageId,
+  //     };
 
-      const res = await fetch(
-        process.env.NEXT_PUBLIC_BACKEND_SERVER +
-          `/api/v1/messenger/send-message`,
-        {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          credentials: "include",
-          body: JSON.stringify(payload),
-        }
-      );
+  //     const res = await fetch(
+  //       process.env.NEXT_PUBLIC_BACKEND_SERVER +
+  //         `/api/v1/messenger/send-message`,
+  //       {
+  //         method: "POST",
+  //         headers: { "Content-Type": "application/json" },
+  //         credentials: "include",
+  //         body: JSON.stringify(payload),
+  //       }
+  //     );
 
-      const data = await res.json();
+  //     const data = await res.json();
 
-      if (data.status === 200) {
-        setInputMessage("");
+  //     if (data.status === 200) {
+  //       setInputMessage("");
 
-        // await fetchConversationsByUser(selectedConversationId);
+  //       // await fetchConversationsByUser(selectedConversationId);
 
-        // fetchConversationsUserList();
-        await Promise.all([
-          fetchConversationsByUser(selectedConversationId),
-          fetchConversationsUserList(),
-        ]);
+  //       // fetchConversationsUserList();
+  //       await Promise.all([
+  //         fetchConversationsByUser(selectedConversationId),
+  //         fetchConversationsUserList(),
+  //       ]);
 
-        toast.success("Message sent!");
-      } else {
-        toast.error(data.message || "Failed to send message.");
-      }
-    } catch (error) {
-      console.error(error);
-      toast.error("An error occurred while sending the message.");
-    }
-  };
+  //       toast.success("Message sent!");
+  //     } else {
+  //       toast.error(data.message || "Failed to send message.");
+  //     }
+  //   } catch (error) {
+  //     console.error(error);
+  //     toast.error("An error occurred while sending the message.");
+  //   }
+  // };
 
-  // Optional: Handle 'Enter' key press
-  const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
-    if (e.key === "Enter") {
-      handleSendMessage();
-    }
-  };
+  // // Optional: Handle 'Enter' key press
+  // const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+  //   if (e.key === "Enter") {
+  //     handleSendMessage();
+  //   }
+  // };
   const fetchPages = async () => {
     // setIsLoading(true);
     try {
@@ -592,9 +592,9 @@ const InboxAutomation: React.FC<InboxAutomationProps> = ({ pages }) => {
                       </div>
 
                       {/* Messenger-style input field */}
-                      {/* <div className="p-4 border-t bg-white flex items-center space-x-3"> */}
-                      {/* Emoji Icon */}
-                      {/* <button className="text-gray-500 hover:text-gray-700">
+                      <div className="p-4 border-t bg-white flex items-center space-x-3">
+                        {/* Emoji Icon */}
+                        <button className="text-gray-500 hover:text-gray-700">
                           <svg
                             xmlns="http://www.w3.org/2000/svg"
                             fill="none"
@@ -609,17 +609,17 @@ const InboxAutomation: React.FC<InboxAutomationProps> = ({ pages }) => {
                               d="M15.182 11.318a4 4 0 11-6.364 0M9.75 9.75h.008v.008H9.75V9.75zm4.5 0h.008v.008h-.008V9.75zM21 12a9 9 0 11-18 0 9 9 0 0118 0z"
                             />
                           </svg>
-                        </button> */}
+                        </button>
 
-                      {/* Message Input */}
-                      {/* <input
+                        {/* Message Input */}
+                        <input
                           type="text"
                           placeholder="Aa"
                           className="flex-grow bg-gray-100 px-4 py-2 rounded-full text-sm text-gray-700 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500"
-                        /> */}
+                        />
 
-                      {/* Like Icon */}
-                      {/* <button className="text-blue-500 hover:text-blue-600 transition">
+                        {/* Like Icon */}
+                        {/* <button className="text-blue-500 hover:text-blue-600 transition">
                           <svg
                             xmlns="http://www.w3.org/2000/svg"
                             fill="currentColor"
@@ -630,9 +630,9 @@ const InboxAutomation: React.FC<InboxAutomationProps> = ({ pages }) => {
                           </svg>
                         </button> */}
 
-                      {/* Send Icon */}
-                      <div className="p-4 border-t bg-white flex items-center space-x-3">
-                        {/* Message Input */}
+                        {/* Send Icon */}
+                        {/* <div className="p-4 border-t bg-white flex items-center space-x-3">
+               
                         <input
                           type="text"
                           placeholder="Aa"
@@ -660,8 +660,8 @@ const InboxAutomation: React.FC<InboxAutomationProps> = ({ pages }) => {
                             <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z" />
                           </svg>
                         </button>
+                      </div> */}
                       </div>
-                      {/* </div> */}
                     </>
                   </>
                 ) : (
