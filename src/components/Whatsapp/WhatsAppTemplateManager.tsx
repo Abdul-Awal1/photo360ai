@@ -149,14 +149,6 @@ const WhatsAppTemplateManager: React.FC<WhatsAppTemplateManagerProps> = ({
 
 	async function saveTemplate() {
 		if (!editorData.templateName || !editorData.templateContent) {
-			setLogs((l: any) => [
-				{
-					ts: Date.now(),
-					level: "error",
-					msg: "Template name and content are required.",
-				},
-				...l,
-			]);
 			return;
 		}
 
@@ -194,6 +186,41 @@ const WhatsAppTemplateManager: React.FC<WhatsAppTemplateManagerProps> = ({
 
 		setShowEditor(false);
 	}
+
+	const updateTemplateById = async (_id: string, updateData: any) => {
+		if (!updateData.templateName || !updateData.templateContent) {
+			return;
+		}
+		const templateData = {
+			phoneNumberId: phoneNumberId,
+			templateName: updateData.templateName.trim(),
+			templateContent: updateData.templateContent.trim(),
+		};
+		try {
+			const res = await fetch(
+				`${process.env.NEXT_PUBLIC_BACKEND_SERVER}/api/v1/whatsapp/update-template/${_id}`,
+				{
+					method: "PUT",
+					headers: { "Content-Type": "application/json" },
+					credentials: "include",
+					body: JSON.stringify(templateData),
+				}
+			);
+
+			const data = await res.json();
+
+			if (res.ok) {
+				toast.success("Template updated successfully!");
+				return data.data;
+			} else {
+				toast.error(data.message || "Failed to update template.");
+			}
+		} catch (error) {
+			toast.error("Error updating template.");
+		} finally {
+			// setIsLoading(false);
+		}
+	};
 
 	function sendTestMessage(template: any) {
 		if (!connected) {
@@ -606,9 +633,7 @@ const WhatsAppTemplateManager: React.FC<WhatsAppTemplateManagerProps> = ({
 						<div className="bg-white rounded-2xl shadow-lg w-full max-w-3xl p-6">
 							<div className="flex items-center justify-between mb-4">
 								<h4 className="text-lg font-semibold">
-									{editorData.templateName
-										? "Edit Template"
-										: "Create New Template"}
+									{selected._id ? "Edit Template" : "Create New Template"}
 								</h4>
 								<div className="flex items-center gap-2">
 									<button
@@ -617,7 +642,11 @@ const WhatsAppTemplateManager: React.FC<WhatsAppTemplateManagerProps> = ({
 										Close
 									</button>
 									<button
-										onClick={saveTemplate}
+										onClick={() =>
+											selected._id
+												? updateTemplateById(selected._id, editorData)
+												: saveTemplate
+										}
 										className="px-4 py-1.5 rounded-md bg-indigo-600 text-white font-medium shadow-sm hover:bg-indigo-700">
 										Save
 									</button>
