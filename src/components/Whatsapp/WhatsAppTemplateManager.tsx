@@ -181,6 +181,7 @@ const WhatsAppTemplateManager: React.FC<WhatsAppTemplateManagerProps> = ({
 		} catch (error) {
 			toast.error("Error creating template.");
 		} finally {
+			setShowEditor(false);
 			//setIsLoading(false);
 		}
 
@@ -214,14 +215,13 @@ const WhatsAppTemplateManager: React.FC<WhatsAppTemplateManagerProps> = ({
 				setSelected(null);
 				return data.data;
 			} else {
-				setSelected(null);
 				toast.error(data.message || "Failed to update template.");
 			}
 		} catch (error) {
-			setSelected(null);
 			toast.error("Error updating template.");
 		} finally {
 			setSelected(null);
+			setShowEditor(false);
 			// setIsLoading(false);
 		}
 	};
@@ -257,6 +257,27 @@ const WhatsAppTemplateManager: React.FC<WhatsAppTemplateManagerProps> = ({
 			]);
 		}, 900);
 	}
+
+	const sendBulk = async (template) => {
+		const selectedNumbers = numbers
+			.filter((n) => n.checked)
+			.map((n) => n.number);
+		console.log("selectedNumbers====================", selectedNumbers);
+		return;
+
+		await fetch(
+			`${process.env.NEXT_PUBLIC_BACKEND_SERVER}/api/v1/whatsapp/bulk-send`,
+			{
+				method: "POST",
+				headers: { "Content-Type": "application/json" },
+				body: JSON.stringify({
+					phoneNumberId,
+					numbers: selectedNumbers,
+					message: template?.templateContent,
+				}),
+			}
+		);
+	};
 
 	function copyToClipboard(text: string) {
 		const textArea = document.createElement("textarea");
@@ -498,7 +519,7 @@ const WhatsAppTemplateManager: React.FC<WhatsAppTemplateManagerProps> = ({
 												onClick={(e) => {
 													e.stopPropagation();
 													setSelected(t);
-													sendTestMessage(t);
+													sendBulk(t);
 												}}
 												className="px-3 py-1 rounded-md bg-indigo-600 text-white text-sm font-medium shadow-sm hover:bg-indigo-700">
 												Send
