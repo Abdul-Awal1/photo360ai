@@ -1,10 +1,12 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
+import { toast } from "react-toastify";
 interface WhatsAppTemplateManagerProps {
 	connected: boolean;
 	setConnected: React.Dispatch<React.SetStateAction<boolean>>;
 	conversations: any[];
+	phoneNumberId: string;
 	//   templateCount: number;
 	//   updateTemplateCount: (count: number) => void;
 }
@@ -12,10 +14,12 @@ const WhatsAppTemplateManager: React.FC<WhatsAppTemplateManagerProps> = ({
 	connected,
 	setConnected,
 	conversations,
+	phoneNumberId,
 	//   templateCount,
 	//   updateTemplateCount,
 }) => {
 	const [numbers, setNumbers] = useState([]);
+	const [templates, setTemplates] = useState([]);
 
 	useEffect(() => {
 		if (conversations && conversations.length > 0) {
@@ -25,33 +29,59 @@ const WhatsAppTemplateManager: React.FC<WhatsAppTemplateManagerProps> = ({
 				checked: false,
 			}));
 			setNumbers(extracted);
+			fetchTemplatesByPhoneNumber(phoneNumberId);
 		}
 	}, [conversations]);
 
+	const fetchTemplatesByPhoneNumber = async (phoneNumberId: string) => {
+		// setIsLoading(true);
+		try {
+			const res = await fetch(
+				`${process.env.NEXT_PUBLIC_BACKEND_SERVER}/api/v1/whatsapp/template/number/${phoneNumberId}`,
+				{
+					method: "GET",
+					credentials: "include",
+				}
+			);
+
+			const data = await res.json();
+
+			if (res.ok) {
+				setTemplates(data.data || []);
+			} else {
+				toast.error(data.message || "Failed to load templates.");
+			}
+		} catch (error) {
+			toast.error("Error fetching templates.");
+		} finally {
+			// setIsLoading(false);
+		}
+	};
+
 	// Initial data and state for the template manager
-	const [templates, setTemplates] = useState([
-		{
-			id: 1,
-			name: "Welcome_Message",
-			language: "en_US",
-			category: "Transactional",
-			content: "Hi {{1}}, welcome to Reply Master AI!",
-		},
-		{
-			id: 2,
-			name: "Order_Confirmation",
-			language: "en_US",
-			category: "Transactional",
-			content: "Hello {{1}}, your order #{{2}} has been confirmed.",
-		},
-		{
-			id: 3,
-			name: "Payment_Reminder",
-			language: "en_US",
-			category: "Transactional",
-			content: "Hi {{1}}, this is a reminder for invoice #{{2}}.",
-		},
-	]);
+	// const [templates, setTemplates] = useState([
+	// 	{
+	// 		id: 1,
+	// 		name: "Welcome_Message",
+	// 		language: "en_US",
+	// 		category: "Transactional",
+	// 		content: "Hi {{1}}, welcome to Reply Master AI!",
+	// 	},
+	// 	{
+	// 		id: 2,
+	// 		name: "Order_Confirmation",
+	// 		language: "en_US",
+	// 		category: "Transactional",
+	// 		content: "Hello {{1}}, your order #{{2}} has been confirmed.",
+	// 	},
+	// 	{
+	// 		id: 3,
+	// 		name: "Payment_Reminder",
+	// 		language: "en_US",
+	// 		category: "Transactional",
+	// 		content: "Hi {{1}}, this is a reminder for invoice #{{2}}.",
+	// 	},
+	// ]);
 	// Dummy number list
 	// const [numbers, setNumbers] = useState([
 	// 	{ id: 1, number: "01732324232", checked: false },
@@ -77,11 +107,8 @@ const WhatsAppTemplateManager: React.FC<WhatsAppTemplateManagerProps> = ({
 	const [selected, setSelected] = useState<any>(null);
 	const [showEditor, setShowEditor] = useState(false);
 	const [editorData, setEditorData] = useState({
-		id: null,
-		name: "",
-		language: "en_US",
-		category: "Transactional",
-		content: "",
+		templateName: "",
+		templateContent: "",
 	});
 	const [testNumber, setTestNumber] = useState("8801XXXXXXXX");
 	const [logs, setLogs] = useState<any>([]);
@@ -113,18 +140,15 @@ const WhatsAppTemplateManager: React.FC<WhatsAppTemplateManagerProps> = ({
 			setEditorData({ ...template });
 		} else {
 			setEditorData({
-				id: null,
-				name: "",
-				language: "en_US",
-				category: "Transactional",
-				content: "",
+				templateName: "",
+				templateContent: "",
 			});
 		}
 		setShowEditor(true);
 	}
 
-	function saveTemplate() {
-		if (!editorData.name || !editorData.content) {
+	async function saveTemplate() {
+		if (!editorData.templateName || !editorData.templateContent) {
 			setLogs((l: any) => [
 				{
 					ts: Date.now(),
@@ -135,34 +159,39 @@ const WhatsAppTemplateManager: React.FC<WhatsAppTemplateManagerProps> = ({
 			]);
 			return;
 		}
-		if (editorData.id) {
-			setTemplates((t: any) =>
-				t.map((x: any) => (x.id === editorData.id ? editorData : x))
+
+		const templateData = {
+			phoneNumberId: phoneNumberId,
+			templateName: editorData.templateName.trim(),
+			templateContent: editorData.templateContent.trim(),
+		};
+
+		//setIsLoading(true);
+		try {
+			const res = await fetch(
+				`${process.env.NEXT_PUBLIC_BACKEND_SERVER}/api/v1/whatsapp/create-template`,
+				{
+					method: "POST",
+					headers: { "Content-Type": "application/json" },
+					credentials: "include",
+					body: JSON.stringify(templateData),
+				}
 			);
-			setLogs((l: any) => [
-				{
-					ts: Date.now(),
-					level: "success",
-					msg: `Template ${editorData.name} updated.`,
-				},
-				...l,
-			]);
-		} else {
-			const id =
-				templates.length > 0
-					? Math.max(...templates.map((t: any) => t.id)) + 1
-					: 1;
-			const newT = { ...editorData, id };
-			setTemplates((t: any) => [newT, ...t]);
-			setLogs((l: any) => [
-				{
-					ts: Date.now(),
-					level: "success",
-					msg: `Template ${editorData.name} created.`,
-				},
-				...l,
-			]);
+
+			const data = await res.json();
+
+			if (res.ok) {
+				toast.success("Template created successfully!");
+				return data.data; // created template
+			} else {
+				toast.error(data.message || "Failed to create template.");
+			}
+		} catch (error) {
+			toast.error("Error creating template.");
+		} finally {
+			//setIsLoading(false);
 		}
+
 		setShowEditor(false);
 	}
 
@@ -413,12 +442,12 @@ const WhatsAppTemplateManager: React.FC<WhatsAppTemplateManagerProps> = ({
 												<div className="font-semibold text-indigo-700">
 													{t.name}
 												</div>
-												<div className="text-xs text-slate-500 px-2 py-0.5 border rounded-full bg-slate-100">
+												{/* <div className="text-xs text-slate-500 px-2 py-0.5 border rounded-full bg-slate-100">
 													{t.language}
 												</div>
 												<div className="text-xs text-slate-400">
 													• {t.category}
-												</div>
+												</div> */}
 											</div>
 											<div className="text-sm text-slate-600 mt-1 font-mono break-all">
 												{t.content.split("{{").map((part: any, i: number) =>
@@ -588,7 +617,9 @@ const WhatsAppTemplateManager: React.FC<WhatsAppTemplateManagerProps> = ({
 						<div className="bg-white rounded-2xl shadow-lg w-full max-w-3xl p-6">
 							<div className="flex items-center justify-between mb-4">
 								<h4 className="text-lg font-semibold">
-									{editorData.id ? "Edit Template" : "Create New Template"}
+									{editorData.templateName
+										? "Edit Template"
+										: "Create New Template"}
 								</h4>
 								<div className="flex items-center gap-2">
 									<button
@@ -611,11 +642,11 @@ const WhatsAppTemplateManager: React.FC<WhatsAppTemplateManagerProps> = ({
 									</label>
 									<input
 										placeholder="e.g. Order_Confirmation"
-										value={editorData.name}
+										value={editorData.templateName}
 										onChange={(e) =>
 											setEditorData((d) => ({
 												...d,
-												name: e.target.value.replace(/\s+/g, "_"),
+												templateName: e.target.value.replace(/\s+/g, "_"),
 											}))
 										}
 										className="mt-2 px-3 py-2 border border-slate-300 rounded-md w-full focus:outline-none focus:ring-2 focus:ring-indigo-500"
@@ -662,9 +693,12 @@ const WhatsAppTemplateManager: React.FC<WhatsAppTemplateManagerProps> = ({
 									</label>
 									<textarea
 										placeholder="Hi {{1}}, your order #{{2}} is confirmed."
-										value={editorData.content}
+										value={editorData.templateContent}
 										onChange={(e) =>
-											setEditorData((d) => ({ ...d, content: e.target.value }))
+											setEditorData((d) => ({
+												...d,
+												templateContent: e.target.value,
+											}))
 										}
 										className="mt-2 px-3 py-2 border border-slate-300 rounded-md w-full h-40 font-mono focus:outline-none focus:ring-2 focus:ring-indigo-500"
 									/>

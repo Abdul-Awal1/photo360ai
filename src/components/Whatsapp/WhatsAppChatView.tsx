@@ -693,6 +693,7 @@ const WhatsAppChatView: React.FC<WhatsAppChatViewProps> = ({
 											connected={isConnected}
 											setConnected={setIsConnected}
 											conversations={conversations}
+											phoneNumberId={account?.phoneNumberId}
 											//   templateCount={templateCount}
 											//   updateTemplateCount={updateTemplateCount}
 										/>
