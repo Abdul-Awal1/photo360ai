@@ -4,6 +4,7 @@ import { FaFacebook } from "react-icons/fa";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import InboxConfirmationModal from "./InboxConfirmationModal";
+import AddQuickReplyModalInbox from "../Dashboard/Common/AddQuickReplyModalInbox";
 
 // Define the structure of a Page object, similar to PagesManagement
 
@@ -141,11 +142,8 @@ const InboxAutomation: React.FC<InboxAutomationProps> = ({ pages }) => {
 
         {
           method: "POST",
-
           headers: { "Content-Type": "application/json" },
-
           credentials: "include",
-
           body: JSON.stringify({ id: selectedPageId }),
         }
       );
@@ -184,7 +182,8 @@ const InboxAutomation: React.FC<InboxAutomationProps> = ({ pages }) => {
       };
 
       const res = await fetch(
-        `${process.env.NEXT_PUBLIC_BACKEND_SERVER}/api/v1/messenger/send-message`,
+        process.env.NEXT_PUBLIC_BACKEND_SERVER +
+          "/api/v1/messenger/send-message",
         {
           method: "POST",
           headers: { "Content-Type": "application/json" },
@@ -1040,12 +1039,12 @@ const InboxAutomation: React.FC<InboxAutomationProps> = ({ pages }) => {
                   </div>
                 </div> */}
 
-                {/* <button
+                <button
                   onClick={() => setIsModalOpen(true)}
                   className="mt-3 w-full bg-green-600 hover:bg-green-700 text-white font-semibold py-2 px-4 rounded-lg transition duration-200"
                 >
                   Add Quick Reply
-                </button> */}
+                </button>
 
                 <div className="mt-4 flex justify-end ">
                   <button
@@ -1091,16 +1090,16 @@ const InboxAutomation: React.FC<InboxAutomationProps> = ({ pages }) => {
         />
       )}
 
-      {/* {isModalOpen && (
-				<AddQuickReplyModalInbox
-					onClose={() => setIsModalOpen(false)}
-					onSave={(newReplies) => {
-						setQuestionAnswer([...questionAnswer, ...newReplies]);
+      {isModalOpen && (
+        <AddQuickReplyModalInbox
+          onClose={() => setIsModalOpen(false)}
+          onSave={(newReplies) => {
+            setQuestionAnswer([...questionAnswer, ...newReplies]);
 
-						setIsModalOpen(false);
-					}}
-				/>
-			)} */}
+            setIsModalOpen(false);
+          }}
+        />
+      )}
 
       <ToastContainer
         position="top-right"
