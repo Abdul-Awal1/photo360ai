@@ -200,7 +200,7 @@ const WhatsAppTemplateManager: React.FC<WhatsAppTemplateManagerProps> = ({
 			const res = await fetch(
 				`${process.env.NEXT_PUBLIC_BACKEND_SERVER}/api/v1/whatsapp/update-template/${_id}`,
 				{
-					method: "PUT",
+					method: "POST",
 					headers: { "Content-Type": "application/json" },
 					credentials: "include",
 					body: JSON.stringify(templateData),
