@@ -430,9 +430,9 @@ const WhatsAppTemplateManager: React.FC<WhatsAppTemplateManagerProps> = ({
 								)}
 								{templates.map((t: any) => (
 									<div
-										key={t.id}
+										key={t._id}
 										className={`p-3 rounded-lg border flex flex-col sm:flex-row justify-between sm:items-start transition-all cursor-pointer ${
-											selected?.id === t.id
+											selected?._id === t._id
 												? "bg-indigo-50 border-indigo-300 shadow-sm"
 												: "hover:shadow-sm hover:bg-slate-50"
 										}`}
@@ -440,7 +440,7 @@ const WhatsAppTemplateManager: React.FC<WhatsAppTemplateManagerProps> = ({
 										<div>
 											<div className="flex flex-wrap items-center gap-2">
 												<div className="font-semibold text-indigo-700">
-													{t.name}
+													{t.templateName}
 												</div>
 												{/* <div className="text-xs text-slate-500 px-2 py-0.5 border rounded-full bg-slate-100">
 													{t.language}
@@ -449,19 +449,8 @@ const WhatsAppTemplateManager: React.FC<WhatsAppTemplateManagerProps> = ({
 													• {t.category}
 												</div> */}
 											</div>
-											<div className="text-sm text-slate-600 mt-1 font-mono break-all">
-												{t.content.split("{{").map((part: any, i: number) =>
-													i === 0 ? (
-														part
-													) : (
-														<span key={i}>
-															<span className="bg-indigo-100 text-indigo-800 rounded px-1 py-0.5 font-bold">{`{{${
-																part.split("}}")[0]
-															}}`}</span>
-															{part.split("}}")[1]}
-														</span>
-													)
-												)}
+											<div className="text-sm text-slate-600 mt-1 font-mono break-all truncate">
+												{t.templateContent}
 											</div>
 										</div>
 										<div className="flex items-center gap-2 mt-3 sm:mt-0 sm:ml-4 shrink-0">
