@@ -262,8 +262,11 @@ const WhatsAppTemplateManager: React.FC<WhatsAppTemplateManagerProps> = ({
 		const selectedNumbers = numbers
 			.filter((n) => n.checked)
 			.map((n) => n.number);
-		console.log("selectedNumbers====================", selectedNumbers);
-		return;
+
+		if (selectedNumbers.length <= 0) {
+			console.log("selectedNumbers====================", selectedNumbers);
+			return;
+		}
 
 		await fetch(
 			`${process.env.NEXT_PUBLIC_BACKEND_SERVER}/api/v1/whatsapp/bulk-send`,
