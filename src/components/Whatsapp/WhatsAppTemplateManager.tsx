@@ -187,7 +187,7 @@ const WhatsAppTemplateManager: React.FC<WhatsAppTemplateManagerProps> = ({
 		setShowEditor(false);
 	}
 
-	const updateTemplateById = async (_id: string, updateData: any) => {
+	const updateTemplateById = async (id: string, updateData: any) => {
 		if (!updateData.templateName || !updateData.templateContent) {
 			return;
 		}
@@ -198,7 +198,7 @@ const WhatsAppTemplateManager: React.FC<WhatsAppTemplateManagerProps> = ({
 		};
 		try {
 			const res = await fetch(
-				`${process.env.NEXT_PUBLIC_BACKEND_SERVER}/api/v1/whatsapp/update-template/${_id}`,
+				`${process.env.NEXT_PUBLIC_BACKEND_SERVER}/api/v1/whatsapp/update-template/${id}`,
 				{
 					method: "POST",
 					headers: { "Content-Type": "application/json" },
