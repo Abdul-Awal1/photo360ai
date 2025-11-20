@@ -114,6 +114,45 @@ const MainSignInComponent: React.FC = () => {
 		}
 	};
 
+	const handleWhatsappLogin = async () => {
+		const url = new URL(
+			`${process.env.NEXT_PUBLIC_BACKEND_SERVER}/api/v1/users/check-login-expire`
+		);
+
+		const response = await fetch(url.toString(), {
+			method: "POST",
+			headers: {
+				"Content-Type": "application/json",
+			},
+			credentials: "include", // correct placement
+
+			// No body in GET requests
+		});
+
+		if (response.ok) {
+			const data = await response.json();
+
+			if (data.status === 200) {
+				// console.log("data main sing in page go to dashboard direct", data);
+				localStorage.setItem("replymasterai", "true");
+				router.push("/dashboard");
+			} else {
+				const clientId = process.env.NEXT_PUBLIC_FB_APP_ID;
+				const redirectUri = `${process.env.NEXT_PUBLIC_FB_REDIRECT_URL}/dashboard`;
+				let scope = [
+					"business_management",
+					"whatsapp_business_messaging",
+					"whatsapp_business_management",
+					"whatsapp_business_manage_events",
+				].join(",");
+
+				window.location.href = `https://www.facebook.com/v23.0/dialog/oauth?client_id=${clientId}&redirect_uri=${redirectUri}&scope=${scope}&auth_type=rerequest`;
+			}
+		} else {
+			router.push("/auth/signin");
+		}
+	};
+
 	const handleLogout = () => {
 		// setIsLoading(true);
 		fetch(`${process.env.NEXT_PUBLIC_BACKEND_SERVER}/api/v1/users/logout`, {
@@ -389,7 +428,7 @@ const MainSignInComponent: React.FC = () => {
 										Facebook
 									</button>
 									<button
-										onClick={handleFacebookLogin}
+										onClick={handleWhatsappLogin}
 										className="ping-button flex-1 w-full flex items-center justify-center py-3 px-4 rounded-lg shadow-md transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-offset-2 bg-[#25D366] text-white hover:bg-[#1DA851] focus:ring-[#25D366]">
 										<FaWhatsapp
 											size={24}
