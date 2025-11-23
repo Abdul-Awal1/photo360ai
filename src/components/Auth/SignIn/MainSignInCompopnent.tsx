@@ -215,7 +215,7 @@ const MainSignInComponent: React.FC = () => {
 			config_id: process.env.NEXT_PUBLIC_APP_WA_CONFIG_ID,
 			response_type: "code",
 			override_default_response_type: true,
-			extras: { setup: {} },
+			// extras: { setup: {} },
 		});
 	};
 
