@@ -271,10 +271,10 @@ const MainSignInComponent: React.FC = () => {
 	// };
 
 	const launchSignup = () => {
-		if (!window.FB) {
-			alert("Facebook SDK not loaded yet — try again in a second.");
-			return;
-		}
+		// if (!window.FB) {
+		// 	alert("Facebook SDK not loaded yet — try again in a second.");
+		// 	return;
+		// }
 		// Clean launch: do not attach owner or prefill so Meta can decide whether user has existing number
 		window.FB.login(fbLoginCallback, {
 			config_id: process.env.NEXT_PUBLIC_APP_WA_CONFIG_ID,
