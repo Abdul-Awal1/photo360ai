@@ -144,52 +144,103 @@ const MainSignInComponent: React.FC = () => {
 
 	// whatsapp integration----------------------------------------------------
 
-	useEffect(() => {
-		// Load FB SDK
-		const script = document.createElement("script");
-		script.src = "https://connect.facebook.net/en_US/sdk.js";
-		script.async = true;
-		script.defer = true;
-		script.crossOrigin = "anonymous";
-		document.body.appendChild(script);
+	// useEffect(() => {
+	// 	// Load FB SDK
+	// 	const script = document.createElement("script");
+	// 	script.src = "https://connect.facebook.net/en_US/sdk.js";
+	// 	script.async = true;
+	// 	script.defer = true;
+	// 	script.crossOrigin = "anonymous";
+	// 	document.body.appendChild(script);
 
-		// Initialize SDK
+	// 	// Initialize SDK
+	// 	window.fbAsyncInit = function () {
+	// 		window.FB.init({
+	// 			appId: process.env.NEXT_PUBLIC_FB_APP_ID,
+	// 			autoLogAppEvents: true,
+	// 			xfbml: true,
+	// 			version: "v23.0",
+	// 		});
+	// 	};
+
+	// 	// Listen to signup callback messages
+	// 	window.addEventListener("message", (event) => {
+	// 		if (!event.origin.endsWith("facebook.com")) return;
+	// 		try {
+	// 			const data = JSON.parse(event.data);
+	// 			if (data.type === "WA_EMBEDDED_SIGNUP") {
+	// 				console.log("Signup Event:", data);
+
+	// 				// Send Business Data to Backend
+	// 				fetch(
+	// 					`${process.env.NEXT_PUBLIC_BACKEND_SERVER}/api/v1/whatsapp/embedded-signup-event`,
+	// 					{
+	// 						method: "POST",
+	// 						//credentials: "include",
+	// 						headers: { "Content-Type": "application/json" },
+	// 						body: JSON.stringify(data),
+	// 					}
+	// 				);
+	// 			}
+	// 		} catch (err) {
+	// 			console.log("Event message:", event.data);
+	// 		}
+	// 	});
+	// }, []);
+
+	useEffect(() => {
+		// Inject FB SDK if not present
+		if (!document.querySelector('script[src*="connect.facebook.net"]')) {
+			const s = document.createElement("script");
+			s.src = "https://connect.facebook.net/en_US/sdk.js";
+			s.async = true;
+			s.defer = true;
+			s.crossOrigin = "anonymous";
+			document.body.appendChild(s);
+		}
+
+		// SDK init callback
 		window.fbAsyncInit = function () {
-			window.FB.init({
-				appId: process.env.NEXT_PUBLIC_FB_APP_ID,
-				autoLogAppEvents: true,
-				xfbml: true,
-				version: "v23.0",
-			});
+			if (window.FB && !window.FB._initializedByYou) {
+				window.FB.init({
+					appId: process.env.NEXT_PUBLIC_FB_APP_ID,
+					autoLogAppEvents: true,
+					xfbml: false,
+					version: "v23.0",
+				});
+				window.FB._initializedByYou = true;
+			}
 		};
 
-		// Listen to signup callback messages
-		window.addEventListener("message", (event) => {
-			if (!event.origin.endsWith("facebook.com")) return;
+		// Listen for WA_EMBEDDED_SIGNUP postMessages from Meta
+		const handler = (event) => {
+			if (!event.origin || !event.origin.endsWith("facebook.com")) return;
 			try {
 				const data = JSON.parse(event.data);
-				if (data.type === "WA_EMBEDDED_SIGNUP") {
-					console.log("Signup Event:", data);
+				if (data?.type === "WA_EMBEDDED_SIGNUP") {
+					console.log("WA_EMBEDDED_SIGNUP event:", data);
 
-					// Send Business Data to Backend
+					// POST raw event to backend for debugging/storage (no owner yet)
 					fetch(
 						`${process.env.NEXT_PUBLIC_BACKEND_SERVER}/api/v1/whatsapp/embedded-signup-event`,
 						{
 							method: "POST",
-							//credentials: "include",
 							headers: { "Content-Type": "application/json" },
-							body: JSON.stringify(data),
+							body: JSON.stringify({ event: data }),
 						}
-					);
+					).catch((e) => console.error("embed event post error", e));
 				}
 			} catch (err) {
-				console.log("Event message:", event.data);
+				console.log("Non-JSON event.data:", event.data);
 			}
-		});
+		};
+
+		window.addEventListener("message", handler);
+		return () => window.removeEventListener("message", handler);
 	}, []);
 
 	const fbLoginCallback = (response) => {
-		if (response.authResponse) {
+		if (response?.authResponse?.code) {
 			const code = response.authResponse.code;
 			console.log("OAuth Code:", code);
 
@@ -210,12 +261,30 @@ const MainSignInComponent: React.FC = () => {
 		}
 	};
 
-	const launchWhatsAppSignup = () => {
+	// const launchWhatsAppSignup = () => {
+	// 	window.FB.login(fbLoginCallback, {
+	// 		config_id: process.env.NEXT_PUBLIC_APP_WA_CONFIG_ID,
+	// 		response_type: "code",
+	// 		override_default_response_type: true,
+	// 		extras: { setup: {} },
+	// 	});
+	// };
+
+	const launchSignup = () => {
+		if (!window.FB) {
+			alert("Facebook SDK not loaded yet — try again in a second.");
+			return;
+		}
+		// Clean launch: do not attach owner or prefill so Meta can decide whether user has existing number
 		window.FB.login(fbLoginCallback, {
 			config_id: process.env.NEXT_PUBLIC_APP_WA_CONFIG_ID,
 			response_type: "code",
 			override_default_response_type: true,
-			// extras: { setup: {} },
+			extras: {
+				setup: { business: {} }, // optional empty context to avoid forcing prefill
+				featureType: "",
+				sessionInfoVersion: "3",
+			},
 		});
 	};
 
@@ -507,7 +576,7 @@ const MainSignInComponent: React.FC = () => {
 										Facebook
 									</button>
 									<button
-										onClick={launchWhatsAppSignup}
+										onClick={launchSignup}
 										className="ping-button flex-1 w-full flex items-center justify-center py-3 px-4 rounded-lg shadow-md transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-offset-2 bg-[#25D366] text-white hover:bg-[#1DA851] focus:ring-[#25D366]">
 										<FaWhatsapp
 											size={24}
