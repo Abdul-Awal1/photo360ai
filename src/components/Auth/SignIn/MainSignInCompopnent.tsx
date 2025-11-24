@@ -255,7 +255,14 @@ const MainSignInComponent: React.FC = () => {
 				}
 			)
 				.then((res) => res.json())
-				.then((data) => console.log("Backend Response:", data));
+				.then((data) => {
+					console.log("Backend Response:", data);
+
+					if (data.success) {
+						// Redirect to dashboard
+						window.location.href = "/dashboard";
+					}
+				});
 		} else {
 			console.log("Login failed:", response);
 		}
