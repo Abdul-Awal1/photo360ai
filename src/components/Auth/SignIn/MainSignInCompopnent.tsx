@@ -268,12 +268,25 @@ const MainSignInComponent: React.FC = () => {
 		}
 	};
 
+	// const launchWhatsAppSignup = () => {
+	// 	window.FB.login(fbLoginCallback, {
+	// 		config_id: process.env.NEXT_PUBLIC_APP_WA_CONFIG_ID,
+	// 		response_type: "code",
+	// 		override_default_response_type: true,
+	// 		extras: { setup: {} },
+	// 	});
+	// };
+
 	const launchWhatsAppSignup = () => {
 		window.FB.login(fbLoginCallback, {
 			config_id: process.env.NEXT_PUBLIC_APP_WA_CONFIG_ID,
 			response_type: "code",
 			override_default_response_type: true,
 			extras: { setup: {} },
+			scope:
+				"email,pages_show_list,pages_read_engagement,pages_manage_metadata,whatsapp_business_management,whatsapp_business_messaging,whatsapp_business_manage_events",
+			return_scopes: true,
+			auth_type: "rerequest", // if user denied before, this asks again
 		});
 	};
 
