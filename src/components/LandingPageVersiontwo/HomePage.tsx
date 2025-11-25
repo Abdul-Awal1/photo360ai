@@ -687,7 +687,7 @@ inquiries!”
           <div className="mt-16 w-full py-10 overflow-hidden">
             <div className="container mx-auto px-6 text-center mb-8">
               <h3 className="text-sm font-bold text-gray-600 uppercase tracking-widest">
-                Trusted by 500+ Businesses
+                Users of Reply Master AI
               </h3>
             </div>
 
