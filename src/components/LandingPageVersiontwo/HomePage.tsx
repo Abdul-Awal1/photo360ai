@@ -415,6 +415,23 @@ const HomePage: FC<HomePageProps> = ({ setCurrentPage }) => {
   const toggleFAQ = (index: number) => {
     setOpenIndex(openIndex === index ? null : index);
   };
+  const logos = [
+    { src: "/Icon/Babylon_Resources_Ltd.png", alt: "Babylon_Resources_Ltd" },
+    { src: "/Icon/AuraTale.jpg", alt: "AuraTale" },
+    { src: "/Icon/ArchiBuild_Solutions.jpg", alt: "ArchiBuild_Solutions" },
+    { src: "/Icon/Footprints.jpg", alt: "Footprints" },
+    { src: "/Icon/GPS71.png", alt: "GPS_71" },
+    { src: "/Icon/Happycakezone.jpg", alt: "Happycakezone" },
+    {
+      src: "/Icon/NewgenTechnologyLimited.png",
+      alt: "NewgenTechnologyLimited",
+    },
+    { src: "/Icon/NewHorizonsBangladesh.png", alt: "NewHorizonsBangladesh" },
+    { src: "/Icon/Skillshoper.jpg", alt: "Skillshoper" },
+    { src: "/Icon/TriangleInternational.jpg", alt: "TriangleInternational" },
+    { src: "/Icon/UrbanThreadCollective.jpg", alt: "UrbanThreadCollective" },
+    { src: "/Icon/XinoMart.jpg", alt: "XinoMart" },
+  ];
 
   return (
     <>
@@ -642,7 +659,7 @@ inquiries!”
 
 </div> */}
 
-          <div className="mt-12">
+          {/* <div className="mt-12">
             <h3 className="text-sm font-bold text-gray-500 uppercase tracking-widest mb-6">
               Trusted by 200+ Businesses
             </h3>
@@ -665,6 +682,32 @@ inquiries!”
                 alt="ApexGlobal Logo"
                 className="h-8 transition hover:opacity-100"
               />
+            </div>
+          </div> */}
+          <div className="mt-16 w-full py-10 overflow-hidden">
+            <div className="container mx-auto px-6 text-center mb-8">
+              <h3 className="text-sm font-bold text-gray-600 uppercase tracking-widest">
+                Trusted by 500+ Businesses
+              </h3>
+            </div>
+
+            <div className="relative w-full overflow-hidden">
+              {/* The Track 
+            1. 'flex' puts items in a row
+            2. 'w-max' ensures it doesn't wrap
+            3. 'animate-scroll' applies our custom CSS animation
+            4. 'hover:...' pauses the animation when mouse enters
+          */}
+              <div className="flex w-max animate-scroll hover:[animation-play-state:paused]">
+                {[...logos, ...logos].map((logo, index) => (
+                  <img
+                    key={index}
+                    src={logo.src}
+                    alt={logo.alt}
+                    className="w-[140px] h-[70px] mx-10 opacity-80 hover:opacity-100 transition"
+                  />
+                ))}
+              </div>
             </div>
           </div>
 
