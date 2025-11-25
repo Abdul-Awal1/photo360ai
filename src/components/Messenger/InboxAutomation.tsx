@@ -1,5 +1,5 @@
 "use client";
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { FaFacebook } from "react-icons/fa";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
@@ -42,6 +42,12 @@ const InboxAutomation: React.FC<InboxAutomationProps> = ({ pages }) => {
   ]);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [inputMessage, setInputMessage] = useState("");
+  // CHANGE 2: Add this ref to control scrolling
+  const messagesEndRef = useRef<HTMLDivElement>(null);
+  // CHANGE 3: Add this useEffect to auto-scroll when messages change
+  useEffect(() => {
+    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
+  }, [selectedConversations]);
   useEffect(() => {
     setIsLoading(false);
   }, []);
@@ -50,16 +56,24 @@ const InboxAutomation: React.FC<InboxAutomationProps> = ({ pages }) => {
     toast.info("Redirecting to Facebook for authentication...");
   };
 
+  // CHANGE 4: Update this useEffect
   useEffect(() => {
-    fetchConversationsUserList();
+    if (selectedPageId) {
+      // We clear the chat window ONLY when the Page ID changes
+      setSelectedConversations([]);
+      setAvatar("");
+      setName(null);
+      setSelectedConversationId(null);
 
-    getInboxSettingsData();
+      fetchConversationsUserList();
+      getInboxSettingsData();
+    }
   }, [selectedPageId]);
 
   const fetchConversationsUserList = async () => {
     if (!selectedPageId) return;
 
-    setLoadingConversations(true);
+    // setLoadingConversations(true);
 
     try {
       const res = await fetch(
@@ -78,11 +92,11 @@ const InboxAutomation: React.FC<InboxAutomationProps> = ({ pages }) => {
       if (data.status === 200) {
         setConversations(data.conversations);
 
-        setSelectedConversations([]);
+        // setSelectedConversations([]);
 
-        setAvatar("");
+        // setAvatar("");
 
-        setName(null);
+        // setName(null);
       } else {
         toast.error(data.message || "Failed to load conversations.");
       }
@@ -664,6 +678,8 @@ const InboxAutomation: React.FC<InboxAutomationProps> = ({ pages }) => {
                             </div>
                           );
                         })}
+                        {/* CHANGE 6: Add this invisible div at the bottom of the message list */}
+                        <div ref={messagesEndRef} />
                       </div>
 
                       {/* Messenger-style input field previous */}
