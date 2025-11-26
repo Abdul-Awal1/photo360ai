@@ -282,6 +282,8 @@ const MainSignInComponent: React.FC = () => {
 	// 	}
 	// };
 
+	const [waSignupData, setWaSignupData] = useState(null);
+
 	useEffect(() => {
 		// Load FB SDK
 		const script = document.createElement("script");
@@ -291,7 +293,6 @@ const MainSignInComponent: React.FC = () => {
 		script.crossOrigin = "anonymous";
 		document.body.appendChild(script);
 
-		// Initialize SDK
 		window.fbAsyncInit = function () {
 			window.FB.init({
 				appId: process.env.NEXT_PUBLIC_FB_APP_ID,
@@ -301,27 +302,31 @@ const MainSignInComponent: React.FC = () => {
 			});
 		};
 
-		// Listen to signup callback messages
+		// LISTEN TO WA EMBEDDED SIGNUP EVENTS
 		window.addEventListener("message", (event) => {
 			if (!event.origin.endsWith("facebook.com")) return;
+
 			try {
 				const data = JSON.parse(event.data);
-				if (data.type === "WA_EMBEDDED_SIGNUP") {
-					console.log("Signup Event:", data);
 
-					// Send Business Data to Backend
+				if (data.type === "WA_EMBEDDED_SIGNUP") {
+					console.log("⭐ WA Signup Event:", data);
+
+					// Save important data from Facebook event popup
+					setWaSignupData(data.data);
+
+					// Send event to backend for logging
 					fetch(
 						`${process.env.NEXT_PUBLIC_BACKEND_SERVER}/api/v1/whatsapp/embedded-signup-event`,
 						{
 							method: "POST",
-							//credentials: "include",
 							headers: { "Content-Type": "application/json" },
-							body: JSON.stringify(data),
+							body: JSON.stringify({ event: data }),
 						}
 					);
 				}
 			} catch (err) {
-				console.log("Event message:", event.data);
+				console.log("Event message (raw):", event.data);
 			}
 		});
 	}, []);
@@ -333,13 +338,12 @@ const MainSignInComponent: React.FC = () => {
 			override_default_response_type: true,
 			extras: { setup: {} },
 			scope:
-				"email,pages_show_list,pages_read_engagement,pages_manage_metadata,whatsapp_business_management,whatsapp_business_messaging,whatsapp_business_manage_events",
+				"email,pages_show_list,pages_read_engagement,pages_manage_metadata,whatsapp_business_management,whatsapp_business_messaging",
 			return_scopes: true,
-			auth_type: "rerequest", // if user denied before, this asks again
 		});
 	};
 
-	// FB login callback FIXED: must NOT be async
+	// FB callback - MUST NOT be async
 	function fbLoginCallback(response) {
 		if (!response?.authResponse?.code) {
 			console.log("Login error:", response);
@@ -352,7 +356,7 @@ const MainSignInComponent: React.FC = () => {
 		handleCodeExchange(code);
 	}
 
-	// Async function to exchange code
+	// Exchange code + wa signup data
 	async function handleCodeExchange(code) {
 		try {
 			const res = await fetch(
@@ -360,7 +364,10 @@ const MainSignInComponent: React.FC = () => {
 				{
 					method: "POST",
 					headers: { "Content-Type": "application/json" },
-					body: JSON.stringify({ code }),
+					body: JSON.stringify({
+						code,
+						waData: waSignupData, // SEND WA SIGNUP DATA
+					}),
 				}
 			);
 
@@ -368,6 +375,8 @@ const MainSignInComponent: React.FC = () => {
 
 			if (data.success) {
 				window.location.href = "/dashboard";
+			} else {
+				console.error("Exchange error:", data);
 			}
 		} catch (err) {
 			console.error("Code exchange failed:", err);
