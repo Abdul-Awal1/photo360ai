@@ -144,50 +144,6 @@ const MainSignInComponent: React.FC = () => {
 
 	// whatsapp integration----------------------------------------------------
 
-	useEffect(() => {
-		// Load FB SDK
-		const script = document.createElement("script");
-		script.src = "https://connect.facebook.net/en_US/sdk.js";
-		script.async = true;
-		script.defer = true;
-		script.crossOrigin = "anonymous";
-		document.body.appendChild(script);
-
-		// Initialize SDK
-		window.fbAsyncInit = function () {
-			window.FB.init({
-				appId: process.env.NEXT_PUBLIC_FB_APP_ID,
-				autoLogAppEvents: true,
-				xfbml: true,
-				version: "v23.0",
-			});
-		};
-
-		// Listen to signup callback messages
-		window.addEventListener("message", (event) => {
-			if (!event.origin.endsWith("facebook.com")) return;
-			try {
-				const data = JSON.parse(event.data);
-				if (data.type === "WA_EMBEDDED_SIGNUP") {
-					console.log("Signup Event:", data);
-
-					// Send Business Data to Backend
-					fetch(
-						`${process.env.NEXT_PUBLIC_BACKEND_SERVER}/api/v1/whatsapp/embedded-signup-event`,
-						{
-							method: "POST",
-							//credentials: "include",
-							headers: { "Content-Type": "application/json" },
-							body: JSON.stringify(data),
-						}
-					);
-				}
-			} catch (err) {
-				console.log("Event message:", event.data);
-			}
-		});
-	}, []);
-
 	// useEffect(() => {
 	// 	// Inject FB SDK if not present
 	// 	if (!document.querySelector('script[src*="connect.facebook.net"]')) {
@@ -239,34 +195,34 @@ const MainSignInComponent: React.FC = () => {
 	// 	return () => window.removeEventListener("message", handler);
 	// }, []);
 
-	const fbLoginCallback = (response) => {
-		if (response?.authResponse?.code) {
-			const code = response.authResponse.code;
-			console.log("OAuth Code:", code);
+	// const fbLoginCallback = (response) => {
+	// 	if (response?.authResponse?.code) {
+	// 		const code = response.authResponse.code;
+	// 		console.log("OAuth Code:", code);
 
-			// Send the OAuth code to backend
-			fetch(
-				`${process.env.NEXT_PUBLIC_BACKEND_SERVER}/api/v1/whatsapp/exchange-code`,
-				{
-					method: "POST",
-					// credentials: "include",
-					headers: { "Content-Type": "application/json" },
-					body: JSON.stringify({ code }),
-				}
-			)
-				.then((res) => res.json())
-				.then((data) => {
-					console.log("Backend Response:", data);
+	// 		// Send the OAuth code to backend
+	// 		fetch(
+	// 			`${process.env.NEXT_PUBLIC_BACKEND_SERVER}/api/v1/whatsapp/exchange-code`,
+	// 			{
+	// 				method: "POST",
+	// 				// credentials: "include",
+	// 				headers: { "Content-Type": "application/json" },
+	// 				body: JSON.stringify({ code }),
+	// 			}
+	// 		)
+	// 			.then((res) => res.json())
+	// 			.then((data) => {
+	// 				console.log("Backend Response:", data);
 
-					if (data.success) {
-						// Redirect to dashboard
-						window.location.href = "/dashboard";
-					}
-				});
-		} else {
-			console.log("Login failed:", response);
-		}
-	};
+	// 				if (data.success) {
+	// 					// Redirect to dashboard
+	// 					window.location.href = "/dashboard";
+	// 				}
+	// 			});
+	// 	} else {
+	// 		console.log("Login failed:", response);
+	// 	}
+	// };
 
 	// const launchWhatsAppSignup = () => {
 	// 	window.FB.login(fbLoginCallback, {
@@ -276,19 +232,6 @@ const MainSignInComponent: React.FC = () => {
 	// 		extras: { setup: {} },
 	// 	});
 	// };
-
-	const launchWhatsAppSignup = () => {
-		window.FB.login(fbLoginCallback, {
-			config_id: process.env.NEXT_PUBLIC_APP_WA_CONFIG_ID,
-			response_type: "code",
-			override_default_response_type: true,
-			extras: { setup: {} },
-			scope:
-				"email,pages_show_list,pages_read_engagement,pages_manage_metadata,whatsapp_business_management,whatsapp_business_messaging,whatsapp_business_manage_events",
-			return_scopes: true,
-			auth_type: "rerequest", // if user denied before, this asks again
-		});
-	};
 
 	// const launchSignup = () => {
 	// 	// if (!window.FB) {
@@ -307,6 +250,94 @@ const MainSignInComponent: React.FC = () => {
 	// 		},
 	// 	});
 	// };
+
+	useEffect(() => {
+		// Load FB SDK
+		const script = document.createElement("script");
+		script.src = "https://connect.facebook.net/en_US/sdk.js";
+		script.async = true;
+		script.defer = true;
+		script.crossOrigin = "anonymous";
+		document.body.appendChild(script);
+
+		// Initialize SDK
+		window.fbAsyncInit = function () {
+			window.FB.init({
+				appId: process.env.NEXT_PUBLIC_FB_APP_ID,
+				autoLogAppEvents: true,
+				xfbml: true,
+				version: "v23.0",
+			});
+		};
+
+		// Listen to signup callback messages
+		window.addEventListener("message", (event) => {
+			if (!event.origin.endsWith("facebook.com")) return;
+			try {
+				const data = JSON.parse(event.data);
+				if (data.type === "WA_EMBEDDED_SIGNUP") {
+					console.log("Signup Event:", data);
+
+					// Send Business Data to Backend
+					fetch(
+						`${process.env.NEXT_PUBLIC_BACKEND_SERVER}/api/v1/whatsapp/embedded-signup-event`,
+						{
+							method: "POST",
+							//credentials: "include",
+							headers: { "Content-Type": "application/json" },
+							body: JSON.stringify(data),
+						}
+					);
+				}
+			} catch (err) {
+				console.log("Event message:", event.data);
+			}
+		});
+	}, []);
+
+	const launchWhatsAppSignup = () => {
+		window.FB.login(fbLoginCallback, {
+			config_id: process.env.NEXT_PUBLIC_APP_WA_CONFIG_ID,
+			response_type: "code",
+			override_default_response_type: true,
+			extras: { setup: {} },
+			scope:
+				"email,pages_show_list,pages_read_engagement,pages_manage_metadata,whatsapp_business_management,whatsapp_business_messaging,whatsapp_business_manage_events",
+			return_scopes: true,
+			auth_type: "rerequest", // if user denied before, this asks again
+		});
+	};
+
+	// Callback after signup/login
+	const fbLoginCallback = async (response) => {
+		if (!response?.authResponse?.code) {
+			console.log("Login error:", response);
+			return;
+		}
+
+		const code = response.authResponse.code;
+
+		// ⭐ VERY IMPORTANT: page & phone chosen in WhatsApp Signup
+		const selectedPage = response.authResponse.page || null;
+		const selectedPhone = response.authResponse?.phone || null;
+		const waData = response.authResponse || null;
+
+		// Send this to backend
+		const res = await fetch(
+			`${process.env.NEXT_PUBLIC_BACKEND_SERVER}/api/v1/whatsapp/exchange-code`,
+			{
+				method: "POST",
+				headers: { "Content-Type": "application/json" },
+				body: JSON.stringify({ code, waData }),
+			}
+		);
+
+		const data = await res.json();
+
+		if (data.success) {
+			window.location.href = "/dashboard";
+		}
+	};
 
 	const handleWhatsappLogin = async () => {
 		const url = new URL(
