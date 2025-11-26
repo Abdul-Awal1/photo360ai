@@ -251,6 +251,37 @@ const MainSignInComponent: React.FC = () => {
 	// 	});
 	// };
 
+	// Callback after signup/login
+	// const fbLoginCallback = async (response) => {
+	// 	if (!response?.authResponse?.code) {
+	// 		console.log("Login error:", response);
+	// 		return;
+	// 	}
+
+	// 	const code = response.authResponse.code;
+
+	// 	// ⭐ VERY IMPORTANT: page & phone chosen in WhatsApp Signup
+	// 	const selectedPage = response.authResponse.page || null;
+	// 	const selectedPhone = response.authResponse?.phone || null;
+	// 	const waData = response.authResponse || null;
+
+	// 	// Send this to backend
+	// 	const res = await fetch(
+	// 		`${process.env.NEXT_PUBLIC_BACKEND_SERVER}/api/v1/whatsapp/exchange-code`,
+	// 		{
+	// 			method: "POST",
+	// 			headers: { "Content-Type": "application/json" },
+	// 			body: JSON.stringify({ code, waData }),
+	// 		}
+	// 	);
+
+	// 	const data = await res.json();
+
+	// 	if (data.success) {
+	// 		window.location.href = "/dashboard";
+	// 	}
+	// };
+
 	useEffect(() => {
 		// Load FB SDK
 		const script = document.createElement("script");
@@ -308,8 +339,8 @@ const MainSignInComponent: React.FC = () => {
 		});
 	};
 
-	// Callback after signup/login
-	const fbLoginCallback = async (response) => {
+	// FB login callback FIXED: must NOT be async
+	function fbLoginCallback(response) {
 		if (!response?.authResponse?.code) {
 			console.log("Login error:", response);
 			return;
@@ -317,27 +348,31 @@ const MainSignInComponent: React.FC = () => {
 
 		const code = response.authResponse.code;
 
-		// ⭐ VERY IMPORTANT: page & phone chosen in WhatsApp Signup
-		const selectedPage = response.authResponse.page || null;
-		const selectedPhone = response.authResponse?.phone || null;
-		const waData = response.authResponse || null;
+		// async work in separate function
+		handleCodeExchange(code);
+	}
 
-		// Send this to backend
-		const res = await fetch(
-			`${process.env.NEXT_PUBLIC_BACKEND_SERVER}/api/v1/whatsapp/exchange-code`,
-			{
-				method: "POST",
-				headers: { "Content-Type": "application/json" },
-				body: JSON.stringify({ code, waData }),
+	// Async function to exchange code
+	async function handleCodeExchange(code) {
+		try {
+			const res = await fetch(
+				`${process.env.NEXT_PUBLIC_BACKEND_SERVER}/api/v1/whatsapp/exchange-code`,
+				{
+					method: "POST",
+					headers: { "Content-Type": "application/json" },
+					body: JSON.stringify({ code }),
+				}
+			);
+
+			const data = await res.json();
+
+			if (data.success) {
+				window.location.href = "/dashboard";
 			}
-		);
-
-		const data = await res.json();
-
-		if (data.success) {
-			window.location.href = "/dashboard";
+		} catch (err) {
+			console.error("Code exchange failed:", err);
 		}
-	};
+	}
 
 	const handleWhatsappLogin = async () => {
 		const url = new URL(
