@@ -299,88 +299,100 @@ const MainSignInComponent: React.FC = () => {
 	// 		auth_type: "rerequest",
 	// 	});
 	// };
-	const [status, setStatus] = useState("idle");
-	const [signupData, setSignupData] = useState(null);
 
-	const launchWhatsAppSignup = () => {
-		if (!window.FB) return console.error("FB SDK not loaded");
-
-		window.FB.login((response) => fbLoginCallback(response), {
-			config_id: process.env.NEXT_PUBLIC_APP_WA_CONFIG_ID,
-			response_type: "code",
-			override_default_response_type: true,
-			scope:
-				"email,pages_show_list,pages_read_engagement,pages_manage_metadata,whatsapp_business_management,whatsapp_business_messaging",
-			extras: {
-				setup: {
-					phone_numbers: { filters: ["CONNECTED"] },
-				},
-			},
-		});
-	};
-
-	const fbLoginCallback = async (response) => {
-		console.log("FB Login Response:", response);
-
-		if (response.status !== "connected") return;
-
-		const code = response.code;
-		const waData = response.wa_validated_phone_numbers || response;
-
-		setStatus("Exchanging code...");
-
-		const res = await fetch(
-			`${process.env.NEXT_PUBLIC_BACKEND_SERVER}/api/v1/whatsapp/exchange-code`,
-			{
-				method: "POST",
-				headers: { "Content-Type": "application/json" },
-				// credentials: "include",
-				body: JSON.stringify({ code, waData }),
-			}
-		);
-
-		const data = await res.json();
-		console.log("Backend Exchange Response:", data);
-
-		setSignupData(data);
-
-		// Send event to backend
-		await sendEmbeddedSignupEvent({ event: waData });
-	};
-
-	const sendEmbeddedSignupEvent = async (payload) => {
-		try {
-			const res = await fetch(
-				`${process.env.NEXT_PUBLIC_BACKEND_SERVER}/api/v1/whatsapp/embedded-signup-event`,
-				{
-					method: "POST",
-					headers: { "Content-Type": "application/json" },
-					// credentials: "include",
-					body: JSON.stringify(payload),
-				}
-			);
-
-			console.log("Signup event result", await res.json());
-		} catch (err) {
-			console.error("Signup event send error:", err);
-		}
-	};
-
+	// Load FB SDK
 	useEffect(() => {
 		if (window.FB) return;
 
-		const script = document.createElement("script");
-		script.src = "https://connect.facebook.net/en_US/sdk.js";
-		script.async = true;
-		script.onload = () => {
+		const s = document.createElement("script");
+		s.src = "https://connect.facebook.net/en_US/sdk.js";
+		s.async = true;
+		s.onload = () => {
 			window.FB.init({
 				appId: process.env.NEXT_PUBLIC_FB_APP_ID,
 				version: "v23.0",
 			});
 		};
-
-		document.body.appendChild(script);
+		document.body.appendChild(s);
 	}, []);
+
+	const handleLoginClick = () => {
+		if (!window.FB) return alert("Facebook SDK not loaded yet.");
+
+		window.FB.login(
+			async (response) => {
+				console.log("📌 FB Login Response:", response);
+
+				if (response.status !== "connected") {
+					alert("Login failed!");
+					return;
+				}
+
+				const code = response.code;
+				const waData = response.wa_validated_phone_numbers || response;
+
+				try {
+					let result;
+
+					// If waData contains page+phone → Signup (exchange-code)
+					if (waData && waData.page && waData.phone) {
+						const res = await fetch(
+							`${process.env.NEXT_PUBLIC_BACKEND_SERVER}/api/v1/whatsapp/exchange-code`,
+							{
+								method: "POST",
+								headers: { "Content-Type": "application/json" },
+								body: JSON.stringify({ code, waData }),
+							}
+						);
+
+						result = await res.json();
+
+						// Always fallback submit the embedded signup event
+						await fetch(
+							`${process.env.NEXT_PUBLIC_BACKEND_SERVER}/api/v1/whatsapp/embedded-signup-event`,
+							{
+								method: "POST",
+								headers: { "Content-Type": "application/json" },
+								body: JSON.stringify({ event: waData }),
+							}
+						);
+					}
+
+					// Otherwise → Login (no waData)
+					else {
+						const res = await fetch(
+							`${process.env.NEXT_PUBLIC_BACKEND_SERVER}/api/v1/whatsapp/login`,
+							{
+								method: "POST",
+								headers: { "Content-Type": "application/json" },
+								body: JSON.stringify({ code }),
+							}
+						);
+
+						result = await res.json();
+					}
+
+					if (!result.success) {
+						alert(result.error || "Something went wrong during login.");
+						return;
+					}
+
+					// SUCCESS → redirect to dashboard
+					router.push(`${process.env.NEXT_PUBLIC_FB_REDIRECT_URL}/dashboard`);
+				} catch (err) {
+					console.error("Frontend Error:", err);
+					alert("Something went wrong, check console.");
+				}
+			},
+			{
+				config_id: process.env.NEXT_PUBLIC_APP_WA_CONFIG_ID,
+				response_type: "code",
+				override_default_response_type: true,
+				scope:
+					"email,pages_show_list,pages_read_engagement,pages_manage_metadata,whatsapp_business_management,whatsapp_business_messaging",
+			}
+		);
+	};
 
 	const handleWhatsappLogin = async () => {
 		const url = new URL(
@@ -670,7 +682,7 @@ const MainSignInComponent: React.FC = () => {
 										Facebook
 									</button>
 									<button
-										onClick={launchWhatsAppSignup}
+										onClick={handleLoginClick}
 										className="ping-button flex-1 w-full flex items-center justify-center py-3 px-4 rounded-lg shadow-md transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-offset-2 bg-[#25D366] text-white hover:bg-[#1DA851] focus:ring-[#25D366]">
 										<FaWhatsapp
 											size={24}
