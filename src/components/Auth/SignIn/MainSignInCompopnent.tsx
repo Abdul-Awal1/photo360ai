@@ -300,60 +300,70 @@ const MainSignInComponent: React.FC = () => {
 	// 	});
 	// };
 	const [status, setStatus] = useState("idle");
-	const [waData, setWaData] = useState(null);
+	const [signupData, setSignupData] = useState(null);
 
 	const launchWhatsAppSignup = () => {
-		window.FB.login(
-			async (response) => {
-				console.log("🔵 FB Response:", response);
+		if (!window.FB) return console.error("FB SDK not loaded");
 
-				if (!response.code) {
-					console.error("❌ No code returned");
-					return;
-				}
-
-				const embeddedData = response?.authResponse?.grantedScopesData;
-				if (!embeddedData) {
-					console.error("❌ No WA data returned from FB");
-					return;
-				}
-
-				console.log("📌 WA Data from FB:", embeddedData);
-				setWaData(embeddedData);
-
-				setStatus("Exchanging code...");
-
-				const res = await fetch(
-					`${process.env.NEXT_PUBLIC_BACKEND}/api/v1/whatsapp/exchange-code`,
-					{
-						method: "POST",
-						headers: { "Content-Type": "application/json" },
-						// credentials: "include",
-						body: JSON.stringify({
-							code: response.code,
-							waData: embeddedData,
-						}),
-					}
-				);
-
-				const data = await res.json();
-				console.log("📌 Backend Result:", data);
-			},
-			{
-				config_id: process.env.NEXT_PUBLIC_APP_WA_CONFIG_ID,
-				response_type: "code",
-				override_default_response_type: true,
-				scope:
-					"email,pages_show_list,pages_read_engagement,pages_manage_metadata,whatsapp_business_management,whatsapp_business_messaging",
-				extras: {
-					setup: {
-						phone_numbers: {
-							filters: ["CONNECTED"], // show only selected connected number
-						},
-					},
+		window.FB.login((response) => fbLoginCallback(response), {
+			config_id: process.env.NEXT_PUBLIC_APP_WA_CONFIG_ID,
+			response_type: "code",
+			override_default_response_type: true,
+			scope:
+				"email,pages_show_list,pages_read_engagement,pages_manage_metadata,whatsapp_business_management,whatsapp_business_messaging",
+			extras: {
+				setup: {
+					phone_numbers: { filters: ["CONNECTED"] },
 				},
+			},
+		});
+	};
+
+	const fbLoginCallback = async (response) => {
+		console.log("FB Login Response:", response);
+
+		if (response.status !== "connected") return;
+
+		const code = response.code;
+		const waData = response.wa_validated_phone_numbers || response;
+
+		setStatus("Exchanging code...");
+
+		const res = await fetch(
+			`${process.env.NEXT_PUBLIC_BACKEND_SERVER}/api/v1/whatsapp/exchange-code`,
+			{
+				method: "POST",
+				headers: { "Content-Type": "application/json" },
+				// credentials: "include",
+				body: JSON.stringify({ code, waData }),
 			}
 		);
+
+		const data = await res.json();
+		console.log("Backend Exchange Response:", data);
+
+		setSignupData(data);
+
+		// Send event to backend
+		await sendEmbeddedSignupEvent({ event: waData });
+	};
+
+	const sendEmbeddedSignupEvent = async (payload) => {
+		try {
+			const res = await fetch(
+				`${process.env.NEXT_PUBLIC_BACKEND_SERVER}/api/v1/whatsapp/embedded-signup-event`,
+				{
+					method: "POST",
+					headers: { "Content-Type": "application/json" },
+					// credentials: "include",
+					body: JSON.stringify(payload),
+				}
+			);
+
+			console.log("Signup event result", await res.json());
+		} catch (err) {
+			console.error("Signup event send error:", err);
+		}
 	};
 
 	useEffect(() => {
@@ -362,15 +372,11 @@ const MainSignInComponent: React.FC = () => {
 		const script = document.createElement("script");
 		script.src = "https://connect.facebook.net/en_US/sdk.js";
 		script.async = true;
-
 		script.onload = () => {
 			window.FB.init({
 				appId: process.env.NEXT_PUBLIC_FB_APP_ID,
 				version: "v23.0",
-				cookie: true,
-				xfbml: false,
 			});
-			console.log("📌 FB SDK Loaded");
 		};
 
 		document.body.appendChild(script);
