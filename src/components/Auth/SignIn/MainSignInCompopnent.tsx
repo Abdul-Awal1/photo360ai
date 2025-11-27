@@ -282,185 +282,181 @@ const MainSignInComponent: React.FC = () => {
 	// 	}
 	// };
 
+	// const launchWhatsAppSignup = () => {
+	// 	if (!window.FB) {
+	// 		console.error("FB SDK not loaded yet");
+	// 		return;
+	// 	}
+
+	// 	window.FB.login(fbLoginCallback, {
+	// 		config_id: process.env.NEXT_PUBLIC_APP_WA_CONFIG_ID,
+	// 		response_type: "code",
+	// 		override_default_response_type: true,
+	// 		extras: { setup: {} },
+	// 		scope:
+	// 			"email,pages_show_list,pages_read_engagement,pages_manage_metadata,whatsapp_business_management,whatsapp_business_messaging",
+	// 		return_scopes: true,
+	// 		auth_type: "rerequest",
+	// 	});
+	// };
 	const [waSignupData, setWaSignupData] = useState(null);
-	const waSignupDataRef = useRef(null); // keep latest value accessible to async funcs
+	const waSignupDataRef = useRef(null);
 
+	// -------------------------------------------------------
+	// 1️⃣ Load Facebook SDK
+	// -------------------------------------------------------
 	useEffect(() => {
-		// Load FB SDK once
-		const script = document.createElement("script");
-		script.src = "https://connect.facebook.net/en_US/sdk.js";
-		script.async = true;
-		script.defer = true;
-		script.crossOrigin = "anonymous";
-		document.body.appendChild(script);
-
 		window.fbAsyncInit = function () {
-			window.FB.init({
+			FB.init({
 				appId: process.env.NEXT_PUBLIC_FB_APP_ID,
 				autoLogAppEvents: true,
-				xfbml: true,
+				xfbml: false,
 				version: "v23.0",
 			});
 		};
 
-		// Robust message listener
-		const onMessage = (event) => {
-			// optional: accept more origins if needed
-			if (!event.origin || !event.origin.includes("facebook.com")) {
-				// ignore unrelated messages
-				return;
-			}
+		(function (d, s, id) {
+			let js,
+				fjs = d.getElementsByTagName(s)[0];
+			if (d.getElementById(id)) return;
+			js = d.createElement(s);
+			js.id = id;
+			js.src = "https://connect.facebook.net/en_US/sdk.js";
+			fjs.parentNode.insertBefore(js, fjs);
+		})(document, "script", "facebook-jssdk");
+	}, []);
 
-			// event.data may be object OR string
-			let payload = event.data;
-			if (typeof payload === "string") {
-				try {
-					payload = JSON.parse(payload);
-				} catch (err) {
-					// not JSON — ignore
-					console.debug("FB message not JSON:", event.data);
-					return;
-				}
-			}
+	// -------------------------------------------------------
+	// 2️⃣ WhatsApp success event — THIS RETURNS page + phone
+	// -------------------------------------------------------
+	useEffect(() => {
+		if (!window.FB) return;
 
-			// log raw payload for debugging (remove in prod if noisy)
-			console.debug("FB postMessage payload:", payload);
+		const handler = (payload) => {
+			console.log("🔥 WA Onboarding Success Payload:", payload);
 
-			// check for WA embedded signup
-			if (payload && payload.type === "WA_EMBEDDED_SIGNUP") {
-				// payload.data is the useful object
-				const data = payload.data ?? payload; // defensive
-				console.log("⭐ WA Signup Event received:", data);
-
-				// update state + ref
-				setWaSignupData(data);
-				waSignupDataRef.current = data;
-
-				// optionally log to your backend for auditing
-				try {
-					fetch(
-						`${process.env.NEXT_PUBLIC_BACKEND_SERVER}/api/v1/whatsapp/embedded-signup-event`,
-						{
-							method: "POST",
-							headers: { "Content-Type": "application/json" },
-							body: JSON.stringify({ event: payload }),
-						}
-					).catch((e) => console.warn("embedded-signup-event POST failed:", e));
-				} catch (e) {
-					console.warn("embedded-signup-event POST error:", e);
-				}
+			if (payload?.wa_data) {
+				console.log("🔥 Received wa_data:", payload.wa_data);
+				waSignupDataRef.current = payload.wa_data;
+				setWaSignupData(payload.wa_data);
 			}
 		};
 
-		window.addEventListener("message", onMessage);
+		window.FB.Event.subscribe("whatsapp_onboarding_success", handler);
 
 		return () => {
-			window.removeEventListener("message", onMessage);
+			window.FB.Event.unsubscribe("whatsapp_onboarding_success", handler);
 		};
 	}, []);
 
-	const launchWhatsAppSignup = () => {
-		if (!window.FB) {
-			console.error("FB SDK not loaded yet");
-			return;
-		}
-
-		window.FB.login(fbLoginCallback, {
-			config_id: process.env.NEXT_PUBLIC_APP_WA_CONFIG_ID,
-			response_type: "code",
-			override_default_response_type: true,
-			extras: { setup: {} },
-			scope:
-				"email,pages_show_list,pages_read_engagement,pages_manage_metadata,whatsapp_business_management,whatsapp_business_messaging",
-			return_scopes: true,
-			auth_type: "rerequest",
-		});
-	};
-
-	// FB expects a normal function
-	function fbLoginCallback(response) {
-		if (!response?.authResponse?.code) {
-			console.log("Login error or cancelled:", response);
-			return;
-		}
-
-		const code = response.authResponse.code;
-		// call async handler
-		handleCodeExchange(code);
-	}
-
-	// Wait helper: polls waSignupDataRef.current until value or timeout
-	function waitForWaData({ timeoutMs = 10000, intervalMs = 300 } = {}) {
+	// -------------------------------------------------------
+	// 3️⃣ Helper: wait for late wa_data from popup
+	// -------------------------------------------------------
+	function waitForWaData({ timeoutMs = 12000, intervalMs = 300 } = {}) {
 		return new Promise((resolve, reject) => {
-			const start = Date.now();
+			let waited = 0;
 
-			const check = () => {
+			const timer = setInterval(() => {
 				if (waSignupDataRef.current) {
+					clearInterval(timer);
 					return resolve(waSignupDataRef.current);
 				}
-				if (Date.now() - start >= timeoutMs) {
-					return reject(new Error("timeout waiting for WA signup data"));
-				}
-				setTimeout(check, intervalMs);
-			};
 
-			check();
+				waited += intervalMs;
+
+				if (waited >= timeoutMs) {
+					clearInterval(timer);
+					return reject(new Error("Timeout waiting for WA data"));
+				}
+			}, intervalMs);
 		});
 	}
 
-	// Async: exchange code + send waData
+	// -------------------------------------------------------
+	// 4️⃣ Launch WhatsApp Signup (ONLY show connected number)
+	// -------------------------------------------------------
+	const launchWhatsAppSignup = () => {
+		console.log("▶ Launching WhatsApp Signup...");
+
+		FB.login(
+			async (response) => {
+				console.log("FB login callback:", response);
+
+				const code = response?.authResponse?.code;
+				if (!code) {
+					alert("Login failed or cancelled.");
+					return;
+				}
+
+				await handleCodeExchange(code);
+			},
+			{
+				config_id: process.env.NEXT_PUBLIC_APP_WA_CONFIG_ID,
+				response_type: "code",
+				override_default_response_type: true,
+				extras: {
+					setup: {
+						phone_numbers: {
+							filters: ["CONNECTED"], // 👈 only show active connected number
+						},
+					},
+				},
+				scope:
+					"email,pages_show_list,pages_read_engagement,pages_manage_metadata,whatsapp_business_management,whatsapp_business_messaging",
+			}
+		);
+	};
+
+	// -------------------------------------------------------
+	// 5️⃣ Exchange code + wa_data with backend
+	// -------------------------------------------------------
 	async function handleCodeExchange(code) {
 		try {
-			// If waData already present use it immediately, otherwise wait
 			let waData = waSignupDataRef.current ?? waSignupData;
 
+			// Wait if popup data didn't come yet
 			if (!waData) {
+				console.log("⏳ Waiting for wa_data…");
 				try {
-					waData = await waitForWaData({ timeoutMs: 10000, intervalMs: 300 });
+					waData = await waitForWaData();
 				} catch (err) {
-					console.error("No WA signup data received in time:", err.message);
-					// fail early and inform user — don't send code without waData
 					alert(
-						"Could not confirm WhatsApp selection. Please complete the signup popup and try again."
+						"Could not confirm WhatsApp selection. Please complete the popup and try again."
 					);
 					return;
 				}
 			}
 
-			// final defensive check (must have page and phone)
-			if (!waData?.page || !waData?.phone) {
-				console.error("WA data missing expected fields:", waData);
+			console.log("👉 FINAL wa_data:", waData);
+
+			// REQUIRED FIELDS
+			if (!waData?.page?.id || !waData?.phone) {
 				alert("Invalid WhatsApp signup data. Please try again.");
+				console.error("Missing page or phone:", waData);
 				return;
 			}
 
-			// Send code + waData to backend
+			// Send to backend
 			const res = await fetch(
 				`${process.env.NEXT_PUBLIC_BACKEND_SERVER}/api/v1/whatsapp/exchange-code`,
 				{
 					method: "POST",
 					headers: { "Content-Type": "application/json" },
-					body: JSON.stringify({
-						code,
-						waData,
-					}),
+					body: JSON.stringify({ code, waData }),
 				}
 			);
 
 			const data = await res.json();
+			console.log("Backend exchange result:", data);
 
 			if (data?.success) {
-				// success - redirect to dashboard
 				window.location.href = "/dashboard";
 			} else {
-				console.error("Exchange failed:", data);
-				alert(
-					"Failed to connect WhatsApp. Check console and backend logs for details."
-				);
+				alert("Failed to connect WhatsApp.");
 			}
 		} catch (err) {
 			console.error("handleCodeExchange error:", err);
-			alert("An error occurred while connecting WhatsApp. Try again.");
+			alert("Unexpected error.");
 		}
 	}
 
