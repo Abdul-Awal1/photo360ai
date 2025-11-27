@@ -300,104 +300,77 @@ const MainSignInComponent: React.FC = () => {
 	// 	});
 	// };
 	const [status, setStatus] = useState("idle");
-	const [waSignupData, setWaSignupData] = useState(null);
+	const [waData, setWaData] = useState(null);
 
 	const launchWhatsAppSignup = () => {
-		if (!window.FB) {
-			console.error("FB SDK not loaded");
-			return;
-		}
+		window.FB.login(
+			async (response) => {
+				console.log("🔵 FB Response:", response);
 
-		window.FB.login(fbLoginCallback, {
-			config_id: process.env.NEXT_PUBLIC_APP_WA_CONFIG_ID,
-			response_type: "code",
-			override_default_response_type: true,
-			scope:
-				"email,pages_show_list,pages_read_engagement,pages_manage_metadata,whatsapp_business_management,whatsapp_business_messaging",
-			extras: {
-				setup: {
-					phone_numbers: {
-						filters: ["CONNECTED"], // 👈 only show active connected number
+				if (!response.code) {
+					console.error("❌ No code returned");
+					return;
+				}
+
+				const embeddedData = response?.authResponse?.grantedScopesData;
+				if (!embeddedData) {
+					console.error("❌ No WA data returned from FB");
+					return;
+				}
+
+				console.log("📌 WA Data from FB:", embeddedData);
+				setWaData(embeddedData);
+
+				setStatus("Exchanging code...");
+
+				const res = await fetch(
+					`${process.env.NEXT_PUBLIC_BACKEND}/api/v1/whatsapp/exchange-code`,
+					{
+						method: "POST",
+						headers: { "Content-Type": "application/json" },
+						// credentials: "include",
+						body: JSON.stringify({
+							code: response.code,
+							waData: embeddedData,
+						}),
+					}
+				);
+
+				const data = await res.json();
+				console.log("📌 Backend Result:", data);
+			},
+			{
+				config_id: process.env.NEXT_PUBLIC_APP_WA_CONFIG_ID,
+				response_type: "code",
+				override_default_response_type: true,
+				scope:
+					"email,pages_show_list,pages_read_engagement,pages_manage_metadata,whatsapp_business_management,whatsapp_business_messaging",
+				extras: {
+					setup: {
+						phone_numbers: {
+							filters: ["CONNECTED"], // show only selected connected number
+						},
 					},
 				},
-			},
-		});
-	};
-
-	const fbLoginCallback = async (response) => {
-		console.log("🔵 FB Login Response:", response);
-
-		if (response.status !== "connected") {
-			console.log("❌ Login failed");
-			return;
-		}
-
-		const code = response.code;
-		if (!code) {
-			console.log("❌ No authorization code returned");
-			return;
-		}
-
-		setStatus("🔄 Exchanging code...");
-
-		// 1️⃣ Exchange the code with backend
-		const res = await fetch(
-			`${process.env.NEXT_PUBLIC_BACKEND_SERVER}/api/v1/whatsapp/exchange-code`,
-			{
-				method: "POST",
-				headers: { "Content-Type": "application/json" },
-				credentials: "include",
-				body: JSON.stringify({ code }),
 			}
 		);
-
-		const data = await res.json();
-		console.log("📌 WA Signup Data:", data);
-
-		if (!data || !data.wa_validated_phone_numbers) {
-			console.log("❌ No WA phone number returned");
-			setWaSignupData(null);
-			return;
-		}
-
-		setWaSignupData(data);
-
-		// 2️⃣ Call backend /embedded-signup-event (the one you asked about)
-		await sendEmbeddedSignupEvent(data);
 	};
 
-	// 🔥 NEW FUNCTION: Sends data to backend
-	const sendEmbeddedSignupEvent = async (eventData) => {
-		try {
-			const res = await fetch(
-				`${process.env.NEXT_PUBLIC_BACKEND_SERVER}/api/v1/whatsapp/embedded-signup-event`,
-				{
-					method: "POST",
-					headers: { "Content-Type": "application/json" },
-					credentials: "include",
-					body: JSON.stringify(eventData),
-				}
-			);
-
-			const result = await res.json();
-			console.log("📩 Embedded signup event saved:", result);
-		} catch (err) {
-			console.error("❌ Error sending embedded signup event", err);
-		}
-	};
-
-	// Load FB SDK
 	useEffect(() => {
 		if (window.FB) return;
 
 		const script = document.createElement("script");
 		script.src = "https://connect.facebook.net/en_US/sdk.js";
 		script.async = true;
+
 		script.onload = () => {
 			window.FB.init({
 				appId: process.env.NEXT_PUBLIC_FB_APP_ID,
 				version: "v23.0",
+				cookie: true,
+				xfbml: false,
 			});
+			console.log("📌 FB SDK Loaded");
 		};
 
 		document.body.appendChild(script);
