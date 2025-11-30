@@ -369,11 +369,14 @@ const MainSignInComponent: React.FC = () => {
 	};
 
 	const handleFbResponse = async (response) => {
+		console.log("response---------------1", response);
+
 		if (response.status !== "connected") return;
 
 		let result;
 
 		if (response.code) {
+			console.log("response.code---------------1", response.code);
 			// New signup
 			result = await fetch(
 				`${process.env.NEXT_PUBLIC_BACKEND_SERVER}/api/v1/whatsapp/exchange-code`,
@@ -384,6 +387,7 @@ const MainSignInComponent: React.FC = () => {
 				}
 			).then((r) => r.json());
 		} else {
+			console.log("login---------", "login");
 			// Login-only case (existing phone number)
 			result = await fetch(
 				`${process.env.NEXT_PUBLIC_BACKEND_SERVER}/api/v1/whatsapp/login`,
@@ -396,6 +400,8 @@ const MainSignInComponent: React.FC = () => {
 				}
 			).then((r) => r.json());
 		}
+
+		console.log("result---------------22", result);
 
 		if (result.success)
 			router.push(`${process.env.NEXT_PUBLIC_FB_REDIRECT_URL}/dashboard`);
