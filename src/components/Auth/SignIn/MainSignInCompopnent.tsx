@@ -335,61 +335,70 @@ const MainSignInComponent: React.FC = () => {
 		);
 	};
 
+	const handleFbResponse1 = async (response) => {
+		if (response.status !== "connected") return;
+
+		let result;
+
+		if (response.code) {
+			// New signup
+			result = await fetch(
+				`${process.env.NEXT_PUBLIC_BACKEND_SERVER}/api/v1/whatsapp/exchange-code`,
+				{
+					method: "POST",
+					headers: { "Content-Type": "application/json" },
+					body: JSON.stringify({ code: response.code, waData: response }),
+				}
+			).then((r) => r.json());
+		} else {
+			// Login-only case (existing phone number)
+			result = await fetch(
+				`${process.env.NEXT_PUBLIC_BACKEND_SERVER}/api/v1/whatsapp/login`,
+				{
+					method: "POST",
+					headers: { "Content-Type": "application/json" },
+					body: JSON.stringify({
+						accessToken: response.authResponse.accessToken,
+					}),
+				}
+			).then((r) => r.json());
+		}
+
+		if (result.success)
+			router.push(`${process.env.NEXT_PUBLIC_FB_REDIRECT_URL}/dashboard`);
+	};
+
 	const handleFbResponse = async (response) => {
-		if (response.status !== "connected") {
-			alert("Login failed!");
-			return;
+		if (response.status !== "connected") return;
+
+		let result;
+
+		if (response.code) {
+			// New signup
+			result = await fetch(
+				`${process.env.NEXT_PUBLIC_BACKEND_SERVER}/api/v1/whatsapp/exchange-code`,
+				{
+					method: "POST",
+					headers: { "Content-Type": "application/json" },
+					body: JSON.stringify({ code: response.code, waData: response }),
+				}
+			).then((r) => r.json());
+		} else {
+			// Login-only case (existing phone number)
+			result = await fetch(
+				`${process.env.NEXT_PUBLIC_BACKEND_SERVER}/api/v1/whatsapp/login`,
+				{
+					method: "POST",
+					headers: { "Content-Type": "application/json" },
+					body: JSON.stringify({
+						accessToken: response.authResponse.accessToken,
+					}),
+				}
+			).then((r) => r.json());
 		}
 
-		const code = response.code;
-		const waData = response.wa_validated_phone_numbers || response;
-
-		try {
-			let result;
-
-			if (waData && waData.page && waData.phone) {
-				const res = await fetch(
-					`${process.env.NEXT_PUBLIC_BACKEND_SERVER}/api/v1/whatsapp/exchange-code`,
-					{
-						method: "POST",
-						headers: { "Content-Type": "application/json" },
-						body: JSON.stringify({ code, waData }),
-					}
-				);
-
-				result = await res.json();
-
-				// fallback event send
-				await fetch(
-					`${process.env.NEXT_PUBLIC_BACKEND_SERVER}/api/v1/whatsapp/embedded-signup-event`,
-					{
-						method: "POST",
-						headers: { "Content-Type": "application/json" },
-						body: JSON.stringify({ event: waData }),
-					}
-				);
-			} else {
-				const res = await fetch(
-					`${process.env.NEXT_PUBLIC_BACKEND_SERVER}/api/v1/whatsapp/login`,
-					{
-						method: "POST",
-						headers: { "Content-Type": "application/json" },
-						body: JSON.stringify({ code }),
-					}
-				);
-
-				result = await res.json();
-			}
-
-			if (result.success) {
-				router.push(`${process.env.NEXT_PUBLIC_FB_REDIRECT_URL}/dashboard`);
-			} else {
-				alert(result.error || "Something went wrong.");
-			}
-		} catch (err) {
-			console.error("Frontend Error:", err);
-			alert("Something went wrong, check console");
-		}
+		if (result.success)
+			router.push(`${process.env.NEXT_PUBLIC_FB_REDIRECT_URL}/dashboard`);
 	};
 
 	const handleWhatsappLogin = async () => {
