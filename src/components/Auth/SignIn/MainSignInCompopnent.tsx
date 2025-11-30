@@ -318,54 +318,47 @@ const MainSignInComponent: React.FC = () => {
 	}, []);
 
 	const handleLoginClick = () => {
-		if (!window.FB) return alert("Facebook SDK not loaded");
+		if (!window.FB) return alert("Facebook SDK not loaded!");
 
 		window.FB.login(
-			async (response) => {
-				console.log("📌 FB Login Response:", response);
+			(response) => {
+				(async () => {
+					console.log("FB Response:", response);
 
-				if (!response || response.status !== "connected") {
-					return alert("Facebook login not connected");
-				}
-
-				// Frontend receives only code (Meta changed behavior). Send code to backend.
-				const code = response.authResponse?.code;
-				const accessTokenFromClient = response.authResponse?.accessToken;
-
-				if (!code && !accessTokenFromClient) {
-					return alert("No code or accessToken received from Facebook");
-				}
-
-				// Send code to backend to exchange for access_token and save user session.
-				const resp = await fetch(
-					`${process.env.NEXT_PUBLIC_BACKEND_SERVER}/api/v1/whatsapp/exchange-code`,
-					{
-						method: "POST",
-						headers: { "Content-Type": "application/json" },
-						body: JSON.stringify({ code }),
-						// credentials: "include",
+					if (!response || response.status !== "connected") {
+						return alert("Login failed!");
 					}
-				);
 
-				const data = await resp.json();
-				console.log("📌 Backend exchange result:", data);
+					const code = response.authResponse?.code;
+					if (!code) {
+						return alert("No code returned from Facebook!");
+					}
 
-				if (data.success) {
-					// Inform user we are waiting for webhook which will provide WABA/phone info.
-					alert(
-						"Login success — complete the WhatsApp Embedded steps. We'll finalize when webhook arrives."
+					// Send to backend
+					const resp = await fetch(
+						`${process.env.NEXT_PUBLIC_BACKEND_SERVER}/api/v1/whatsapp/exchange-code`,
+						{
+							method: "POST",
+							headers: { "Content-Type": "application/json" },
+							body: JSON.stringify({ code }),
+						}
 					);
-					router.push(`${process.env.NEXT_PUBLIC_FB_REDIRECT_URL}/dashboard`);
-				} else {
-					alert("Exchange failed: " + (data.error || JSON.stringify(data)));
-				}
+
+					const data = await resp.json();
+					console.log("Backend Exchange:", data);
+
+					if (data.success) {
+						alert("Login success. Complete WhatsApp embedded window.");
+						router.push("/dashboard");
+					} else {
+						alert("Error: " + data.error);
+					}
+				})();
 			},
 			{
-				// Embedded config id if you use Meta Embedded Signup
 				config_id: process.env.NEXT_PUBLIC_APP_WA_CONFIG_ID,
 				response_type: "code",
 				override_default_response_type: true,
-				// request scopes required by graph API and embedded wizard
 				scope: [
 					"email",
 					"public_profile",
