@@ -301,36 +301,57 @@ const MainSignInComponent: React.FC = () => {
 	// };
 
 	// Load FB SDK
+	// Load FB SDK
 	useEffect(() => {
 		if (window.FB) return;
 
-		const s = document.createElement("script");
-		s.src = "https://connect.facebook.net/en_US/sdk.js";
-		s.async = true;
-		s.onload = () => {
+		const script = document.createElement("script");
+		script.src = "https://connect.facebook.net/en_US/sdk.js";
+		script.async = true;
+		script.onload = () => {
 			window.FB.init({
 				appId: process.env.NEXT_PUBLIC_FB_APP_ID,
 				version: "v23.0",
 			});
 		};
-		document.body.appendChild(s);
+
+		document.body.appendChild(script);
 	}, []);
 
 	const handleLoginClick = () => {
-		if (!window.FB) return alert("Facebook SDK not loaded yet.");
+		if (!window.FB) return alert("Facebook SDK not loaded");
 
 		window.FB.login(
 			(response) => {
 				console.log("📌 FB Login Response:", response);
-
-				handleFbResponse(response); // call async function separately
+				handleFbResponse(response);
 			},
 			{
 				config_id: process.env.NEXT_PUBLIC_APP_WA_CONFIG_ID,
 				response_type: "code",
 				override_default_response_type: true,
+
+				// MUST ADD TO GET PAGE + WABA + NUMBER
+				extras: {
+					setup: {
+						// this is required to return selected assets
+						business: {
+							request_business_info: true,
+						},
+						phone: {
+							request_phone_number: true,
+						},
+						waba: {
+							request_waba: true,
+						},
+						page: {
+							request_page: true,
+						},
+					},
+				},
+
 				scope:
-					"email,pages_show_list,pages_read_engagement,pages_manage_metadata,whatsapp_business_management,whatsapp_business_messaging",
+					"email,public_profile,pages_show_list,pages_read_engagement,pages_manage_metadata,whatsapp_business_management,whatsapp_business_messaging",
 			}
 		);
 	};
@@ -369,42 +390,29 @@ const MainSignInComponent: React.FC = () => {
 	};
 
 	const handleFbResponse = async (response) => {
-		console.log("response---------------1", response);
-
 		if (response.status !== "connected") return;
 
-		let result;
+		const code = response.authResponse?.code;
+		const waData = response.authResponse?.granted_scopes?.setup_data;
 
-		if (response.code) {
-			console.log("response.code---------------1", response.code);
-			// New signup
-			result = await fetch(
-				`${process.env.NEXT_PUBLIC_BACKEND_SERVER}/api/v1/whatsapp/exchange-code`,
-				{
-					method: "POST",
-					headers: { "Content-Type": "application/json" },
-					body: JSON.stringify({ code: response.code, waData: response }),
-				}
-			).then((r) => r.json());
-		} else {
-			console.log("login---------", "login");
-			// Login-only case (existing phone number)
-			result = await fetch(
-				`${process.env.NEXT_PUBLIC_BACKEND_SERVER}/api/v1/whatsapp/login`,
-				{
-					method: "POST",
-					headers: { "Content-Type": "application/json" },
-					body: JSON.stringify({
-						accessToken: response.authResponse.accessToken,
-					}),
-				}
-			).then((r) => r.json());
-		}
+		console.log("📌 response =", response);
+		console.log("📌 Code =", code);
+		console.log("📌 waData =", waData);
 
-		console.log("result---------------22", result);
+		const backendRes = await fetch(
+			`${process.env.NEXT_PUBLIC_BACKEND_SERVER}/api/v1/whatsapp/exchange-code`,
+			{
+				method: "POST",
+				headers: { "Content-Type": "application/json" },
+				body: JSON.stringify({ code, waData }),
+			}
+		).then((r) => r.json());
 
-		if (result.success)
+		console.log("📌 Backend Result:", backendRes);
+
+		if (backendRes.success) {
 			router.push(`${process.env.NEXT_PUBLIC_FB_REDIRECT_URL}/dashboard`);
+		}
 	};
 
 	const handleWhatsappLogin = async () => {
