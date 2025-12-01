@@ -5,7 +5,7 @@ import React, { useEffect, useState } from "react";
 import { RiPagesLine } from "react-icons/ri";
 import { toast, ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
-
+import ReactPaginate from "react-paginate";
 const Pages = () => {
   const [pages, setPages] = useState([]);
   const [confirmDisConnectingPage, setConfirmDisConnectingPage] = useState<
@@ -184,6 +184,11 @@ const Pages = () => {
     (currentPage - 1) * userPerPage,
     currentPage * userPerPage
   );
+  // NEW: Function to handle page change event from react-paginate (uses 0-based index)
+  const handlePageClick = (data: { selected: number }) => {
+    // Convert 0-based index to 1-based page number
+    setCurrentPage(data.selected + 1);
+  };
 
   return (
     <div className="p-6 bg-white rounded-lg shadow-md">
@@ -300,45 +305,39 @@ const Pages = () => {
             </table>
 
             {/* Pagination */}
-            {pages.length > userPerPage && (
-              <div className="flex justify-center mt-6 space-x-2 flex-wrap">
-                <button
-                  onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
-                  disabled={currentPage === 1}
-                  className={`px-4 py-2 rounded-md border text-blue-600 ${
-                    currentPage === 1
-                      ? "opacity-50 cursor-not-allowed bg-gray-200"
-                      : "hover:bg-blue-100 border-blue-400"
-                  }`}
-                >
-                  Previous
-                </button>
-                {[...Array(totalPages)].map((_, i) => (
-                  <button
-                    key={i}
-                    onClick={() => setCurrentPage(i + 1)}
-                    className={`px-4 py-2 rounded-md border ${
-                      currentPage === i + 1
-                        ? "bg-blue-600 text-white border-blue-600"
-                        : "text-blue-600 hover:bg-blue-100 border-blue-400"
-                    }`}
-                  >
-                    {i + 1}
-                  </button>
-                ))}
-                <button
-                  onClick={() =>
-                    setCurrentPage((p) => Math.min(totalPages, p + 1))
+            {totalPages > 1 && (
+              <div className="w-full flex justify-center pt-8 pb-12 mt-4">
+                <ReactPaginate
+                  previousLabel={"Previous"}
+                  nextLabel={"Next"}
+                  breakLabel={"..."}
+                  pageCount={totalPages}
+                  marginPagesDisplayed={3}
+                  pageRangeDisplayed={1}
+                  onPageChange={handlePageClick}
+                  forcePage={currentPage - 1}
+                  containerClassName={
+                    "flex flex-wrap justify-center items-center gap-1 sm:gap-2 max-w-full"
                   }
-                  disabled={currentPage === totalPages}
-                  className={`px-4 py-2 rounded-md border text-blue-600 ${
-                    currentPage === totalPages
-                      ? "opacity-50 cursor-not-allowed bg-gray-200"
-                      : "hover:bg-blue-100 border-blue-400"
-                  }`}
-                >
-                  Next
-                </button>
+                  pageClassName={"page-item flex-shrink-0 mb-1"}
+                  pageLinkClassName={
+                    "px-3 py-1 sm:px-4 sm:py-2 rounded-md border text-blue-600 transition-colors hover:bg-blue-100 border-blue-400 text-sm"
+                  }
+                  breakClassName={"page-item flex-shrink-0 mb-1"}
+                  breakLinkClassName={
+                    "page-link px-3 py-1 sm:px-4 sm:py-2 text-sm"
+                  }
+                  previousClassName={"page-item flex-shrink-0 mb-1"}
+                  previousLinkClassName={
+                    "px-3 py-1 sm:px-4 sm:py-2 rounded-md border text-blue-600 transition-colors hover:bg-blue-100 border-blue-400 disabled:opacity-50 disabled:cursor-not-allowed bg-gray-200 text-sm"
+                  }
+                  nextClassName={"page-item flex-shrink-0 mb-1"}
+                  nextLinkClassName={
+                    "px-3 py-1 sm:px-4 sm:py-2 rounded-md border text-blue-600 transition-colors hover:bg-blue-100 border-blue-400 disabled:opacity-50 disabled:cursor-not-allowed bg-gray-200 text-sm"
+                  }
+                  activeClassName={"active"}
+                  activeLinkClassName={"bg-blue-600 text-white border-blue-600"}
+                />
               </div>
             )}
           </div>

@@ -4,6 +4,7 @@ import BulkEmailTable from "@/BulkEmailTable";
 import InstagramInboxAutomation from "@/components/Instagram/InstagramInboxAutomation";
 import InstagramPostAutomation from "@/components/Instagram/InstagramPostAutomation";
 import InboxAutomation from "@/components/Messenger/InboxAutomation";
+import OrderManagementComponent from "@/components/OrderManagement/OrderManagementComponent";
 import DashboardLayout from "@/components/SuperAdmin/layouts/DashboardLayout";
 import AuditLogsSection from "@/components/SuperAdmin/sections/ AuditLogsSection";
 import AnnouncementsSection from "@/components/SuperAdmin/sections/AnnouncementsSection";
@@ -70,6 +71,8 @@ const Page: React.FC = () => {
         return <InstagramPostAutomation />;
       case "instagram_inbox_automation":
         return <InstagramInboxAutomation />;
+      case "order-management":
+        return <OrderManagementComponent />;
       // case "help":
       //   return <HelpAndSupport />;
       default:

@@ -1,7 +1,7 @@
 "use client";
 import ContactTableSkeleton from "@/components/Dashboard/Loader/ContactTableSkeleton";
 import React, { useEffect, useMemo, useRef, useState } from "react";
-
+import ReactPaginate from "react-paginate";
 interface ContactMessage {
   id: string;
   email: string;
@@ -164,6 +164,11 @@ const Promotion: React.FC = () => {
     if (page < 1 || page > totalPages) return;
     setCurrentPage(page);
   };
+  // NEW: Function to handle page change event from react-paginate (uses 0-based index)
+  const handlePageClick = (data: { selected: number }) => {
+    // Convert 0-based index to 1-based page number
+    goToPage(data.selected + 1);
+  };
 
   const handleSendClick = () => {
     if (selectedEmails.length === 0) {
@@ -311,45 +316,43 @@ const Promotion: React.FC = () => {
                     </>
                   </table>
                   {/* Pagination */}
-                  {safeContacts.length > userPerPage && (
-                    <div className="flex justify-center mt-5 mb-5 space-x-2 flex-wrap">
-                      <button
-                        onClick={() => goToPage(currentPage - 1)}
-                        disabled={currentPage === 1}
-                        className={`px-4 py-2 rounded-md border text-blue-600 transition-colors ${
-                          currentPage === 1
-                            ? "opacity-50 cursor-not-allowed bg-gray-200"
-                            : "hover:bg-blue-100 border-blue-400"
-                        }`}
-                      >
-                        Previous
-                      </button>
-
-                      {[...Array(totalPages)].map((_, i) => (
-                        <button
-                          key={i + 1}
-                          onClick={() => goToPage(i + 1)}
-                          className={`px-4 py-2 rounded-md border transition-colors ${
-                            currentPage === i + 1
-                              ? "bg-blue-600 text-white border-blue-600"
-                              : "text-blue-600 hover:bg-blue-100 border-blue-400"
-                          }`}
-                        >
-                          {i + 1}
-                        </button>
-                      ))}
-
-                      <button
-                        onClick={() => goToPage(currentPage + 1)}
-                        disabled={currentPage === totalPages}
-                        className={`px-4 py-2 rounded-md border text-blue-600 transition-colors ${
-                          currentPage === totalPages
-                            ? "opacity-50 cursor-not-allowed bg-gray-200"
-                            : "hover:bg-blue-100 border-blue-400"
-                        }`}
-                      >
-                        Next
-                      </button>
+                  {totalPages > 1 && (
+                    <div className="w-full flex justify-center pt-8 pb-12 mt-4">
+                      <ReactPaginate
+                        previousLabel={"Previous"}
+                        nextLabel={"Next"}
+                        breakLabel={"..."}
+                        // Configuration for Pages Display
+                        pageCount={totalPages}
+                        marginPagesDisplayed={3} // Show 1 page at the start/end
+                        pageRangeDisplayed={1} // Show 1 page around the current page
+                        onPageChange={handlePageClick}
+                        forcePage={currentPage - 1} // Ensure the active page is highlighted (0-based)
+                        // 🎨 Styling for Responsiveness and Layout
+                        containerClassName={
+                          "flex flex-wrap justify-center items-center gap-1 sm:gap-2 max-w-full"
+                        }
+                        pageClassName={"page-item flex-shrink-0 mb-1"} // Added mb-1 for vertical spacing
+                        pageLinkClassName={
+                          "px-3 py-1 sm:px-4 sm:py-2 rounded-md border text-blue-600 transition-colors hover:bg-blue-100 border-blue-400 text-sm" // Responsive padding
+                        }
+                        breakClassName={"page-item flex-shrink-0 mb-1"}
+                        breakLinkClassName={
+                          "page-link px-3 py-1 sm:px-4 sm:py-2 text-sm"
+                        }
+                        previousClassName={"page-item flex-shrink-0 mb-1"}
+                        previousLinkClassName={
+                          "px-3 py-1 sm:px-4 sm:py-2 rounded-md border text-blue-600 transition-colors hover:bg-blue-100 border-blue-400 disabled:opacity-50 disabled:cursor-not-allowed bg-gray-200 text-sm"
+                        }
+                        nextClassName={"page-item flex-shrink-0 mb-1"}
+                        nextLinkClassName={
+                          "px-3 py-1 sm:px-4 sm:py-2 rounded-md border text-blue-600 transition-colors hover:bg-blue-100 border-blue-400 disabled:opacity-50 disabled:cursor-not-allowed bg-gray-200 text-sm"
+                        }
+                        activeClassName={"active"}
+                        activeLinkClassName={
+                          "bg-blue-600 text-white border-blue-600"
+                        }
+                      />
                     </div>
                   )}
                 </div>

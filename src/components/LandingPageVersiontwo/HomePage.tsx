@@ -458,7 +458,7 @@ const HomePage: FC<HomePageProps> = ({ setCurrentPage }) => {
       px-10 py-4 shadow-2xl ring-4 ring-white/60 drop-shadow-[0_0_25px_rgba(255,0,0,0.7)]
       flex flex-col items-center justify-center rotation-[3deg] "
                   >
-                    🎉 11.11 MEGA SALE 🎉
+                    🎉 MEGA SALE 🎉
                     <span className="text-4xl lg:text-5xl mt-2 tracking-wider">
                       50% OFF
                     </span>

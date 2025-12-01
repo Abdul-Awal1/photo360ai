@@ -2,7 +2,7 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import { FaInstagram, FaWhatsapp } from "react-icons/fa";
-import { FiInbox, FiLogOut } from "react-icons/fi";
+import { FiInbox, FiLogOut, FiShoppingBag } from "react-icons/fi";
 import {
   RiDashboardLine,
   RiUserSettingsLine,
@@ -150,6 +150,12 @@ const DashboardLayout: React.FC<DashboardLayoutProps> = ({
       name: "Instagram Inbox Automation",
       section: "instagram_inbox_automation",
       icon: <FaInstagram className="w-5 h-5 mr-3" />,
+    },
+
+    {
+      name: "Order Management",
+      section: "order-management",
+      icon: <FiShoppingBag className="w-5 h-5 mr-3" />,
     },
   ];
 
