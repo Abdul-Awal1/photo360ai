@@ -359,7 +359,7 @@ const MainSignInComponent: React.FC = () => {
 				config_id: process.env.NEXT_PUBLIC_APP_WA_CONFIG_ID,
 				response_type: "code",
 				override_default_response_type: true,
-				redirect_uri: "https://replymaster.ai/dashboard",
+				redirect_uri: process.env.NEXT_PUBLIC_FB_REDIRECT_URI,
 				scope: [
 					"email",
 					"public_profile",
