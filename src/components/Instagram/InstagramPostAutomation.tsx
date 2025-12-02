@@ -1,7 +1,8 @@
 "use client";
 import React, { useState, useEffect } from "react";
 import { FaInstagram } from "react-icons/fa";
-
+import { ToastContainer, toast } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
 const InstagramPostAutomation: React.FC = () => {
   const [isLoading, setIsLoading] = useState(true);
   const [selectedPageId, setSelectedPageId] = useState<string | null>(null);
@@ -10,7 +11,8 @@ const InstagramPostAutomation: React.FC = () => {
   const [pages, setPages] = useState([]);
   const [posts, setPosts] = useState([]);
   const [comments, setComments] = useState([]);
-
+  const [connectingPageId, setConnectingPageId] = useState<string | null>(null);
+  const [isPageSubscribed, setIsPageSubscribed] = useState(false); // Used to trigger
   useEffect(() => {
     getAllInstagramPages();
   }, []);
@@ -134,6 +136,56 @@ const InstagramPostAutomation: React.FC = () => {
       </div>
     );
   }
+  const handleClickConnectPage = async (page: Page) => {
+    setConnectingPageId(page.pageId);
+    try {
+      const res = await fetch(
+        process.env.NEXT_PUBLIC_BACKEND_SERVER + "/api/v1/fb/subscribe",
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ pageId: page.pageId }),
+          credentials: "include",
+        }
+      );
+      const data = await res.json();
+      if (data.success) {
+        toast.success(`${page.name} connected successfully!`);
+        setIsPageSubscribed(true); // Trigger a refetch
+      } else {
+        toast.error(data.message || `Failed to connect ${page.name}`);
+      }
+    } catch (error) {
+      toast.error(`An error occurred while connecting ${page.name}`);
+    } finally {
+      setConnectingPageId(null);
+    }
+  };
+  const handleClickDisconnectPage = async (page: Page) => {
+    setConnectingPageId(page.pageId); // Using the same state for loading indicator
+    try {
+      const res = await fetch(
+        process.env.NEXT_PUBLIC_BACKEND_SERVER + "/api/v1/fb/disconnect-page",
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ pageId: page.pageId }),
+          credentials: "include",
+        }
+      );
+      const data = await res.json();
+      if (data.success) {
+        toast.success(`${page.name} disconnected successfully!`);
+        setIsPageSubscribed(true); // Trigger a refetch
+      } else {
+        toast.error(data.message || `Failed to disconnect ${page.name}`);
+      }
+    } catch (error) {
+      toast.error(`An error occurred while disconnecting ${page.name}`);
+    } finally {
+      setConnectingPageId(null);
+    }
+  };
   return (
     <div className="p-6 bg-white rounded-lg shadow-md">
       {/* ----------------- Not connected ----------------- */}
@@ -151,7 +203,8 @@ const InstagramPostAutomation: React.FC = () => {
           </p>
           <button
             // onClick={() => setIsConnected(true)}
-            className="flex items-center justify-center px-6 py-3 bg-gradient-to-tr from-[#f58529] via-[#dd2a7b] to-[#8134af] hover:opacity-90 text-white text-lg font-semibold rounded-lg shadow-md transition">
+            className="flex items-center justify-center px-6 py-3 bg-gradient-to-tr from-[#f58529] via-[#dd2a7b] to-[#8134af] hover:opacity-90 text-white text-lg font-semibold rounded-lg shadow-md transition"
+          >
             <FaInstagram className="mr-2" /> Connect Instagram
           </button>
         </div>
@@ -166,11 +219,66 @@ const InstagramPostAutomation: React.FC = () => {
               <div
                 key={page.pageId}
                 onClick={() => handleChangePage(page)}
-                className="bg-gray-50 p-5 rounded-lg shadow-md border border-gray-200 cursor-pointer hover:shadow-lg hover:border-indigo-500 transition-all">
+                className="bg-gray-50 p-5 rounded-lg shadow-md border border-gray-200 cursor-pointer hover:shadow-lg hover:border-indigo-500 transition-all"
+              >
                 <h4 className="text-lg font-bold text-gray-800 mb-2">
                   {page.name}
                 </h4>
                 <p className="text-sm text-gray-500">{page.userName}</p>
+
+                <span
+                  className={`px-2 py-1 text-xs font-semibold rounded-full ${
+                    page.isConnected
+                      ? "bg-green-100 text-green-800"
+                      : "bg-red-100 text-red-800"
+                  }`}
+                >
+                  {page.isConnected ? "Connected" : "Disconnected"}
+                </span>
+                <button
+                  onClick={(e) => {
+                    e.stopPropagation(); // Prevent card click when clicking the button
+                    page.isConnected
+                      ? handleClickDisconnectPage(page)
+                      : handleClickConnectPage(page);
+                  }}
+                  disabled={connectingPageId === page.pageId}
+                  className={`mt-4 w-full flex items-center justify-center gap-2 px-4 py-2 text-sm font-medium rounded-md transition-colors disabled:opacity-50 disabled:cursor-wait ${
+                    page.isConnected
+                      ? "bg-red-100 text-red-700 hover:bg-red-200"
+                      : "bg-blue-100 text-blue-700 hover:bg-blue-200"
+                  }`}
+                >
+                  {connectingPageId === page.pageId ? (
+                    <>
+                      <svg
+                        className="animate-spin h-4 w-4"
+                        xmlns="http://www.w3.org/2000/svg"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                      >
+                        <circle
+                          className="opacity-25"
+                          cx="12"
+                          cy="12"
+                          r="10"
+                          stroke="currentColor"
+                          strokeWidth="4"
+                        ></circle>
+                        <path
+                          className="opacity-75"
+                          fill="currentColor"
+                          d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
+                        ></path>
+                      </svg>
+                      <span>Processing...</span>
+                    </>
+                  ) : page.isConnected ? (
+                    "Disconnect"
+                  ) : (
+                    "Connect"
+                  )}
+                </button>
               </div>
             ))}
           </div>
@@ -180,17 +288,20 @@ const InstagramPostAutomation: React.FC = () => {
         <>
           <button
             onClick={() => setSelectedPageId(null)}
-            className="flex items-center text-sm text-indigo-600 hover:text-indigo-800 font-semibold mb-6">
+            className="flex items-center text-sm text-indigo-600 hover:text-indigo-800 font-semibold mb-6"
+          >
             <svg
               className="w-4 h-4 mr-1"
               fill="none"
               stroke="currentColor"
-              viewBox="0 0 24 24">
+              viewBox="0 0 24 24"
+            >
               <path
                 strokeLinecap="round"
                 strokeLinejoin="round"
                 strokeWidth="2"
-                d="M15 19l-7-7 7-7"></path>
+                d="M15 19l-7-7 7-7"
+              ></path>
             </svg>
             Back to Accounts
           </button>
@@ -203,7 +314,8 @@ const InstagramPostAutomation: React.FC = () => {
                 <div
                   key={post.postId}
                   onClick={() => handleChangePost(post)}
-                  className="bg-white rounded-lg shadow-lg overflow-hidden cursor-pointer border hover:border-indigo-500 transition-all">
+                  className="bg-white rounded-lg shadow-lg overflow-hidden cursor-pointer border hover:border-indigo-500 transition-all"
+                >
                   {post.image && (
                     <img
                       src={post.image}
@@ -226,17 +338,20 @@ const InstagramPostAutomation: React.FC = () => {
         <>
           <button
             onClick={() => setSelectedPostId(null)}
-            className="flex items-center text-sm text-indigo-600 hover:text-indigo-800 font-semibold mb-6">
+            className="flex items-center text-sm text-indigo-600 hover:text-indigo-800 font-semibold mb-6"
+          >
             <svg
               className="w-4 h-4 mr-1"
               fill="none"
               stroke="currentColor"
-              viewBox="0 0 24 24">
+              viewBox="0 0 24 24"
+            >
               <path
                 strokeLinecap="round"
                 strokeLinejoin="round"
                 strokeWidth="2"
-                d="M15 19l-7-7 7-7"></path>
+                d="M15 19l-7-7 7-7"
+              ></path>
             </svg>
             Back to Posts
           </button>
@@ -248,7 +363,8 @@ const InstagramPostAutomation: React.FC = () => {
               comments.map((comment) => (
                 <div
                   key={comment.commentId}
-                  className="bg-gray-50 p-4 rounded-lg border">
+                  className="bg-gray-50 p-4 rounded-lg border"
+                >
                   {comment.commentorName !== "Admin" && (
                     <p className="font-semibold text-gray-800">
                       {comment.commentorName}
@@ -265,13 +381,15 @@ const InstagramPostAutomation: React.FC = () => {
                           reply.author !== "Admin"
                             ? "ml-6 bg-indigo-50 border-indigo-200"
                             : "bg-green-50 border-green-200"
-                        }`}>
+                        }`}
+                      >
                         <p
                           className={`font-semibold text-sm ${
                             reply.commentorName !== "Admin"
                               ? "text-indigo-800"
                               : "text-green-800"
-                          }`}>
+                          }`}
+                        >
                           Reply
                         </p>
                         <p
@@ -279,7 +397,8 @@ const InstagramPostAutomation: React.FC = () => {
                             reply.commentorName !== "Admin"
                               ? "text-indigo-700"
                               : "text-green-700"
-                          }`}>
+                          }`}
+                        >
                           {reply.content}
                         </p>
                       </div>
@@ -289,6 +408,15 @@ const InstagramPostAutomation: React.FC = () => {
           </div>
         </>
       )}
+      <ToastContainer
+        position="top-right"
+        autoClose={3000}
+        hideProgressBar={false}
+        newestOnTop={true}
+        closeOnClick
+        pauseOnHover
+        draggable
+      />
     </div>
   );
 };
