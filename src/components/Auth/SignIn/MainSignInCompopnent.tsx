@@ -349,7 +349,7 @@ const MainSignInComponent: React.FC = () => {
 
 					if (data.success) {
 						alert("Login success. Complete WhatsApp embedded window.");
-						router.push(`${process.env.NEXT_PUBLIC_FB_REDIRECT_URL}/dashboard`);
+						router.push(`${process.env.NEXT_PUBLIC_FB_REDIRECT_URI}`);
 					} else {
 						alert("Error: " + data.error);
 					}
