@@ -75,7 +75,7 @@ const CommentsAnalysis: React.FC = () => {
     fetchData();
   }, []);
 
-  const pageOptions = ["all", ...pages];
+  const pageOptions = [{ pageId: "all", name: "All Pages" }, ...pages];
 
   return (
     <>
@@ -90,8 +90,8 @@ const CommentsAnalysis: React.FC = () => {
             className="border rounded-lg px-3 py-2 text-sm focus:ring focus:ring-indigo-200 relative z-50"
           >
             {pageOptions.map((page, idx) => (
-              <option key={page + idx} value={page}>
-                {page === "all" ? "All Pages" : page}
+              <option key={page?.pageId} value={page?.pageId}>
+                {page?.name}
               </option>
             ))}
           </select>

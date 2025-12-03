@@ -163,22 +163,19 @@ const DashboardOverview: React.FC<DashboardOverviewProps> = ({
                 </div>
               </div>
 
-              {/* Header */}
-              <div className="flex items-center justify-between mb-6">
+              {/* <div className="flex items-center justify-between mb-6 mt-[25px]">
                 <h2 className="text-2xl font-bold text-gray-800">
                   Order Status
                 </h2>
-                {/* <a
+                <a
                   href="#"
                   className="text-blue-600 hover:underline text-sm font-medium"
                 >
                   Manage Orders
-                </a> */}
+                </a>
               </div>
 
-              {/* Cards Grid */}
               <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
-                {/* Total Orders */}
                 <div className="bg-white p-6 rounded-lg shadow-md border-t-4 border-blue-500 transition-transform hover:scale-[1.02]">
                   <div className="flex justify-between items-start">
                     <h3 className="text-base font-semibold text-gray-700">
@@ -189,7 +186,6 @@ const DashboardOverview: React.FC<DashboardOverviewProps> = ({
                   <p className="text-4xl font-bold text-gray-900 mt-4">3</p>
                 </div>
 
-                {/* Orders Identified */}
                 <div className="bg-white p-6 rounded-lg shadow-md border-t-4 border-yellow-400 transition-transform hover:scale-[1.02]">
                   <div className="flex justify-between items-start">
                     <h3 className="text-base font-semibold text-gray-700">
@@ -200,7 +196,6 @@ const DashboardOverview: React.FC<DashboardOverviewProps> = ({
                   <p className="text-4xl font-bold text-gray-900 mt-4">1</p>
                 </div>
 
-                {/* Orders Processed */}
                 <div className="bg-white p-6 rounded-lg shadow-md border-t-4 border-teal-500 transition-transform hover:scale-[1.02]">
                   <div className="flex justify-between items-start">
                     <h3 className="text-base font-semibold text-gray-700">
@@ -211,7 +206,6 @@ const DashboardOverview: React.FC<DashboardOverviewProps> = ({
                   <p className="text-4xl font-bold text-gray-900 mt-4">2</p>
                 </div>
 
-                {/* Orders Canceled */}
                 <div className="bg-white p-6 rounded-lg shadow-md border-t-4 border-red-500 transition-transform hover:scale-[1.02]">
                   <div className="flex justify-between items-start">
                     <h3 className="text-base font-semibold text-gray-700">
@@ -221,7 +215,7 @@ const DashboardOverview: React.FC<DashboardOverviewProps> = ({
                   </div>
                   <p className="text-4xl font-bold text-gray-900 mt-4">0</p>
                 </div>
-              </div>
+              </div> */}
 
               <div className="grid grid-cols-1  md:grid-cols-1 lg:grid-cols-1 xl:grid-cols-2 2xl:grid-cols-3 gap-8 mt-8">
                 {/* ================= FACEBOOK ================= */}
@@ -456,7 +450,9 @@ const DashboardOverview: React.FC<DashboardOverviewProps> = ({
                   </div>
                 </div>
               </div>
-              <CommentsAnalysis />
+              <div className="mt-[25px]">
+                <CommentsAnalysis />
+              </div>
             </>
           )}
         </>
