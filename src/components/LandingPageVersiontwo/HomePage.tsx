@@ -431,6 +431,14 @@ const HomePage: FC<HomePageProps> = ({ setCurrentPage }) => {
     { src: "/Icon/TriangleInternational.jpg", alt: "TriangleInternational" },
     { src: "/Icon/UrbanThreadCollective.jpg", alt: "UrbanThreadCollective" },
     { src: "/Icon/XinoMart.jpg", alt: "XinoMart" },
+    { src: "/Icon/MSTeaLeafSupply.png", alt: "MSTeaLeafSupply" },
+    { src: "/Icon/mahmud.jpg", alt: "mahmud" },
+    { src: "/Icon/Glowgoodly.jpg", alt: "Glowgoodly" },
+    { src: "/Icon/megamallify.jpg", alt: "megamallify" },
+    {
+      src: "/Icon/MistriparaPremierLeague.jpg",
+      alt: "MistriparaPremierLeague",
+    },
   ];
 
   return (
