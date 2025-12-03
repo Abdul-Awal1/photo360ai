@@ -7,6 +7,8 @@ import { IoDocumentsOutline } from "react-icons/io5";
 import { FaRegCommentDots, FaTimesCircle } from "react-icons/fa";
 import { FaWandMagicSparkles } from "react-icons/fa6";
 import DashboardSkeleton from "@/components/Dashboard/Loader/DashboardSkeleton";
+import { HiOutlineClipboardList } from "react-icons/hi";
+import CommentsAnalysis from "@/components/SuperAdmin/Common/CommentsAnalysis";
 interface DashboardOverviewProps {
   pages?: any[]; // Define proper interfaces for pages, flaggedComments, recentActivities
   flaggedComments?: any[];
@@ -158,6 +160,66 @@ const DashboardOverview: React.FC<DashboardOverviewProps> = ({
                       </p>
                     </div>
                   </div>
+                </div>
+              </div>
+
+              {/* Header */}
+              <div className="flex items-center justify-between mb-6">
+                <h2 className="text-2xl font-bold text-gray-800">
+                  Order Status
+                </h2>
+                {/* <a
+                  href="#"
+                  className="text-blue-600 hover:underline text-sm font-medium"
+                >
+                  Manage Orders
+                </a> */}
+              </div>
+
+              {/* Cards Grid */}
+              <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
+                {/* Total Orders */}
+                <div className="bg-white p-6 rounded-lg shadow-md border-t-4 border-blue-500 transition-transform hover:scale-[1.02]">
+                  <div className="flex justify-between items-start">
+                    <h3 className="text-base font-semibold text-gray-700">
+                      Total Orders
+                    </h3>
+                    <HiOutlineClipboardList className="w-7 h-7 text-blue-500" />
+                  </div>
+                  <p className="text-4xl font-bold text-gray-900 mt-4">3</p>
+                </div>
+
+                {/* Orders Identified */}
+                <div className="bg-white p-6 rounded-lg shadow-md border-t-4 border-yellow-400 transition-transform hover:scale-[1.02]">
+                  <div className="flex justify-between items-start">
+                    <h3 className="text-base font-semibold text-gray-700">
+                      Orders Identified
+                    </h3>
+                    <HiOutlineClipboardList className="w-7 h-7 text-yellow-400" />
+                  </div>
+                  <p className="text-4xl font-bold text-gray-900 mt-4">1</p>
+                </div>
+
+                {/* Orders Processed */}
+                <div className="bg-white p-6 rounded-lg shadow-md border-t-4 border-teal-500 transition-transform hover:scale-[1.02]">
+                  <div className="flex justify-between items-start">
+                    <h3 className="text-base font-semibold text-gray-700">
+                      Orders Processed
+                    </h3>
+                    <HiOutlineClipboardList className="w-7 h-7 text-teal-500" />
+                  </div>
+                  <p className="text-4xl font-bold text-gray-900 mt-4">2</p>
+                </div>
+
+                {/* Orders Canceled */}
+                <div className="bg-white p-6 rounded-lg shadow-md border-t-4 border-red-500 transition-transform hover:scale-[1.02]">
+                  <div className="flex justify-between items-start">
+                    <h3 className="text-base font-semibold text-gray-700">
+                      Orders Canceled
+                    </h3>
+                    <HiOutlineClipboardList className="w-7 h-7 text-red-500" />
+                  </div>
+                  <p className="text-4xl font-bold text-gray-900 mt-4">0</p>
                 </div>
               </div>
 
@@ -394,6 +456,7 @@ const DashboardOverview: React.FC<DashboardOverviewProps> = ({
                   </div>
                 </div>
               </div>
+              <CommentsAnalysis />
             </>
           )}
         </>
