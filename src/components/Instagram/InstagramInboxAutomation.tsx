@@ -309,9 +309,10 @@ const InstagramInboxAutomation: React.FC = () => {
                       <p className="text-sm text-gray-500 mb-[5px]">
                         {page.userName}
                       </p>
-                      {page.isConnected === true && (
-                        <p className="text-xs text-green-700 mb-[5px]">
-                          Connected by {page.owner}
+                      {page.isConnected && (
+                        <p className="text-sm text-gray-700 mb-4">
+                          <span className="font-semibold">Connected By:</span>{" "}
+                          {page.isOwner ? "You" : `Other (${page.owner})`}
                         </p>
                       )}
                       <span

@@ -433,7 +433,7 @@ const InboxAutomation: React.FC<InboxAutomationProps> = ({ pages }) => {
                     className={`bg-gray-50 p-5 rounded-lg shadow-md border border-gray-200 transition-all flex flex-col justify-between ${
                       page.isConnected
                         ? "cursor-pointer hover:shadow-lg hover:border-indigo-500"
-                        : "opacity-70"
+                        : "opacity-80 cursor-not-allowed"
                     }`}
                   >
                     <div>
@@ -450,6 +450,12 @@ const InboxAutomation: React.FC<InboxAutomationProps> = ({ pages }) => {
                       >
                         {page.isConnected ? "Connected" : "Disconnected"}
                       </span>
+                      {page.isConnected && (
+                        <p className="text-sm text-gray-700 mb-4">
+                          <span className="font-semibold">Connected By:</span>{" "}
+                          {page.isOwner ? "You" : `Other (${page.owner})`}
+                        </p>
+                      )}
                     </div>
 
                     <button

@@ -279,7 +279,9 @@ const PagesManagement: React.FC<PagesManagementProps> = ({
                                     : "bg-red-100 text-red-800"
                                 }`}
                               >
-                                {page.isConnected ? "Activate" : "Not Activate"}
+                                {page.isConnected
+                                  ? "Connected"
+                                  : "Not Connected"}
                               </span>
                             </p>
 
