@@ -239,187 +239,108 @@ const PagesManagement: React.FC<PagesManagementProps> = ({
           <>
             {pages?.length > 0 ? (
               <>
-                <table className="min-w-full bg-white rounded-lg overflow-hidden shadow-sm">
-                  <thead className="bg-gray-100 border-b border-gray-200">
-                    <tr>
-                      <th className="py-3 px-4 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
-                        Page Name
-                      </th>
-                      <th className="py-3 px-4 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
-                        Status
-                      </th>
-                      {/* <th className="py-3 px-4 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
-                AI Auto-Replies
-              </th> */}
-                      {/* <th className="py-3 px-4 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
-                Negative Detection
-              </th> */}
-                      {/* <th className="py-3 px-4 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
-                Last Sync
-              </th> */}
-                      <th className="py-3 px-4 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
-                        Connected By
-                      </th>
-                      <th className="py-3 px-4 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
-                        Click Here
-                      </th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {currentPages?.map((page) => (
-                      <tr
-                        key={page.id}
-                        className="border-b border-gray-200 last:border-b-0 hover:bg-gray-50"
-                      >
-                        <td className="py-3 px-4 text-sm text-gray-800">
-                          {page.isConnected ? (
-                            <button
-                              onClick={() => setSelectedPage(page)}
-                              className="text-indigo-600 hover:underline font-semibold text-left"
+                {!selectedPage && (
+                  <div>
+                    <h2 className="text-2xl font-bold text-gray-800 mb-6">
+                      Pages Management
+                    </h2>
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                      {currentPages.map((page) => (
+                        <div
+                          key={page.pageId}
+                          className={`bg-gray-50 p-5 rounded-lg shadow-md border border-gray-200 transition-all flex flex-col justify-between ${
+                            page.isConnected
+                              ? "cursor-pointer hover:shadow-lg hover:border-indigo-500"
+                              : "opacity-80"
+                          }`}
+                        >
+                          <div>
+                            <h4
+                              className={`text-lg font-bold mb-2 ${
+                                page.isConnected
+                                  ? "text-indigo-700"
+                                  : "text-gray-500 cursor-not-allowed"
+                              }`}
+                              onClick={() =>
+                                page.isConnected && setSelectedPage(page)
+                              }
                             >
                               {page.name}
-                            </button>
-                          ) : (
-                            <div className="relative group cursor-not-allowed inline-block">
-                              <span className="text-gray-500 font-semibold">
-                                {page.name}
-                              </span>
-                              <div className="absolute bottom-full mb-2 left-1/2 transform -translate-x-1/2 hidden group-hover:block bg-slate-700 text-white text-xs rounded px-2 py-1 shadow-lg z-10 whitespace-nowrap">
-                                Not Connected
-                              </div>
-                            </div>
-                          )}
-                        </td>
-                        <td className="py-3 px-4 text-sm text-gray-800">
-                          <span
-                            className={`px-2 py-1 rounded-full text-xs font-semibold ${
-                              page.isConnected
-                                ? "bg-green-100 text-green-800"
-                                : "bg-red-100 text-red-800"
-                            }`}
-                          >
-                            {page.isConnected ? "Activate" : "Not Activate"}
-                          </span>
-                        </td>
-                        {/* <td className="py-3 px-4">
-                  <label className="relative inline-flex items-center cursor-pointer">
-                    <input
-                      type="checkbox"
-                      className="sr-only peer"
-                      checked={page.aiEnabled}
-                      // onChange={() =>
-                      //   setPages(
-                      //     pages.map((p) =>
-                      //       p.id === page.id
-                      //         ? { ...p, aiEnabled: !p.aiEnabled }
-                      //         : p
-                      //     )
-                      //   )
-                      // }
-                    />
-                    <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border after:border-gray-300 after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
-                  </label>
-                </td> */}
-                        {/* <td className="py-3 px-4">
-                  <label className="relative inline-flex items-center cursor-pointer">
-                    <input
-                      type="checkbox"
-                      className="sr-only peer"
-                      checked={page.negativeDetection}
-                      // onChange={() =>
-                      //   setPages(
-                      //     pages.map((p) =>
-                      //       p.id === page.id
-                      //         ? {
-                      //             ...p,
-                      //             negativeDetection: !p.negativeDetection,
-                      //           }
-                      //         : p
-                      //     )
-                      //   )
-                      // }
-                    />
-                    <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border after:border-gray-300 after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
-                  </label>
-                </td> */}
-                        {/* <td className="py-3 px-4 text-sm text-gray-800">
-                  {page.lastSync}
-                </td> */}
+                            </h4>
 
-                        <td className="py-3 px-4 text-sm text-gray-800">
-                          <span className="font-semibold">
-                            {page.isOwner === true ? <>You</> : <>Other</>}
-                          </span>
-                        </td>
-                        <td className="py-3 px-4 text-sm">
-                          {/* <button
-                    onClick={() =>
-                      alert(`Viewing activity log for ${page.name}`)
-                    }
-                    className="text-indigo-600 hover:text-indigo-900 mr-3"
-                  >
-                    Logs
-                  </button> */}
-                          {/* <button
-                    onClick={() =>
-                      alert(`Editing AI settings for ${page.name}`)
-                    }
-                    className="text-indigo-600 hover:text-indigo-900 mr-3"
-                  >
-                    Edit AI
-                  </button> */}
+                            <p className="mb-3">
+                              <span
+                                className={`px-2 py-1 rounded-full text-xs font-semibold ${
+                                  page.isConnected
+                                    ? "bg-green-100 text-green-800"
+                                    : "bg-red-100 text-red-800"
+                                }`}
+                              >
+                                {page.isConnected ? "Activate" : "Not Activate"}
+                              </span>
+                            </p>
+
+                            <p className="text-sm text-gray-700 mb-4">
+                              <span className="font-semibold">
+                                Connected By:
+                              </span>{" "}
+                              {page.isConnected &&
+                                (page.isOwner
+                                  ? "You"
+                                  : `Other (${page.owner})`)}
+                            </p>
+                          </div>
+
                           <button
                             onClick={() =>
                               page.isConnected
                                 ? setDisConnectingPageId(page.pageId)
                                 : handleClickConnectPage(page)
                             }
-                            className="flex items-center hover:text-green-900 px-6 py-2 rounded-full border border-green-700 bg-green-100 text-green-800 hover:bg-green-200 hover:shadow-md active:scale-95 transition disabled:opacity-60 disabled:cursor-not-allowed"
                             disabled={
                               disConnectingPageId === page.pageId ||
                               connectingPageId === page.pageId
                             }
+                            className="flex items-center justify-center gap-2 px-4 py-2 rounded-md text-sm border border-green-700 bg-green-100 text-green-800 hover:bg-green-200 hover:shadow-md disabled:opacity-60 disabled:cursor-not-allowed"
                           >
                             {connectingPageId === page.pageId ||
                             disConnectingPageId === page.pageId ? (
-                              <>
-                                <svg
-                                  className="animate-spin -ml-1 mr-2 h-5 w-5 text-green-700"
-                                  xmlns="http://www.w3.org/2000/svg"
-                                  fill="none"
-                                  viewBox="0 0 24 24"
-                                >
-                                  <circle
-                                    className="opacity-25"
-                                    cx="12"
-                                    cy="12"
-                                    r="10"
-                                    stroke="currentColor"
-                                    strokeWidth="4"
-                                  ></circle>
-                                  <path
-                                    className="opacity-75"
-                                    fill="currentColor"
-                                    d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
-                                  ></path>
-                                </svg>
-                              </>
-                            ) : (
-                              <></>
-                            )}
+                              <svg
+                                className="animate-spin h-4 w-4 text-green-700"
+                                xmlns="http://www.w3.org/2000/svg"
+                                fill="none"
+                                viewBox="0 0 24 24"
+                              >
+                                <circle
+                                  className="opacity-25"
+                                  cx="12"
+                                  cy="12"
+                                  r="10"
+                                  stroke="currentColor"
+                                  strokeWidth="4"
+                                />
+                                <path
+                                  className="opacity-75"
+                                  fill="currentColor"
+                                  d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
+                                />
+                              </svg>
+                            ) : null}
+
                             {disConnectingPageId === page.pageId
-                              ? "Disconnecting... "
+                              ? "Disconnecting..."
                               : connectingPageId === page.pageId
-                              ? "Connecting... "
+                              ? "Connecting..."
                               : page.isConnected
                               ? "Disconnect"
-                              : "Connect"}{" "}
+                              : "Connect"}
                           </button>
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
               </>
             ) : (
               <>
