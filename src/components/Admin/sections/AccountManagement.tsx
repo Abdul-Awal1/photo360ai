@@ -230,7 +230,23 @@ const AccountManagement: React.FC = () => {
 
   const closeModal = useCallback(() => setShowEditProfileModal(false), []);
   const openModal = useCallback(() => setShowEditProfileModal(true), []);
+  // Pagination states for subscriptions
+  const [currentPage, setCurrentPage] = useState(1);
+  const subscriptionsPerPage = 10;
 
+  const subscriptions = account?.payments || [];
+
+  // Calculate pagination indexes
+  const indexOfLast = currentPage * subscriptionsPerPage;
+  const indexOfFirst = indexOfLast - subscriptionsPerPage;
+  const currentSubscriptions = subscriptions.slice(indexOfFirst, indexOfLast);
+
+  const totalPages = Math.ceil(subscriptions.length / subscriptionsPerPage);
+
+  const paginate = (pageNumber: number) => setCurrentPage(pageNumber);
+
+  const [showPromoDisableModal, setShowPromoDisableModal] = useState(false);
+  const [tempPromoValue, setTempPromoValue] = useState(null);
   return (
     <div className="p-6 bg-white rounded-lg shadow-md">
       <h2 className="text-2xl font-bold text-gray-800 mb-6">
@@ -261,7 +277,14 @@ const AccountManagement: React.FC = () => {
                   </p>
                   <p>
                     <strong>Member Since:</strong>{" "}
-                    {new Date(account?.user?.startDate).toLocaleDateString()}
+                    {new Date(account?.user?.startDate)
+                      .toLocaleDateString("en-GB", {
+                        day: "2-digit",
+                        month: "long",
+                        year: "numeric",
+                      })
+                      .replace(/ /g, "-")
+                      .replace(",", "")}
                   </p>
                 </div>
               </div>
@@ -319,7 +342,18 @@ const AccountManagement: React.FC = () => {
                     type="checkbox"
                     className="sr-only peer"
                     checked={account?.promotion?.isActive}
-                    onChange={handleTogglePromotionalEmails}
+                    onChange={(e) => {
+                      const newValue = e.target.checked;
+
+                      if (!newValue) {
+                        // user is trying to turn OFF
+                        setTempPromoValue(newValue);
+                        setShowPromoDisableModal(true);
+                      } else {
+                        // user turning ON → no need for confirmation
+                        handleTogglePromotionalEmails();
+                      }
+                    }}
                   />
                   <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-indigo-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border after:border-gray-300 after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-indigo-600"></div>
                 </label>
@@ -356,7 +390,7 @@ const AccountManagement: React.FC = () => {
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-gray-200">
-                  {account?.payments?.map((sub) => (
+                  {currentSubscriptions.map((sub) => (
                     <tr key={sub.id} className="hover:bg-gray-50">
                       <td className="py-4 px-4 text-sm font-medium text-gray-900">
                         {sub?.packageId?.packageName}
@@ -384,7 +418,14 @@ const AccountManagement: React.FC = () => {
                         {sub.billingCycle}
                       </td> */}
                       <td className="py-4 px-4 text-sm text-gray-700">
-                        {new Date(sub?.expireAt).toLocaleDateString()}
+                        {new Date(sub?.expireAt)
+                          .toLocaleDateString("en-GB", {
+                            day: "2-digit",
+                            month: "long",
+                            year: "numeric",
+                          })
+                          .replace(/ /g, "-")
+                          .replace(",", "")}
                       </td>
                       {/* <td className="py-4 px-4 text-sm font-medium">
                         {sub.status === "Active" ? (
@@ -413,10 +454,111 @@ const AccountManagement: React.FC = () => {
                 </tbody>
               </table>
             </div>
+            {totalPages > 1 && (
+              <div className="flex flex-col md:flex-row justify-between items-center mt-6 gap-4">
+                {/* Showing info */}
+                <span className="text-sm text-gray-600">
+                  Showing {indexOfFirst + 1} to{" "}
+                  {Math.min(indexOfLast, subscriptions.length)} of{" "}
+                  {subscriptions.length} subscriptions
+                </span>
+
+                {/* Pagination buttons */}
+                <div className="flex items-center space-x-1">
+                  {/* Previous */}
+                  <button
+                    onClick={() => paginate(currentPage - 1)}
+                    disabled={currentPage === 1}
+                    className="px-3 py-1 text-sm bg-white border border-gray-300 rounded-md disabled:opacity-50"
+                  >
+                    Previous
+                  </button>
+
+                  {/* Numbered buttons with ellipsis */}
+                  {Array.from({ length: totalPages }, (_, i) => i + 1)
+                    .filter((n) => {
+                      return (
+                        n === 1 ||
+                        n === totalPages ||
+                        n === currentPage ||
+                        Math.abs(n - currentPage) <= 1
+                      );
+                    })
+                    .reduce((acc, n, index, arr) => {
+                      if (index > 0 && n - arr[index - 1] > 1)
+                        acc.push("ellipsis");
+                      acc.push(n);
+                      return acc;
+                    }, [] as (number | "ellipsis")[])
+                    .map((item, idx) =>
+                      item === "ellipsis" ? (
+                        <span key={`e-${idx}`} className="px-2">
+                          ...
+                        </span>
+                      ) : (
+                        <button
+                          key={item}
+                          onClick={() => paginate(item as number)}
+                          className={`px-3 py-1 text-sm border rounded-md ${
+                            currentPage === item
+                              ? "bg-indigo-600 text-white border-indigo-600"
+                              : "bg-white border-gray-300 hover:bg-gray-100"
+                          }`}
+                        >
+                          {item}
+                        </button>
+                      )
+                    )}
+
+                  {/* Next */}
+                  <button
+                    onClick={() => paginate(currentPage + 1)}
+                    disabled={currentPage === totalPages}
+                    className="px-3 py-1 text-sm bg-white border border-gray-300 rounded-md disabled:opacity-50"
+                  >
+                    Next
+                  </button>
+                </div>
+              </div>
+            )}
           </div>
         </>
       )}
+      {showPromoDisableModal && (
+        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+          <div className="bg-white rounded-lg p-6 max-w-md w-full mx-4">
+            <h3 className="text-lg font-semibold text-gray-900 mb-4">
+              Disable Promotional Emails
+            </h3>
+            <p className="text-gray-600 mb-6">
+              Are you sure you want to disable promotional emails? You may miss
+              important offers, updates, and new features.
+            </p>
 
+            <div className="flex justify-end space-x-3">
+              <button
+                onClick={() => {
+                  // Cancel → keep toggle ON
+                  setShowPromoDisableModal(false);
+                }}
+                className="px-4 py-2 text-sm font-medium text-gray-700 bg-gray-200 rounded-md hover:bg-gray-300 focus:outline-none"
+              >
+                Cancel
+              </button>
+
+              <button
+                onClick={() => {
+                  setShowPromoDisableModal(false);
+                  handleTogglePromotionalEmails();
+                }}
+                className="px-4 py-2 text-sm font-medium text-white bg-red-600 rounded-md hover:bg-red-700 focus:outline-none"
+              >
+                Yes, Disable
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
       {/* Edit Profile Modal */}
       <PhoneSettingsModal
         isOpen={showEditProfileModal}
