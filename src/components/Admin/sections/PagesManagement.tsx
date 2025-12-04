@@ -241,9 +241,9 @@ const PagesManagement: React.FC<PagesManagementProps> = ({
               <>
                 {!selectedPage && (
                   <div>
-                    <h2 className="text-2xl font-bold text-gray-800 mb-6">
+                    {/* <h2 className="text-2xl font-bold text-gray-800 mb-6">
                       Pages Management
-                    </h2>
+                    </h2> */}
 
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                       {currentPages.map((page) => (
@@ -291,23 +291,47 @@ const PagesManagement: React.FC<PagesManagementProps> = ({
                                   : `Other (${page.owner})`)}
                             </p>
                           </div>
-
+                          {/* <span
+                            className={`px-2 py-1 text-xs font-semibold rounded-full ${
+                              page.isConnected
+                                ? "bg-green-100 text-green-800"
+                                : "bg-red-100 text-red-800"
+                            }`}
+                          >
+                            {page.isConnected ? "Connected" : "Disconnected"}
+                          </span> */}
                           <button
-                            onClick={() =>
+                            onClick={(e) => {
+                              e.stopPropagation();
+
                               page.isConnected
                                 ? setDisConnectingPageId(page.pageId)
-                                : handleClickConnectPage(page)
-                            }
+                                : handleClickConnectPage(page);
+                            }}
                             disabled={
                               disConnectingPageId === page.pageId ||
                               connectingPageId === page.pageId
                             }
-                            className="flex items-center justify-center gap-2 px-4 py-2 rounded-md text-sm border border-green-700 bg-green-100 text-green-800 hover:bg-green-200 hover:shadow-md disabled:opacity-60 disabled:cursor-not-allowed"
+                            className={`mt-4 w-full flex items-center justify-center gap-2 px-4 py-2 rounded-md text-sm font-medium transition-all disabled:opacity-60 disabled:cursor-not-allowed
+                            ${
+                              // Disconnecting state → Red button
+                              disConnectingPageId === page.pageId
+                                ? "bg-red-100 text-red-700 border border-red-700 hover:bg-red-200"
+                                : // Connecting state → Blue/Green button
+                                connectingPageId === page.pageId
+                                ? "bg-blue-100 text-blue-700 border border-blue-700 hover:bg-blue-200"
+                                : // Normal connected → Red button
+                                page.isConnected
+                                ? "bg-red-100 text-red-700 border border-red-700 hover:bg-red-200"
+                                : // Normal not connected → Blue button
+                                  "bg-blue-100 text-blue-700 border border-blue-700 hover:bg-blue-200"
+                            }
+                          `}
                           >
-                            {connectingPageId === page.pageId ||
-                            disConnectingPageId === page.pageId ? (
+                            {(connectingPageId === page.pageId ||
+                              disConnectingPageId === page.pageId) && (
                               <svg
-                                className="animate-spin h-4 w-4 text-green-700"
+                                className="animate-spin h-4 w-4"
                                 xmlns="http://www.w3.org/2000/svg"
                                 fill="none"
                                 viewBox="0 0 24 24"
@@ -326,7 +350,7 @@ const PagesManagement: React.FC<PagesManagementProps> = ({
                                   d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
                                 />
                               </svg>
-                            ) : null}
+                            )}
 
                             {disConnectingPageId === page.pageId
                               ? "Disconnecting..."
