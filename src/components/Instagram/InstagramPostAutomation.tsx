@@ -224,8 +224,14 @@ const InstagramPostAutomation: React.FC = () => {
                 <h4 className="text-lg font-bold text-gray-800 mb-2">
                   {page.name}
                 </h4>
-                <p className="text-sm text-gray-500">{page.userName}</p>
-
+                <p className="text-sm text-gray-500 mb-[5px]">
+                  {page.userName}
+                </p>
+                {page.isConnected === true && (
+                  <p className="text-xs text-green-700 mb-[5px]">
+                    Connected by {page.owner}
+                  </p>
+                )}
                 <span
                   className={`px-2 py-1 text-xs font-semibold rounded-full ${
                     page.isConnected
