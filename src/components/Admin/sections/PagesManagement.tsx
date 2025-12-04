@@ -249,11 +249,16 @@ const PagesManagement: React.FC<PagesManagementProps> = ({
                       {currentPages.map((page) => (
                         <div
                           key={page.pageId}
-                          className={`bg-gray-50 p-5 rounded-lg shadow-md border border-gray-200 transition-all flex flex-col justify-between ${
+                          className={`bg-gray-50 p-5 rounded-lg shadow-md border border-gray-200 transition-all flex flex-col justify-between
+                          ${
                             page.isConnected
                               ? "cursor-pointer hover:shadow-lg hover:border-indigo-500"
-                              : "opacity-80"
-                          }`}
+                              : "opacity-80 cursor-not-allowed"
+                          }
+                        `}
+                          onClick={() => {
+                            if (page.isConnected) setSelectedPage(page); // Only navigate if connected
+                          }}
                         >
                           <div>
                             <h4
@@ -262,9 +267,6 @@ const PagesManagement: React.FC<PagesManagementProps> = ({
                                   ? "text-indigo-700"
                                   : "text-gray-500 cursor-not-allowed"
                               }`}
-                              onClick={() =>
-                                page.isConnected && setSelectedPage(page)
-                              }
                             >
                               {page.name}
                             </h4>
@@ -281,29 +283,20 @@ const PagesManagement: React.FC<PagesManagementProps> = ({
                               </span>
                             </p>
 
-                            <p className="text-sm text-gray-700 mb-4">
-                              <span className="font-semibold">
-                                Connected By:
-                              </span>{" "}
-                              {page.isConnected &&
-                                (page.isOwner
-                                  ? "You"
-                                  : `Other (${page.owner})`)}
-                            </p>
+                            {/* Show "Connected By" only if connected */}
+                            {page.isConnected && (
+                              <p className="text-sm text-gray-700 mb-4">
+                                <span className="font-semibold">
+                                  Connected By:
+                                </span>{" "}
+                                {page.isOwner ? "You" : `Other (${page.owner})`}
+                              </p>
+                            )}
                           </div>
-                          {/* <span
-                            className={`px-2 py-1 text-xs font-semibold rounded-full ${
-                              page.isConnected
-                                ? "bg-green-100 text-green-800"
-                                : "bg-red-100 text-red-800"
-                            }`}
-                          >
-                            {page.isConnected ? "Connected" : "Disconnected"}
-                          </span> */}
+
                           <button
                             onClick={(e) => {
-                              e.stopPropagation();
-
+                              e.stopPropagation(); // Prevent card click when clicking the button
                               page.isConnected
                                 ? setDisConnectingPageId(page.pageId)
                                 : handleClickConnectPage(page);
@@ -312,21 +305,17 @@ const PagesManagement: React.FC<PagesManagementProps> = ({
                               disConnectingPageId === page.pageId ||
                               connectingPageId === page.pageId
                             }
-                            className={`mt-4 w-full flex items-center justify-center gap-2 px-4 py-2 rounded-md text-sm font-medium transition-all disabled:opacity-60 disabled:cursor-not-allowed
-                            ${
-                              // Disconnecting state → Red button
-                              disConnectingPageId === page.pageId
-                                ? "bg-red-100 text-red-700 border border-red-700 hover:bg-red-200"
-                                : // Connecting state → Blue/Green button
-                                connectingPageId === page.pageId
-                                ? "bg-blue-100 text-blue-700 border border-blue-700 hover:bg-blue-200"
-                                : // Normal connected → Red button
-                                page.isConnected
-                                ? "bg-red-100 text-red-700 border border-red-700 hover:bg-red-200"
-                                : // Normal not connected → Blue button
-                                  "bg-blue-100 text-blue-700 border border-blue-700 hover:bg-blue-200"
-                            }
-                          `}
+                            className={`mt-4 w-full flex items-center justify-center gap-2 px-4 py-2 text-sm font-medium rounded-md transition-all disabled:opacity-60 disabled:cursor-not-allowed
+                                ${
+                                  disConnectingPageId === page.pageId
+                                    ? "bg-red-100 text-red-700 border border-red-700 hover:bg-red-200"
+                                    : connectingPageId === page.pageId
+                                    ? "bg-blue-100 text-blue-700 border border-blue-700 hover:bg-blue-200"
+                                    : page.isConnected
+                                    ? "bg-red-100 text-red-700 border border-red-700 hover:bg-red-200"
+                                    : "bg-blue-100 text-blue-700 border border-blue-700 hover:bg-blue-200"
+                                }
+                              `}
                           >
                             {(connectingPageId === page.pageId ||
                               disConnectingPageId === page.pageId) && (
