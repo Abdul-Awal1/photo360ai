@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 
-const ReciveDataFromDiscord = () => {
+const ReciveDataFromDiscord: React.FC = () => {
   const searchParams = useSearchParams();
   const code = searchParams.get("code");
 
