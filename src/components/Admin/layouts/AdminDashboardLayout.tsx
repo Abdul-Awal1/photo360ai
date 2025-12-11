@@ -286,15 +286,7 @@ const AdminDashboardLayout: React.FC<AdminDashboardLayoutProps> = ({
 
   const [showNotifications, setShowNotifications] = useState(false);
   const [showMessages, setShowMessages] = useState(false);
-  const [notifications, setNotifications] = useState([
-    { id: 1, text: "New user registered", timestamp: Date.now(), read: false },
-    {
-      id: 2,
-      text: "System updated",
-      timestamp: Date.now() - 3600000,
-      read: true,
-    },
-  ]);
+  const [notifications, setNotifications] = useState([]);
   const [messages, setMessages] = useState([
     {
       id: 1,
@@ -368,6 +360,7 @@ const AdminDashboardLayout: React.FC<AdminDashboardLayoutProps> = ({
       .then((data) => {
         setIsLoading(false);
         console.log("Notifications Data:", data);
+        setNotifications(data.notifications || []);
       })
       .catch((error) => {
         // console.error("Error:", error);
@@ -637,14 +630,14 @@ const AdminDashboardLayout: React.FC<AdminDashboardLayoutProps> = ({
                       {notifications.length ? (
                         notifications.map((notif) => (
                           <div
-                            key={notif.id}
+                            key={notif._id}
                             className={`p-3 border-b last:border-b-0 cursor-pointer hover:bg-gray-50 ${
-                              notif.read ? "bg-white" : "bg-blue-50"
+                              notif.isRead ? "bg-white" : "bg-blue-50"
                             }`}
-                            onClick={() => markNotificationAsRead(notif.id)}>
-                            <p className="text-sm">{notif.text}</p>
+                            onClick={() => markNotificationAsRead(notif._id)}>
+                            <p className="text-sm">{notif.message}</p>
                             <p className="text-xs text-gray-500">
-                              {new Date(notif.timestamp).toLocaleString()}
+                              {new Date(notif.updatedAt).toLocaleString()}
                             </p>
                           </div>
                         ))
