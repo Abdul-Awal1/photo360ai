@@ -328,6 +328,7 @@ const AdminDashboardLayout: React.FC<AdminDashboardLayoutProps> = ({
       ) {
         setShowNotifications(false);
         setShowMessages(false);
+        getNotifications();
       }
     };
     document.addEventListener("mousedown", handleClickOutside);
@@ -343,6 +344,35 @@ const AdminDashboardLayout: React.FC<AdminDashboardLayoutProps> = ({
   const [openGroups, setOpenGroups] = useState({});
   const toggleGroup = (section) => {
     setOpenGroups((prev) => ({ ...prev, [section]: !prev[section] }));
+  };
+  const getNotifications = () => {
+    setIsLoading(true);
+    fetch(
+      `${process.env.NEXT_PUBLIC_BACKEND_SERVER}/api/v1/notification/get-order-notifications`,
+      {
+        method: "GET",
+        credentials: "include", // correct placement
+        headers: {
+          "Content-Type": "application/json",
+        },
+        // body: JSON.stringify({ email: email }), // body must be a JSON string
+      }
+    )
+      .then((response) => {
+        if (!response.ok) {
+          setIsLoading(false);
+          throw new Error(`HTTP error! status: ${response.status}`);
+        }
+        return response.json();
+      })
+      .then((data) => {
+        setIsLoading(false);
+        console.log("Notifications Data:", data);
+      })
+      .catch((error) => {
+        // console.error("Error:", error);
+        setIsLoading(false);
+      });
   };
   return (
     <>
@@ -525,7 +555,7 @@ const AdminDashboardLayout: React.FC<AdminDashboardLayoutProps> = ({
                 )}
               </div>
               {/* Messages */}
-              <div className="relative" ref={msgRef}>
+              {/* <div className="relative" ref={msgRef}>
                 <button
                   onClick={() => {
                     setShowMessages(!showMessages);
@@ -570,7 +600,7 @@ const AdminDashboardLayout: React.FC<AdminDashboardLayoutProps> = ({
                     </div>
                   </div>
                 )}
-              </div>
+              </div> */}
               <button
                 className="text-gray-600 hover:text-indigo-600"
                 onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}>
@@ -628,7 +658,7 @@ const AdminDashboardLayout: React.FC<AdminDashboardLayoutProps> = ({
                 )}
               </div>
 
-              <div className="relative" ref={msgRef}>
+              {/* <div className="relative" ref={msgRef}>
                 <button
                   onClick={() => {
                     setShowMessages(!showMessages);
@@ -673,7 +703,7 @@ const AdminDashboardLayout: React.FC<AdminDashboardLayoutProps> = ({
                     </div>
                   </div>
                 )}
-              </div>
+              </div> */}
             </div>
           </div>
 
