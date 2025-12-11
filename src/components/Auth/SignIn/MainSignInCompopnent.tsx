@@ -5,6 +5,7 @@ import React, { useEffect, useState, useRef } from "react";
 import Link from "next/link";
 import { Facebook, MessageCircle } from "lucide-react";
 import {
+  FaDiscord,
   FaFacebook,
   FaGoogle,
   FaInstagram,
@@ -12,6 +13,8 @@ import {
   FaYoutube,
 } from "react-icons/fa6";
 import { useRouter } from "next/navigation";
+import { FaTelegramPlane } from "react-icons/fa";
+import TelegramPopupModal from "./TelegramPopupModal";
 const MainSignInComponent: React.FC = () => {
   const router = useRouter();
   const [agreedToTerms, setAgreedToTerms] = useState(false);
@@ -622,7 +625,79 @@ const MainSignInComponent: React.FC = () => {
       router.push("/auth/signin");
     }
   };
+  // ---------------------Discord---------------
+  const handleDiscordLogin = () => {
+    const clientId = process.env.NEXT_PUBLIC_DISCORD_CLIENT_ID;
 
+    const redirectUri = encodeURIComponent(
+      `${process.env.NEXT_PUBLIC_FB_REDIRECT_URL}/discord`
+    );
+
+    const scope = "bot identify guilds";
+    const permissions = "268945520";
+
+    window.location.href =
+      `https://discord.com/api/oauth2/authorize?client_id=${clientId}` +
+      `&permissions=${permissions}` +
+      `&redirect_uri=${redirectUri}` +
+      `&response_type=code` +
+      `&scope=${encodeURIComponent(scope)}`;
+    localStorage.setItem("login", "discord");
+    // localStorage.setItem("replymasterai", "true");
+  };
+  const [code, setCode] = useState<string | null>(null);
+  // Read code from URL safely
+  useEffect(() => {
+    if (typeof window !== "undefined") {
+      const query = new URLSearchParams(window.location.search);
+      const c = query.get("code");
+      setCode(c);
+    }
+  }, []);
+
+  // Send code to backend
+  useEffect(() => {
+    if (!code) return;
+
+    sendCodeToBackend(code);
+  }, [code]);
+  // useEffect(() => {
+  //   console.log("Code 1111111111111111", code);
+
+  //   if (code) {
+  //     sendCodeToBackend(code);
+  //   }
+  // }, [code]);
+
+  const sendCodeToBackend = async (code: string) => {
+    try {
+      const response = await fetch(
+        `${process.env.NEXT_PUBLIC_BACKEND_SERVER}/api/v1/discord/login-user`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          credentials: "include",
+          body: JSON.stringify({ code }), // <-- send only code
+        }
+      );
+
+      const data = await response.json();
+      console.log("Discord Backend Response:", data);
+
+      if (data.success) {
+        router.push("/dashboard");
+      } else {
+        alert("Discord login failed");
+      }
+    } catch (error) {
+      console.error("Discord login error:", error);
+    }
+  };
+
+  // ---------------------end ------------------
+  const [showTelegramModal, setShowTelegramModal] = useState(false);
   return (
     <>
       <div className="min-h-screen bg-gray-50 flex flex-col">
@@ -768,6 +843,20 @@ const MainSignInComponent: React.FC = () => {
                   >
                     <FaInstagram size={22} className="mr-2" /> Instagram
                   </button>
+                  <button
+                    onClick={handleDiscordLogin}
+                    className=" ping-button flex items-center justify-center gap-2 px-4 py-3 w-full bg-[#5865F2] text-white rounded-lg shadow-md hover:bg-[#4752C4] transition"
+                  >
+                    <FaDiscord size={26} />
+                    Discord
+                  </button>
+                  <button
+                    onClick={() => setShowTelegramModal(true)}
+                    className="ping-button flex items-center justify-center gap-2 px-4 py-3 w-full bg-[#0088CC] text-white rounded-lg shadow-md hover:bg-[#006CA8] transition"
+                  >
+                    <FaTelegramPlane size={26} />
+                    Telegram
+                  </button>
 
                   <div className="relative my-6">
                     <div className="absolute inset-0 flex items-center">
@@ -828,6 +917,11 @@ const MainSignInComponent: React.FC = () => {
             </div>
           </div>
         </main>
+        {/* Modal Component */}
+        <TelegramPopupModal
+          open={showTelegramModal}
+          onClose={() => setShowTelegramModal(false)}
+        />
       </div>
     </>
   );
