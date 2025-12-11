@@ -319,6 +319,7 @@ const AdminDashboardLayout: React.FC<AdminDashboardLayoutProps> = ({
   const notifRef = useRef(null);
   const msgRef = useRef(null);
   useEffect(() => {
+    getNotifications();
     const handleClickOutside = (event) => {
       if (
         notifRef.current &&
@@ -328,7 +329,6 @@ const AdminDashboardLayout: React.FC<AdminDashboardLayoutProps> = ({
       ) {
         setShowNotifications(false);
         setShowMessages(false);
-        getNotifications();
       }
     };
     document.addEventListener("mousedown", handleClickOutside);
