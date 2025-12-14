@@ -8,6 +8,8 @@ import {
   FiMenu,
   FiUser,
   FiInbox,
+  FiBell,
+  FiMessageSquare,
 } from "react-icons/fi";
 import {
   RiCustomerService2Line,
@@ -284,15 +286,7 @@ const AdminDashboardLayout: React.FC<AdminDashboardLayoutProps> = ({
 
   const [showNotifications, setShowNotifications] = useState(false);
   const [showMessages, setShowMessages] = useState(false);
-  const [notifications, setNotifications] = useState([
-    { id: 1, text: "New user registered", timestamp: Date.now(), read: false },
-    {
-      id: 2,
-      text: "System updated",
-      timestamp: Date.now() - 3600000,
-      read: true,
-    },
-  ]);
+  const [notifications, setNotifications] = useState([]);
   const [messages, setMessages] = useState([
     {
       id: 1,
@@ -317,6 +311,7 @@ const AdminDashboardLayout: React.FC<AdminDashboardLayoutProps> = ({
   const notifRef = useRef(null);
   const msgRef = useRef(null);
   useEffect(() => {
+    getNotifications();
     const handleClickOutside = (event) => {
       if (
         notifRef.current &&
@@ -341,6 +336,36 @@ const AdminDashboardLayout: React.FC<AdminDashboardLayoutProps> = ({
   const [openGroups, setOpenGroups] = useState({});
   const toggleGroup = (section) => {
     setOpenGroups((prev) => ({ ...prev, [section]: !prev[section] }));
+  };
+  const getNotifications = () => {
+    setIsLoading(true);
+    fetch(
+      `${process.env.NEXT_PUBLIC_BACKEND_SERVER}/api/v1/notification/get-order-notifications`,
+      {
+        method: "GET",
+        credentials: "include", // correct placement
+        headers: {
+          "Content-Type": "application/json",
+        },
+        // body: JSON.stringify({ email: email }), // body must be a JSON string
+      }
+    )
+      .then((response) => {
+        if (!response.ok) {
+          setIsLoading(false);
+          throw new Error(`HTTP error! status: ${response.status}`);
+        }
+        return response.json();
+      })
+      .then((data) => {
+        setIsLoading(false);
+        console.log("Notifications Data:", data);
+        setNotifications(data.notifications || []);
+      })
+      .catch((error) => {
+        // console.error("Error:", error);
+        setIsLoading(false);
+      });
   };
   return (
     <>
@@ -370,8 +395,7 @@ const AdminDashboardLayout: React.FC<AdminDashboardLayoutProps> = ({
         <div
           className={`fixed top-0 left-0 z-30 w-[278px] sm:w-72 h-full bg-gray-900 text-white flex flex-col p-4 shadow-lg transform transition-transform duration-300 ease-in-out md:relative md:translate-x-0 ${
             isMobileMenuOpen ? "translate-x-0" : "-translate-x-full"
-          } overflow-y-auto`}
-        >
+          } overflow-y-auto`}>
           <div className="flex items-center justify-between mb-2">
             <div className="flex items-center">
               <RiUserSettingsLine className="w-8 h-8 text-indigo-400 mr-3" />
@@ -387,8 +411,7 @@ const AdminDashboardLayout: React.FC<AdminDashboardLayoutProps> = ({
             {isMobileMenuOpen && (
               <button
                 className="absolute top-2 right-2 text-gray-300 hover:text-white"
-                onClick={() => setIsMobileMenuOpen(false)}
-              >
+                onClick={() => setIsMobileMenuOpen(false)}>
                 <FiX className="w-6 h-6" />
               </button>
             )}
@@ -406,8 +429,7 @@ const AdminDashboardLayout: React.FC<AdminDashboardLayoutProps> = ({
                           activeSection === item.section
                             ? "bg-indigo-700 text-white shadow-md"
                             : "text-gray-300 hover:bg-gray-800 hover:text-white"
-                        }`}
-                      >
+                        }`}>
                         <div className="flex items-center">
                           {item.icon}
                           {item.name}
@@ -430,8 +452,7 @@ const AdminDashboardLayout: React.FC<AdminDashboardLayoutProps> = ({
                                   activeSection === sub.section
                                     ? "bg-indigo-600 text-white"
                                     : "text-gray-300 hover:bg-gray-700 hover:text-white"
-                                }`}
-                              >
+                                }`}>
                                 {sub.icon}
                                 {sub.name}
                               </button>
@@ -451,8 +472,7 @@ const AdminDashboardLayout: React.FC<AdminDashboardLayoutProps> = ({
                       activeSection === item.section
                         ? "bg-indigo-700 text-white shadow-md"
                         : "text-gray-300 hover:bg-gray-800 hover:text-white"
-                    }`}
-                    >
+                    }`}>
                       {item.icon}
                       {item.name}
                     </button>
@@ -463,8 +483,7 @@ const AdminDashboardLayout: React.FC<AdminDashboardLayoutProps> = ({
           </nav>
           <button
             onClick={handleLogout}
-            className="mt-4 w-full py-3 px-4 rounded-lg flex items-center justify-center bg-gradient-to-r from-sky-500 to-indigo-600 text-white hover:shadow-lg hover:scale-105 transition"
-          >
+            className="mt-4 w-full py-3 px-4 rounded-lg flex items-center justify-center bg-gradient-to-r from-sky-500 to-indigo-600 text-white hover:shadow-lg hover:scale-105 transition">
             <FiLogOut className="w-5 h-5 mr-3" />
             Logout
           </button>
@@ -485,14 +504,13 @@ const AdminDashboardLayout: React.FC<AdminDashboardLayoutProps> = ({
             </span>
             <div className="flex items-center space-x-4 relative">
               {/* Notifications */}
-              {/* <div className="relative" ref={notifRef}>
+              <div className="relative" ref={notifRef}>
                 <button
                   onClick={() => {
                     setShowNotifications(!showNotifications);
                     setShowMessages(false);
                   }}
-                  className="p-2 rounded-full hover:bg-gray-200 transition relative"
-                >
+                  className="p-2 rounded-full hover:bg-gray-200 transition relative">
                   <FiBell className="w-6 h-6 text-gray-700" />
                   {notifications.filter((n) => !n.read).length > 0 && (
                     <span className="absolute -top-1 -right-1 px-2 py-0.5 text-xs font-bold text-white bg-red-600 rounded-full">
@@ -513,8 +531,7 @@ const AdminDashboardLayout: React.FC<AdminDashboardLayoutProps> = ({
                             className={`p-3 border-b last:border-b-0 cursor-pointer hover:bg-gray-50 ${
                               notif.read ? "bg-white" : "bg-blue-50"
                             }`}
-                            onClick={() => markNotificationAsRead(notif.id)}
-                          >
+                            onClick={() => markNotificationAsRead(notif.id)}>
                             <p className="text-sm">{notif.text}</p>
                             <p className="text-xs text-gray-500">
                               {new Date(notif.timestamp).toLocaleString()}
@@ -529,7 +546,7 @@ const AdminDashboardLayout: React.FC<AdminDashboardLayoutProps> = ({
                     </div>
                   </div>
                 )}
-              </div> */}
+              </div>
               {/* Messages */}
               {/* <div className="relative" ref={msgRef}>
                 <button
@@ -537,8 +554,7 @@ const AdminDashboardLayout: React.FC<AdminDashboardLayoutProps> = ({
                     setShowMessages(!showMessages);
                     setShowNotifications(false);
                   }}
-                  className="p-2 rounded-full hover:bg-gray-200 transition relative"
-                >
+                  className="p-2 rounded-full hover:bg-gray-200 transition relative">
                   <FiMessageSquare className="w-6 h-6 text-gray-700" />
                   {messages.filter((m) => !m.read).length > 0 && (
                     <span className="absolute -top-1 -right-1 px-2 py-0.5 text-xs font-bold text-white bg-red-600 rounded-full">
@@ -559,8 +575,7 @@ const AdminDashboardLayout: React.FC<AdminDashboardLayoutProps> = ({
                             className={`p-3 border-b last:border-b-0 cursor-pointer hover:bg-gray-50 ${
                               msg.read ? "bg-white" : "bg-blue-50"
                             }`}
-                            onClick={() => markMessageAsRead(msg.id)}
-                          >
+                            onClick={() => markMessageAsRead(msg.id)}>
                             <p className="text-sm font-semibold">
                               {msg.sender}
                             </p>
@@ -581,27 +596,24 @@ const AdminDashboardLayout: React.FC<AdminDashboardLayoutProps> = ({
               </div> */}
               <button
                 className="text-gray-600 hover:text-indigo-600"
-                onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              >
+                onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}>
                 <FiMenu className="w-6 h-6" />
               </button>
             </div>
           </div>
           {/* Top Navbar */}
-          {/* <div className="hidden md:flex justify-between items-center bg-white px-6 py-4 border-b shadow-sm">
+          <div className="hidden md:flex justify-between items-center bg-white px-6 py-4 border-b shadow-sm">
             <h1 className="text-xl font-semibold text-gray-800">
               Welcome to your Dashboard!
             </h1>
             <div className="flex items-center space-x-4 relative">
-             
               <div className="relative" ref={notifRef}>
                 <button
                   onClick={() => {
                     setShowNotifications(!showNotifications);
                     setShowMessages(false);
                   }}
-                  className="p-2 rounded-full hover:bg-gray-200 transition relative"
-                >
+                  className="p-2 rounded-full hover:bg-gray-200 transition relative">
                   <FiBell className="w-6 h-6 text-gray-700" />
                   {notifications.filter((n) => !n.read).length > 0 && (
                     <span className="absolute -top-1 -right-1 px-2 py-0.5 text-xs font-bold text-white bg-red-600 rounded-full">
@@ -618,15 +630,14 @@ const AdminDashboardLayout: React.FC<AdminDashboardLayoutProps> = ({
                       {notifications.length ? (
                         notifications.map((notif) => (
                           <div
-                            key={notif.id}
+                            key={notif._id}
                             className={`p-3 border-b last:border-b-0 cursor-pointer hover:bg-gray-50 ${
-                              notif.read ? "bg-white" : "bg-blue-50"
+                              notif.isRead ? "bg-white" : "bg-blue-50"
                             }`}
-                            onClick={() => markNotificationAsRead(notif.id)}
-                          >
-                            <p className="text-sm">{notif.text}</p>
+                            onClick={() => markNotificationAsRead(notif._id)}>
+                            <p className="text-sm">{notif.message}</p>
                             <p className="text-xs text-gray-500">
-                              {new Date(notif.timestamp).toLocaleString()}
+                              {new Date(notif.updatedAt).toLocaleString()}
                             </p>
                           </div>
                         ))
@@ -640,15 +651,13 @@ const AdminDashboardLayout: React.FC<AdminDashboardLayoutProps> = ({
                 )}
               </div>
 
-              
-              <div className="relative" ref={msgRef}>
+              {/* <div className="relative" ref={msgRef}>
                 <button
                   onClick={() => {
                     setShowMessages(!showMessages);
                     setShowNotifications(false);
                   }}
-                  className="p-2 rounded-full hover:bg-gray-200 transition relative"
-                >
+                  className="p-2 rounded-full hover:bg-gray-200 transition relative">
                   <FiMessageSquare className="w-6 h-6 text-gray-700" />
                   {messages.filter((m) => !m.read).length > 0 && (
                     <span className="absolute -top-1 -right-1 px-2 py-0.5 text-xs font-bold text-white bg-red-600 rounded-full">
@@ -669,8 +678,7 @@ const AdminDashboardLayout: React.FC<AdminDashboardLayoutProps> = ({
                             className={`p-3 border-b last:border-b-0 cursor-pointer hover:bg-gray-50 ${
                               msg.read ? "bg-white" : "bg-blue-50"
                             }`}
-                            onClick={() => markMessageAsRead(msg.id)}
-                          >
+                            onClick={() => markMessageAsRead(msg.id)}>
                             <p className="text-sm font-semibold">
                               {msg.sender}
                             </p>
@@ -688,9 +696,9 @@ const AdminDashboardLayout: React.FC<AdminDashboardLayoutProps> = ({
                     </div>
                   </div>
                 )}
-              </div>
+              </div> */}
             </div>
-          </div> */}
+          </div>
 
           {/* Main Content */}
           <main className="flex-1 p-3 sm:p-4 md:p-8 overflow-y-auto">
