@@ -61,6 +61,8 @@ const DashboardMain: React.FC = () => {
 		} else if (replymasteraidis === "true") {
 			handleFBLoginWithToken();
 		} else if (replymasteraitel === "true") {
+			setActiveSection;
+			("telegram_inbox_automation");
 		} else {
 			const code = searchParams.get("code");
 			if (code) {
