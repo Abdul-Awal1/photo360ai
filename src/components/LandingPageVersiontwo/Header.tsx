@@ -20,6 +20,7 @@ const Header: React.FC<HeaderProps> = ({ currentPage, setCurrentPage }) => {
   const [isMobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const [isOpen, setIsOpen] = useState(false); // dropdown
+  const [isOpen2, setIsOpen2] = useState(false); // dropdown
 
   const isHomePage = currentPage === "home";
 
@@ -132,6 +133,15 @@ const Header: React.FC<HeaderProps> = ({ currentPage, setCurrentPage }) => {
   const handleChangeWhatsApp = () => {
     window.open("/platforms/whatsapp", "_blank");
   };
+  const handleChangeTelegram = () => {
+    window.open("/platforms/telegram", "_blank");
+  };
+  const handleChangeDiscord = () => {
+    window.open("/platforms/discord", "_blank");
+  };
+  const handleChangeOrder = () => {
+    window.open("/platforms/order", "_blank");
+  };
   const handleChangePricing = () => {
     window.open("/pricing", "_blank");
   };
@@ -144,7 +154,7 @@ const Header: React.FC<HeaderProps> = ({ currentPage, setCurrentPage }) => {
     <>
       {/* Header */}
       <header className={headerClasses}>
-        <div className="container mx-auto px-4 sm:px-6 md:px-6 lg:px-8 py-4 flex justify-between items-center">
+        <div className="container mx-auto px-4 sm:px-6 md:px-4 lg:px-8 py-4 flex justify-between items-center">
           <a
             href="#home"
             onClick={(e) => {
@@ -156,7 +166,7 @@ const Header: React.FC<HeaderProps> = ({ currentPage, setCurrentPage }) => {
             <img
               src={isHomePage && !isScrolled ? "/Logo.svg" : "/blacklogo.svg"}
               alt="Reply Master AI Logo"
-              className="w-58 h-8 transition-all duration-300"
+              className="w-58 h-8 md:w-[115px] md:h-7 lg:w-[140px] lg:h-8 xl:w-[232px]   transition-all duration-300"
             />
           </a>
 
@@ -221,6 +231,24 @@ const Header: React.FC<HeaderProps> = ({ currentPage, setCurrentPage }) => {
                   >
                     WhatsApp
                   </button>
+                  <button
+                    onClick={handleChangeTelegram}
+                    className="block w-full text-left px-4 py-2 text-gray-700 hover:bg-violet-600 hover:text-white rounded-md"
+                  >
+                    Telegram
+                  </button>
+                  <button
+                    onClick={handleChangeDiscord}
+                    className="block w-full text-left px-4 py-2 text-gray-700 hover:bg-violet-600 hover:text-white rounded-md"
+                  >
+                    Discord
+                  </button>
+                  {/* <button
+                    onClick={handleChangeOrder}
+                    className="block w-full text-left px-4 py-2 text-gray-700 hover:bg-violet-600 hover:text-white rounded-md"
+                  >
+                    Order Management
+                  </button> */}
                 </div>
               )}
             </div>
@@ -246,6 +274,31 @@ const Header: React.FC<HeaderProps> = ({ currentPage, setCurrentPage }) => {
             >
               Contact
             </button>
+            <div
+              className="relative group dropdown"
+              onMouseEnter={() => setIsOpen2(true)}
+              onMouseLeave={() => setIsOpen2(false)}
+            >
+              <button
+                onClick={() => setIsOpen2(!isOpen2)}
+                className={`transition-colors duration-300 flex items-center ${headerTextColor} ${headerTextHover} `}
+                aria-expanded={isOpen2}
+              >
+                Integration
+                <FiChevronDown className="ml-2 text-sm" />
+              </button>
+
+              {isOpen2 && (
+                <div className="absolute left-0 mt-0 w-48 bg-white border border-gray-100 shadow-lg rounded-lg transition-all duration-200 z-50 mb-5">
+                  <button
+                    onClick={handleChangeOrder}
+                    className="block w-full text-left px-4 py-2 text-gray-700 hover:bg-violet-600 hover:text-white rounded-md mt-2 mb-2"
+                  >
+                    Order Management
+                  </button>
+                </div>
+              )}
+            </div>
           </nav>
 
           {/* Desktop Actions */}
@@ -259,13 +312,13 @@ const Header: React.FC<HeaderProps> = ({ currentPage, setCurrentPage }) => {
 
             <button
               onClick={handleChangeSignIn}
-              className={`px-3 md:px-1 lg:px-3 py-2 text-sm md:text-sm lg:text-base transition-colors duration-300 ${headerTextColor} ${headerTextHover}`}
+              className={`px-3 md:px-0 lg:px-3 py-2 text-sm md:text-sm lg:text-base transition-colors duration-300 ${headerTextColor} ${headerTextHover}`}
             >
               Login
             </button>
             <button
               onClick={handleChangeSignUp}
-              className={`font-semibold py-2 px-5 rounded-lg transition ${
+              className={`font-semibold py-2 md:px-[8px] lg:px-5 rounded-lg transition ${
                 isHomePage && !isScrolled
                   ? "bg-white text-violet-700 hover:bg-gray-200"
                   : "bg-violet-600 hover:bg-violet-700 text-white"
@@ -349,22 +402,45 @@ const Header: React.FC<HeaderProps> = ({ currentPage, setCurrentPage }) => {
                   }`}
                 >
                   <div className="bg-violet-50 rounded-lg p-3 shadow-inner border border-violet-100">
-                    <div className="flex flex-col space-y-2">
-                      <NavLink
-                        page="platform-facebook"
-                        name="Facebook"
+                    <div className="flex flex-col space-y-2 max-h-40 overflow-y-auto overflow-x-hidden pr-1 custom-scroll">
+                      {/* Facebook */}
+                      <button
+                        onClick={handleChangeFacebook}
                         className="w-full text-gray-700 hover:bg-violet-600 hover:text-white py-2 px-3 rounded-md transition-all duration-200 font-medium"
-                      />
-                      <NavLink
-                        page="platform-instagram"
-                        name="Instagram"
+                      >
+                        Facebook
+                      </button>
+
+                      {/* Instagram */}
+                      <button
+                        onClick={handleChangeWhatsApp}
                         className="w-full text-gray-700 hover:bg-violet-600 hover:text-white py-2 px-3 rounded-md transition-all duration-200 font-medium"
-                      />
-                      <NavLink
-                        page="platform-whatsapp"
-                        name="WhatsApp"
+                      >
+                        Instagram
+                      </button>
+
+                      {/* WhatsApp */}
+                      <button
+                        onClick={handleChangeInstagram}
                         className="w-full text-gray-700 hover:bg-violet-600 hover:text-white py-2 px-3 rounded-md transition-all duration-200 font-medium"
-                      />
+                      >
+                        WhatsApp
+                      </button>
+                      {/* Telegram */}
+                      <button
+                        onClick={handleChangeTelegram}
+                        className="w-full text-gray-700 hover:bg-violet-600 hover:text-white py-2 px-3 rounded-md transition-all duration-200 font-medium"
+                      >
+                        Telegram
+                      </button>
+
+                      {/* Discord */}
+                      <button
+                        onClick={handleChangeDiscord}
+                        className="w-full text-gray-700 hover:bg-violet-600 hover:text-white py-2 px-3 rounded-md transition-all duration-200 font-medium"
+                      >
+                        Discord
+                      </button>
                     </div>
                   </div>
                 </div>
