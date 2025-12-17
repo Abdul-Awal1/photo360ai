@@ -52,6 +52,8 @@ const DashboardMain: React.FC = () => {
 		const replymasteraiins = localStorage.getItem("replymasteraiins") || "";
 		const replymasteraidis = localStorage.getItem("replymasteraidis") || "";
 		const replymasteraitel = localStorage.getItem("replymasteraitel") || "";
+		console.log("replymasteraitel", replymasteraitel);
+
 		if (replymasteraifb === "true") {
 			handleFBLoginWithToken();
 		} else if (replymasteraiwa === "true") {

@@ -53,8 +53,9 @@ const TelegramPopupModal: React.FC<TelegramPopupModalProps> = ({
 					baseUserEmail: userEmail,
 				}
 			);
-			alert("Automation Started!");
 			localStorage.setItem("replymasteraitel", "true");
+			alert("Automation Started!");
+
 			router.push("/dashboard");
 		} catch (err) {
 			alert("Login Failed: " + err.response?.data?.error);
