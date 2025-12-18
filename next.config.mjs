@@ -2,10 +2,12 @@
 import "dotenv/config"; // loads from .env or .env.local
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // This tells Next.js exactly where your project lives
+  // outputFileTracingRoot: __dirname,
   // Add this for the build activity position as per previous discussions (good practice)
   devIndicators: {
-    buildActivityPosition: "bottom-right",
-    //  position: 'bottom-right',
+    // buildActivityPosition: "bottom-right",
+    position: "bottom-right",
   },
   eslint: {
     ignoreDuringBuilds: true,
