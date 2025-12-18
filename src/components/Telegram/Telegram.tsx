@@ -1,3 +1,4 @@
+"use client";
 import { useState, useEffect } from "react";
 import axios from "axios";
 
@@ -31,20 +32,25 @@ export default function Telegram() {
 			{/* Sidebar */}
 			<div className="w-1/3 border-r bg-gray-50 overflow-y-auto">
 				<h2 className="p-4 font-bold border-b">Automated Chats</h2>
-				{conversations?.map((conv) => (
-					<div
-						key={conv._id}
-						onClick={() => setSelectedChat(conv)}
-						className={`p-4 border-b cursor-pointer hover:bg-gray-100 ${
-							selectedChat?._id === conv._id ? "bg-blue-100" : ""
-						}`}>
-						<div className="font-semibold">{conv.chatTitle}</div>
-						<div className="text-xs text-gray-500">
-							{" "}
-							via {conv.telegramSessionId?.phoneNumber}
-						</div>
-					</div>
-				))}
+				{conversations.length === 0 ? (
+					<div className="p-4 text-gray-500">No conversations found.</div>
+				) : (
+					<>
+						{conversations?.map((conv) => (
+							<div
+								key={conv._id}
+								onClick={() => setSelectedChat(conv)}
+								className={`p-4 border-b cursor-pointer hover:bg-gray-100 ${
+									selectedChat?._id === conv._id ? "bg-blue-100" : ""
+								}`}>
+								<div className="font-semibold">{conv.chatTitle}</div>
+								<div className="text-xs text-gray-500">
+									via {conv.telegramSessionId?.phoneNumber}
+								</div>
+							</div>
+						))}
+					</>
+				)}
 			</div>
 
 			{/* Chat Area */}
@@ -52,25 +58,33 @@ export default function Telegram() {
 				{selectedChat ? (
 					<>
 						<div className="p-4 border-b shadow-sm font-bold">
-							Chat with {selectedChat.chatTitle}
+							Chat with {selectedChat?.chatTitle}
 						</div>
 						<div className="flex-1 p-4 overflow-y-auto space-y-3">
-							{selectedChat.messages.map((msg, idx) => (
-								<div
-									key={idx}
-									className={`flex ${
-										msg.sender === "me" ? "justify-end" : "justify-start"
-									}`}>
-									<div
-										className={`p-3 rounded-lg max-w-xs ${
-											msg.sender === "me"
-												? "bg-blue-500 text-white"
-												: "bg-gray-200 text-black"
-										}`}>
-										{msg.text}
-									</div>
-								</div>
-							))}
+							{selectedChat?.messages ? (
+								<>
+									{selectedChat.messages.map((msg, idx) => (
+										<div
+											key={idx}
+											className={`flex ${
+												msg.sender === "me" ? "justify-end" : "justify-start"
+											}`}>
+											<div
+												className={`p-3 rounded-lg max-w-xs ${
+													msg.sender === "me"
+														? "bg-blue-500 text-white"
+														: "bg-gray-200 text-black"
+												}`}>
+												{msg.text}
+											</div>
+										</div>
+									))}
+								</>
+							) : (
+								<>
+									<div className="text-gray-500">No messages in this chat.</div>
+								</>
+							)}
 						</div>
 					</>
 				) : (
