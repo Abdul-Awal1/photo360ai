@@ -1,3 +1,5 @@
+"use client";
+
 import React, { useState } from "react";
 import { FaTelegramPlane, FaTimes } from "react-icons/fa";
 import axios from "axios";
@@ -55,7 +57,6 @@ const TelegramPopupModal: React.FC<TelegramPopupModalProps> = ({
 			);
 			localStorage.setItem("replymasteraitel", "true");
 			alert("Automation Started!");
-
 			router.push("/dashboard");
 		} catch (err) {
 			alert("Login Failed: " + err.response?.data?.error);

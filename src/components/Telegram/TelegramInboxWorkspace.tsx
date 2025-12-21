@@ -2,6 +2,7 @@
 import React, { useState, useEffect } from "react";
 import { IoSend } from "react-icons/io5";
 import { ToastContainer, toast } from "react-toastify";
+import AddTelegramQuickReplyModal from "./AddTelegramQuickReplyModal";
 interface InboxWorkspaceProps {
   page: Page | undefined;
   onBack: () => void;
@@ -139,7 +140,10 @@ const TelegramInboxWorkspace: React.FC<InboxWorkspaceProps> = ({
       },
     ],
   };
-
+  const [questionAnswer, setQuestionAnswer] = useState<
+    { question: string; answer: string }[]
+  >([]);
+  const [isModalOpen, setIsModalOpen] = useState(false);
   useEffect(() => {
     if (page?.pageId) {
       fetchConversations();
@@ -418,7 +422,67 @@ const TelegramInboxWorkspace: React.FC<InboxWorkspaceProps> = ({
                   <div className="w-11 h-6 bg-gray-200 rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#229ED9]"></div>
                 </label>
               </div>
+              <div className="space-y-4">
+                <label className="flex-grow text-gray-700 font-medium">
+                  Description:
+                </label>
+                <textarea
+                  rows={2}
+                  className="shadow border rounded-lg w-full py-2 px-3 text-gray-700"
+                  // value={awayMessage}
+                  // onChange={(e) => setAwayMessage(e.target.value)}
+                  placeholder="Description..."
+                ></textarea>
+                <label className="flex-grow text-gray-700 font-medium">
+                  Greeting Message:
+                </label>
+                <textarea
+                  rows={2}
+                  className="shadow border rounded-lg w-full py-2 px-3 text-gray-700"
+                  // value={greetingMessage}
+                  // onChange={(e) => setGreetingMessage(e.target.value)}
+                  placeholder="Greeting message..."
+                ></textarea>
+                <label className="flex-grow text-gray-700 font-medium">
+                  Away Message:
+                </label>
+                <textarea
+                  rows={2}
+                  className="shadow border rounded-lg w-full py-2 px-3 text-gray-700"
+                  // value={awayMessage}
+                  // onChange={(e) => setAwayMessage(e.target.value)}
+                  placeholder="Away message..."
+                ></textarea>
+              </div>
 
+              <div>
+                <h3 className="text-xl font-semibold text-gray-700 mb-4">
+                  Quick Replies
+                </h3>
+
+                <div className="space-y-3 max-h-[120px] overflow-y-auto pr-2">
+                  {questionAnswer.length > 0 ? (
+                    questionAnswer.map((item, index) => (
+                      <div key={index} className="p-3 border rounded-lg">
+                        <p className="font-semibold text-gray-700">
+                          {item.question}
+                        </p>
+                        <p className="text-sm text-gray-600">{item.answer}</p>
+                      </div>
+                    ))
+                  ) : (
+                    <p className="text-sm text-gray-400">
+                      No quick replies added yet
+                    </p>
+                  )}
+                </div>
+                <button
+                  onClick={() => setIsModalOpen(true)}
+                  className="mt-3 w-full bg-green-600 hover:bg-green-700 text-white font-semibold py-2 px-4 rounded-lg transition duration-200"
+                >
+                  Add Quick Reply
+                </button>
+              </div>
               {/* 2. Reply Cooldown (Time interval of message reply) */}
 
               <div className="flex items-center justify-between">
@@ -441,6 +505,15 @@ const TelegramInboxWorkspace: React.FC<InboxWorkspaceProps> = ({
           </div>
         </div>
       </div>
+      {isModalOpen && (
+        <AddTelegramQuickReplyModal
+          onClose={() => setIsModalOpen(false)}
+          onSave={(newReplies) => {
+            setQuestionAnswer([...questionAnswer, ...newReplies]);
+            setIsModalOpen(false);
+          }}
+        />
+      )}
     </div>
   );
 };
