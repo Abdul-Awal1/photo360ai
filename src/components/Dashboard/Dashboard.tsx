@@ -24,6 +24,7 @@ import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import FullPageLoader from "./Loader/FullPageLoader";
 import TelegramInboxAutomation from "../Telegram/TelegramInboxAutomation";
+import OrderManagementComponent from "../OrderManagement/OrderManagementComponent";
 const DashboardMain: React.FC = () => {
   const searchParams = useSearchParams();
   const router = useRouter();
@@ -334,6 +335,8 @@ const DashboardMain: React.FC = () => {
         return <InstagramInboxAutomation />;
       case "telegram_inbox_automation":
         return <TelegramInboxAutomation />;
+      case "order-management":
+        return <OrderManagementComponent />;
       case "upgrade_plan":
         return <UpgradePlan />;
 
