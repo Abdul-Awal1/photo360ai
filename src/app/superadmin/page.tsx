@@ -24,6 +24,7 @@ import SystemMonitoring from "@/components/SuperAdmin/sections/SystemMonitoring"
 import UpgradePlan from "@/components/SuperAdmin/sections/UpgradePlan";
 
 import UserManagement from "@/components/SuperAdmin/sections/UserManagement";
+import TelegramInboxAutomation from "@/components/Telegram/TelegramInboxAutomation";
 import WhatsappAutomation from "@/components/Whatsapp/WhatsAppAutomation";
 import React, { useState } from "react";
 
@@ -73,8 +74,8 @@ const Page: React.FC = () => {
         return <InstagramInboxAutomation />;
       case "order-management":
         return <OrderManagementComponent />;
-      // case "help":
-      //   return <HelpAndSupport />;
+      case "telegram_inbox_automation":
+        return <TelegramInboxAutomation />;
       default:
         return <OverviewDashboard />;
     }
