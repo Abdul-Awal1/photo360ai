@@ -37,10 +37,6 @@ const nextConfig = {
       { protocol: "http", hostname: "192.168.70.100" },
       { protocol: "http", hostname: "192.168.70.100", port: "8000" },
       { protocol: "http", hostname: "192.168.70.100", port: "8001" },
-
-      { protocol: "https", hostname: "replymaster.ai" },
-      { protocol: "https", hostname: "backend.replymaster.ai" },
-      { protocol: "https", hostname: "chat.replymaster.ai" },
     ],
   },
 };

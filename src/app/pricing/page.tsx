@@ -1,15 +1,21 @@
-import React, { useEffect, useState } from "react";
-import { Metadata } from "next";
-import axios from "axios";
-import { useRouter } from "next/navigation";
-import Blog from "@/components/Blog/Blog";
-import UpgradePlan from "@/components/SuperAdmin/sections/UpgradePlan";
+"use client";
+
+import React from "react";
+import PricingPlan from "@/components/Pricing/PricingPlan";
+import { Navbar } from "@/components/Navbar/MainNavbar";
+import StorageAddOnsSection from "@/components/Pricing/StorageAddOnsSection";
+import Faq from "@/components/Pricing/faq";
+import { StepsSection } from "@/components/LandingPage/StepsSection";
 
 const Page: React.FC = () => {
   return (
-    <>
-      <UpgradePlan />
-    </>
+    <div className="bg-white min-h-screen pt-20">
+      <Navbar forceScrolled={true} />
+      <PricingPlan />
+      <StorageAddOnsSection />
+      <Faq />
+      <StepsSection />
+    </div>
   );
 };
 
