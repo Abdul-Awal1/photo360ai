@@ -41,6 +41,13 @@ export const StepsSection = () => {
   return (
     <footer className="flex flex-col items-center justify-center gap-16 md:gap-24 pt-16 md:pt-[140px] pb-0 px-4 md:px-8 xl:px-16 relative w-full bg-black overflow-hidden">
       <div className="flex w-full max-w-[1400px] flex-col xl:flex-row items-center justify-center gap-8 md:gap-12 p-8 md:p-16 relative rounded-[40px] overflow-hidden shadow-[inset_0px_0px_80px_#ffffff40] bg-[linear-gradient(180deg,rgba(0,100,181,1)_36%,rgba(0,148,253,1)_100%)]">
+        <div
+          className="absolute inset-0 z-0 pointer-events-none opacity-60"
+          style={{
+            backgroundImage: `linear-gradient(to right, rgba(255, 255, 255, 0.15) 1px, transparent 1px), linear-gradient(to bottom, rgba(255, 255, 255, 0.15) 1px, transparent 1px)`,
+            backgroundSize: "40px 40px",
+          }}
+        ></div>
         <div className="flex flex-col xl:flex-row items-center xl:items-end gap-8 xl:gap-[104px] relative flex-1 z-10 w-full">
           <div className="flex flex-col items-center xl:items-start justify-center gap-2.5 relative flex-1 text-center xl:text-left">
             <h2 className="relative self-stretch [font-family:'Urbanist',Helvetica] font-black text-white text-4xl md:text-[48px] lg:text-[64px] tracking-[0] leading-tight">
@@ -55,7 +62,7 @@ export const StepsSection = () => {
 
           <div className="flex w-full max-w-md xl:max-w-[512px] flex-col sm:flex-row items-stretch sm:items-center gap-2 p-1 relative bg-zinc-900 rounded-2xl border border-solid border-[#ffffff14]">
             <div className="flex flex-col items-start justify-center gap-0.5 relative flex-1 rounded-lg">
-              <div className="flex items-center gap-2 px-4 py-3 relative self-stretch w-full rounded-xl">
+              <div className="flex items-center gap-2 px-4 py-[4px] relative self-stretch w-full rounded-xl">
                 <MailIcon className="w-6 h-6 text-zinc-400 shrink-0" />
                 <Input
                   type="email"

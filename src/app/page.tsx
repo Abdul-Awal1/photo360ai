@@ -2,7 +2,7 @@
 
 import React, { useState, useRef, useEffect } from "react";
 import { UploadIcon } from "lucide-react";
-import { IntroductionSection } from "@/components/LandingPage/IntroductionSection";
+
 import { ImageEditingStepsSection } from "@/components/LandingPage/ImageEditingStepsSection";
 import { FinalResultSection } from "@/components/LandingPage/FinalResultSection";
 import { UploadImageSection } from "@/components/LandingPage/UploadImageSection";
@@ -11,13 +11,14 @@ import { StepsSection } from "@/components/LandingPage/StepsSection";
 import { Button } from "@/components/Ui/button";
 import { CreatorTestimonialsSection } from "@/components/LandingPage/CreatorTestimonialsSection";
 import { Navbar } from "@/components/Navbar/MainNavbar";
+import IntroductionSection from "@/components/LandingPage/IntroductionSection";
 
 // --- Sub-component for Home Content ---
 const HomeContent = () => {
   return (
     <>
       <IntroductionSection />
-      <ImageEditingStepsSection />
+      {/* <ImageEditingStepsSection /> */}
       <FinalResultSection />
       <UploadImageSection />
       <HeroBannerSection />
@@ -77,7 +78,7 @@ export default function LandingPage() {
   };
 
   return (
-    <div className="flex flex-col items-center relative bg-white w-full overflow-x-hidden min-h-screen">
+    <div className="flex flex-col items-center relative bg-white w-full min-h-screen">
       <Navbar onUploadClick={handleFloatingUploadClick} />
 
       <main className="w-full flex-grow">

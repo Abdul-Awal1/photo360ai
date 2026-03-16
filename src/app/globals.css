@@ -159,3 +159,17 @@
   }
 }
 
+.card-inner{
+  transition: transform .45s cubic-bezier(.22,1,.36,1),
+              opacity .45s ease,
+              filter .45s ease;
+  will-change: transform, opacity, filter;
+}
+.sticky-container {
+  position: relative;
+  height: calc(3 * 520px + 2 * 5vh); /* adjust based on your card heights & gaps */
+}
+/* In your globals.css */
+body {
+  overflow-x: hidden;
+}

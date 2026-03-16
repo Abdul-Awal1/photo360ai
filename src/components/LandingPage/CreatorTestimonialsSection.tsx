@@ -67,7 +67,7 @@ export const CreatorTestimonialsSection = () => {
               />
 
               <CardContent className="flex flex-col gap-3 pt-5 pb-6 px-6">
-                <h3 className="font-['Urbanist',sans-serif] font-bold text-zinc-800 text-lg leading-[27px]">
+                <h3 className="font-['Urbanist',sans-serif] font-bold text-zinc-800 text-lg leading-[27px] line-clamp-2">
                   {post.title}
                 </h3>
 
