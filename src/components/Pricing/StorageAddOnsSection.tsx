@@ -30,27 +30,30 @@ const StorageAddOnsSection: React.FC = () => {
             Storage Add-Ons
           </h2>
 
-          <div className="flex items-center p-1.5 bg-[#F9FAFB] border border-gray-100 rounded-full shadow-sm">
+          <div className="flex items-center p-1 bg-[#F3F4F6] rounded-[15px] w-fit">
+            {/* Monthly Button */}
             <button
-              className={`px-6 py-2 rounded-full text-sm font-bold transition-all duration-200 ${
+              className={`px-8 py-2.5 rounded-[14px] text-[16px] font-bold transition-all duration-200 ${
                 billingPeriod === "monthly"
-                  ? "bg-white text-indigo-600 shadow-sm border border-gray-100"
-                  : "text-zinc-500 hover:text-zinc-900 bg-transparent"
+                  ? "bg-white text-[#4633ff] shadow-sm"
+                  : "text-zinc-900 hover:text-zinc-600"
               }`}
               onClick={() => setBillingPeriod("monthly")}
             >
               Monthly
             </button>
+
+            {/* Yearly Button with 20% Badge */}
             <button
-              className={`flex items-center gap-2 px-6 py-2 rounded-full text-sm font-bold transition-all duration-200 ${
+              className={`flex items-center gap-2 px-6 py-2.5 rounded-[14px] text-[16px] font-bold transition-all duration-200 ${
                 billingPeriod === "yearly"
-                  ? "bg-white text-indigo-600 shadow-sm border border-gray-100"
-                  : "text-zinc-500 hover:text-zinc-900 bg-transparent"
+                  ? "bg-white text-[#4633ff] shadow-sm"
+                  : "text-zinc-900 hover:text-zinc-600"
               }`}
               onClick={() => setBillingPeriod("yearly")}
             >
               Yearly
-              <span className="bg-indigo-600 text-white text-[10px] font-bold px-2 py-0.5 rounded-full">
+              <span className="bg-[#4633ff] text-white text-[13px] font-bold px-3 py-1 rounded-full leading-none flex items-center justify-center">
                 20%
               </span>
             </button>
@@ -69,12 +72,12 @@ const StorageAddOnsSection: React.FC = () => {
                   }}
                 />
 
-                <div
+                {/* <div
                   className="absolute w-full h-full bg-[linear-gradient(90deg,rgba(255,255,255,0)_0%,#A855F7_100%)] opacity-30 blur-xl"
                   style={{
                     clipPath: "polygon(0 45%, 100% 15%, 100% 85%, 0 55%)",
                   }}
-                />
+                /> */}
 
                 <input
                   type="range"

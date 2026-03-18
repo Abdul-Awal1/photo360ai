@@ -123,27 +123,30 @@ const PricingPlan: React.FC = () => {
           Scalable Plans
         </h1>
 
-        <div className="flex items-center p-1.5 bg-gray-50/80 border border-gray-100 rounded-full">
+        <div className="flex items-center p-1 bg-[#F3F4F6] rounded-[15px] w-fit">
+          {/* Monthly Button */}
           <button
-            className={`px-6 py-2.5 rounded-full text-sm font-bold transition-all duration-200 ${
+            className={`px-8 py-2.5 rounded-[14px] text-[16px] font-bold transition-all duration-200 ${
               billingPeriod === "monthly"
-                ? "bg-white text-indigo-600 shadow-sm border border-gray-100"
-                : "text-zinc-500 hover:text-zinc-900"
+                ? "bg-white text-[#4633ff] shadow-sm"
+                : "text-zinc-900 hover:text-zinc-600"
             }`}
             onClick={() => setBillingPeriod("monthly")}
           >
             Monthly
           </button>
+
+          {/* Yearly Button with 20% Badge */}
           <button
-            className={`flex items-center gap-2 px-6 py-2.5 rounded-full text-sm font-bold transition-all duration-200 ${
+            className={`flex items-center gap-2 px-6 py-2.5 rounded-[14px] text-[16px] font-bold transition-all duration-200 ${
               billingPeriod === "yearly"
-                ? "bg-white text-indigo-600 shadow-sm border border-gray-100"
-                : "text-zinc-500 hover:text-zinc-900"
+                ? "bg-white text-[#4633ff] shadow-sm"
+                : "text-zinc-900 hover:text-zinc-600"
             }`}
             onClick={() => setBillingPeriod("yearly")}
           >
             Yearly
-            <span className="bg-indigo-600 text-white text-[10px] font-bold px-2 py-0.5 rounded-full">
+            <span className="bg-[#4633ff] text-white text-[13px] font-bold px-3 py-1 rounded-full leading-none flex items-center justify-center">
               20%
             </span>
           </button>
@@ -179,27 +182,35 @@ const PricingPlan: React.FC = () => {
                   {plan.name}
                 </h2>
 
-                <div className="mt-4 mb-2 min-h-[70px]">
+                <div className="mt-4 mb-2 min-h-[70px] flex items-center gap-1.5">
                   {plan.price !== null ? (
-                    <div className="flex items-start">
-                      <span className="text-zinc-900 text-[32px] font-bold leading-none mt-2 mr-1">
-                        $
-                      </span>
-                      <span className="[font-family:'Urbanist',Helvetica] font-black text-zinc-900 text-[64px] leading-none tracking-tighter">
-                        {plan.price}
-                      </span>
-                      <div className="flex flex-col ml-2 mt-2">
-                        {plan.originalPrice && (
-                          <span className="text-gray-300 text-2xl font-bold line-through">
-                            {plan.originalPrice}
-                          </span>
-                        )}
-                        <span className="text-zinc-500 text-xs font-medium whitespace-pre-line leading-tight">
-                          {plan.period}
+                    <>
+                      {/* Current Price Portion */}
+                      <div className="flex items-start">
+                        <span className="text-zinc-900 text-[32px] font-bold leading-none mt-2 mr-0.5">
+                          $
+                        </span>
+                        <span className="[font-family:'Urbanist',Helvetica] font-black text-zinc-900 text-[64px] leading-none tracking-tighter">
+                          {plan.price}
                         </span>
                       </div>
-                    </div>
+
+                      {/* Strikethrough Price (Figma Style) */}
+                      {plan.originalPrice && (
+                        <span className="text-zinc-300 text-[32px] font-bold line-through decoration-zinc-300/60">
+                          {plan.originalPrice.split(" ")[0]}
+                        </span>
+                      )}
+
+                      {/* Period Text */}
+                      <div className="flex flex-col ml-1 self-center">
+                        <span className="text-zinc-500 text-[13px] font-medium leading-[1.2] whitespace-pre-line">
+                          per user / {"\n"} month
+                        </span>
+                      </div>
+                    </>
                   ) : (
+                    /* Custom Pricing (Business Plan er jonno) */
                     <div className="flex flex-col items-start pt-1">
                       <p className="text-zinc-500 text-[15px] font-medium leading-tight mb-1">
                         {plan.customPricing?.label}

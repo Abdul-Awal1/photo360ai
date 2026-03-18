@@ -17,6 +17,7 @@ const pricingPlans = [
   {
     name: "FREE Try Photo360.ai",
     price: 0,
+    isActive: false,
     period: "forever",
     description: "No credit card required",
     buttonText: "Try for Free",
@@ -40,6 +41,7 @@ const pricingPlans = [
     name: "CREATOR",
     price: 15,
     period: "month",
+    isActive: false,
     yearlyPrice: 144,
     yearlyDiscount: "20%",
     description: "For freelancers & content creators",
@@ -62,6 +64,8 @@ const pricingPlans = [
     name: "PRO",
     price: 29,
     period: "month",
+    isActive: true,
+    expiryText: "Expires on Dec 1, 2025 at 6:00 AM",
     yearlyPrice: 276,
     description: "For power users & online sellers",
     buttonText: "Upgrade to Pro",
@@ -84,6 +88,7 @@ const pricingPlans = [
   {
     name: "BUSINESS",
     price: 79,
+    isActive: false,
     period: "month",
     yearlyPrice: 756,
     description: "For teams & agencies",
@@ -121,7 +126,9 @@ export const BillingAndPackage = () => {
     { label: "10 GB", value: 75 },
     { label: "20 GB", value: 100 },
   ];
-
+  const [billingPeriod, setBillingPeriod] = useState<"monthly" | "yearly">(
+    "monthly",
+  );
   return (
     <section className="flex flex-col items-center justify-center gap-8 md:gap-14 px-4 sm:px-6 md:px-10 py-16 md:py-32 flex-1 bg-[#ffffff3d] rounded-2xl w-full">
       <Card className="max-w-[1200px] w-full bg-[#00000008] border-none rounded-3xl">
@@ -159,25 +166,34 @@ export const BillingAndPackage = () => {
             <h2 className="font-black text-zinc-800 text-xl md:text-2xl">
               My Package
             </h2>
-            <Tabs defaultValue="monthly" className="w-full sm:w-[252px]">
-              <TabsList className="w-full bg-[#0000000d] rounded-2xl border border-white p-1 h-auto">
-                <TabsTrigger
-                  value="monthly"
-                  className="flex-1 h-10 md:h-11 rounded-xl font-semibold text-xs md:text-sm"
-                >
-                  Monthly
-                </TabsTrigger>
-                <TabsTrigger
-                  value="yearly"
-                  className="flex-1 h-10 md:h-11 rounded-xl font-semibold text-xs md:text-sm"
-                >
-                  Yearly{" "}
-                  <Badge className="ml-1 bg-indigo-700 text-white px-1.5 py-0.5 rounded-2xl">
-                    20%
-                  </Badge>
-                </TabsTrigger>
-              </TabsList>
-            </Tabs>
+            <div className="flex items-center p-1 bg-[#F3F4F6] rounded-[15px] w-fit">
+              {/* Monthly Button */}
+              <button
+                className={`px-8 py-2.5 rounded-[14px] text-[16px] font-bold transition-all duration-200 ${
+                  billingPeriod === "monthly"
+                    ? "bg-white text-[#4633ff] shadow-sm"
+                    : "text-zinc-900 hover:text-zinc-600"
+                }`}
+                onClick={() => setBillingPeriod("monthly")}
+              >
+                Monthly
+              </button>
+
+              {/* Yearly Button with 20% Badge */}
+              <button
+                className={`flex items-center gap-2 px-6 py-2.5 rounded-[14px] text-[16px] font-bold transition-all duration-200 ${
+                  billingPeriod === "yearly"
+                    ? "bg-white text-[#4633ff] shadow-sm"
+                    : "text-zinc-900 hover:text-zinc-600"
+                }`}
+                onClick={() => setBillingPeriod("yearly")}
+              >
+                Yearly
+                <span className="bg-[#4633ff] text-white text-[13px] font-bold px-3 py-1 rounded-full leading-none flex items-center justify-center">
+                  20%
+                </span>
+              </button>
+            </div>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 2xl:grid-cols-3 gap-6 w-full">
@@ -217,12 +233,22 @@ export const BillingAndPackage = () => {
                     >
                       {plan.expiryText || plan.description}
                     </p>
-                    <Button
-                      variant={plan.buttonVariant}
-                      className="w-full h-12 rounded-xl font-semibold text-sm"
-                    >
-                      {plan.buttonText}
-                    </Button>
+                    {plan.isActive ? (
+                      <button className="w-full h-[58px] bg-gradient-to-b from-[#333] to-black text-white font-black text-[15px] rounded-2xl shadow-lg hover:opacity-90 transition-all">
+                        Renew Package
+                      </button>
+                    ) : (
+                      <Button
+                        variant={plan.buttonVariant}
+                        className={`w-full h-[58px] rounded-2xl font-bold text-[15px] ${
+                          plan.buttonVariant === "default"
+                            ? "bg-[#F3F4F6] text-zinc-900 hover:bg-gray-200"
+                            : ""
+                        }`}
+                      >
+                        {plan.buttonText}
+                      </Button>
+                    )}
                   </div>
 
                   <div className="flex flex-col gap-3 w-full mt-auto">
@@ -279,23 +305,34 @@ export const BillingAndPackage = () => {
             <h2 className="font-black text-zinc-800 text-xl md:text-2xl">
               Storage Add-Ons
             </h2>
-            <Tabs defaultValue="monthly" className="w-full sm:w-[252px]">
-              <TabsList className="w-full bg-[#0000000d] rounded-2xl border border-white p-1 h-auto">
-                <TabsTrigger
-                  value="monthly"
-                  className="flex-1 h-10 md:h-11 rounded-xl"
-                >
-                  Monthly
-                </TabsTrigger>
-                <TabsTrigger
-                  value="yearly"
-                  className="flex-1 h-10 md:h-11 rounded-xl"
-                >
-                  Yearly{" "}
-                  <Badge className="ml-1 bg-indigo-700 text-white">20%</Badge>
-                </TabsTrigger>
-              </TabsList>
-            </Tabs>
+            <div className="flex items-center p-1 bg-[#F3F4F6] rounded-[15px] w-fit">
+              {/* Monthly Button */}
+              <button
+                className={`px-8 py-2.5 rounded-[14px] text-[16px] font-bold transition-all duration-200 ${
+                  billingPeriod === "monthly"
+                    ? "bg-white text-[#4633ff] shadow-sm"
+                    : "text-zinc-900 hover:text-zinc-600"
+                }`}
+                onClick={() => setBillingPeriod("monthly")}
+              >
+                Monthly
+              </button>
+
+              {/* Yearly Button with 20% Badge */}
+              <button
+                className={`flex items-center gap-2 px-6 py-2.5 rounded-[14px] text-[16px] font-bold transition-all duration-200 ${
+                  billingPeriod === "yearly"
+                    ? "bg-white text-[#4633ff] shadow-sm"
+                    : "text-zinc-900 hover:text-zinc-600"
+                }`}
+                onClick={() => setBillingPeriod("yearly")}
+              >
+                Yearly
+                <span className="bg-[#4633ff] text-white text-[13px] font-bold px-3 py-1 rounded-full leading-none flex items-center justify-center">
+                  20%
+                </span>
+              </button>
+            </div>
           </div>
 
           <Card className="w-full bg-[#00000008] rounded-2xl border border-[#0000000d]">

@@ -165,54 +165,7 @@ export default function IntroductionSection() {
             }}
           />
 
-          {/* 2. INFINITE SCROLLING SLIDER */}
-          <div className="absolute top-[60%] -translate-y-1/2 w-full overflow-hidden pointer-events-none z-10 pt-16">
-            <div className="flex w-max gap-6 animate-scroll-left px-4">
-              {[
-                ...sliderImages,
-                ...sliderImages,
-                ...sliderImages,
-                ...sliderImages,
-              ].map((item, idx) => (
-                <div
-                  key={idx}
-                  className="w-[216px] bg-white/30 backdrop-blur-md rounded-[16px] p-2 flex flex-col gap-2 shrink-0 border border-white/20 shadow-lg"
-                >
-                  <div className="w-full h-[160px] relative rounded-[8px] overflow-hidden bg-slate-200">
-                    <img
-                      src={item.src}
-                      alt={item.label}
-                      className="absolute inset-0 w-full h-full object-cover"
-                      onError={(e) => {
-                        e.currentTarget.style.display = "none";
-                      }}
-                    />
-                  </div>
-                  <div className="flex items-center gap-2 px-3 py-1.5 bg-white/60 rounded-full w-max">
-                    <div className="w-2 h-2 rounded-full bg-[#0043fc]" />
-                    <span className="text-[13px] font-medium text-slate-800 tracking-tight">
-                      {item.label}
-                    </span>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* 3. FIGMA'S EXACT FADE / BLUR MASK */}
-          <div
-            className="absolute top-[60%] left-1/2 -translate-x-1/2 -translate-y-1/2 w-[1500px] h-[460px] pointer-events-none z-20"
-            style={{
-              background:
-                "radial-gradient(ellipse 750px 400px at center, rgba(197,99,240,0.9) 0%, rgba(197,99,240,0.7) 45%, rgba(197,99,240,0.45) 65%, rgba(197,99,240,0) 85%)",
-              maskImage:
-                "linear-gradient(to bottom, transparent 0%, black 40%, black 80%, transparent 100%)",
-              WebkitMaskImage:
-                "linear-gradient(to bottom, transparent 0%, black 40%, black 80%, transparent 100%)",
-            }}
-          />
-
-          {/* 4. MAIN CONTENT */}
+          {/* 4. MAIN CONTENT (Moved to top for mobile flow) */}
           <div className="relative z-30 flex flex-col items-center justify-center w-full max-w-[1400px] px-6">
             <div className="text-center text-white mb-10 max-w-[900px] mx-auto">
               <h1 className="text-[42px] md:text-[64px] font-[900] uppercase leading-tight tracking-[0em] [font-family:'Urbanist',sans-serif]">
@@ -302,6 +255,56 @@ export default function IntroductionSection() {
                 </p>
               </div>
             </div>
+          </div>
+
+          {/* 2 & 3. SLIDER AND MASK CONTAINER */}
+          <div className="relative md:absolute mt-16 md:mt-0 md:top-[60%] md:-translate-y-1/2 w-full flex items-center justify-center pointer-events-none z-10 md:pt-16">
+            {/* INFINITE SCROLLING SLIDER */}
+            <div className="w-full overflow-hidden">
+              <div className="flex w-max gap-6 animate-scroll-left px-4">
+                {[
+                  ...sliderImages,
+                  ...sliderImages,
+                  ...sliderImages,
+                  ...sliderImages,
+                ].map((item, idx) => (
+                  <div
+                    key={idx}
+                    className="w-[216px] bg-white/30 backdrop-blur-md rounded-[16px] p-2 flex flex-col gap-2 shrink-0 border border-white/20 shadow-lg pointer-events-auto"
+                  >
+                    <div className="w-full h-[160px] relative rounded-[8px] overflow-hidden bg-slate-200">
+                      <img
+                        src={item.src}
+                        alt={item.label}
+                        className="absolute inset-0 w-full h-full object-cover"
+                        onError={(e) => {
+                          e.currentTarget.style.display = "none";
+                        }}
+                      />
+                    </div>
+                    <div className="flex items-center gap-2 px-3 py-1.5 bg-white/60 rounded-full w-max">
+                      <div className="w-2 h-2 rounded-full bg-[#0043fc]" />
+                      <span className="text-[13px] font-medium text-slate-800 tracking-tight">
+                        {item.label}
+                      </span>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* FIGMA'S EXACT FADE / BLUR MASK (Hidden on Mobile) */}
+            <div
+              className="hidden md:block absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[1500px] h-[460px] pointer-events-none z-20"
+              style={{
+                background:
+                  "radial-gradient(ellipse 750px 400px at center, rgba(197,99,240,0.9) 0%, rgba(197,99,240,0.7) 45%, rgba(197,99,240,0.45) 65%, rgba(197,99,240,0) 85%)",
+                maskImage:
+                  "linear-gradient(to bottom, transparent 0%, black 40%, black 80%, transparent 100%)",
+                WebkitMaskImage:
+                  "linear-gradient(to bottom, transparent 0%, black 40%, black 80%, transparent 100%)",
+              }}
+            />
           </div>
         </div>
 
